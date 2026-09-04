@@ -32,3 +32,20 @@ ADR-0007 documents current-API corrections for Jira JQL and Cloudflare Worker
 uploads. Their explicit `pythonRequests` / `pythonExpected` overrides describe
 intentional deviations; `expected` remains the actual pinned TypeScript result.
 Multipart requests are parsed into named parts with content types and filenames.
+
+## Later batches
+
+`batch2.json` covers 99 tasks in 115 scenarios. `batch3.json` covers 119 tasks
+in 170 scenarios, with explicit source retry policies and error branches.
+
+```sh
+node scripts/check_ts_contracts.cjs /path/to/render-tasks /path/to/typescript --check batch2
+node scripts/check_ts_contracts.cjs /path/to/render-tasks /path/to/typescript --check batch3
+```
+
+Batch-three Exa and LangSmith SDK calls are stubbed at their structural seams.
+`pythonRequests` and `pythonResponses` specify independently reviewed HTTP
+translations, including LangSmith multipart inputs/outputs. The source SDKs were
+exa-js 2.16.0 and langsmith 0.8.1. These fixtures do not establish the correctness
+of every hidden SDK operation or current vendor support. ADR-0010 lists deliberate
+Python differences; focused edge tests cover those without changing TS baselines.

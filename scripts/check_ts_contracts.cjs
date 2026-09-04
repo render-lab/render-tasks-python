@@ -37,7 +37,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   function proxy(parts=[]) {
    return new Proxy(function(){},{get:(_,key)=>key==='then'?undefined:proxy([...parts,key]),apply:(_,self,args)=>{
     const item=sdk.shift(); const name=parts.join('.'); if(!item || item.method!==name)throw Error('Unexpected SDK call '+name+' expected '+item?.method);
-    sdkCalls.push({method:name,args});if(name==='patch')return proxy(['patch']);return Promise.resolve(hydrate(item.result));
+    sdkCalls.push({method:name,args});if(item.error){const error=new Error(item.error.message);Object.assign(error,item.error);throw error;}if(name==='patch')return proxy(['patch']);if(name.startsWith('list') && fixture.task.startsWith('langsmith.'))return (async function*(){yield* item.result;})();return Promise.resolve(hydrate(item.result));
    }});
   }
   class FixedDate extends Date { constructor(...args){super(...(args.length?args:['2026-09-04T00:00:00.000Z']));} static now(){return 1788480000000;} }
@@ -45,10 +45,12 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    filename=path.resolve(filename);if(cache.has(filename))return cache.get(filename).exports;
    const module={exports:{}};cache.set(filename,module);
    const text=fs.readFileSync(filename,'utf8');
-   const code=ts.transpileModule(text,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+   const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
     if(name==='@render-lab/tasks-core')return load(path.join(source,'packages/tasks-core/src/index.ts'));
+    if(name==='exa-js')return {Exa:class{constructor(){return proxy();}}};
+    if(name==='node:module' && fixture.task.startsWith('langsmith.'))return {createRequire:()=>()=>({Client:class{constructor(){return proxy();}}})};
     if(name==='@sanity/client')return {createClient:()=>proxy()};
     if(name==='@linear/sdk')return {LinearClient:class {constructor(){return proxy();}}};
     if(name==='@hubspot/api-client')return {Client:class {constructor(){return proxy();}}};
@@ -65,7 +67,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   try { expected={output:JSON.parse(JSON.stringify(await exports[fixture.implExport || operation+'Impl'](...(fixture.noInput?[{}]:[{},fixture.input]))))}; }
   catch(error) { expected={error:error.message}; }
   if(responses.length || sdk.length)throw Error(fixture.id+': unconsumed responses '+JSON.stringify(expected));
-  if(batch==='batch2')expected.retry=policies[fixture.task];
+  if(batch!=='batch1')expected.retry=policies[fixture.task];
   expected.requests=calls;expected.sdkCalls=JSON.parse(JSON.stringify(sdkCalls));
   if(mode==='--update')fixture.expected=expected;
   else if(JSON.stringify(fixture.expected)!==JSON.stringify(expected))throw Error(fixture.id+': baseline changed\n'+JSON.stringify(expected));
