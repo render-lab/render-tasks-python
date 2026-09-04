@@ -312,7 +312,7 @@
     "id": "cloudflare.workersKvPut",
     "task": "cloudflare.workersKvPut",
     "input": {
-      "key": "a/b \u00fc",
+      "key": "a/b ü",
       "value": "hello"
     },
     "responses": [
@@ -329,7 +329,7 @@
     ],
     "expected": {
       "output": {
-        "key": "a/b \u00fc",
+        "key": "a/b ü",
         "stored": true
       },
       "requests": [
@@ -350,7 +350,7 @@
     "id": "cloudflare.workersKvGet",
     "task": "cloudflare.workersKvGet",
     "input": {
-      "key": "a/b \u00fc"
+      "key": "a/b ü"
     },
     "responses": [
       {
@@ -359,7 +359,7 @@
     ],
     "expected": {
       "output": {
-        "key": "a/b \u00fc",
+        "key": "a/b ü",
         "value": "hello"
       },
       "requests": [
@@ -592,7 +592,7 @@
     "input": {
       "channelId": "c",
       "messageId": "m",
-      "emoji": "\ud83d\udc4d"
+      "emoji": "👍"
     },
     "responses": [
       {
@@ -623,7 +623,7 @@
     "input": {
       "channelId": "c",
       "messageId": "m",
-      "emoji": "\ud83d\udc4d",
+      "emoji": "👍",
       "userId": "u2"
     },
     "responses": [
@@ -662,7 +662,7 @@
     "input": {
       "channelId": "c",
       "messageId": "m",
-      "emoji": "\ud83d\udc4d"
+      "emoji": "👍"
     },
     "responses": [
       {
@@ -670,7 +670,7 @@
       }
     ],
     "expected": {
-      "error": "awaitReaction: no \ud83d\udc4d reaction yet on c/m",
+      "error": "awaitReaction: no 👍 reaction yet on c/m",
       "requests": [
         {
           "url": "https://discord.com/api/v10/channels/c/messages/m/reactions/%F0%9F%91%8D",
@@ -5304,7 +5304,7 @@
     "input": {
       "channelId": "c",
       "messageId": "m",
-      "emoji": "\ud83d\udc4d",
+      "emoji": "👍",
       "userId": "u2"
     },
     "responses": [
@@ -5317,7 +5317,7 @@
       }
     ],
     "expected": {
-      "error": "awaitReaction: no \ud83d\udc4d reaction yet on c/m from u2",
+      "error": "awaitReaction: no 👍 reaction yet on c/m from u2",
       "requests": [
         {
           "url": "https://discord.com/api/v10/channels/c/messages/m/reactions/%F0%9F%91%8D",
@@ -5873,6 +5873,135 @@
           "headers": {
             "content-type": "application/json",
             "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.exportFrame.whole-float",
+    "task": "figma.exportFrame",
+    "input": {
+      "fileKey": "f",
+      "nodeId": "1:2",
+      "scale": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "images": {
+            "1:2": "https://example.test/image"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "nodeId": "1:2",
+        "url": "https://example.test/image",
+        "format": "png"
+      },
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/images/f?ids=1%3A2&format=png&scale=1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.listNewErrors.explicit-null-query",
+    "task": "sentry.listNewErrors",
+    "input": {
+      "project": "app",
+      "query": null
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "i",
+            "shortId": "APP-1",
+            "title": "Error",
+            "count": "42",
+            "status": "resolved",
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "i",
+          "shortId": "APP-1",
+          "title": "Error",
+          "culprit": "",
+          "level": "",
+          "count": 42,
+          "permalink": "",
+          "firstSeen": "",
+          "lastSeen": "",
+          "status": "resolved"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/projects/org/app/issues/?query=null",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.listMessages.whole-float",
+    "task": "discord.listMessages",
+    "input": {
+      "channelId": "c",
+      "limit": 1
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "m",
+            "author": {
+              "id": "u"
+            },
+            "content": "hey",
+            "timestamp": "now",
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "m",
+          "authorId": "u",
+          "content": "hey",
+          "timestamp": "now"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages?limit=1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
           }
         }
       ],

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 import httpx
-from render_lab_tasks_core.http import HttpClient, enc, nullish, pick, required
+from render_lab_tasks_core.http import HttpClient, enc, js_string, nullish, pick, required
 
 from . import types as t
 
@@ -110,9 +110,8 @@ class Client:
         return {"ok": True}
 
     async def list_messages(self, input: t.ListMessagesInput) -> Any:
-        data = await self.http.call(
-            f"/channels/{input['channelId']}/messages?limit={nullish(input.get('limit'), 50)}"
-        )
+        limit = js_string(nullish(input.get("limit"), 50))
+        data = await self.http.call(f"/channels/{input['channelId']}/messages?limit={limit}")
         return [
             {
                 "id": m["id"],

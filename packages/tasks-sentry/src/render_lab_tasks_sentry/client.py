@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 import httpx
-from render_lab_tasks_core.http import HttpClient, nullish, pick, query, required
+from render_lab_tasks_core.http import HttpClient, js_string, nullish, pick, query, required
 
 from . import types as t
 
@@ -56,7 +56,7 @@ def to_event(raw: Any) -> dict[str, Any]:
         for value in nullish((entry.get("data") or {}).get("values"), []):
             for frame in nullish((value.get("stacktrace") or {}).get("frames"), []):
                 loc = nullish(frame.get("filename"), nullish(frame.get("module"), "?"))
-                line = (":" + str(frame["lineNo"])) if "lineNo" in frame else ""
+                line = (":" + js_string(frame["lineNo"])) if "lineNo" in frame else ""
                 frames.append(f"{loc}{line} in {nullish(frame.get('function'), '?')}")
     return {
         **{

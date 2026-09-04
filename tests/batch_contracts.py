@@ -73,6 +73,10 @@ async def check_fixture(case, ctx, monkeypatch):
     async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
         deps = client.Deps(**{pack: client.Client(http, ENV | case.get("environment", {}))})
         impl = getattr(tasks, snake(operation) + "_impl")
+        input = dict(case["input"])
+        if case["id"].endswith("whole-float"):
+            field = "scale" if pack == "figma" else "limit"
+            input[field] = float(input[field])
         if "error" in case["expected"]:
             # Missing interaction guidance is intentionally Python-specific.
             match = (
@@ -81,9 +85,9 @@ async def check_fixture(case, ctx, monkeypatch):
                 else re.escape(case["expected"]["error"])
             )
             with pytest.raises((ValueError, RuntimeError), match=match):
-                await impl(ctx, case["input"], deps=deps)
+                await impl(ctx, input, deps=deps)
         else:
-            result = await impl(ctx, case["input"], deps=deps)
+            result = await impl(ctx, input, deps=deps)
             assert json.loads(json.dumps(result, allow_nan=False)) == case["expected"]["output"]
     expected = case.get("pythonRequests", case["expected"]["requests"])
     assert len(calls) == len(expected)

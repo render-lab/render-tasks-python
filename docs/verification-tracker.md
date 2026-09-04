@@ -199,7 +199,7 @@ and Sentry (9). Including the five published starter tasks, 98/518 baseline task
 are implemented. These ten packs and the supporting core subset are unpublished.
 
 - Ruff, formatting, and strict mypy passed (192 source files).
-- All 303 hermetic tests passed, including 120 shared TS fixture cases covering
+- All 306 hermetic tests passed, including 123 shared TS fixture cases covering
   all 93 new tasks, lazy credentials, one-attempt failures, inert roots, complete
   registration, retry policy values, and incident composition.
 - The fixture runner executed the pinned TypeScript source at
@@ -221,3 +221,22 @@ No live calls or new deployments/publications were made for this batch. All ten
 vendors remain live-unverified. GitLab/Linear webhook subpaths and unneeded core
 helpers remain unported, as recorded in parity.json. Pack READMEs document inherited
 API limitations and the Jira attachment filename validation difference (ADR-0006).
+
+
+A final edge-case pass added explicit-null query and whole-number float cases.
+The shared HTTP helper now preserves TS string conversion for these query/path
+values; Discord limits, GitLab numeric IDs, and Sentry line numbers use it too.
+The 306-test suite and all 14 independent-wheel checks passed after this fix.
+
+### Standards review
+
+No findings. The independent review inspected adapters, wrappers, core,
+registration, metadata, docs, fixtures, and the example against AGENTS.md and
+ADRs 0001–0006. Commit structure and absence of co-author trailers were verified.
+
+### Specification review
+
+No actionable findings in the batch or the string-conversion follow-up. The
+review compared all ten adapters with the TS source and checked SDK request
+translations. Deferred supporting exports and absent live verification remain
+explicitly documented; they are not claimed complete.

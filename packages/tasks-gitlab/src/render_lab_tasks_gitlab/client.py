@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 import httpx
-from render_lab_tasks_core.http import HttpClient, enc, nullish, pick, query, required
+from render_lab_tasks_core.http import HttpClient, enc, js_string, nullish, pick, query, required
 
 from . import types as t
 
@@ -84,16 +84,16 @@ class Client:
         return [to_mr(r) for r in data] if isinstance(data, list) else []
 
     async def merge_when_green(self, input: t.MergeWhenGreenInput) -> Any:
-        path = self._project(input) + f"/merge_requests/{input['iid']}"
+        path = self._project(input) + f"/merge_requests/{js_string(input['iid'])}"
         data = await self.http.call(path)
         status = nullish(
             ((data or {}).get("head_pipeline") or {}).get("status"),
             ((data or {}).get("pipeline") or {}).get("status"),
         )
         if status in ("failed", "canceled"):
-            raise RuntimeError(f"MR !{input['iid']} checks failing")
+            raise RuntimeError(f"MR !{js_string(input['iid'])} checks failing")
         if status not in ("success", "manual"):
-            raise RuntimeError(f"MR !{input['iid']} checks pending")
+            raise RuntimeError(f"MR !{js_string(input['iid'])} checks pending")
         data = await self.http.call(path + "/merge", method="PUT")
         state = nullish((data or {}).get("state"), "")
         return {"iid": input["iid"], "merged": state == "merged", "state": state}
@@ -111,7 +111,7 @@ class Client:
     async def comment(self, input: t.CommentInput) -> Any:
         resource = "merge_requests" if input.get("kind") == "merge_request" else "issues"
         data = await self.http.call(
-            self._project(input) + f"/{resource}/{input['iid']}/notes",
+            self._project(input) + f"/{resource}/{js_string(input['iid'])}/notes",
             method="POST",
             body={"body": input["body"]},
         )
@@ -130,7 +130,12 @@ class Client:
 
     async def get_merge_request(self, input: t.GetMergeRequestInput) -> Any:
         return to_mr(
-            (await self.http.call(self._project(input) + f"/merge_requests/{input['iid']}")) or {}
+            (
+                await self.http.call(
+                    self._project(input) + f"/merge_requests/{js_string(input['iid'])}"
+                )
+            )
+            or {}
         )
 
     async def trigger_pipeline(self, input: t.TriggerPipelineInput) -> Any:
@@ -145,17 +150,20 @@ class Client:
 
     async def get_pipeline_status(self, input: t.GetPipelineStatusInput) -> Any:
         return to_pipeline(
-            (await self.http.call(self._project(input) + f"/pipelines/{input['id']}")) or {}
+            (await self.http.call(self._project(input) + f"/pipelines/{js_string(input['id'])}"))
+            or {}
         )
 
     async def get_issue(self, input: t.GetIssueInput) -> Any:
         return to_issue(
-            (await self.http.call(self._project(input) + f"/issues/{input['iid']}")) or {}
+            (await self.http.call(self._project(input) + f"/issues/{js_string(input['iid'])}"))
+            or {}
         )
 
     async def close_issue(self, input: t.CloseIssueInput) -> Any:
         data = await self.http.call(
-            self._project(input) + f"/issues/{input['iid']}?state_event=close", method="PUT"
+            self._project(input) + f"/issues/{js_string(input['iid'])}?state_event=close",
+            method="PUT",
         )
         return {
             "iid": nullish((data or {}).get("iid"), input["iid"]),

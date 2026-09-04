@@ -2,6 +2,7 @@
 
 import inspect
 import json
+import math
 from collections.abc import Awaitable, Callable, Mapping
 from typing import Any
 from urllib.parse import quote, urlencode
@@ -22,12 +23,32 @@ def is_retryable(status: int) -> bool:
     return status == 429 or status >= 500
 
 
+def js_string(value: Any) -> str:
+    """String conversion for JSON values used by TS URLSearchParams/paths."""
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, float):
+        if math.isnan(value):
+            return "NaN"
+        if math.isinf(value):
+            return "Infinity" if value > 0 else "-Infinity"
+        if value.is_integer():
+            return str(int(value))
+    if isinstance(value, list):
+        return ",".join("" if item is None else js_string(item) for item in value)
+    if isinstance(value, dict):
+        return "[object Object]"
+    return str(value)
+
+
 def enc(value: str | int | float) -> str:
-    return quote(str(value), safe="~()*!.'-")
+    return quote(js_string(value), safe="~()*!.'-")
 
 
 def query(values: Mapping[str, Any]) -> str:
-    return urlencode(values)
+    return urlencode({key: js_string(value) for key, value in values.items()})
 
 
 def nullish(value: Any, default: Any) -> Any:
