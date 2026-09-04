@@ -74,3 +74,20 @@ manual task runs after a test account is available; none have been run.
 
 Track individual tasks in [issue #1](https://github.com/render-lab/render-tasks-python/issues/1).
 Core 0.1.1 and all ten batch-two packs remain unpublished.
+
+## Batch 4 database setup (all live checks pending)
+
+The implemented portion of this batch is Render KV, Render Postgres, and
+Snowflake. Use the [data health example](../examples/data_health/README.md) for
+read-only connectivity probes after dedicated resources become available.
+A successful probe does not verify writes, retries, or the full package.
+
+| Pack | Required setup | Follow-up |
+| --- | --- | --- |
+| Render KV | REDIS_URL; disposable key prefix | Expiry, concurrent locks, stale unlock, failover, append/TTL partial failures |
+| Render Postgres | DATABASE_URL; optional DATABASE_SSL | Native parameter types, rollback/cancellation, concurrent migrations, pgvector, TLS modes |
+| Snowflake | SNOWFLAKE_ACCOUNT_URL, SNOWFLAKE_TOKEN; optional token type/database/schema/warehouse/role | UUID deduplication, sync/async lifecycle, wide values, partitions, cancellation, result byte limits |
+
+Media-contract itself makes no network calls. Signed-PUT transfer checks belong
+to the consuming packs when those ports are implemented. Per-task checklists and
+cross-language differences are tracked in both linked repository issues.

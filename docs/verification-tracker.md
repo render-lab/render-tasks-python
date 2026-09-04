@@ -339,3 +339,33 @@ Final standards/spec review corrected the proposal's coverage count and Exa's
 implicit search-content and answer request defaults. A no-network check now
 executes the installed exa-js request builders against all 16 HTTP translation
 fixtures; the default-content regression failed before the fix and passes after it.
+
+## Batch 4 database checkpoint on 2026-09-04 (3 of 10 packs)
+
+Render Key Value, Render Postgres, and Snowflake add 27 registered tasks. The
+supporting media-contract distribution is implemented for upcoming media packs.
+Current inventory: **343/518 tasks, 36 task packs and two supporting distributions**.
+Browserbase, Cloudinary, E2B, ElevenLabs, Pinecone, Render, and Replicate remain
+unported; this checkpoint does not complete batch four.
+
+- 833 hermetic tests pass, including 60 fixtures independently executed against
+  pinned TS source: 15 KV, 21 Postgres, 24 Snowflake scenarios covering all 27 names.
+- Actual redis-py encoding checks prove whole-number floats serialize as integer
+  command arguments. Psycopg Transformer checks cover JSON objects in SQL arrays.
+  HTTPX request inspection verifies Snowflake's statement-window read timeout.
+- Strict typing passes for 584 source files; lint/format passes for 689 files.
+- All 38 sdists/wheels build, install independently, and compose 343 tasks.
+- Data health has three hermetic tests for durable child reads and failure handling.
+- Media validation covers the 1 MiB boundary, dishonest sizes, strict base64,
+  HTTPS URLs, secret-free URL errors, and registration-free import.
+- ADRs 0011/0012 document media validation and database adapter differences.
+
+The two-axis review found stale coverage docs, Redis integral-float encoding,
+nested JSON-array adaptation, and a Snowflake timeout shorter than its synchronous
+window. All were corrected; targeted re-review found no remaining blocking defects.
+
+No real Redis, Postgres, Snowflake, or media-service calls, CLI runs, deployments,
+or PyPI publication were performed for this checkpoint. Failure recovery, TLS,
+concurrent locks/migrations, pgvector permissions, Snowflake deduplication and
+result bounds remain in Python issue #1 and TS issue #26. Any future new Render-DX
+services must belong to taskpack-test/testing.

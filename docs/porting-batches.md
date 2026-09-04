@@ -9,7 +9,7 @@ The baseline stays at TypeScript commit
 | 1 | Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty, Sentry | Implemented; live vendor checks pending; core 0.1.0 published |
 | 2 | HTTP, scrape, Contentful, GCal, GDrive, Gmail, Resend, Salesforce, Sanity, Strapi | Implemented; 99 tasks; live checks pending; core 0.1.1 unreleased |
 | 3 | Braintrust, Datadog, Exa, Firecrawl, LangSmith, LaunchDarkly, PostHog, WorkOS, Zendesk, Shopify | Implemented; 119 tasks; live checks pending; unpublished |
-| 4 | Browserbase, Cloudinary, E2B, ElevenLabs, Pinecone, Render, Render KV, Render Postgres, Replicate, Snowflake | Planned |
+| 4 | Browserbase, Cloudinary, E2B, ElevenLabs, Pinecone, Render, Render KV, Render Postgres, Replicate, Snowflake | In progress: Render KV, Render Postgres, Snowflake implemented (27 tasks); seven packs remain |
 | 5 | Agent, Notion, Stripe, Twilio | Planned (four remaining new task packs) |
 
 GitHub, Slack, and LLM are already published starter subsets. Completing their

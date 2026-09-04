@@ -53,7 +53,7 @@ in the [live-testing backlog](https://github.com/render-lab/render-tasks-python/
 ## Batch 3 ports (unpublished)
 
 Braintrust, Datadog, Exa, Firecrawl, LangSmith, LaunchDarkly, PostHog, WorkOS,
-Zendesk, and Shopify add 119 tasks. The repository now implements **316 of 518**
+Zendesk, and Shopify add 119 tasks. Batch three brought the repository to **316 of 518**
 registered tasks across 33 task packs plus core. These ten packs require core
 0.1.1 and are installed from the workspace pending release verification.
 
@@ -139,3 +139,16 @@ installs. See [Actions](https://github.com/render-lab/render-tasks-python/action
 for current results.
 
 Licensed under [MIT](LICENSE), matching the TypeScript publishing plan.
+
+## Batch 4 progress (unpublished)
+
+Render Key Value, Render Postgres, and Snowflake add 27 tasks, bringing the current
+total to **343 of 518** across 36 task packs plus core and media-contract.
+The media contract adds shared HTTPS/data-URI and signed-PUT DTOs and validation.
+These are the first three of ten planned batch-four packs; Browserbase, Cloudinary,
+E2B, ElevenLabs, Pinecone, Render, and Replicate remain unported.
+
+[Data health](examples/data_health/README.md) composes three read-only probes.
+Database retry, serialization, and live-test limitations are documented in each
+pack README and the testing backlog. Install these packages from the workspace;
+none of this batch has been published to PyPI or tested against real vendors.
