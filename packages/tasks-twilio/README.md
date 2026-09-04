@@ -19,3 +19,12 @@ Webhook validation covers form parameters and JSON body hashes with constant-tim
 signature checks, also exposed through the registration-free `webhook_validation` module.
 No live SMS, verification, or conversation messages have been sent; testing gaps are
 tracked in the repository backlog.
+
+## Webhook adapter
+
+`render_lab_tasks_twilio.webhooks.twilio_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `TWILIO_AUTH_TOKEN` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.

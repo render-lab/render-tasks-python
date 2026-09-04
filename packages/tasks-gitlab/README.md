@@ -55,3 +55,12 @@ fixtures compare source SDK arguments with HTTP payloads/GraphQL variables.
 No live vendor calls were made for this batch. Registered-task parity does not
 claim live readiness or all supporting TS exports. See the root verification
 tracker and docs/porting-batches.md. Licensed under MIT.
+
+## Webhook adapter
+
+`render_lab_tasks_gitlab.webhooks.gitlab_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `GITLAB_WEBHOOK_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.

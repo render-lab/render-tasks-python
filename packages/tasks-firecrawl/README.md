@@ -63,3 +63,12 @@ imply all supporting exports are ported.
 Pending scopes, test resources, replay, and hosted checks are in the
 [live-testing backlog](https://github.com/render-lab/render-tasks-python/issues/1)
 and [verification tracker](../../docs/verification-tracker.md).
+
+## Webhook adapter
+
+`render_lab_tasks_firecrawl.webhooks.firecrawl_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `FIRECRAWL_WEBHOOK_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.

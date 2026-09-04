@@ -66,3 +66,12 @@ are available from `.tasks` with raw `*_impl` exports. They require
 per durable attempt and throw while the requested reaction/reply is absent.
 The upload port preserves the pinned TS `files.upload` endpoint; its current
 vendor availability remains a live-verification backlog item in both repos.
+
+## Webhook adapter
+
+`render_lab_tasks_slack.webhooks.slack_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `SLACK_SIGNING_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.

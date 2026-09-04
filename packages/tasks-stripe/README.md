@@ -15,3 +15,12 @@ intents, Checkout sessions, and webhook HMAC verification. Dunning reads then
 attempts payment once; its result uses the post-attempt invoice. Signature
 verification checks a 300-second age tolerance and accepts rotated v1 signatures.
 No live payment or refund has been performed for this port.
+
+## Webhook adapter
+
+`render_lab_tasks_stripe.webhooks.stripe_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `STRIPE_WEBHOOK_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.

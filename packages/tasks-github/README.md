@@ -80,3 +80,12 @@ blobs/tree/commit before updating the branch without forcing it. Branch creation
 and deletion handle already-existing/missing resources. `merge_when_green`
 performs one checks/status read per attempt before merging. No live repository
 writes or merges were used for this port.
+
+## Webhook adapter
+
+`render_lab_tasks_github.webhooks.github_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `GITHUB_WEBHOOK_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.
