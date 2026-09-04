@@ -1,0 +1,705 @@
+[
+  {
+    "id": "kv.get",
+    "task": "kv.get",
+    "sourcePack": "render-kv",
+    "sourceFile": "get.ts",
+    "implExport": "getImpl",
+    "pythonExport": "get",
+    "input": {
+      "key": "x"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "get",
+        "result": null
+      }
+    ],
+    "pythonCommands": [
+      [
+        "GET",
+        "x"
+      ]
+    ],
+    "environment": {
+      "REDIS_URL": "redis://fixture.invalid"
+    },
+    "expected": {
+      "output": {
+        "value": null
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "get",
+          "args": [
+            "x"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.get-present",
+    "task": "kv.get",
+    "sourcePack": "render-kv",
+    "sourceFile": "get.ts",
+    "implExport": "getImpl",
+    "pythonExport": "get",
+    "input": {
+      "key": "x"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "get",
+        "result": "hello"
+      }
+    ],
+    "pythonCommands": [
+      [
+        "GET",
+        "x"
+      ]
+    ],
+    "expected": {
+      "output": {
+        "value": "hello"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "get",
+          "args": [
+            "x"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.set",
+    "task": "kv.set",
+    "sourcePack": "render-kv",
+    "sourceFile": "set.ts",
+    "implExport": "setImpl",
+    "pythonExport": "set",
+    "input": {
+      "key": "x",
+      "value": "v",
+      "ttlSeconds": 30
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "set",
+        "result": "OK"
+      }
+    ],
+    "pythonCommands": [
+      [
+        "SET",
+        "x",
+        "v",
+        "EX",
+        30
+      ]
+    ],
+    "expected": {
+      "output": {
+        "ok": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "set",
+          "args": [
+            "x",
+            "v",
+            "EX",
+            30
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.set-no-ttl",
+    "task": "kv.set",
+    "sourcePack": "render-kv",
+    "sourceFile": "set.ts",
+    "implExport": "setImpl",
+    "pythonExport": "set",
+    "input": {
+      "key": "x",
+      "value": "v"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "set",
+        "result": "OK"
+      }
+    ],
+    "pythonCommands": [
+      [
+        "SET",
+        "x",
+        "v"
+      ]
+    ],
+    "expected": {
+      "output": {
+        "ok": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "set",
+          "args": [
+            "x",
+            "v"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.incr",
+    "task": "kv.incr",
+    "sourcePack": "render-kv",
+    "sourceFile": "incr.ts",
+    "implExport": "incrImpl",
+    "pythonExport": "incr",
+    "input": {
+      "key": "x"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "incrby",
+        "result": 2
+      }
+    ],
+    "pythonCommands": [
+      [
+        "INCRBY",
+        "x",
+        1
+      ]
+    ],
+    "expected": {
+      "output": {
+        "value": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "incrby",
+          "args": [
+            "x",
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.expire",
+    "task": "kv.expire",
+    "sourcePack": "render-kv",
+    "sourceFile": "expire.ts",
+    "implExport": "expireImpl",
+    "pythonExport": "expire",
+    "input": {
+      "key": "x",
+      "ttlSeconds": 3
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "expire",
+        "result": 0
+      }
+    ],
+    "pythonCommands": [
+      [
+        "EXPIRE",
+        "x",
+        3
+      ]
+    ],
+    "expected": {
+      "output": {
+        "applied": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "expire",
+          "args": [
+            "x",
+            3
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.delete",
+    "task": "kv.delete",
+    "sourcePack": "render-kv",
+    "sourceFile": "delete.ts",
+    "implExport": "deleteKeysImpl",
+    "pythonExport": "delete",
+    "input": {
+      "keys": [
+        "x",
+        "y"
+      ]
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "del",
+        "result": 2
+      }
+    ],
+    "pythonCommands": [
+      [
+        "DEL",
+        "x",
+        "y"
+      ]
+    ],
+    "expected": {
+      "output": {
+        "deleted": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "del",
+          "args": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.delete-empty",
+    "task": "kv.delete",
+    "sourcePack": "render-kv",
+    "sourceFile": "delete.ts",
+    "implExport": "deleteKeysImpl",
+    "pythonExport": "delete",
+    "input": {
+      "keys": []
+    },
+    "responses": [],
+    "sdk": [],
+    "pythonCommands": [],
+    "expected": {
+      "output": {
+        "deleted": 0
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "kv.lock",
+    "task": "kv.lock",
+    "sourcePack": "render-kv",
+    "sourceFile": "lock.ts",
+    "implExport": "lockImpl",
+    "pythonExport": "lock",
+    "input": {
+      "key": "x",
+      "token": "t",
+      "ttlSeconds": 4
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "set",
+        "result": "OK"
+      }
+    ],
+    "pythonCommands": [
+      [
+        "SET",
+        "x",
+        "t",
+        "EX",
+        4,
+        "NX"
+      ]
+    ],
+    "expected": {
+      "output": {
+        "acquired": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "set",
+          "args": [
+            "x",
+            "t",
+            "EX",
+            4,
+            "NX"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.lock-busy",
+    "task": "kv.lock",
+    "sourcePack": "render-kv",
+    "sourceFile": "lock.ts",
+    "implExport": "lockImpl",
+    "pythonExport": "lock",
+    "input": {
+      "key": "x",
+      "token": "t",
+      "ttlSeconds": 4
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "set",
+        "result": null
+      }
+    ],
+    "pythonCommands": [
+      [
+        "SET",
+        "x",
+        "t",
+        "EX",
+        4,
+        "NX"
+      ]
+    ],
+    "expected": {
+      "output": {
+        "acquired": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "set",
+          "args": [
+            "x",
+            "t",
+            "EX",
+            4,
+            "NX"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.unlock",
+    "task": "kv.unlock",
+    "sourcePack": "render-kv",
+    "sourceFile": "lock.ts",
+    "implExport": "unlockImpl",
+    "pythonExport": "unlock",
+    "input": {
+      "key": "x",
+      "token": "t"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "eval",
+        "result": 1
+      }
+    ],
+    "pythonCommands": [
+      [
+        "EVAL",
+        "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end",
+        1,
+        "x",
+        "t"
+      ]
+    ],
+    "expected": {
+      "output": {
+        "released": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "eval",
+          "args": [
+            "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end",
+            1,
+            "x",
+            "t"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.unlock-stale",
+    "task": "kv.unlock",
+    "sourcePack": "render-kv",
+    "sourceFile": "lock.ts",
+    "implExport": "unlockImpl",
+    "pythonExport": "unlock",
+    "input": {
+      "key": "x",
+      "token": "stale"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "eval",
+        "result": 0
+      }
+    ],
+    "pythonCommands": [
+      [
+        "EVAL",
+        "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end",
+        1,
+        "x",
+        "stale"
+      ]
+    ],
+    "expected": {
+      "output": {
+        "released": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "eval",
+          "args": [
+            "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end",
+            1,
+            "x",
+            "stale"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.listPush",
+    "task": "kv.listPush",
+    "sourcePack": "render-kv",
+    "sourceFile": "listPush.ts",
+    "implExport": "listPushImpl",
+    "pythonExport": "list_push",
+    "input": {
+      "key": "x",
+      "values": [
+        "a",
+        "b"
+      ],
+      "ttlSeconds": 9
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "rpush",
+        "result": 2
+      },
+      {
+        "method": "expire",
+        "result": 1
+      }
+    ],
+    "pythonCommands": [
+      [
+        "RPUSH",
+        "x",
+        "a",
+        "b"
+      ],
+      [
+        "EXPIRE",
+        "x",
+        9
+      ]
+    ],
+    "expected": {
+      "output": {
+        "length": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "rpush",
+          "args": [
+            "x",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "method": "expire",
+          "args": [
+            "x",
+            9
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "kv.listPush-empty",
+    "task": "kv.listPush",
+    "sourcePack": "render-kv",
+    "sourceFile": "listPush.ts",
+    "implExport": "listPushImpl",
+    "pythonExport": "list_push",
+    "input": {
+      "key": "x",
+      "values": []
+    },
+    "responses": [],
+    "sdk": [],
+    "pythonCommands": [],
+    "expected": {
+      "error": "kv.listPush requires at least one value",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "kv.listRange",
+    "task": "kv.listRange",
+    "sourcePack": "render-kv",
+    "sourceFile": "listRange.ts",
+    "implExport": "listRangeImpl",
+    "pythonExport": "list_range",
+    "input": {
+      "key": "x"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "lrange",
+        "result": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "pythonCommands": [
+      [
+        "LRANGE",
+        "x",
+        0,
+        -1
+      ]
+    ],
+    "expected": {
+      "output": {
+        "values": [
+          "a",
+          "b"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "lrange",
+          "args": [
+            "x",
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  }
+]

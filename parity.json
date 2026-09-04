@@ -6,8 +6,11 @@
       "sourceDistribution": "@render-lab/media-contract",
       "pythonDistribution": "render-lab-media-contract",
       "pythonImport": "render_lab_media_contract",
-      "version": null,
-      "tasks": {}
+      "version": "0.1.0",
+      "tasks": {},
+      "supportingStatus": "implemented",
+      "contractTests": "passed-with-documented-deviation",
+      "deviation": "docs/adr/0011-media-and-database-adapters.md"
     },
     {
       "sourceDistribution": "@render-lab/tasks-agent",
@@ -2088,34 +2091,61 @@
       "sourceDistribution": "@render-lab/tasks-render-kv",
       "pythonDistribution": "render-lab-tasks-render-kv",
       "pythonImport": "render_lab_tasks_render_kv",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "kv.delete": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "kv.expire": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "expire",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "kv.get": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "kv.incr": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "incr",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "kv.listPush": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_push",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "kv.listRange": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_range",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "kv.lock": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "lock",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "kv.set": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "set",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "kv.unlock": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "unlock",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
