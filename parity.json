@@ -1914,43 +1914,91 @@
       "sourceDistribution": "@render-lab/tasks-pinecone",
       "pythonDistribution": "render-lab-tasks-pinecone",
       "pythonImport": "render_lab_tasks_pinecone",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "pinecone.awaitImport": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_import",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.cancelImport": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_import",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.createNamespace": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_namespace",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.deleteIndex": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_index",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.deleteNamespace": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_namespace",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.deleteVectors": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_vectors",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.fetchVectors": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "fetch_vectors",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.listNamespaces": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_namespaces",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.provisionIndex": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "provision_index",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.search": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.startImport": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "start_import",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "pinecone.upsertVectors": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upsert_vectors",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         }
       }
     },
@@ -2038,52 +2086,112 @@
       "sourceDistribution": "@render-lab/tasks-render",
       "pythonDistribution": "render-lab-tasks-render",
       "pythonImport": "render_lab_tasks_render",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "render.awaitDeploy": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_deploy",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.createPrivateService": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_private_service",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.createProject": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_project",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.deleteProject": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_project",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.deleteResource": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_resource",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.ensureService": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "ensure_service",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.getDeployDiagnostics": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_deploy_diagnostics",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.getService": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_service",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.provisionKeyValue": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "provision_key_value",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.provisionPostgres": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "provision_postgres",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.provisionService": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "provision_service",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.resumeService": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "resume_service",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.scaleService": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "scale_service",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.suspendService": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "suspend_service",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.triggerDeploy": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "trigger_deploy",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         }
       }
     },

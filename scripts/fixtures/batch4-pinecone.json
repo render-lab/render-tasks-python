@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "pinecone.provisionIndex",
+    "task": "pinecone.provisionIndex",
+    "pythonExport": "provision_index",
+    "input": {
+      "name": "test-index",
+      "dimension": 2,
+      "metric": "cosine",
+      "cloud": "aws",
+      "region": "us-east-1"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "environment": {
+      "PINECONE_API_KEY": "fixture"
+    },
+    "expected": {
+      "output": {
+        "name": "test-index",
+        "host": "test.svc.pinecone.io",
+        "dimension": 2,
+        "metric": "cosine",
+        "cloud": "aws",
+        "region": "us-east-1",
+        "status": "Ready",
+        "ready": true
+      },
+      "retry": {
+        "maxRetries": 80,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.deleteIndex",
+    "task": "pinecone.deleteIndex",
+    "pythonExport": "delete_index",
+    "input": {
+      "name": "test-index"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "name": "test-index",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "DELETE",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.createNamespace",
+    "task": "pinecone.createNamespace",
+    "pythonExport": "create_namespace",
+    "input": {
+      "indexName": "test-index",
+      "name": "ns",
+      "schema": {
+        "fields": {
+          "tag": {
+            "filterable": true
+          }
+        }
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "name": "ns",
+          "record_count": "0",
+          "schema": {
+            "fields": {
+              "tag": {
+                "filterable": true
+              }
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "name": "ns",
+        "recordCount": null,
+        "schema": {
+          "fields": {
+            "tag": {
+              "filterable": true
+            }
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/namespaces",
+          "method": "POST",
+          "headers": {
+            "api-key": "fixture",
+            "content-type": "application/json",
+            "x-pinecone-api-version": "2026-04"
+          },
+          "body": {
+            "name": "ns",
+            "schema": {
+              "fields": {
+                "tag": {
+                  "filterable": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.listNamespaces",
+    "task": "pinecone.listNamespaces",
+    "pythonExport": "list_namespaces",
+    "input": {
+      "indexName": "test-index",
+      "limit": 5,
+      "paginationToken": "page",
+      "prefix": "a"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "namespaces": [
+            {
+              "name": "abc",
+              "record_count": "12"
+            }
+          ],
+          "pagination": {
+            "next": "next"
+          },
+          "total_count": 1
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "namespaces": [
+          {
+            "name": "abc",
+            "recordCount": null,
+            "schema": null
+          }
+        ],
+        "nextPaginationToken": "next",
+        "totalCount": 1
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/namespaces?limit=5&paginationToken=page&prefix=a",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.deleteNamespace",
+    "task": "pinecone.deleteNamespace",
+    "pythonExport": "delete_namespace",
+    "input": {
+      "indexName": "test-index",
+      "name": "ns"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "indexName": "test-index",
+        "name": "ns",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/namespaces/ns",
+          "method": "DELETE",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.upsertVectors",
+    "task": "pinecone.upsertVectors",
+    "pythonExport": "upsert_vectors",
+    "input": {
+      "indexName": "test-index",
+      "vectors": [
+        {
+          "id": "a",
+          "values": [
+            1,
+            2
+          ],
+          "metadata": {
+            "tag": "x"
+          },
+          "sparseValues": {
+            "indices": [
+              1
+            ],
+            "values": [
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "upsertedCount": 1
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "upsertedCount": 1
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/vectors/upsert",
+          "method": "POST",
+          "headers": {
+            "api-key": "fixture",
+            "content-type": "application/json",
+            "x-pinecone-api-version": "2026-04"
+          },
+          "body": {
+            "vectors": [
+              {
+                "id": "a",
+                "values": [
+                  1,
+                  2
+                ],
+                "sparseValues": {
+                  "indices": [
+                    1
+                  ],
+                  "values": [
+                    0.5
+                  ]
+                },
+                "metadata": {
+                  "tag": "x"
+                }
+              }
+            ],
+            "namespace": "__default__"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.fetchVectors",
+    "task": "pinecone.fetchVectors",
+    "pythonExport": "fetch_vectors",
+    "input": {
+      "indexName": "test-index",
+      "ids": [
+        "a",
+        "b"
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "vectors": {
+            "a": {
+              "id": "a",
+              "values": [
+                1,
+                2
+              ],
+              "metadata": {
+                "tag": "x"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "namespace": "",
+        "vectors": {
+          "a": {
+            "id": "a",
+            "values": [
+              1,
+              2
+            ],
+            "metadata": {
+              "tag": "x"
+            }
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/vectors/fetch?ids=a&ids=b&namespace=__default__",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.deleteVectors",
+    "task": "pinecone.deleteVectors",
+    "pythonExport": "delete_vectors",
+    "input": {
+      "indexName": "test-index",
+      "ids": [
+        "a"
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/vectors/delete",
+          "method": "POST",
+          "headers": {
+            "api-key": "fixture",
+            "content-type": "application/json",
+            "x-pinecone-api-version": "2026-04"
+          },
+          "body": {
+            "ids": [
+              "a"
+            ],
+            "namespace": "__default__"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.search",
+    "task": "pinecone.search",
+    "pythonExport": "search",
+    "input": {
+      "indexName": "test-index",
+      "vector": [
+        1,
+        2
+      ],
+      "topK": 2,
+      "includeMetadata": true
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "matches": [
+            {
+              "id": "a",
+              "score": 0.7,
+              "metadata": {
+                "tag": "x"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "namespace": "__default__",
+        "matches": [
+          {
+            "id": "a",
+            "score": 0.7,
+            "metadata": {
+              "tag": "x"
+            }
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/query",
+          "method": "POST",
+          "headers": {
+            "api-key": "fixture",
+            "content-type": "application/json",
+            "x-pinecone-api-version": "2026-04"
+          },
+          "body": {
+            "namespace": "__default__",
+            "topK": 2,
+            "includeMetadata": true,
+            "vector": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.startImport",
+    "task": "pinecone.startImport",
+    "pythonExport": "start_import",
+    "input": {
+      "indexName": "test-index",
+      "uri": "s3://bucket/prefix",
+      "integration": "integration"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "imp"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "imp",
+        "uri": "s3://bucket/prefix",
+        "status": "Pending",
+        "createdAt": null,
+        "finishedAt": null,
+        "percentComplete": null,
+        "error": null
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/bulk/imports",
+          "method": "POST",
+          "headers": {
+            "api-key": "fixture",
+            "content-type": "application/json",
+            "x-pinecone-api-version": "2026-04"
+          },
+          "body": {
+            "integrationId": "integration",
+            "uri": "s3://bucket/prefix",
+            "errorMode": {
+              "onError": "continue"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.awaitImport",
+    "task": "pinecone.awaitImport",
+    "pythonExport": "await_import",
+    "input": {
+      "indexName": "test-index",
+      "importId": "imp"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "imp",
+          "status": "Completed",
+          "uri": "s3://bucket/prefix",
+          "createdAt": "2026-09-04T00:00:00Z",
+          "percentComplete": 100
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "imp",
+        "uri": "s3://bucket/prefix",
+        "status": "Completed",
+        "createdAt": "2026-09-04T00:00:00.000Z",
+        "finishedAt": null,
+        "percentComplete": 100,
+        "error": null
+      },
+      "retry": {
+        "maxRetries": 2880,
+        "waitDurationMs": 30000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/bulk/imports/imp",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.cancelImport",
+    "task": "pinecone.cancelImport",
+    "pythonExport": "cancel_import",
+    "input": {
+      "indexName": "test-index",
+      "importId": "imp"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "indexName": "test-index",
+        "importId": "imp",
+        "cancelled": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/bulk/imports/imp",
+          "method": "DELETE",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.upsert-empty",
+    "task": "pinecone.upsertVectors",
+    "pythonExport": "upsert_vectors",
+    "input": {
+      "indexName": "test-index",
+      "vectors": []
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "pinecone.upsertVectors requires at least one vector.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.search-selectors",
+    "task": "pinecone.search",
+    "pythonExport": "search",
+    "input": {
+      "indexName": "test-index",
+      "vector": [
+        1
+      ],
+      "id": "x",
+      "topK": 1
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "pinecone.search requires exactly one of vector or id as the query selector.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.fetch-empty",
+    "task": "pinecone.fetchVectors",
+    "pythonExport": "fetch_vectors",
+    "input": {
+      "indexName": "test-index",
+      "ids": []
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "pinecone.fetchVectors requires at least one id.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.delete-selector",
+    "task": "pinecone.deleteVectors",
+    "pythonExport": "delete_vectors",
+    "input": {
+      "indexName": "test-index"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "pinecone.deleteVectors requires exactly one of ids, deleteAll, or filter; got none.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.namespace-empty",
+    "task": "pinecone.createNamespace",
+    "pythonExport": "create_namespace",
+    "input": {
+      "indexName": "test-index",
+      "name": " "
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "pinecone.createNamespace requires a nonempty namespace name.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.import-pending",
+    "task": "pinecone.awaitImport",
+    "pythonExport": "await_import",
+    "input": {
+      "indexName": "test-index",
+      "importId": "imp"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "status": "InProgress"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Pinecone import imp is still in progress (InProgress).",
+      "retry": {
+        "maxRetries": 2880,
+        "waitDurationMs": 30000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/bulk/imports/imp",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pinecone.import-failed",
+    "task": "pinecone.awaitImport",
+    "pythonExport": "await_import",
+    "input": {
+      "indexName": "test-index",
+      "importId": "imp"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "test-index",
+          "dimension": 2,
+          "metric": "cosine",
+          "host": "test.svc.pinecone.io",
+          "spec": {
+            "serverless": {
+              "cloud": "aws",
+              "region": "us-east-1"
+            }
+          },
+          "status": {
+            "ready": true,
+            "state": "Ready"
+          }
+        }
+      },
+      {
+        "json": {
+          "status": "Failed",
+          "error": "broken"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Pinecone import imp entered terminal status Failed: broken.",
+      "retry": {
+        "maxRetries": 2880,
+        "waitDurationMs": 30000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.pinecone.io/indexes/test-index",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        },
+        {
+          "url": "https://test.svc.pinecone.io/bulk/imports/imp",
+          "method": "GET",
+          "headers": {
+            "api-key": "fixture",
+            "x-pinecone-api-version": "2026-04"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]

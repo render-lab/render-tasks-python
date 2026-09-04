@@ -32,7 +32,9 @@ members = [
     "render-lab-tasks-linear",
     "render-lab-tasks-llm",
     "render-lab-tasks-pagerduty",
+    "render-lab-tasks-pinecone",
     "render-lab-tasks-posthog",
+    "render-lab-tasks-render",
     "render-lab-tasks-render-kv",
     "render-lab-tasks-render-postgres",
     "render-lab-tasks-resend",
@@ -1569,9 +1571,43 @@ requires-dist = [
 ]
 
 [[package]]
+name = "render-lab-tasks-pinecone"
+version = "0.1.0"
+source = { editable = "packages/tasks-pinecone" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
 name = "render-lab-tasks-posthog"
 version = "0.1.0"
 source = { editable = "packages/tasks-posthog" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-render"
+version = "0.1.0"
+source = { editable = "packages/tasks-render" }
 dependencies = [
     { name = "httpx" },
     { name = "render" },
