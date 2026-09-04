@@ -40,8 +40,8 @@ runs did not exercise real APIs; later live evidence appears below. Production
 restart/replay and PyPI installation remain unverified. No packages are published.
 
 GitHub workflow authorization was granted on 2026-09-04. The prepared checks
-are now in `.github/workflows/ci.yml`; hosted matrix results are recorded below
-once verified.
+are now in `.github/workflows/ci.yml`; the hosted matrix and release rehearsal
+passed as recorded below.
 
 ## LLM and issue-triage verification on 2026-09-04
 
@@ -101,3 +101,22 @@ Each child completed in one attempt and reported that parent/root run:
 The workflow's github.applyLabels run list was empty. This proves hosted package
 installation, registration, child dispatch, GitHub reads, and live OpenAI calls.
 It does not establish crash/restart replay or real Slack/GitHub write behavior.
+
+## GitHub CI and release rehearsal on 2026-09-04
+
+- [CI run 33870852159](https://github.com/render-lab/render-tasks-python/actions/runs/33870852159)
+  passed on Ubuntu for Python 3.12, 3.13, and 3.14, including all 103 tests,
+  lint, formatting, strict typing, and independent/combined distribution installs.
+- [Release rehearsal 33870866442](https://github.com/render-lab/render-tasks-python/actions/runs/33870866442)
+  passed the same three-version test matrix, built render-lab-tasks-llm 0.1.0,
+  installed and verified that exact wheel, and uploaded its sdist/wheel as a
+  GitHub artifact. The publish job was skipped because publish=false.
+- All three packages' local artifacts passed the existing-artifact check. None
+  contained env files. Workflow syntax passed actionlint 1.7.12.
+- The pypi environment requires R4ph-t review and permits main deployments.
+  Pending PyPI publishers, license selection, public-release authorization, and
+  an actual registry upload remain outstanding. No PyPI authentication exchange
+  or publication occurred during the rehearsal.
+
+The runs emitted GitHub's Node 20 action deprecation annotation; the pinned
+checkout/setup actions ran successfully under the runner's Node 24 fallback.
