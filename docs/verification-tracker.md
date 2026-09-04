@@ -321,7 +321,7 @@ Braintrust, Datadog, Exa, Firecrawl, LangSmith, LaunchDarkly, PostHog, WorkOS,
 Zendesk, and Shopify add 119 registered tasks. Total: 316/518 tasks across 33 task
 packs and one core distribution. Batch-three packages and core 0.1.1 are unreleased.
 
-- 730 hermetic tests passed, including 170 shared TS scenarios for all 119 new
+- 731 hermetic tests passed, including 171 shared TS scenarios for all 119 new
   tasks and 42 batch-three registry, credential, retry, streaming, and edge checks.
 - Strict typing passed for 536 source files; lint and formatting passed.
 - All 34 sdists/wheels built and installed independently and together. Combined
@@ -334,3 +334,8 @@ No real vendor request, CLI run, deployment, or publication was performed for th
 batch. Shopify API compatibility/replay, LangSmith route aliases/review pagination,
 Firecrawl page slicing, permissions, and terminal errors under durable retry remain
 in the linked backlogs. Future new Render-DX services belong to taskpack-test/testing.
+
+Final standards/spec review corrected the proposal's coverage count and Exa's
+implicit search-content and answer request defaults. A no-network check now
+executes the installed exa-js request builders against all 16 HTTP translation
+fixtures; the default-content regression failed before the fix and passes after it.

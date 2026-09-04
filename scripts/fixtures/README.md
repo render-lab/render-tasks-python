@@ -36,7 +36,7 @@ Multipart requests are parsed into named parts with content types and filenames.
 ## Later batches
 
 `batch2.json` covers 99 tasks in 115 scenarios. `batch3.json` covers 119 tasks
-in 170 scenarios, with explicit source retry policies and error branches.
+in 171 scenarios, with explicit source retry policies and error branches.
 
 ```sh
 node scripts/check_ts_contracts.cjs /path/to/render-tasks /path/to/typescript --check batch2
@@ -49,3 +49,8 @@ translations, including LangSmith multipart inputs/outputs. The source SDKs were
 exa-js 2.16.0 and langsmith 0.8.1. These fixtures do not establish the correctness
 of every hidden SDK operation or current vendor support. ADR-0010 lists deliberate
 Python differences; focused edge tests cover those without changing TS baselines.
+
+`check_exa_transport.cjs /path/to/exa-js/dist/index.js` additionally verifies the
+Exa HTTP fixtures through the real SDK request builders (verified with 2.16.0),
+with network requests replaced. This catches defaults hidden below the structural
+SDK seam, including search content limits and answer model/stream defaults.
