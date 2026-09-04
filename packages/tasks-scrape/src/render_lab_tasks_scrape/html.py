@@ -33,7 +33,17 @@ def resolve(href: str, base: str | None) -> str:
 
 def host(url: str) -> str | None:
     try:
-        return urlsplit(url).netloc or None
+        parsed = urlsplit(url)
+        hostname = parsed.hostname
+        if hostname is None:
+            return None
+        hostname = hostname.encode("idna").decode().lower()
+        if ":" in hostname:
+            hostname = "[" + hostname + "]"
+        port = parsed.port
+        if port is not None and port != {"http": 80, "https": 443, "ftp": 21}.get(parsed.scheme):
+            hostname += ":" + str(port)
+        return hostname
     except ValueError:
         return None
 

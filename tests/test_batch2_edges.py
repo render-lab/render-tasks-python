@@ -206,3 +206,63 @@ async def test_credentials_are_lazy_and_required_at_use(pack, operation, input):
         client = module.Client(http, {})
         with pytest.raises(ValueError, match="required"):
             await getattr(client, operation)(input)
+
+
+@pytest.mark.parametrize(
+    "left,right,expected",
+    [
+        (1.0, 1, True),
+        (-0.0, 0, True),
+        (True, 1, False),
+        ({"b": 1, "a": 2}, {"a": 2, "b": 1}, False),
+        ({"2": 1, "1": 2}, {"1": 2, "2": 1}, True),
+        ([1.0, {"n": -0.0}], [1, {"n": 0}], True),
+    ],
+)
+def test_json_predicate_matches_javascript_number_and_key_order(left, right, expected):
+    from render_lab_tasks_http.client import json_equal
+
+    assert json_equal(left, right) is expected
+
+
+@pytest.mark.parametrize(
+    "op,input",
+    [
+        ("request", {"url": "https://example.test"}),
+        ("poll", {"url": "https://example.test", "until": {"status": 200}}),
+        ("graphql", {"url": "https://example.test", "query": "{ n }"}),
+        ("paginate", {"url": "https://example.test"}),
+    ],
+)
+async def test_invalid_json_number_does_not_escape_http_task(op, input):
+    from render_lab_tasks_http.client import Client
+
+    async with httpx.AsyncClient(
+        transport=httpx.MockTransport(
+            lambda req: httpx.Response(
+                200, text='{"n":NaN}', headers={"content-type": "application/json"}
+            )
+        )
+    ) as http:
+        result = await getattr(Client(http), op)(input)
+        json.dumps(result, allow_nan=False)
+        assert "json" not in result
+        if op == "graphql":
+            assert result == {}
+        if op == "paginate":
+            assert result["pages"] == []
+
+
+@pytest.mark.parametrize(
+    "url,want",
+    [
+        ("https://EXAMPLE.com:443/", "example.com"),
+        ("http://user:pass@EXAMPLE.com:80/", "example.com"),
+        ("https://example.com:8443/", "example.com:8443"),
+        ("https://[::1]:443/", "[::1]"),
+    ],
+)
+def test_scrape_host_normalization(url, want):
+    from render_lab_tasks_scrape.html import host
+
+    assert host(url) == want

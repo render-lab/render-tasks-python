@@ -6561,5 +6561,151 @@
       "requests": [],
       "sdkCalls": []
     }
+  },
+  {
+    "id": "http.poll-integral-float",
+    "task": "http.poll",
+    "pythonExport": "poll",
+    "sourceFile": "poll.ts",
+    "implExport": "pollImpl",
+    "input": {
+      "url": "https://api.example.test/job",
+      "until": {
+        "jsonEquals": {
+          "path": "n",
+          "value": 1
+        }
+      }
+    },
+    "responses": [
+      {
+        "text": "{\"n\":1.0}",
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "status": 200,
+        "body": "{\"n\":1.0}",
+        "matched": true,
+        "json": {
+          "n": 1
+        }
+      },
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 5000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/job",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "http.poll-negative-zero",
+    "task": "http.poll",
+    "pythonExport": "poll",
+    "sourceFile": "poll.ts",
+    "implExport": "pollImpl",
+    "input": {
+      "url": "https://api.example.test/job",
+      "until": {
+        "jsonEquals": {
+          "path": "n",
+          "value": 0
+        }
+      }
+    },
+    "responses": [
+      {
+        "text": "{\"n\":-0.0}",
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "status": 200,
+        "body": "{\"n\":-0.0}",
+        "matched": true,
+        "json": {
+          "n": 0
+        }
+      },
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 5000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/job",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.crawl-normalized-host",
+    "task": "scrape.crawl",
+    "pythonExport": "crawl",
+    "sourceFile": "crawl.ts",
+    "implExport": "crawlImpl",
+    "input": {
+      "startUrl": "https://EXAMPLE.test:443/",
+      "maxPages": 2
+    },
+    "responses": [
+      {
+        "text": "<title>Home</title><a href=\"https://example.test/child\">child</a>",
+        "url": "https://example.test/"
+      },
+      {
+        "text": "<title>Child</title><a href=\"/\">home</a>"
+      }
+    ],
+    "expected": {
+      "output": {
+        "pages": [
+          {
+            "url": "https://example.test/",
+            "title": "Home"
+          },
+          {
+            "url": "https://example.test/child",
+            "title": "Child"
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://EXAMPLE.test:443/",
+          "method": "GET",
+          "headers": {}
+        },
+        {
+          "url": "https://example.test/child",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
   }
 ]

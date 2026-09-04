@@ -14,7 +14,7 @@ from typing import Any, Protocol, cast
 
 import httpx
 from render_lab_tasks_core.bounded import MAX_INLINE_MEDIA_BYTES, assert_byte_limit
-from render_lab_tasks_core.http import ApiError, pick, query
+from render_lab_tasks_core.http import ApiError, loads_json, pick, query
 
 from . import types as t
 
@@ -32,6 +32,30 @@ def dot_path(value: Any, path: str) -> Any:
         else:
             return _MISSING
     return value
+
+
+def json_equal(left: Any, right: Any) -> bool:
+    """JSON.stringify equality: JS numbers, boolean distinction, and object order."""
+    if isinstance(left, bool) or isinstance(right, bool):
+        return type(left) is type(right) and left == right
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return float(left) == float(right)
+    if isinstance(left, list) and isinstance(right, list):
+        return len(left) == len(right) and all(
+            json_equal(a, b) for a, b in zip(left, right, strict=True)
+        )
+    if isinstance(left, dict) and isinstance(right, dict):
+
+        def keys(value: dict[str, Any]) -> list[str]:
+            indices = [
+                k
+                for k in value
+                if k.isascii() and k.isdigit() and str(int(k)) == k and int(k) < 4294967295
+            ]
+            return sorted(indices, key=int) + [k for k in value if k not in indices]
+
+        return keys(left) == keys(right) and all(json_equal(v, right[k]) for k, v in left.items())
+    return type(left) is type(right) and left == right
 
 
 class Port(Protocol):
@@ -84,7 +108,7 @@ class Client:
         }
         if "application/json" in response.headers.get("content-type", "").lower():
             try:
-                result["json"] = response.json()
+                result["json"] = loads_json(response.content)
             except ValueError:
                 pass
         return result
@@ -101,7 +125,7 @@ class Client:
         try:
             if "application/json" not in response.headers.get("content-type", "").lower():
                 raise ValueError("Not JSON")
-            parsed = response.json()
+            parsed = loads_json(response.content)
             result["json"] = parsed
         except ValueError:
             pass
@@ -111,12 +135,7 @@ class Client:
         if "jsonEquals" in match:
             condition = match["jsonEquals"]
             value = dot_path(parsed, condition["path"])
-            matches = (
-                matches
-                and value is not _MISSING
-                and json.dumps(value, separators=(",", ":"))
-                == json.dumps(condition["value"], separators=(",", ":"))
-            )
+            matches = matches and value is not _MISSING and json_equal(value, condition["value"])
         if not matches:
             raise RuntimeError(f"http.poll: condition not met (status {response.status_code})")
         return result
@@ -131,7 +150,7 @@ class Client:
             }
         )
         try:
-            data = response.json()
+            data = loads_json(response.content)
         except ValueError:
             data = {}
         return cast(t.GraphqlResult, pick(data if isinstance(data, dict) else {}, "data", "errors"))
@@ -147,7 +166,7 @@ class Client:
                 args["query"] = input.get("query", {})
             response = await self._fetch(args)
             try:
-                parsed = response.json()
+                parsed = loads_json(response.content)
                 pages.append(parsed)
                 if "itemsPath" in input:
                     found = dot_path(parsed, input["itemsPath"])

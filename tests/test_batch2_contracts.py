@@ -17,7 +17,7 @@ ENV = FIXTURES[0]["environment"]
 
 
 def normalized_url(value):
-    url = urlsplit(value)
+    url = urlsplit(str(httpx.URL(value)))
     return (
         url.scheme,
         url.netloc,
