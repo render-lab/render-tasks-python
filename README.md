@@ -32,12 +32,23 @@ Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty,
 and Sentry now implement all 93 registered tasks from their pinned TS packs.
 The supporting HTTP/polling core subset is published at 0.1.0. The ten vendor
 packs are not yet on PyPI; install those from the workspace. GitHub, Slack, and LLM above remain
-published starter subsets. There are now 98 implemented tasks out of 518.
+published starter subsets. Batch 1 brought the total to 98 implemented tasks.
 
 See [the batch plan](docs/porting-batches.md), each package README for credentials
 and inherited limitations, and [incident response](examples/incident_response/README.md)
 for a four-pack composition. [Live verification setup](docs/live-verification.md)
 tracks the required credentials and shared Render-DX test project.
+
+## Batch 2 ports (unpublished)
+
+HTTP, scrape, Contentful, Google Calendar, Google Drive, Gmail, Resend, Salesforce,
+Sanity, and Strapi add 99 tasks, bringing the total to **197 of 518** across 23 task
+packages plus core. Core 0.1.1 adds OAuth and byte budgets and is unreleased; 0.1.0
+remains the published core version. Install this batch from the workspace.
+
+[Meeting preparation](examples/meeting_prep/README.md) composes Calendar, Drive,
+and Gmail with a dry-run default. All new vendor calls and hosted execution remain
+in the [live-testing backlog](https://github.com/render-lab/render-tasks-python/issues/1).
 
 ## Develop
 

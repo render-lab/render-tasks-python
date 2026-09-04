@@ -230,67 +230,102 @@
       "sourceDistribution": "@render-lab/tasks-contentful",
       "pythonDistribution": "render-lab-tasks-contentful",
       "pythonImport": "render_lab_tasks_contentful",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "contentful.createAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_asset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.createEntry": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_entry",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.deleteEntry": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_entry",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.getAssets": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_assets",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.getContentTypes": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_content_types",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.getEntries": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_entries",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.getEntry": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_entry",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.publishAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "publish_asset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.publishEntry": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "publish_entry",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.unpublishEntry": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "unpublish_entry",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "contentful.updateEntry": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_entry",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-core",
       "pythonDistribution": "render-lab-tasks-core",
       "pythonImport": "render_lab_tasks_core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "tasks": {},
-      "releaseStatus": "published",
+      "releaseStatus": "unpublished",
       "implementationStatus": "partial",
       "implementedHelpers": [
         "HttpClient",
         "ApiError",
         "is_retryable",
         "poll_until",
-        "poll_gate"
+        "poll_gate",
+        "bounded_text",
+        "bounded_binary",
+        "assert_byte_limit",
+        "validate_byte_limit",
+        "GoogleAccessToken"
       ],
       "unportedHelpers": [
-        "boundedText",
-        "boundedBinary",
-        "assertByteLimit",
-        "validateByteLimit",
-        "googleAccessToken",
         "awaitRetry",
         "HttpRetryOptions"
-      ]
+      ],
+      "publishedVersion": "0.1.0"
     },
     {
       "sourceDistribution": "@render-lab/tasks-datadog",
@@ -632,74 +667,133 @@
       "sourceDistribution": "@render-lab/tasks-gcal",
       "pythonDistribution": "render-lab-tasks-gcal",
       "pythonImport": "render_lab_tasks_gcal",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "gcal.createEvent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_event",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gcal.deleteEvent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_event",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gcal.findFreeBusy": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "find_free_busy",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gcal.getEvent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_event",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gcal.listEvents": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_events",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gcal.quickAdd": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "quick_add",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gcal.respond": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "respond",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gcal.suggestTime": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "suggest_time",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gcal.updateEvent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_event",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gdrive",
       "pythonDistribution": "render-lab-tasks-gdrive",
       "pythonImport": "render_lab_tasks_gdrive",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "gdrive.copy": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "copy",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.createFolder": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_folder",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.delete": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.download": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "download",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.export": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "export",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.getFile": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_file",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.move": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "move",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.search": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.share": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "share",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gdrive.upload": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upload",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-github",
@@ -877,83 +971,151 @@
       "sourceDistribution": "@render-lab/tasks-gmail",
       "pythonDistribution": "render-lab-tasks-gmail",
       "pythonImport": "render_lab_tasks_gmail",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "gmail.archive": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "archive",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.awaitReply": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_reply",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.createLabel": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_label",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.draft": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "draft",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.draftReply": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "draft_reply",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.forward": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "forward",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.getFullThread": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_full_thread",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.getMessage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_message",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.getThread": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_thread",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.label": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "label",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.labelThread": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "label_thread",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.listLabels": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_labels",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.reply": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "reply",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.search": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.send": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "send",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "gmail.trash": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "trash",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-http",
       "pythonDistribution": "render-lab-tasks-http",
       "pythonImport": "render_lab_tasks_http",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "http.download": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "download",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "http.graphql": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "graphql",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "http.paginate": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "paginate",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "http.poll": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "poll",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "http.request": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "request",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "http.webhookVerify": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "webhook_verify",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-hubspot",
@@ -1775,150 +1937,271 @@
       "sourceDistribution": "@render-lab/tasks-resend",
       "pythonDistribution": "render-lab-tasks-resend",
       "pythonImport": "render_lab_tasks_resend",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "resend.addContact": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "add_contact",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.awaitReply": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_reply",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.createBroadcast": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_broadcast",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.getDeliveryStatus": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_delivery_status",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.listAudiences": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_audiences",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.send": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "send",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.sendBatch": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "send_batch",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.sendBroadcast": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "send_broadcast",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.template": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "template",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "resend.verifyWebhook": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "verify_webhook",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-salesforce",
       "pythonDistribution": "render-lab-tasks-salesforce",
       "pythonImport": "render_lab_tasks_salesforce",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "salesforce.awaitBulkJob": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_bulk_job",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.cancelBulkJob": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_bulk_job",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.createRecord": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_record",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.deleteRecord": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_record",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.getBulkJob": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_bulk_job",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.getBulkResults": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_bulk_results",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.getRecord": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_record",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.queryRecords": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "query_records",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.submitBulkIngest": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "submit_bulk_ingest",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.submitBulkQuery": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "submit_bulk_query",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.updateRecord": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_record",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "salesforce.upsertRecord": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upsert_record",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-sanity",
       "pythonDistribution": "render-lab-tasks-sanity",
       "pythonImport": "render_lab_tasks_sanity",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "sanity.createDocument": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_document",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.deleteAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_asset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.deleteByQuery": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_by_query",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.deleteDocument": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_document",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.getDocument": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_document",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.getDocuments": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_documents",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.mutate": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "mutate",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.patchDocument": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "patch_document",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.query": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "query",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "sanity.uploadAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upload_asset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-scrape",
       "pythonDistribution": "render-lab-tasks-scrape",
       "pythonImport": "render_lab_tasks_scrape",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "scrape.crawl": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "crawl",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "scrape.extract": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "extract",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "scrape.extractLinks": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "extract_links",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "scrape.extractMetadata": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "extract_metadata",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "scrape.fetch": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "fetch",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "scrape.sitemap": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "sitemap",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "scrape.toMarkdown": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "to_markdown",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-sentry",
@@ -2110,33 +2393,58 @@
       "sourceDistribution": "@render-lab/tasks-strapi",
       "pythonDistribution": "render-lab-tasks-strapi",
       "pythonImport": "render_lab_tasks_strapi",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "strapi.create": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "strapi.delete": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "strapi.deleteMedia": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_media",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "strapi.find": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "find",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "strapi.findMedia": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "find_media",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "strapi.findOne": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "find_one",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "strapi.update": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "strapi.upload": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upload",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "releaseStatus": "unpublished"
     },
     {
       "sourceDistribution": "@render-lab/tasks-stripe",

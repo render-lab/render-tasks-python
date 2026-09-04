@@ -10,3 +10,4 @@
 | [0006](0006-shared-http-and-batch-contract-fixtures.md) | Shared HTTP and batch contract fixtures | Accepted |
 | [0007](0007-current-jira-search-and-worker-uploads.md) | Current Jira search and Cloudflare Worker uploads | Accepted |
 | [0008](0008-google-oauth-and-content-bounds.md) | Google OAuth and bounded content helpers | Accepted |
+| [0009](0009-batch-two-rest-and-json-parity.md) | Batch-two REST and JSON parity | Accepted |
