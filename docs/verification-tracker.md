@@ -39,10 +39,9 @@ The tested commands are documented in the example README. These foundation
 runs did not exercise real APIs; later live evidence appears below. Production
 restart/replay and PyPI installation remain unverified. No packages are published.
 
-GitHub Actions is not enabled yet: the creating OAuth login could push source
-code but could not create workflow files. `ci/python-checks.yml` preserves the
-check matrix as a template. Move it to `.github/workflows/ci.yml` using an
-authorized login to enable CI. Only Python 3.12 has been exercised locally.
+GitHub workflow authorization was granted on 2026-09-04. The prepared checks
+are now in `.github/workflows/ci.yml`; hosted matrix results are recorded below
+once verified.
 
 ## LLM and issue-triage verification on 2026-09-04
 

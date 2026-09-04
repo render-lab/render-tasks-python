@@ -91,11 +91,9 @@ match the TS reference; Python symbols use snake_case.
 Commits use small logical changes without co-author trailers. Packaging and
 publishing guidance is in [docs/publishing.md](docs/publishing.md).
 
-## GitHub Actions setup
+## GitHub Actions
 
-[ci/python-checks.yml](ci/python-checks.yml) contains the ready-to-use check
-workflow for Python 3.12, 3.13, and 3.14. It is stored as a template because the
-GitHub login used to create this repo lacked the OAuth `workflow` scope.
-After authenticating with workflow-write permission, move it to
-`.github/workflows/ci.yml` and push to activate CI. The checks have passed locally
-on Python 3.12; GitHub-hosted matrix runs are not yet verified.
+[CI](.github/workflows/ci.yml) checks Python 3.12, 3.13, and 3.14 on every push
+and pull request: lint, formatting, types, hermetic tests, and isolated package
+installs. See [Actions](https://github.com/render-lab/render-tasks-python/actions)
+for current results.
