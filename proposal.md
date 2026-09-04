@@ -154,3 +154,9 @@ Production restart/replay needs separate verification.
 - [Python package names](https://packaging.python.org/en/latest/discussions/distribution-package-vs-import-package/)
 - [Python import behavior](https://docs.python.org/3/reference/import.html)
 - [PyPI first-release Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+
+
+Batch 3 implements another ten packs (119 tasks), bringing registered-task coverage
+to 316/518 and the workspace to 34 distributions. See the batch plan for remaining
+packs and ADR-0010 for cursor safety, LangSmith pagination, and REST translations.
+Batch 3 remains unpublished and has no live vendor verification.

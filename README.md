@@ -42,13 +42,24 @@ tracks the required credentials and shared Render-DX test project.
 ## Batch 2 ports (unpublished)
 
 HTTP, scrape, Contentful, Google Calendar, Google Drive, Gmail, Resend, Salesforce,
-Sanity, and Strapi add 99 tasks, bringing the total to **197 of 518** across 23 task
+Sanity, and Strapi add 99 tasks, bringing the batch-2 total to **197 of 518** across 23 task
 packages plus core. Core 0.1.1 adds OAuth and byte budgets and is unreleased; 0.1.0
 remains the published core version. Install this batch from the workspace.
 
 [Meeting preparation](examples/meeting_prep/README.md) composes Calendar, Drive,
 and Gmail with a dry-run default. All new vendor calls and hosted execution remain
 in the [live-testing backlog](https://github.com/render-lab/render-tasks-python/issues/1).
+
+## Batch 3 ports (unpublished)
+
+Braintrust, Datadog, Exa, Firecrawl, LangSmith, LaunchDarkly, PostHog, WorkOS,
+Zendesk, and Shopify add 119 tasks. The repository now implements **316 of 518**
+registered tasks across 33 task packs plus core. These ten packs require core
+0.1.1 and are installed from the workspace pending release verification.
+
+[Release check](examples/release_check/README.md) composes two evaluation gates
+and a flag-state read. Contract tests cover all new tasks; live credentials,
+permissions, API compatibility, and hosted durability remain in the backlog.
 
 ## Develop
 

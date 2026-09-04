@@ -45,43 +45,79 @@
       "sourceDistribution": "@render-lab/tasks-braintrust",
       "pythonDistribution": "render-lab-tasks-braintrust",
       "pythonImport": "render_lab_tasks_braintrust",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "braintrust.addFeedback": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "add_feedback",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.awaitReview": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_review",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.deleteDatasetRows": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_dataset_rows",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.ensureDataset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "ensure_dataset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.ensureExperiment": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "ensure_experiment",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.gateExperiment": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "gate_experiment",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.getReviewProgress": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_review_progress",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.listDatasetRows": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_dataset_rows",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.logExperimentResults": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "log_experiment_results",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.runEval": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "run_eval",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.summarizeExperiment": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "summarize_experiment",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "braintrust.upsertDatasetRows": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upsert_dataset_rows",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
@@ -331,43 +367,79 @@
       "sourceDistribution": "@render-lab/tasks-datadog",
       "pythonDistribution": "render-lab-tasks-datadog",
       "pythonImport": "render_lab_tasks_datadog",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "datadog.awaitMonitorRecovery": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_monitor_recovery",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.cancelDowntime": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_downtime",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.createIncident": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_incident",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.createIncidentTodo": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_incident_todo",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.getIncident": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_incident",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.getMonitor": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_monitor",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.postEvent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "post_event",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.scheduleDowntime": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "schedule_downtime",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.searchEvents": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search_events",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.searchMonitors": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search_monitors",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.updateIncident": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_incident",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "datadog.updateIncidentTodo": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_incident_todo",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
@@ -521,43 +593,79 @@
       "sourceDistribution": "@render-lab/tasks-exa",
       "pythonDistribution": "render-lab-tasks-exa",
       "pythonImport": "render_lab_tasks_exa",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "exa.answer": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "answer",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.awaitAgent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_agent",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.awaitWebset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_webset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.cancelAgent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_agent",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.cancelWebset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_webset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.createWebset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_webset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.createWebsetMonitor": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_webset_monitor",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.deleteWebset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_webset",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.getContents": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_contents",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.listWebsetItems": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_webset_items",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.search": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "exa.startAgent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "start_agent",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
@@ -623,43 +731,80 @@
       "sourceDistribution": "@render-lab/tasks-firecrawl",
       "pythonDistribution": "render-lab-tasks-firecrawl",
       "pythonImport": "render_lab_tasks_firecrawl",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "firecrawl.awaitBatchScrape": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_batch_scrape",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.awaitCrawl": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_crawl",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.awaitExtract": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_extract",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.cancelBatchScrape": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_batch_scrape",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.cancelCrawl": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_crawl",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.getJobResults": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_job_results",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "firecrawl.map": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "map",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.scrape": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "scrape",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.search": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.startBatchScrape": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "start_batch_scrape",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.startCrawl": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "start_crawl",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "firecrawl.startExtract": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "start_extract",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
@@ -1332,43 +1477,91 @@
       "sourceDistribution": "@render-lab/tasks-langsmith",
       "pythonDistribution": "render-lab-tasks-langsmith",
       "pythonImport": "render_lab_tasks_langsmith",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "langsmith.addFeedback": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "add_feedback",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.awaitReview": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_review",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.closeExperiment": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "close_experiment",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.createComparison": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_comparison",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.ensureDataset": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "ensure_dataset",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.ensureExperiment": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "ensure_experiment",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.gateExperiment": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "gate_experiment",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.getExperimentStats": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_experiment_stats",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.listExamples": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_examples",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.logExperimentRuns": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "log_experiment_runs",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.startReview": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "start_review",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         },
         "langsmith.upsertExamples": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upsert_examples",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         }
       }
     },
@@ -1376,43 +1569,79 @@
       "sourceDistribution": "@render-lab/tasks-launchdarkly",
       "pythonDistribution": "render-lab-tasks-launchdarkly",
       "pythonImport": "render_lab_tasks_launchdarkly",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "launchdarkly.addFlagTarget": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "add_flag_target",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.applyApprovalRequest": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "apply_approval_request",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.awaitApproval": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_approval",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.createApprovalRequest": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_approval_request",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.createFlag": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_flag",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.getApprovalRequest": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_approval_request",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.getFlag": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_flag",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.removeFlagTarget": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "remove_flag_target",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.reviewApprovalRequest": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "review_approval_request",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.scheduleFlagChange": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "schedule_flag_change",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.setFlagEnabled": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "set_flag_enabled",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "launchdarkly.setFlagRollout": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "set_flag_rollout",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
@@ -1726,43 +1955,79 @@
       "sourceDistribution": "@render-lab/tasks-posthog",
       "pythonDistribution": "render-lab-tasks-posthog",
       "pythonImport": "render_lab_tasks_posthog",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "posthog.awaitExport": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_export",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.awaitQuery": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_query",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.capture": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "capture",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.captureBatch": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "capture_batch",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.createAnnotation": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_annotation",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.createExport": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_export",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.createFeatureFlag": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_feature_flag",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.evaluateFlags": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "evaluate_flags",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.groupIdentify": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "group_identify",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.identify": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "identify",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.runQuery": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "run_query",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "posthog.updateFeatureFlag": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_feature_flag",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
@@ -2271,43 +2536,79 @@
       "sourceDistribution": "@render-lab/tasks-shopify",
       "pythonDistribution": "render-lab-tasks-shopify",
       "pythonImport": "render_lab_tasks_shopify",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "shopify.cancelOrder": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_order",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.createProduct": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_product",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.fulfillOrder": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "fulfill_order",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.getCustomer": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_customer",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.getOrder": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_order",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.getProduct": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_product",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.listOrders": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_orders",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.listProducts": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_products",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.refundOrder": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "refund_order",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.searchCustomers": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search_customers",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.updateInventory": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_inventory",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "shopify.updateProduct": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_product",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
@@ -2532,43 +2833,79 @@
       "sourceDistribution": "@render-lab/tasks-workos",
       "pythonDistribution": "render-lab-tasks-workos",
       "pythonImport": "render_lab_tasks_workos",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "workos.awaitEvent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_event",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.createInvitation": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_invitation",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.createOrganization": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_organization",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.createPortalLink": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_portal_link",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.getDirectoryUser": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_directory_user",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.listDirectories": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_directories",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.listDirectoryGroups": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_directory_groups",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.listDirectoryUsers": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_directory_users",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.listEvents": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_events",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.listGroupUsers": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_group_users",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.revokeInvitation": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "revoke_invitation",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "workos.updateOrganization": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_organization",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
@@ -2576,40 +2913,73 @@
       "sourceDistribution": "@render-lab/tasks-zendesk",
       "pythonDistribution": "render-lab-tasks-zendesk",
       "pythonImport": "render_lab_tasks_zendesk",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "zendesk.awaitJob": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_job",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.createTicket": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_ticket",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.getJobStatus": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_job_status",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.getTicket": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_ticket",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.incrementalExportTickets": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "incremental_export_tickets",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.listTicketComments": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_ticket_comments",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.replyToTicket": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "reply_to_ticket",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.searchTickets": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search_tickets",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.startBulkUpdate": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "start_bulk_update",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.updateTicket": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_ticket",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "zendesk.verifyWebhook": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "verify_webhook",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },
