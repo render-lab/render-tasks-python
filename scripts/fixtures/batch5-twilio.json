@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "twilio.sendMessage",
+    "task": "twilio.sendMessage",
+    "pythonExport": "send_message",
+    "input": {
+      "to": "+2000",
+      "body": "hello",
+      "messagingServiceSid": "MGtest",
+      "mediaUrls": [
+        "https://media.example/1",
+        "https://media.example/2"
+      ],
+      "sendAt": "2026-09-05T00:00:00Z",
+      "statusCallback": "https://callback.example"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "delivered",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "environment": {
+      "TWILIO_ACCOUNT_SID": "ACfixture",
+      "TWILIO_AUTH_TOKEN": "token",
+      "TWILIO_VERIFY_SERVICE_SID": "VAtest",
+      "TWILIO_CONVERSATIONS_SERVICE_SID": "IStest"
+    },
+    "expected": {
+      "output": {
+        "sid": "SMtest",
+        "from": "+1000",
+        "to": "+2000",
+        "body": "hello",
+        "status": "delivered",
+        "direction": "outbound-api",
+        "errorCode": null,
+        "errorMessage": null,
+        "dateCreated": "2026-09-04T00:00:00.000Z",
+        "dateUpdated": null,
+        "dateSent": null,
+        "numSegments": "1",
+        "price": null,
+        "priceUnit": null
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages.json",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu",
+            "content-type": "application/x-www-form-urlencoded"
+          },
+          "body": "To=%2B2000&StatusCallback=https%3A%2F%2Fcallback.example&ScheduleType=fixed&SendAt=2026-09-05T00%3A00%3A00Z&MessagingServiceSid=MGtest&Body=hello&MediaUrl=https%3A%2F%2Fmedia.example%2F1&MediaUrl=https%3A%2F%2Fmedia.example%2F2"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.getMessage",
+    "task": "twilio.getMessage",
+    "pythonExport": "get_message",
+    "input": {
+      "messageSid": "SMtest"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "delivered",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sid": "SMtest",
+        "from": "+1000",
+        "to": "+2000",
+        "body": "hello",
+        "status": "delivered",
+        "direction": "outbound-api",
+        "errorCode": null,
+        "errorMessage": null,
+        "dateCreated": "2026-09-04T00:00:00.000Z",
+        "dateUpdated": null,
+        "dateSent": null,
+        "numSegments": "1",
+        "price": null,
+        "priceUnit": null
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.listMessages",
+    "task": "twilio.listMessages",
+    "pythonExport": "list_messages",
+    "input": {
+      "to": "+2000",
+      "from": "+1000",
+      "pageSize": 2,
+      "pageToken": "page",
+      "dateSentAfter": "2026-09-01T00:00:00Z"
+    },
+    "responses": [
+      {
+        "json": {
+          "messages": [
+            {
+              "sid": "SMtest",
+              "from": "+1000",
+              "to": "+2000",
+              "body": "hello",
+              "status": "delivered",
+              "direction": "outbound-api",
+              "error_code": null,
+              "error_message": null,
+              "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+              "date_updated": null,
+              "date_sent": null,
+              "num_segments": "1",
+              "price": null,
+              "price_unit": null
+            }
+          ],
+          "next_page_uri": "/2010-04-01/Accounts/ACfixture/Messages.json?PageToken=next"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "messages": [
+          {
+            "sid": "SMtest",
+            "from": "+1000",
+            "to": "+2000",
+            "body": "hello",
+            "status": "delivered",
+            "direction": "outbound-api",
+            "errorCode": null,
+            "errorMessage": null,
+            "dateCreated": "2026-09-04T00:00:00.000Z",
+            "dateUpdated": null,
+            "dateSent": null,
+            "numSegments": "1",
+            "price": null,
+            "priceUnit": null
+          }
+        ],
+        "nextPageToken": "next"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages.json?To=%2B2000&From=%2B1000&DateSent%3E=2026-09-01T00%3A00%3A00Z&PageSize=2&PageToken=page",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.awaitMessageDelivery",
+    "task": "twilio.awaitMessageDelivery",
+    "pythonExport": "await_message_delivery",
+    "input": {
+      "messageSid": "SMtest",
+      "target": "delivered"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "delivered",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sid": "SMtest",
+        "from": "+1000",
+        "to": "+2000",
+        "body": "hello",
+        "status": "delivered",
+        "direction": "outbound-api",
+        "errorCode": null,
+        "errorMessage": null,
+        "dateCreated": "2026-09-04T00:00:00.000Z",
+        "dateUpdated": null,
+        "dateSent": null,
+        "numSegments": "1",
+        "price": null,
+        "priceUnit": null
+      },
+      "retry": {
+        "maxRetries": 180,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.cancelScheduledMessage",
+    "task": "twilio.cancelScheduledMessage",
+    "pythonExport": "cancel_scheduled_message",
+    "input": {
+      "messageSid": "SMtest"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "canceled",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "message": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "canceled",
+          "direction": "outbound-api",
+          "errorCode": null,
+          "errorMessage": null,
+          "dateCreated": "2026-09-04T00:00:00.000Z",
+          "dateUpdated": null,
+          "dateSent": null,
+          "numSegments": "1",
+          "price": null,
+          "priceUnit": null
+        },
+        "canceled": true
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu",
+            "content-type": "application/x-www-form-urlencoded"
+          },
+          "body": "Status=canceled"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.replyToConversation",
+    "task": "twilio.replyToConversation",
+    "pythonExport": "reply_to_conversation",
+    "input": {
+      "conversationSid": "CHtest",
+      "author": "test",
+      "body": "hello"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "IMtest",
+          "conversation_sid": "CHtest",
+          "author": "test",
+          "body": "hello",
+          "index": 1,
+          "date_created": "2026-09-04T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sid": "IMtest",
+        "conversationSid": "CHtest",
+        "author": "test",
+        "body": "hello",
+        "index": 1,
+        "createdAt": "2026-09-04T00:00:00.000Z"
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://conversations.twilio.com/v1/Services/IStest/Conversations/CHtest/Messages",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu",
+            "content-type": "application/x-www-form-urlencoded"
+          },
+          "body": "Author=test&Body=hello"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.listConversationMessages",
+    "task": "twilio.listConversationMessages",
+    "pythonExport": "list_conversation_messages",
+    "input": {
+      "conversationSid": "CHtest",
+      "order": "desc",
+      "pageSize": 2,
+      "pageToken": "page"
+    },
+    "responses": [
+      {
+        "json": {
+          "messages": [
+            {
+              "sid": "IMtest",
+              "conversation_sid": "CHtest",
+              "author": "test",
+              "body": "hello",
+              "index": 1,
+              "date_created": "2026-09-04T00:00:00Z"
+            }
+          ],
+          "meta": {
+            "next_page_url": "https://conversations.twilio.com/v1/Conversations/CHtest/Messages?PageToken=next"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "messages": [
+          {
+            "sid": "IMtest",
+            "conversationSid": "CHtest",
+            "author": "test",
+            "body": "hello",
+            "index": 1,
+            "createdAt": "2026-09-04T00:00:00.000Z"
+          }
+        ],
+        "nextPageToken": "next"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://conversations.twilio.com/v1/Services/IStest/Conversations/CHtest/Messages?Order=desc&PageSize=2&PageToken=page",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.startVerification",
+    "task": "twilio.startVerification",
+    "pythonExport": "start_verification",
+    "input": {
+      "to": "+2000",
+      "channel": "sms",
+      "locale": "en",
+      "customFriendlyName": "Test"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "VEtest",
+          "to": "+2000",
+          "channel": "sms",
+          "status": "pending",
+          "valid": false
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sid": "VEtest",
+        "to": "+2000",
+        "channel": "sms",
+        "status": "pending",
+        "valid": false
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://verify.twilio.com/v2/Services/VAtest/Verifications",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu",
+            "content-type": "application/x-www-form-urlencoded"
+          },
+          "body": "To=%2B2000&Channel=sms&CustomFriendlyName=Test&Locale=en"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.checkVerification",
+    "task": "twilio.checkVerification",
+    "pythonExport": "check_verification",
+    "input": {
+      "to": "+2000",
+      "code": "123456"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "VEtest",
+          "to": "+2000",
+          "channel": "sms",
+          "status": "approved",
+          "valid": true
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sid": "VEtest",
+        "to": "+2000",
+        "channel": "sms",
+        "status": "approved",
+        "valid": true
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://verify.twilio.com/v2/Services/VAtest/VerificationCheck",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu",
+            "content-type": "application/x-www-form-urlencoded"
+          },
+          "body": "Code=123456&To=%2B2000"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.await-sent",
+    "task": "twilio.awaitMessageDelivery",
+    "pythonExport": "await_message_delivery",
+    "input": {
+      "messageSid": "SMtest",
+      "target": "delivered"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "sent",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Twilio message SMtest is sent; waiting for delivered.",
+      "retry": {
+        "maxRetries": 180,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.await-read",
+    "task": "twilio.awaitMessageDelivery",
+    "pythonExport": "await_message_delivery",
+    "input": {
+      "messageSid": "SMtest",
+      "target": "delivered"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "read",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sid": "SMtest",
+        "from": "+1000",
+        "to": "+2000",
+        "body": "hello",
+        "status": "read",
+        "direction": "outbound-api",
+        "errorCode": null,
+        "errorMessage": null,
+        "dateCreated": "2026-09-04T00:00:00.000Z",
+        "dateUpdated": null,
+        "dateSent": null,
+        "numSegments": "1",
+        "price": null,
+        "priceUnit": null
+      },
+      "retry": {
+        "maxRetries": 180,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.await-failed",
+    "task": "twilio.awaitMessageDelivery",
+    "pythonExport": "await_message_delivery",
+    "input": {
+      "messageSid": "SMtest",
+      "target": "delivered"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "failed",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Twilio message SMtest ended in terminal status failed (errorCode=null, errorMessage=null).",
+      "retry": {
+        "maxRetries": 180,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.await-received",
+    "task": "twilio.awaitMessageDelivery",
+    "pythonExport": "await_message_delivery",
+    "input": {
+      "messageSid": "SMtest",
+      "target": "delivered"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "received",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Twilio message SMtest is inbound (received); awaitMessageDelivery only applies to outbound messages.",
+      "retry": {
+        "maxRetries": 180,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.await-queued",
+    "task": "twilio.awaitMessageDelivery",
+    "pythonExport": "await_message_delivery",
+    "input": {
+      "messageSid": "SMtest",
+      "target": "delivered"
+    },
+    "responses": [
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "queued",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Twilio message SMtest is queued; waiting for delivered.",
+      "retry": {
+        "maxRetries": 180,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.cancel-race",
+    "task": "twilio.cancelScheduledMessage",
+    "pythonExport": "cancel_scheduled_message",
+    "input": {
+      "messageSid": "SMtest"
+    },
+    "responses": [
+      {
+        "json": {
+          "message": "already canceled"
+        },
+        "status": 400
+      },
+      {
+        "json": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "canceled",
+          "direction": "outbound-api",
+          "error_code": null,
+          "error_message": null,
+          "date_created": "Fri, 04 Sep 2026 00:00:00 +0000",
+          "date_updated": null,
+          "date_sent": null,
+          "num_segments": "1",
+          "price": null,
+          "price_unit": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "message": {
+          "sid": "SMtest",
+          "from": "+1000",
+          "to": "+2000",
+          "body": "hello",
+          "status": "canceled",
+          "direction": "outbound-api",
+          "errorCode": null,
+          "errorMessage": null,
+          "dateCreated": "2026-09-04T00:00:00.000Z",
+          "dateUpdated": null,
+          "dateSent": null,
+          "numSegments": "1",
+          "price": null,
+          "priceUnit": null
+        },
+        "canceled": true
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu",
+            "content-type": "application/x-www-form-urlencoded"
+          },
+          "body": "Status=canceled"
+        },
+        {
+          "url": "https://api.twilio.com/2010-04-01/Accounts/ACfixture/Messages/SMtest.json",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "accept-charset": "utf-8",
+            "authorization": "Basic QUNmaXh0dXJlOnRva2Vu"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.send-no-sender",
+    "task": "twilio.sendMessage",
+    "pythonExport": "send_message",
+    "input": {
+      "to": "+2000",
+      "body": "hello"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "sendMessage requires exactly one of `from` and `messagingServiceSid`.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.verifyWebhook",
+    "task": "twilio.verifyWebhook",
+    "pythonExport": "verify_webhook",
+    "input": {
+      "url": "https://callback.example/hook",
+      "signature": "0BdnAYbk0S+SwFvoA/fdG413xCg=",
+      "rawBody": "From=%2B1000&Body=hello&Body=world",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "valid": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.json-webhook",
+    "task": "twilio.verifyWebhook",
+    "pythonExport": "verify_webhook",
+    "input": {
+      "url": "https://callback.example/hook?bodySHA256=93a23971a914e5eacbf0a8d25154cda309c3c1c72fbb9914d47c60f3cb681588",
+      "signature": "jkqZKt/A8rxLK0oIVJLvot6tPBY=",
+      "rawBody": "{\"hello\":\"world\"}",
+      "contentType": "application/json"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "valid": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.json-tampered",
+    "task": "twilio.verifyWebhook",
+    "pythonExport": "verify_webhook",
+    "input": {
+      "url": "https://callback.example/hook?bodySHA256=93a23971a914e5eacbf0a8d25154cda309c3c1c72fbb9914d47c60f3cb681588",
+      "signature": "jkqZKt/A8rxLK0oIVJLvot6tPBY=",
+      "rawBody": "{\"hello\":\"world\"} ",
+      "contentType": "application/json"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "valid": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  }
+]

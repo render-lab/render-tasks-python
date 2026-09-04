@@ -24,7 +24,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
      body=[];for(const [name,value] of init.body.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name.replace(/^blob_\d+$/, "blob_0"),contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
    }
    if(Buffer.isBuffer(body)||ArrayBuffer.isView(body))body=Buffer.from(body).toString('utf8');
-   if(fixture.realSdk)for(const key of Object.keys(headers))if(key==='user-agent'||key==='content-length'||key.startsWith('x-stainless-')||key.startsWith('x-fern-'))delete headers[key];
+   if(fixture.realSdk)for(const key of Object.keys(headers))if(key==='user-agent'||key==='x-stripe-client-user-agent'||key==='content-length'||key.startsWith('x-stainless-')||key.startsWith('x-fern-'))delete headers[key];
    if(headers['content-type']?.startsWith('multipart/form-data') && !(init.body instanceof FormData)) {
      const chunks=[];if(Buffer.isBuffer(init.body))chunks.push(init.body);else for await(const chunk of init.body)chunks.push(Buffer.from(chunk));
      const form=await new Response(Buffer.concat(chunks),{headers:{'content-type':headers['content-type']}}).formData();
@@ -58,6 +58,17 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
+    if(name==='stripe'){const Real=require(path.resolve(vendorModule));return {default:class{constructor(key,config){return new Real(key,{...config,httpClient:Real.createFetchHttpClient(fetch)});}}};}
+    if(name==='twilio') {
+      const real=require(path.resolve(vendorModule));
+      const client=(sid,token,config)=>real(sid,token,{...config,httpClient:{request:async options=>{
+       const url=new URL(options.uri);for(const [k,v] of Object.entries(options.params||{}))for(const item of Array.isArray(v)?v:[v])url.searchParams.append(k,String(item));
+       const body=new URLSearchParams();for(const [k,v] of Object.entries(options.data||{}))for(const item of Array.isArray(v)?v:[v])body.append(k,String(item));
+       const response=await fetch(url.toString(),{method:options.method.toUpperCase(),headers:{...options.headers,Authorization:'Basic '+Buffer.from(options.username+':'+options.password).toString('base64')},...(body.size?{body:body.toString()}:{})});
+       return {statusCode:response.status,body:await response.text(),headers:Object.fromEntries(response.headers)};
+      }}});
+      Object.assign(client,real);return {default:client};
+    }
     if(name==='@e2b/code-interpreter')return {Sandbox:new Proxy({}, {get:(_,key)=>key==='list'?((...args)=>({nextItems:()=>proxy(['list'])(...args)})):proxy([key])})};
     if(name==='@elevenlabs/elevenlabs-js'){const Real=require(path.resolve(vendorModule)).ElevenLabsClient;return {ElevenLabsClient:class{constructor(config){return new Real({...config,fetch});}}};}
     if(name==='cloudinary') {

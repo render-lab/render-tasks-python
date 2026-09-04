@@ -51,6 +51,8 @@ members = [
     "render-lab-tasks-slack",
     "render-lab-tasks-snowflake",
     "render-lab-tasks-strapi",
+    "render-lab-tasks-stripe",
+    "render-lab-tasks-twilio",
     "render-lab-tasks-workos",
     "render-lab-tasks-zendesk",
     "render-tasks-python-workspace",
@@ -2218,6 +2220,40 @@ requires-dist = [
 name = "render-lab-tasks-strapi"
 version = "0.1.0"
 source = { editable = "packages/tasks-strapi" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-stripe"
+version = "0.1.0"
+source = { editable = "packages/tasks-stripe" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-twilio"
+version = "0.1.0"
+source = { editable = "packages/tasks-twilio" }
 dependencies = [
     { name = "httpx" },
     { name = "render" },

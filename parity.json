@@ -3236,39 +3236,70 @@
       "sourceDistribution": "@render-lab/tasks-twilio",
       "pythonDistribution": "render-lab-tasks-twilio",
       "pythonImport": "render_lab_tasks_twilio",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "twilio.awaitMessageDelivery": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_message_delivery",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.cancelScheduledMessage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_scheduled_message",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.checkVerification": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "check_verification",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.getMessage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_message",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.listConversationMessages": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_conversation_messages",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.listMessages": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_messages",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.replyToConversation": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "reply_to_conversation",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.sendMessage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "send_message",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.startVerification": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "start_verification",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "twilio.verifyWebhook": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "verify_webhook",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-workos",
