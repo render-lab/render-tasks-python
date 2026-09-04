@@ -79,8 +79,13 @@ def main() -> None:
             f"from {module}.tasks import app as app{i}" for i, module in enumerate(modules)
         )
         apps = ", ".join(f"app{i}" for i in range(len(modules)))
-        code = f"from render import Workflows\n{imports}\nprint(Workflows.from_workflows({apps}))"
-        run(python, "-I", "-c", code, cwd=temp)
+        if modules:
+            code = (
+                f"from render import Workflows\n{imports}\nprint(Workflows.from_workflows({apps}))"
+            )
+            run(python, "-I", "-c", code, cwd=temp)
+        else:
+            print("Supporting packages only: no task composition to check.")
         print(f"Verified {len(wheels)} independent wheels and combined installation.")
 
 
