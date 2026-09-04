@@ -37,6 +37,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   }
   function hydrate(value) {
    if(value === null || typeof value !== 'object')return value;
+   if(value.$date)return new Date(value.$date);
    for(const key of Object.keys(value)) {
     if(key==='issues' && value[key]?.nodes){const connection=value[key];value[key]=async(...args)=>{sdkCalls.push({method:'issues',args});return connection;};}
     else value[key]=hydrate(value[key]);
@@ -46,7 +47,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   function proxy(parts=[]) {
    return new Proxy(function(){},{get:(_,key)=>key==='then'?undefined:proxy([...parts,key]),apply:(_,self,args)=>{
     const item=sdk.shift(); const name=parts.join('.'); if(!item || item.method!==name)throw Error('Unexpected SDK call '+name+' expected '+item?.method);
-    sdkCalls.push({method:name,args});if(item.error){const error=new Error(item.error.message);Object.assign(error,item.error);throw error;}if(name==='patch')return proxy(['patch']);if(name.startsWith('list') && fixture.task.startsWith('langsmith.'))return (async function*(){yield* item.result;})();return Promise.resolve(hydrate(item.result));
+    sdkCalls.push({method:name,args});if(item.error){const error=new Error(item.error.message);Object.assign(error,item.error);throw error;}if(name==='connect' && fixture.task.startsWith('e2b.'))return Promise.resolve(proxy(['sandbox']));if(name==='patch')return proxy(['patch']);if(name.startsWith('list') && fixture.task.startsWith('langsmith.'))return (async function*(){yield* item.result;})();return Promise.resolve(hydrate(item.result));
    }});
   }
   class FixedDate extends Date { constructor(...args){super(...(args.length?args:['2026-09-04T00:00:00.000Z']));} static now(){return 1788480000000;} }
@@ -57,6 +58,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
+    if(name==='@e2b/code-interpreter')return {Sandbox:new Proxy({}, {get:(_,key)=>key==='list'?((...args)=>({nextItems:()=>proxy(['list'])(...args)})):proxy([key])})};
     if(name==='@elevenlabs/elevenlabs-js'){const Real=require(path.resolve(vendorModule)).ElevenLabsClient;return {ElevenLabsClient:class{constructor(config){return new Real({...config,fetch});}}};}
     if(name==='cloudinary') {
       const https=require('node:https');const {Writable,Readable}=require('node:stream');

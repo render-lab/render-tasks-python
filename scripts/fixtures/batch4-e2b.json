@@ -1,0 +1,1047 @@
+[
+  {
+    "id": "e2b.createSandbox",
+    "task": "e2b.createSandbox",
+    "pythonExport": "create_sandbox",
+    "input": {
+      "idempotencyKey": "key",
+      "template": "template",
+      "timeoutMs": 60000,
+      "allowInternetAccess": false
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "list",
+        "result": []
+      },
+      {
+        "method": "create",
+        "result": {
+          "sandboxId": "s1"
+        }
+      },
+      {
+        "method": "getInfo",
+        "result": {
+          "sandboxId": "s1",
+          "templateId": "template",
+          "state": "running",
+          "startedAt": {
+            "$date": "2026-09-04T00:00:00Z"
+          },
+          "endAt": {
+            "$date": "2026-09-05T00:00:00Z"
+          },
+          "metadata": {
+            "test": "yes"
+          }
+        }
+      }
+    ],
+    "environment": {
+      "E2B_API_KEY": "fixture"
+    },
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "templateId": "template",
+        "status": "running",
+        "startedAt": "2026-09-04T00:00:00.000Z",
+        "endAt": "2026-09-05T00:00:00.000Z",
+        "metadata": {
+          "test": "yes"
+        },
+        "created": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "list",
+          "args": [
+            {
+              "apiKey": "fixture",
+              "query": {
+                "metadata": {
+                  "_render_tasks_idempotency_key": "key"
+                },
+                "state": [
+                  "running",
+                  "paused"
+                ]
+              },
+              "limit": 2
+            }
+          ]
+        },
+        {
+          "method": "create",
+          "args": [
+            {
+              "apiKey": "fixture",
+              "template": "template",
+              "metadata": {
+                "_render_tasks_idempotency_key": "key"
+              },
+              "timeoutMs": 60000,
+              "allowInternetAccess": false
+            }
+          ]
+        },
+        {
+          "method": "getInfo",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.existing-sandbox",
+    "task": "e2b.createSandbox",
+    "pythonExport": "create_sandbox",
+    "input": {
+      "idempotencyKey": "key"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "list",
+        "result": [
+          {
+            "sandboxId": "s1",
+            "templateId": "template",
+            "state": "running",
+            "startedAt": {
+              "$date": "2026-09-04T00:00:00Z"
+            },
+            "endAt": {
+              "$date": "2026-09-05T00:00:00Z"
+            },
+            "metadata": {
+              "test": "yes"
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "templateId": "template",
+        "status": "running",
+        "startedAt": "2026-09-04T00:00:00.000Z",
+        "endAt": "2026-09-05T00:00:00.000Z",
+        "metadata": {
+          "test": "yes"
+        },
+        "created": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "list",
+          "args": [
+            {
+              "apiKey": "fixture",
+              "query": {
+                "metadata": {
+                  "_render_tasks_idempotency_key": "key"
+                },
+                "state": [
+                  "running",
+                  "paused"
+                ]
+              },
+              "limit": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.getSandbox",
+    "task": "e2b.getSandbox",
+    "pythonExport": "get_sandbox",
+    "input": {
+      "sandboxId": "s1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "getInfo",
+        "result": {
+          "sandboxId": "s1",
+          "templateId": "template",
+          "state": "running",
+          "startedAt": {
+            "$date": "2026-09-04T00:00:00Z"
+          },
+          "endAt": {
+            "$date": "2026-09-05T00:00:00Z"
+          },
+          "metadata": {
+            "test": "yes"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "templateId": "template",
+        "status": "running",
+        "startedAt": "2026-09-04T00:00:00.000Z",
+        "endAt": "2026-09-05T00:00:00.000Z",
+        "metadata": {
+          "test": "yes"
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "getInfo",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.pauseSandbox",
+    "task": "e2b.pauseSandbox",
+    "pythonExport": "pause_sandbox",
+    "input": {
+      "sandboxId": "s1",
+      "keepMemory": false
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "pause",
+        "result": true
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "status": "paused",
+        "changed": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "pause",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture",
+              "keepMemory": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.resumeSandbox",
+    "task": "e2b.resumeSandbox",
+    "pythonExport": "resume_sandbox",
+    "input": {
+      "sandboxId": "s1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "connect",
+        "result": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "status": "running",
+        "changed": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "connect",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.killSandbox",
+    "task": "e2b.killSandbox",
+    "pythonExport": "kill_sandbox",
+    "input": {
+      "sandboxId": "s1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "kill",
+        "result": false
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "status": "killed",
+        "changed": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "kill",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.runCommand",
+    "task": "e2b.runCommand",
+    "pythonExport": "run_command",
+    "input": {
+      "sandboxId": "s1",
+      "command": "echo hello",
+      "cwd": "/tmp",
+      "envs": {
+        "A": "B"
+      },
+      "maxOutputBytes": 3
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "connect",
+        "result": {}
+      },
+      {
+        "method": "sandbox.commands.run",
+        "result": {
+          "exitCode": 0,
+          "stdout": "héllo",
+          "stderr": ""
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "exitCode": 0,
+        "stdout": {
+          "text": "hé",
+          "byteCount": 6,
+          "returnedBytes": 3,
+          "maxBytes": 3,
+          "truncated": true
+        },
+        "stderr": {
+          "text": "",
+          "byteCount": 0,
+          "returnedBytes": 0,
+          "maxBytes": 3,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "connect",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        },
+        {
+          "method": "sandbox.commands.run",
+          "args": [
+            "echo hello",
+            {
+              "cwd": "/tmp",
+              "envs": {
+                "A": "B"
+              },
+              "timeoutMs": 60000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.runCode",
+    "task": "e2b.runCode",
+    "pythonExport": "run_code",
+    "input": {
+      "sandboxId": "s1",
+      "code": "print(1)",
+      "language": "python",
+      "envs": {
+        "A": "B"
+      },
+      "maxResultBytes": 4
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "connect",
+        "result": {}
+      },
+      {
+        "method": "sandbox.runCode",
+        "result": {
+          "executionCount": 1,
+          "results": [
+            {
+              "text": "hello",
+              "png": "aGVsbG8="
+            },
+            {
+              "text": "world"
+            }
+          ],
+          "logs": {
+            "stdout": [
+              "one\n"
+            ],
+            "stderr": []
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "executionCount": 1,
+        "textResults": [
+          {
+            "text": "he",
+            "byteCount": 5,
+            "returnedBytes": 2,
+            "maxBytes": 2,
+            "truncated": true
+          },
+          {
+            "text": "wo",
+            "byteCount": 5,
+            "returnedBytes": 2,
+            "maxBytes": 2,
+            "truncated": true
+          }
+        ],
+        "artifacts": [
+          {
+            "index": 0,
+            "content": {
+              "base64": "aGVsbG8=",
+              "contentType": "image/png",
+              "byteCount": 5,
+              "maxBytes": 524288,
+              "truncated": false
+            }
+          }
+        ],
+        "stdout": {
+          "text": "one\n",
+          "byteCount": 4,
+          "returnedBytes": 4,
+          "maxBytes": 65536,
+          "truncated": false
+        },
+        "stderr": {
+          "text": "",
+          "byteCount": 0,
+          "returnedBytes": 0,
+          "maxBytes": 65536,
+          "truncated": false
+        },
+        "error": null
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "connect",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        },
+        {
+          "method": "sandbox.runCode",
+          "args": [
+            "print(1)",
+            {
+              "language": "python",
+              "envs": {
+                "A": "B"
+              },
+              "timeoutMs": 60000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.writeFiles",
+    "task": "e2b.writeFiles",
+    "pythonExport": "write_files",
+    "input": {
+      "sandboxId": "s1",
+      "files": [
+        {
+          "path": "/a",
+          "encoding": "utf8",
+          "content": "héllo"
+        },
+        {
+          "path": "/b",
+          "encoding": "base64",
+          "content": "aGVsbG8="
+        }
+      ]
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "connect",
+        "result": {}
+      },
+      {
+        "method": "sandbox.files.writeFiles",
+        "result": []
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "files": [
+          {
+            "path": "/a",
+            "byteCount": 6
+          },
+          {
+            "path": "/b",
+            "byteCount": 5
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "connect",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        },
+        {
+          "method": "sandbox.files.writeFiles",
+          "args": [
+            [
+              {
+                "path": "/a",
+                "data": "héllo"
+              },
+              {
+                "path": "/b",
+                "data": {
+                  "type": "Buffer",
+                  "data": [
+                    104,
+                    101,
+                    108,
+                    108,
+                    111
+                  ]
+                }
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.readFile",
+    "task": "e2b.readFile",
+    "pythonExport": "read_file",
+    "input": {
+      "sandboxId": "s1",
+      "path": "/a"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "connect",
+        "result": {}
+      },
+      {
+        "method": "sandbox.files.getInfo",
+        "result": {
+          "size": 5
+        }
+      },
+      {
+        "method": "connect",
+        "result": {}
+      },
+      {
+        "method": "sandbox.files.read",
+        "result": "hello"
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "path": "/a",
+        "encoding": "utf8",
+        "content": "hello",
+        "byteCount": 5,
+        "returnedBytes": 5,
+        "maxBytes": 262144,
+        "truncated": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "connect",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        },
+        {
+          "method": "sandbox.files.getInfo",
+          "args": [
+            "/a"
+          ]
+        },
+        {
+          "method": "connect",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        },
+        {
+          "method": "sandbox.files.read",
+          "args": [
+            "/a",
+            {
+              "format": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.listFiles",
+    "task": "e2b.listFiles",
+    "pythonExport": "list_files",
+    "input": {
+      "sandboxId": "s1",
+      "path": "/tmp",
+      "limit": 1
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "connect",
+        "result": {}
+      },
+      {
+        "method": "sandbox.files.list",
+        "result": [
+          {
+            "name": "a",
+            "path": "/tmp/a",
+            "type": "file",
+            "size": 5
+          },
+          {
+            "name": "link",
+            "path": "/tmp/link",
+            "symlinkTarget": "/tmp/a"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "entries": [
+          {
+            "name": "a",
+            "path": "/tmp/a",
+            "type": "file",
+            "size": 5
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "available": 2,
+          "limit": 1,
+          "truncated": true
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "connect",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        },
+        {
+          "method": "sandbox.files.list",
+          "args": [
+            "/tmp"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.getSandboxMetrics",
+    "task": "e2b.getSandboxMetrics",
+    "pythonExport": "get_sandbox_metrics",
+    "input": {
+      "sandboxId": "s1",
+      "start": "2026-09-04T00:00:00Z"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "getMetrics",
+        "result": [
+          {
+            "timestamp": {
+              "$date": "2026-09-04T00:00:00Z"
+            },
+            "cpuUsedPct": 1,
+            "cpuCount": 2,
+            "memUsed": 3,
+            "memTotal": 4,
+            "diskUsed": 5,
+            "diskTotal": 6
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "metrics": [
+          {
+            "timestamp": "2026-09-04T00:00:00.000Z",
+            "cpuUsedPct": 1,
+            "cpuCount": 2,
+            "memoryUsedBytes": 3,
+            "memoryTotalBytes": 4,
+            "diskUsedBytes": 5,
+            "diskTotalBytes": 6
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "available": 1,
+          "limit": 100,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "getMetrics",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture",
+              "start": "2026-09-04T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e2b.getSandboxLogs",
+    "task": "e2b.getSandboxLogs",
+    "pythonExport": "get_sandbox_logs",
+    "input": {
+      "sandboxId": "s1",
+      "search": "test",
+      "maxBytes": 4,
+      "limit": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "logs": [
+            {
+              "timestamp": "2026-09-04T00:00:00Z",
+              "level": "warning",
+              "message": "hello",
+              "logger": "test"
+            }
+          ],
+          "nextCursor": 42
+        }
+      }
+    ],
+    "sdk": [],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "logs": [
+          {
+            "timestamp": "2026-09-04T00:00:00Z",
+            "level": "warn",
+            "message": {
+              "text": "he",
+              "byteCount": 5,
+              "returnedBytes": 2,
+              "maxBytes": 2,
+              "truncated": true
+            },
+            "logger": "test"
+          }
+        ],
+        "cursor": 42,
+        "page": {
+          "returned": 1,
+          "available": 1,
+          "limit": 2,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.e2b.app/v2/sandboxes/s1/logs?search=test&limit=2",
+          "method": "GET",
+          "headers": {
+            "x-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "e2b.empty-key",
+    "task": "e2b.createSandbox",
+    "pythonExport": "create_sandbox",
+    "input": {
+      "idempotencyKey": " "
+    },
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "e2b.createSandbox requires a non-empty idempotencyKey so a retried create can re-find its sandbox.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "e2b.invalid-base64",
+    "task": "e2b.writeFiles",
+    "pythonExport": "write_files",
+    "input": {
+      "sandboxId": "s1",
+      "files": [
+        {
+          "path": "/a",
+          "encoding": "base64",
+          "content": "???"
+        }
+      ]
+    },
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "File /a is not canonical base64.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "e2b.command-failed",
+    "task": "e2b.runCommand",
+    "pythonExport": "run_command",
+    "input": {
+      "sandboxId": "s1",
+      "command": "exit 2"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "connect",
+        "result": {}
+      },
+      {
+        "method": "sandbox.commands.run",
+        "error": {
+          "message": "command failed",
+          "exitCode": 2,
+          "stdout": "",
+          "stderr": "bad"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "sandboxId": "s1",
+        "exitCode": 2,
+        "stdout": {
+          "text": "",
+          "byteCount": 0,
+          "returnedBytes": 0,
+          "maxBytes": 65536,
+          "truncated": false
+        },
+        "stderr": {
+          "text": "bad",
+          "byteCount": 3,
+          "returnedBytes": 3,
+          "maxBytes": 65536,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "connect",
+          "args": [
+            "s1",
+            {
+              "apiKey": "fixture"
+            }
+          ]
+        },
+        {
+          "method": "sandbox.commands.run",
+          "args": [
+            "exit 2",
+            {
+              "timeoutMs": 60000
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

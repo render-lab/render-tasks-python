@@ -580,43 +580,79 @@
       "sourceDistribution": "@render-lab/tasks-e2b",
       "pythonDistribution": "render-lab-tasks-e2b",
       "pythonImport": "render_lab_tasks_e2b",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "e2b.createSandbox": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.getSandbox": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.getSandboxLogs": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.getSandboxMetrics": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.killSandbox": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.listFiles": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.pauseSandbox": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.readFile": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.resumeSandbox": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.runCode": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.runCommand": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         },
         "e2b.writeFiles": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
         }
       }
     },
