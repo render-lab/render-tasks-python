@@ -1,0 +1,29 @@
+# Batch 1 cross-language fixtures
+
+`batch1.json` stores JSON inputs and fake vendor responses for every registered
+task in the first ten-pack batch. `expected` is evaluated from the actual pinned
+TypeScript raw implementation and adapter by `check_ts_contracts.cjs`. The loader
+stubs task registration, HTTP, and the SDK boundary; it does not transpile TS into
+production Python or make vendor calls. SDK method names and arguments are recorded.
+
+Reproduce against a checkout at `parity.json`'s sourceCommit:
+
+```sh
+node scripts/check_ts_contracts.cjs /path/to/render-tasks /path/to/typescript
+```
+
+The second path is a TypeScript compiler module (verified with TypeScript 5.9.3
+installed in a temporary tools directory). Use `--update` only when deliberately
+refreshing reviewed expectations. SDK-backed fixture `pythonRequests` entries are
+reviewed translations of the recorded SDK arguments, verified against
+`@hubspot/api-client` 12.0.1 and `@linear/sdk` 40.0.0. Refresh them deliberately when
+an input changes; they are not generated from the Python implementation.
+
+Python package tests reuse these fixtures through `tests/batch_contracts.py`.
+The harness checks task outputs, HTTP methods/URLs/bodies/auth headers, or GraphQL
+variables. Multipart boundary entropy is normalized. UTC clock values are fixed
+for HubSpot. No credential in these fixtures is a real secret.
+
+These checks do not prove vendor account permissions, current endpoint support,
+real HTTP integration, durable replay, or exactly-once writes. Those need separate
+live verification. TypeScript's inherited limitations stay visible in pack READMEs.

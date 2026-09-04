@@ -1,0 +1,5882 @@
+[
+  {
+    "id": "cloudflare.purgeCache",
+    "task": "cloudflare.purgeCache",
+    "input": {
+      "zoneId": "zone",
+      "files": [
+        "https://example.test/a"
+      ],
+      "everything": false
+    },
+    "responses": [
+      {
+        "json": {
+          "success": true,
+          "result": {
+            "id": "dns",
+            "name": "example.test",
+            "extra": "omit"
+          }
+        }
+      }
+    ],
+    "environment": {
+      "CLOUDFLARE_API_TOKEN": "test-token",
+      "DISCORD_BOT_TOKEN": "test-token",
+      "FIGMA_TOKEN": "test-token",
+      "GITLAB_TOKEN": "test-token",
+      "HUBSPOT_ACCESS_TOKEN": "test-token",
+      "INTERCOM_ACCESS_TOKEN": "test-token",
+      "JIRA_API_TOKEN": "test-token",
+      "LINEAR_API_KEY": "test-token",
+      "PAGERDUTY_ROUTING_KEY": "test-token",
+      "PAGERDUTY_API_TOKEN": "test-token",
+      "SENTRY_AUTH_TOKEN": "test-token",
+      "CLOUDFLARE_ZONE_ID": "zone",
+      "CLOUDFLARE_ACCOUNT_ID": "account",
+      "CLOUDFLARE_KV_NAMESPACE_ID": "ns",
+      "JIRA_BASE_URL": "https://example.atlassian.net/",
+      "JIRA_EMAIL": "test@example.test",
+      "PAGERDUTY_FROM_EMAIL": "test@example.test",
+      "SENTRY_ORG": "org"
+    },
+    "expected": {
+      "output": {
+        "zoneId": "zone",
+        "purged": true
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/purge_cache",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "files": [
+              "https://example.test/a"
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.dnsUpsert",
+    "task": "cloudflare.dnsUpsert",
+    "input": {
+      "type": "A",
+      "name": "example.test",
+      "content": "192.0.2.1",
+      "ttl": 0,
+      "proxied": false
+    },
+    "responses": [
+      {
+        "json": {
+          "result": [
+            {
+              "id": "dns"
+            }
+          ]
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "result": {
+            "id": "dns",
+            "name": "example.test",
+            "extra": "omit"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "recordId": "dns",
+        "name": "example.test"
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/dns_records?type=A&name=example.test",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        },
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/dns_records/dns",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "type": "A",
+            "name": "example.test",
+            "content": "192.0.2.1",
+            "ttl": 0,
+            "proxied": false
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.dnsUpsert.create",
+    "task": "cloudflare.dnsUpsert",
+    "input": {
+      "type": "TXT",
+      "name": "example.test",
+      "content": "value"
+    },
+    "responses": [
+      {
+        "json": {
+          "result": []
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "result": {
+            "id": "dns",
+            "name": "example.test",
+            "extra": "omit"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "recordId": "dns",
+        "name": "example.test"
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/dns_records?type=TXT&name=example.test",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        },
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/dns_records",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "type": "TXT",
+            "name": "example.test",
+            "content": "value",
+            "ttl": 1,
+            "proxied": false
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.deployWorker",
+    "task": "cloudflare.deployWorker",
+    "input": {
+      "scriptName": "worker",
+      "script": "export default {}"
+    },
+    "responses": [
+      {
+        "json": {
+          "success": true,
+          "result": {
+            "id": "dns",
+            "name": "example.test",
+            "extra": "omit"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "scriptName": "worker",
+        "deployed": true
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/accounts/account/workers/scripts/worker",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "body_part": "export default {}"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.listDnsRecords",
+    "task": "cloudflare.listDnsRecords",
+    "input": {
+      "type": "A",
+      "name": ""
+    },
+    "responses": [
+      {
+        "json": {
+          "result": [
+            {
+              "id": "dns",
+              "name": "example.test",
+              "content": "192.0.2.1",
+              "type": "A",
+              "proxied": false,
+              "extra": "omit"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "dns",
+          "type": "A",
+          "name": "example.test",
+          "content": "192.0.2.1",
+          "proxied": false
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/dns_records?type=A",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.deleteDnsRecord",
+    "task": "cloudflare.deleteDnsRecord",
+    "input": {
+      "recordId": "dns"
+    },
+    "responses": [
+      {
+        "json": {
+          "success": true,
+          "result": {
+            "id": "dns",
+            "name": "example.test",
+            "extra": "omit"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "dns",
+        "deleted": true
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/dns_records/dns",
+          "method": "DELETE",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.workersKvPut",
+    "task": "cloudflare.workersKvPut",
+    "input": {
+      "key": "a/b \u00fc",
+      "value": "hello"
+    },
+    "responses": [
+      {
+        "json": {
+          "success": true,
+          "result": {
+            "id": "dns",
+            "name": "example.test",
+            "extra": "omit"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "key": "a/b \u00fc",
+        "stored": true
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/accounts/account/storage/kv/namespaces/ns/values/a%2Fb%20%C3%BC",
+          "method": "PUT",
+          "headers": {
+            "content-type": "text/plain",
+            "authorization": "Bearer test-token"
+          },
+          "body": "hello"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.workersKvGet",
+    "task": "cloudflare.workersKvGet",
+    "input": {
+      "key": "a/b \u00fc"
+    },
+    "responses": [
+      {
+        "text": "hello"
+      }
+    ],
+    "expected": {
+      "output": {
+        "key": "a/b \u00fc",
+        "value": "hello"
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/accounts/account/storage/kv/namespaces/ns/values/a%2Fb%20%C3%BC",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.workersKvGet.missing",
+    "task": "cloudflare.workersKvGet",
+    "input": {
+      "key": "absent"
+    },
+    "responses": [
+      {
+        "status": 404,
+        "text": "missing"
+      }
+    ],
+    "expected": {
+      "output": {
+        "key": "absent",
+        "value": null
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/accounts/account/storage/kv/namespaces/ns/values/absent",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.purgeCache.logical-error",
+    "task": "cloudflare.purgeCache",
+    "input": {
+      "everything": false
+    },
+    "responses": [
+      {
+        "json": {
+          "success": false,
+          "errors": [
+            {
+              "message": "denied"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "error": "Cloudflare API /zones/zone/purge_cache failed: denied",
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/purge_cache",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "purge_everything": false
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.postMessage",
+    "task": "discord.postMessage",
+    "input": {
+      "channelId": "c",
+      "content": "hello",
+      "components": []
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "m",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "messageId": "m",
+        "channelId": "c"
+      },
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          },
+          "body": {
+            "content": "hello",
+            "components": []
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.editMessage",
+    "task": "discord.editMessage",
+    "input": {
+      "channelId": "c",
+      "messageId": "m",
+      "content": "edit",
+      "components": []
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "m"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "m"
+      },
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages/m",
+          "method": "PATCH",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          },
+          "body": {
+            "content": "edit",
+            "components": []
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.createThread",
+    "task": "discord.createThread",
+    "input": {
+      "channelId": "c",
+      "name": "thread"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "threadId": "t"
+      },
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/threads",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          },
+          "body": {
+            "name": "thread",
+            "type": 11
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.createThread.anchored",
+    "task": "discord.createThread",
+    "input": {
+      "channelId": "c",
+      "name": "thread",
+      "messageId": "m"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "threadId": "t"
+      },
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages/m/threads",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          },
+          "body": {
+            "name": "thread"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.addReaction",
+    "task": "discord.addReaction",
+    "input": {
+      "channelId": "c",
+      "messageId": "m",
+      "emoji": "\ud83d\udc4d"
+    },
+    "responses": [
+      {
+        "status": 204,
+        "text": ""
+      }
+    ],
+    "expected": {
+      "output": {
+        "ok": true
+      },
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages/m/reactions/%F0%9F%91%8D/@me",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.awaitReaction",
+    "task": "discord.awaitReaction",
+    "input": {
+      "channelId": "c",
+      "messageId": "m",
+      "emoji": "\ud83d\udc4d",
+      "userId": "u2"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "u1"
+          },
+          {
+            "id": "u2"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": {
+        "reacted": true,
+        "userId": "u2"
+      },
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages/m/reactions/%F0%9F%91%8D",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.awaitReaction.wait",
+    "task": "discord.awaitReaction",
+    "input": {
+      "channelId": "c",
+      "messageId": "m",
+      "emoji": "\ud83d\udc4d"
+    },
+    "responses": [
+      {
+        "json": []
+      }
+    ],
+    "expected": {
+      "error": "awaitReaction: no \ud83d\udc4d reaction yet on c/m",
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages/m/reactions/%F0%9F%91%8D",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.createWebhookMessage",
+    "task": "discord.createWebhookMessage",
+    "input": {
+      "webhookUrl": "https://discord.com/api/webhooks/1/test",
+      "content": "hello",
+      "username": ""
+    },
+    "responses": [
+      {
+        "status": 204,
+        "text": ""
+      }
+    ],
+    "expected": {
+      "output": {
+        "ok": true
+      },
+      "requests": [
+        {
+          "url": "https://discord.com/api/webhooks/1/test",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": {
+            "content": "hello"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.listMessages",
+    "task": "discord.listMessages",
+    "input": {
+      "channelId": "c",
+      "limit": 0
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "m",
+            "author": {
+              "id": "u"
+            },
+            "content": "hey",
+            "timestamp": "now",
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "m",
+          "authorId": "u",
+          "content": "hey",
+          "timestamp": "now"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages?limit=0",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.awaitButton",
+    "task": "discord.awaitButton",
+    "input": {
+      "messageId": "m"
+    },
+    "responses": [],
+    "expected": {
+      "error": "awaitButton: no interaction source configured. Inject deps.interactions with an InteractionPort (POC limitation: a standalone bot cannot recover button clicks from the REST API).",
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.getFile",
+    "task": "figma.getFile",
+    "input": {
+      "fileKey": "f/x"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "File",
+          "lastModified": "now",
+          "version": "2",
+          "document": {
+            "name": "Root"
+          },
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "name": "File",
+        "lastModified": "now",
+        "version": "2",
+        "documentName": "Root"
+      },
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/files/f%2Fx",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.exportFrame",
+    "task": "figma.exportFrame",
+    "input": {
+      "fileKey": "f",
+      "nodeId": "1:2",
+      "scale": 0
+    },
+    "responses": [
+      {
+        "json": {
+          "images": {
+            "1:2": "https://example.test/image"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "nodeId": "1:2",
+        "url": "https://example.test/image",
+        "format": "png"
+      },
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/images/f?ids=1%3A2&format=png&scale=0",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.exportFrame.error",
+    "task": "figma.exportFrame",
+    "input": {
+      "fileKey": "f",
+      "nodeId": "1:2"
+    },
+    "responses": [
+      {
+        "json": {
+          "err": "bad format"
+        }
+      }
+    ],
+    "expected": {
+      "error": "Figma image export failed: bad format",
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/images/f?ids=1%3A2&format=png&scale=1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.listComments",
+    "task": "figma.listComments",
+    "input": {
+      "fileKey": "f"
+    },
+    "responses": [
+      {
+        "json": {
+          "comments": [
+            {
+              "id": "c",
+              "message": "hello",
+              "user": {
+                "handle": "user"
+              },
+              "created_at": "now",
+              "resolved_at": "",
+              "extra": true
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "c",
+          "message": "hello",
+          "user": "user",
+          "createdAt": "now",
+          "resolved": true
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/files/f/comments",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.postComment",
+    "task": "figma.postComment",
+    "input": {
+      "fileKey": "f",
+      "message": "hello",
+      "clientMeta": {
+        "node_id": "1:2"
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "c",
+          "message": "hello",
+          "user": {
+            "handle": "user"
+          },
+          "created_at": "now",
+          "resolved_at": "",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "c",
+        "message": "hello",
+        "user": "user",
+        "createdAt": "now",
+        "resolved": true
+      },
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/files/f/comments",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          },
+          "body": {
+            "message": "hello",
+            "client_meta": {
+              "node_id": "1:2"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.getFileNodes",
+    "task": "figma.getFileNodes",
+    "input": {
+      "fileKey": "f",
+      "ids": [
+        "b",
+        "missing",
+        "a"
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "nodes": {
+            "a": {
+              "document": {
+                "id": "a",
+                "name": "A",
+                "type": "FRAME"
+              }
+            },
+            "b": {
+              "document": {
+                "id": "b"
+              }
+            },
+            "missing": null
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "nodes": [
+          {
+            "id": "b",
+            "name": "",
+            "type": ""
+          },
+          {
+            "id": "a",
+            "name": "A",
+            "type": "FRAME"
+          }
+        ]
+      },
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/files/f/nodes?ids=b%2Cmissing%2Ca",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.getComponents",
+    "task": "figma.getComponents",
+    "input": {
+      "fileKey": "f"
+    },
+    "responses": [
+      {
+        "json": {
+          "meta": {
+            "components": [
+              {
+                "key": "k",
+                "name": "N",
+                "node_id": "1:2",
+                "description": "Desc",
+                "extra": true
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "key": "k",
+          "name": "N",
+          "nodeId": "1:2",
+          "description": "Desc"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/files/f/components",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.getStyles",
+    "task": "figma.getStyles",
+    "input": {
+      "fileKey": "f"
+    },
+    "responses": [
+      {
+        "json": {
+          "meta": {
+            "styles": [
+              {
+                "key": "k",
+                "name": "N",
+                "style_type": "FILL"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "key": "k",
+          "name": "N",
+          "styleType": "FILL"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/files/f/styles",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.getVersions",
+    "task": "figma.getVersions",
+    "input": {
+      "fileKey": "f"
+    },
+    "responses": [
+      {
+        "json": {
+          "versions": [
+            {
+              "id": "v",
+              "label": "L",
+              "created_at": "now",
+              "user": {
+                "handle": "u"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "v",
+          "label": "L",
+          "createdAt": "now",
+          "user": "u"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/files/f/versions",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.listMergeRequests",
+    "task": "gitlab.listMergeRequests",
+    "input": {
+      "project": "group/name",
+      "state": "opened",
+      "limit": 0
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "iid": 1,
+            "title": "MR",
+            "state": "opened",
+            "web_url": "https://example.test/mr",
+            "source_branch": "dev",
+            "target_branch": "main",
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "iid": 1,
+          "title": "MR",
+          "state": "opened",
+          "webUrl": "https://example.test/mr",
+          "sourceBranch": "dev",
+          "targetBranch": "main"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests?state=opened&per_page=0",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.getMergeRequest",
+    "task": "gitlab.getMergeRequest",
+    "input": {
+      "project": "group/name",
+      "iid": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "iid": 1,
+          "title": "MR",
+          "state": "opened",
+          "web_url": "https://example.test/mr",
+          "source_branch": "dev",
+          "target_branch": "main",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 1,
+        "title": "MR",
+        "state": "opened",
+        "webUrl": "https://example.test/mr",
+        "sourceBranch": "dev",
+        "targetBranch": "main"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.createMergeRequest",
+    "task": "gitlab.createMergeRequest",
+    "input": {
+      "project": "group/name",
+      "sourceBranch": "dev",
+      "targetBranch": "main",
+      "title": "MR",
+      "description": ""
+    },
+    "responses": [
+      {
+        "json": {
+          "iid": 1,
+          "title": "MR",
+          "state": "opened",
+          "web_url": "https://example.test/mr",
+          "source_branch": "dev",
+          "target_branch": "main",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 1,
+        "title": "MR",
+        "state": "opened",
+        "webUrl": "https://example.test/mr",
+        "sourceBranch": "dev",
+        "targetBranch": "main"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          },
+          "body": {
+            "source_branch": "dev",
+            "target_branch": "main",
+            "title": "MR",
+            "description": ""
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.mergeWhenGreen",
+    "task": "gitlab.mergeWhenGreen",
+    "input": {
+      "project": "group/name",
+      "iid": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "head_pipeline": {
+            "status": "success"
+          }
+        }
+      },
+      {
+        "json": {
+          "state": "merged"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 1,
+        "merged": true,
+        "state": "merged"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        },
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1/merge",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.mergeWhenGreen.manual",
+    "task": "gitlab.mergeWhenGreen",
+    "input": {
+      "project": "group/name",
+      "iid": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "head_pipeline": {
+            "status": "manual"
+          }
+        }
+      },
+      {
+        "json": {
+          "state": "merged"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 1,
+        "merged": true,
+        "state": "merged"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        },
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1/merge",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.mergeWhenGreen.failed",
+    "task": "gitlab.mergeWhenGreen",
+    "input": {
+      "project": "group/name",
+      "iid": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "head_pipeline": {
+            "status": "failed"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "MR !1 checks failing",
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.mergeWhenGreen.canceled",
+    "task": "gitlab.mergeWhenGreen",
+    "input": {
+      "project": "group/name",
+      "iid": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "head_pipeline": {
+            "status": "canceled"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "MR !1 checks failing",
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.mergeWhenGreen.running",
+    "task": "gitlab.mergeWhenGreen",
+    "input": {
+      "project": "group/name",
+      "iid": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "head_pipeline": {
+            "status": "running"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "MR !1 checks pending",
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.mergeWhenGreen.skipped",
+    "task": "gitlab.mergeWhenGreen",
+    "input": {
+      "project": "group/name",
+      "iid": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "head_pipeline": {
+            "status": "skipped"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "MR !1 checks pending",
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.createIssue",
+    "task": "gitlab.createIssue",
+    "input": {
+      "project": "group/name",
+      "title": "Issue",
+      "labels": [],
+      "description": ""
+    },
+    "responses": [
+      {
+        "json": {
+          "iid": 4,
+          "web_url": "url"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 4,
+        "url": "url"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/issues",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          },
+          "body": {
+            "title": "Issue",
+            "description": "",
+            "labels": ""
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.getIssue",
+    "task": "gitlab.getIssue",
+    "input": {
+      "project": "group/name",
+      "iid": 4
+    },
+    "responses": [
+      {
+        "json": {
+          "iid": 4,
+          "title": "Issue",
+          "state": "opened",
+          "web_url": "url"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 4,
+        "title": "Issue",
+        "state": "opened",
+        "webUrl": "url"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/issues/4",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.closeIssue",
+    "task": "gitlab.closeIssue",
+    "input": {
+      "project": "group/name",
+      "iid": 4
+    },
+    "responses": [
+      {
+        "json": {
+          "state": "closed"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 4,
+        "state": "closed"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/issues/4?state_event=close",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.comment",
+    "task": "gitlab.comment",
+    "input": {
+      "project": "group/name",
+      "iid": 4,
+      "body": "note"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 3
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 4,
+        "noteId": 3
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/issues/4/notes",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          },
+          "body": {
+            "body": "note"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.triggerPipeline",
+    "task": "gitlab.triggerPipeline",
+    "input": {
+      "project": "group/name",
+      "ref": "main"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 3,
+          "status": "success",
+          "web_url": "https://example.test/pipeline"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": 3,
+        "status": "success",
+        "webUrl": "https://example.test/pipeline"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/pipeline",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          },
+          "body": {
+            "ref": "main"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.getPipelineStatus",
+    "task": "gitlab.getPipelineStatus",
+    "input": {
+      "project": "group/name",
+      "id": 3
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 3,
+          "status": "success",
+          "web_url": "https://example.test/pipeline"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": 3,
+        "status": "success",
+        "webUrl": "https://example.test/pipeline"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/pipelines/3",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.getConversation",
+    "task": "intercom.getConversation",
+    "input": {
+      "conversationId": "12"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 12,
+          "state": "open",
+          "contacts": {
+            "contacts": [
+              {
+                "id": "c"
+              }
+            ]
+          },
+          "conversation_parts": {
+            "conversation_parts": [
+              {
+                "id": "p",
+                "body": "hello",
+                "author": {
+                  "name": "",
+                  "type": "admin"
+                }
+              },
+              {
+                "body": null
+              },
+              {
+                "body": ""
+              }
+            ]
+          },
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "12",
+        "state": "open",
+        "contactId": "c",
+        "parts": [
+          {
+            "author": "admin",
+            "body": "hello"
+          }
+        ]
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/conversations/12",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.reply",
+    "task": "intercom.reply",
+    "input": {
+      "conversationId": "12",
+      "body": "Hi"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 12,
+          "state": "open",
+          "contacts": {
+            "contacts": [
+              {
+                "id": "c"
+              }
+            ]
+          },
+          "conversation_parts": {
+            "conversation_parts": [
+              {
+                "id": "p",
+                "body": "hello",
+                "author": {
+                  "name": "",
+                  "type": "admin"
+                }
+              },
+              {
+                "body": null
+              },
+              {
+                "body": ""
+              }
+            ]
+          },
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "conversationId": "12",
+        "partId": "12"
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/conversations/12/reply",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          },
+          "body": {
+            "message_type": "comment",
+            "type": "admin",
+            "body": "Hi"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.addNote",
+    "task": "intercom.addNote",
+    "input": {
+      "conversationId": "12",
+      "adminId": "a",
+      "body": "note"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 12,
+          "state": "open",
+          "contacts": {
+            "contacts": [
+              {
+                "id": "c"
+              }
+            ]
+          },
+          "conversation_parts": {
+            "conversation_parts": [
+              {
+                "id": "p",
+                "body": "hello",
+                "author": {
+                  "name": "",
+                  "type": "admin"
+                }
+              },
+              {
+                "body": null
+              },
+              {
+                "body": ""
+              }
+            ]
+          },
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "conversationId": "12",
+        "partId": "12"
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/conversations/12/parts",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          },
+          "body": {
+            "message_type": "note",
+            "type": "admin",
+            "admin_id": "a",
+            "body": "note"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.assignConversation",
+    "task": "intercom.assignConversation",
+    "input": {
+      "conversationId": "12",
+      "adminId": "a",
+      "assigneeId": "b"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 12,
+          "state": "open",
+          "contacts": {
+            "contacts": [
+              {
+                "id": "c"
+              }
+            ]
+          },
+          "conversation_parts": {
+            "conversation_parts": [
+              {
+                "id": "p",
+                "body": "hello",
+                "author": {
+                  "name": "",
+                  "type": "admin"
+                }
+              },
+              {
+                "body": null
+              },
+              {
+                "body": ""
+              }
+            ]
+          },
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "12",
+        "state": "open",
+        "contactId": "c",
+        "parts": [
+          {
+            "author": "admin",
+            "body": "hello"
+          }
+        ]
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/conversations/12/parts",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          },
+          "body": {
+            "message_type": "assignment",
+            "type": "admin",
+            "admin_id": "a",
+            "assignee_id": "b"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.closeConversation",
+    "task": "intercom.closeConversation",
+    "input": {
+      "conversationId": "12",
+      "adminId": "a"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 12,
+          "state": "open",
+          "contacts": {
+            "contacts": [
+              {
+                "id": "c"
+              }
+            ]
+          },
+          "conversation_parts": {
+            "conversation_parts": [
+              {
+                "id": "p",
+                "body": "hello",
+                "author": {
+                  "name": "",
+                  "type": "admin"
+                }
+              },
+              {
+                "body": null
+              },
+              {
+                "body": ""
+              }
+            ]
+          },
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "12",
+        "state": "open",
+        "contactId": "c",
+        "parts": [
+          {
+            "author": "admin",
+            "body": "hello"
+          }
+        ]
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/conversations/12/parts",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          },
+          "body": {
+            "message_type": "close",
+            "type": "admin",
+            "admin_id": "a"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.tagUser",
+    "task": "intercom.tagUser",
+    "input": {
+      "contactId": "c",
+      "tag": "t"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "contactId": "c",
+        "tag": "t"
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/contacts/c/tags",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          },
+          "body": {
+            "id": "t"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.createTicket",
+    "task": "intercom.createTicket",
+    "input": {
+      "title": "Title",
+      "description": "Desc",
+      "contactId": "c"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 4
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "ticketId": "4"
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/tickets",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          },
+          "body": {
+            "ticket_attributes": {
+              "_default_title_": "Title",
+              "_default_description_": "Desc"
+            },
+            "contacts": [
+              {
+                "id": "c"
+              }
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.searchConversations",
+    "task": "intercom.searchConversations",
+    "input": {
+      "field": "state",
+      "operator": "=",
+      "value": "open"
+    },
+    "responses": [
+      {
+        "json": {
+          "conversations": [
+            {
+              "id": 12,
+              "state": "open",
+              "contacts": {
+                "contacts": [
+                  {
+                    "id": "c"
+                  }
+                ]
+              },
+              "conversation_parts": {
+                "conversation_parts": [
+                  {
+                    "id": "p",
+                    "body": "hello",
+                    "author": {
+                      "name": "",
+                      "type": "admin"
+                    }
+                  },
+                  {
+                    "body": null
+                  },
+                  {
+                    "body": ""
+                  }
+                ]
+              },
+              "extra": true
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "12",
+          "state": "open",
+          "contactId": "c",
+          "parts": [
+            {
+              "author": "admin",
+              "body": "hello"
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://api.intercom.io/conversations/search",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          },
+          "body": {
+            "query": {
+              "field": "state",
+              "operator": "=",
+              "value": "open"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.getContact",
+    "task": "intercom.getContact",
+    "input": {
+      "contactId": "4"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 4,
+          "email": null,
+          "name": "N",
+          "role": "user",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "4",
+        "email": null,
+        "name": "N",
+        "role": "user"
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/contacts/4",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "intercom.updateContact",
+    "task": "intercom.updateContact",
+    "input": {
+      "contactId": "4",
+      "email": "e",
+      "name": "",
+      "customAttributes": {}
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 4,
+          "email": null,
+          "name": "N",
+          "role": "user",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "4",
+        "email": null,
+        "name": "N",
+        "role": "user"
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/contacts/4",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          },
+          "body": {
+            "email": "e",
+            "name": "",
+            "custom_attributes": {}
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.createIssue",
+    "task": "jira.createIssue",
+    "input": {
+      "projectKey": "ABC",
+      "summary": "Title",
+      "description": "First\n\nThird",
+      "labels": []
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "1",
+          "key": "ABC-1",
+          "fields": {
+            "summary": "Title",
+            "status": {
+              "name": "Open"
+            },
+            "assignee": null,
+            "issuetype": {
+              "name": "Bug"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "1",
+        "key": "ABC-1",
+        "url": "https://example.atlassian.net/browse/ABC-1"
+      },
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          },
+          "body": {
+            "fields": {
+              "project": {
+                "key": "ABC"
+              },
+              "summary": "Title",
+              "issuetype": {
+                "name": "Task"
+              },
+              "labels": [],
+              "description": {
+                "type": "doc",
+                "version": 1,
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "First"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": []
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Third"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.getIssue",
+    "task": "jira.getIssue",
+    "input": {
+      "issueKey": "ABC-1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "1",
+          "key": "ABC-1",
+          "fields": {
+            "summary": "Title",
+            "status": {
+              "name": "Open"
+            },
+            "assignee": null,
+            "issuetype": {
+              "name": "Bug"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "key": "ABC-1",
+        "summary": "Title",
+        "status": "Open",
+        "assignee": null,
+        "issueType": "Bug",
+        "url": "https://example.atlassian.net/browse/ABC-1"
+      },
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue/ABC-1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.jql",
+    "task": "jira.jql",
+    "input": {
+      "jql": "project=ABC",
+      "limit": 0
+    },
+    "responses": [
+      {
+        "json": {
+          "issues": [
+            {
+              "id": "1",
+              "key": "ABC-1",
+              "fields": {
+                "summary": "Title",
+                "status": {
+                  "name": "Open"
+                },
+                "assignee": null,
+                "issuetype": {
+                  "name": "Bug"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "key": "ABC-1",
+          "summary": "Title",
+          "status": "Open",
+          "url": "https://example.atlassian.net/browse/ABC-1"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/search",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          },
+          "body": {
+            "jql": "project=ABC",
+            "maxResults": 0
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.transition",
+    "task": "jira.transition",
+    "input": {
+      "issueKey": "ABC-1",
+      "to": "done"
+    },
+    "responses": [
+      {
+        "json": {
+          "transitions": [
+            {
+              "id": "2",
+              "name": "Done"
+            }
+          ]
+        }
+      },
+      {
+        "status": 204,
+        "text": ""
+      }
+    ],
+    "expected": {
+      "output": {
+        "issueKey": "ABC-1",
+        "to": "done"
+      },
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue/ABC-1/transitions",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          }
+        },
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue/ABC-1/transitions",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          },
+          "body": {
+            "transition": {
+              "id": "2"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.comment",
+    "task": "jira.comment",
+    "input": {
+      "issueKey": "ABC-1",
+      "body": "Hi\nthere"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 3
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "issueKey": "ABC-1",
+        "commentId": "3"
+      },
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue/ABC-1/comment",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          },
+          "body": {
+            "body": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Hi"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "there"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.updateIssue",
+    "task": "jira.updateIssue",
+    "input": {
+      "issueKey": "ABC-1",
+      "fields": {
+        "summary": "New"
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "text": ""
+      }
+    ],
+    "expected": {
+      "output": {
+        "key": "ABC-1",
+        "updated": true
+      },
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue/ABC-1",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          },
+          "body": {
+            "fields": {
+              "summary": "New"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.assignIssue",
+    "task": "jira.assignIssue",
+    "input": {
+      "issueKey": "ABC-1",
+      "accountId": "a"
+    },
+    "responses": [
+      {
+        "status": 204,
+        "text": ""
+      }
+    ],
+    "expected": {
+      "output": {
+        "key": "ABC-1",
+        "assigned": true
+      },
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue/ABC-1/assignee",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          },
+          "body": {
+            "accountId": "a"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.listTransitions",
+    "task": "jira.listTransitions",
+    "input": {
+      "issueKey": "ABC-1"
+    },
+    "responses": [
+      {
+        "json": {
+          "transitions": [
+            {
+              "id": 2,
+              "name": "Done",
+              "to": {
+                "name": "Closed"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "2",
+          "name": "Done",
+          "toStatus": "Closed"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue/ABC-1/transitions",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.linkIssues",
+    "task": "jira.linkIssues",
+    "input": {
+      "type": "Blocks",
+      "inwardIssue": "ABC-1",
+      "outwardIssue": "ABC-2"
+    },
+    "responses": [
+      {
+        "status": 204,
+        "text": ""
+      }
+    ],
+    "expected": {
+      "output": {
+        "linked": true
+      },
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issueLink",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json"
+          },
+          "body": {
+            "type": {
+              "name": "Blocks"
+            },
+            "inwardIssue": {
+              "key": "ABC-1"
+            },
+            "outwardIssue": {
+              "key": "ABC-2"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "jira.addAttachment",
+    "task": "jira.addAttachment",
+    "input": {
+      "issueKey": "ABC-1",
+      "filename": "notes.txt",
+      "content": "hello\nworld"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "f",
+            "filename": "notes.txt",
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "f",
+        "filename": "notes.txt"
+      },
+      "requests": [
+        {
+          "url": "https://example.atlassian.net/rest/api/3/issue/ABC-1/attachments",
+          "method": "POST",
+          "headers": {
+            "content-type": "multipart/form-data; boundary=----renderTasksJira1a069b71000",
+            "authorization": "Basic dGVzdEBleGFtcGxlLnRlc3Q6dGVzdC10b2tlbg==",
+            "accept": "application/json",
+            "x-atlassian-token": "no-check"
+          },
+          "body": "------renderTasksJira1a069b71000\r\nContent-Disposition: form-data; name=\"file\"; filename=\"notes.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nhello\nworld\r\n------renderTasksJira1a069b71000--\r\n"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.trigger",
+    "task": "pagerduty.trigger",
+    "input": {
+      "summary": "Incident",
+      "source": "test",
+      "details": {},
+      "dedupKey": "d"
+    },
+    "responses": [
+      {
+        "json": {
+          "dedup_key": "d",
+          "status": "success"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "dedupKey": "d",
+        "status": "success"
+      },
+      "requests": [
+        {
+          "url": "https://events.pagerduty.com/v2/enqueue",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": {
+            "routing_key": "test-token",
+            "event_action": "trigger",
+            "dedup_key": "d",
+            "payload": {
+              "summary": "Incident",
+              "source": "test",
+              "severity": "error",
+              "custom_details": {}
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.acknowledge",
+    "task": "pagerduty.acknowledge",
+    "input": {
+      "dedupKey": "d"
+    },
+    "responses": [
+      {
+        "json": {
+          "status": "success"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "dedupKey": "d",
+        "status": "success"
+      },
+      "requests": [
+        {
+          "url": "https://events.pagerduty.com/v2/enqueue",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": {
+            "routing_key": "test-token",
+            "event_action": "acknowledge",
+            "dedup_key": "d"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.resolve",
+    "task": "pagerduty.resolve",
+    "input": {
+      "dedupKey": "d"
+    },
+    "responses": [
+      {
+        "json": {
+          "status": "success"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "dedupKey": "d",
+        "status": "success"
+      },
+      "requests": [
+        {
+          "url": "https://events.pagerduty.com/v2/enqueue",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": {
+            "routing_key": "test-token",
+            "event_action": "resolve",
+            "dedup_key": "d"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.addNote",
+    "task": "pagerduty.addNote",
+    "input": {
+      "incidentId": "i",
+      "note": "note"
+    },
+    "responses": [
+      {
+        "json": {
+          "note": {
+            "id": "n"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "incidentId": "i",
+        "noteId": "n"
+      },
+      "requests": [
+        {
+          "url": "https://api.pagerduty.com/incidents/i/notes",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "accept": "application/vnd.pagerduty+json;version=2",
+            "authorization": "Token token=test-token"
+          },
+          "body": {
+            "note": {
+              "content": "note"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.listIncidents",
+    "task": "pagerduty.listIncidents",
+    "input": {
+      "statuses": [
+        "triggered",
+        "acknowledged"
+      ],
+      "urgency": "high",
+      "limit": 0
+    },
+    "responses": [
+      {
+        "json": {
+          "incidents": [
+            {
+              "id": "i",
+              "title": "Incident",
+              "status": "triggered",
+              "urgency": "high",
+              "created_at": "now",
+              "html_url": "url",
+              "extra": true
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "i",
+          "title": "Incident",
+          "status": "triggered",
+          "urgency": "high",
+          "createdAt": "now",
+          "htmlUrl": "url"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://api.pagerduty.com/incidents?statuses%5B%5D=triggered&statuses%5B%5D=acknowledged&urgencies%5B%5D=high&limit=0",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "accept": "application/vnd.pagerduty+json;version=2",
+            "authorization": "Token token=test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.getIncident",
+    "task": "pagerduty.getIncident",
+    "input": {
+      "incidentId": "i"
+    },
+    "responses": [
+      {
+        "json": {
+          "incident": {
+            "id": "i",
+            "title": "Incident",
+            "status": "triggered",
+            "urgency": "high",
+            "created_at": "now",
+            "html_url": "url",
+            "extra": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "title": "Incident",
+        "status": "triggered",
+        "urgency": "high",
+        "createdAt": "now",
+        "htmlUrl": "url"
+      },
+      "requests": [
+        {
+          "url": "https://api.pagerduty.com/incidents/i",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "accept": "application/vnd.pagerduty+json;version=2",
+            "authorization": "Token token=test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.assignIncident",
+    "task": "pagerduty.assignIncident",
+    "input": {
+      "incidentId": "i",
+      "assigneeId": "u"
+    },
+    "responses": [
+      {
+        "json": {
+          "incident": {
+            "id": "i",
+            "title": "Incident",
+            "status": "triggered",
+            "urgency": "high",
+            "created_at": "now",
+            "html_url": "url",
+            "extra": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "title": "Incident",
+        "status": "triggered",
+        "urgency": "high",
+        "createdAt": "now",
+        "htmlUrl": "url"
+      },
+      "requests": [
+        {
+          "url": "https://api.pagerduty.com/incidents/i",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "accept": "application/vnd.pagerduty+json;version=2",
+            "authorization": "Token token=test-token",
+            "from": "test@example.test"
+          },
+          "body": {
+            "incident": {
+              "type": "incident_reference",
+              "assignments": [
+                {
+                  "assignee": {
+                    "id": "u",
+                    "type": "user_reference"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.snooze",
+    "task": "pagerduty.snooze",
+    "input": {
+      "incidentId": "i",
+      "duration": 60
+    },
+    "responses": [
+      {
+        "json": {
+          "incident": {
+            "id": "i",
+            "title": "Incident",
+            "status": "triggered",
+            "urgency": "high",
+            "created_at": "now",
+            "html_url": "url",
+            "extra": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "title": "Incident",
+        "status": "triggered",
+        "urgency": "high",
+        "createdAt": "now",
+        "htmlUrl": "url"
+      },
+      "requests": [
+        {
+          "url": "https://api.pagerduty.com/incidents/i/snooze",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "accept": "application/vnd.pagerduty+json;version=2",
+            "authorization": "Token token=test-token",
+            "from": "test@example.test"
+          },
+          "body": {
+            "duration": 60
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "pagerduty.listOnCall",
+    "task": "pagerduty.listOnCall",
+    "input": {
+      "scheduleIds": [
+        "s1",
+        "s2"
+      ],
+      "limit": 0
+    },
+    "responses": [
+      {
+        "json": {
+          "oncalls": [
+            {
+              "user": {
+                "id": "u",
+                "summary": "U"
+              },
+              "schedule": null,
+              "escalation_level": 2
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "user": {
+            "id": "u",
+            "summary": "U"
+          },
+          "schedule": {
+            "id": "",
+            "summary": ""
+          },
+          "escalationLevel": 2
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://api.pagerduty.com/oncalls?schedule_ids%5B%5D=s1&schedule_ids%5B%5D=s2&limit=0",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "accept": "application/vnd.pagerduty+json;version=2",
+            "authorization": "Token token=test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.listNewErrors",
+    "task": "sentry.listNewErrors",
+    "input": {
+      "project": "app",
+      "query": "",
+      "limit": 0
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "i",
+            "shortId": "APP-1",
+            "title": "Error",
+            "count": "42",
+            "status": "resolved",
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "i",
+          "shortId": "APP-1",
+          "title": "Error",
+          "culprit": "",
+          "level": "",
+          "count": 42,
+          "permalink": "",
+          "firstSeen": "",
+          "lastSeen": "",
+          "status": "resolved"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/projects/org/app/issues/?query=&limit=0",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.getIssue",
+    "task": "sentry.getIssue",
+    "input": {
+      "issueId": "i"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "i",
+          "shortId": "APP-1",
+          "title": "Error",
+          "count": "42",
+          "status": "resolved",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "shortId": "APP-1",
+        "title": "Error",
+        "culprit": "",
+        "level": "",
+        "count": 42,
+        "permalink": "",
+        "firstSeen": "",
+        "lastSeen": "",
+        "status": "resolved"
+      },
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/issues/i/",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.resolveIssue",
+    "task": "sentry.resolveIssue",
+    "input": {
+      "issueId": "i"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "i",
+          "shortId": "APP-1",
+          "title": "Error",
+          "count": "42",
+          "status": "resolved",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "issueId": "i",
+        "status": "resolved"
+      },
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/issues/i/",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "status": "resolved"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.assignIssue",
+    "task": "sentry.assignIssue",
+    "input": {
+      "issueId": "i",
+      "assignee": "user:u"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "i",
+          "shortId": "APP-1",
+          "title": "Error",
+          "count": "42",
+          "status": "resolved",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "issueId": "i",
+        "assignee": "user:u"
+      },
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/issues/i/",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "assignedTo": "user:u"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.ignoreIssue",
+    "task": "sentry.ignoreIssue",
+    "input": {
+      "issueId": "i"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "i",
+          "shortId": "APP-1",
+          "title": "Error",
+          "count": "42",
+          "status": "ignored",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "shortId": "APP-1",
+        "title": "Error",
+        "culprit": "",
+        "level": "",
+        "count": 42,
+        "permalink": "",
+        "firstSeen": "",
+        "lastSeen": "",
+        "status": "ignored"
+      },
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/issues/i/",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "status": "ignored"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.getLatestEvent",
+    "task": "sentry.getLatestEvent",
+    "input": {
+      "issueId": "i"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "e",
+          "eventID": "eid",
+          "message": "error",
+          "entries": [
+            {
+              "type": "exception",
+              "data": {
+                "values": [
+                  {
+                    "stacktrace": {
+                      "frames": [
+                        {
+                          "filename": "app.py",
+                          "lineNo": 3,
+                          "function": "run"
+                        },
+                        {
+                          "module": "lib"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "tags": [
+            {
+              "key": "env",
+              "value": "prod"
+            },
+            {
+              "key": ""
+            }
+          ],
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "e",
+        "eventId": "eid",
+        "message": "error",
+        "title": "",
+        "dateCreated": "",
+        "culprit": "",
+        "stacktrace": "app.py:3 in run\nlib in ?",
+        "tags": {
+          "env": "prod"
+        }
+      },
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/issues/i/events/latest/",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.listEvents",
+    "task": "sentry.listEvents",
+    "input": {
+      "issueId": "i",
+      "limit": 0
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "e",
+            "eventID": "eid",
+            "message": "error",
+            "entries": [
+              {
+                "type": "exception",
+                "data": {
+                  "values": [
+                    {
+                      "stacktrace": {
+                        "frames": [
+                          {
+                            "filename": "app.py",
+                            "lineNo": 3,
+                            "function": "run"
+                          },
+                          {
+                            "module": "lib"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "tags": [
+              {
+                "key": "env",
+                "value": "prod"
+              },
+              {
+                "key": ""
+              }
+            ],
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "e",
+          "eventId": "eid",
+          "message": "error",
+          "title": "",
+          "dateCreated": "",
+          "culprit": "",
+          "stacktrace": "app.py:3 in run\nlib in ?",
+          "tags": {
+            "env": "prod"
+          }
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/issues/i/events/?limit=0",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.addComment",
+    "task": "sentry.addComment",
+    "input": {
+      "issueId": "i",
+      "text": "note"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 4
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "4"
+      },
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/issues/i/comments/",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "text": "note"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.listProjects",
+    "task": "sentry.listProjects",
+    "input": {},
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "p",
+            "slug": "app",
+            "name": "App",
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "p",
+          "slug": "app",
+          "name": "App"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/organizations/org/projects/",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "hubspot.upsertContact",
+    "task": "hubspot.upsertContact",
+    "input": {
+      "email": "e",
+      "properties": {}
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.contacts.searchApi.doSearch",
+        "result": {
+          "results": []
+        }
+      },
+      {
+        "method": "crm.contacts.basicApi.create",
+        "result": {
+          "id": "c"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "contactId": "c",
+        "created": true
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.contacts.searchApi.doSearch",
+          "args": [
+            {
+              "filterGroups": [
+                {
+                  "filters": [
+                    {
+                      "propertyName": "email",
+                      "operator": "EQ",
+                      "value": "e"
+                    }
+                  ]
+                }
+              ],
+              "properties": [
+                "email"
+              ],
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "method": "crm.contacts.basicApi.create",
+          "args": [
+            {
+              "properties": {
+                "email": "e"
+              },
+              "associations": []
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/contacts/search",
+        "body": {
+          "filterGroups": [
+            {
+              "filters": [
+                {
+                  "propertyName": "email",
+                  "operator": "EQ",
+                  "value": "e"
+                }
+              ]
+            }
+          ],
+          "properties": [
+            "email"
+          ],
+          "limit": 1
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/contacts",
+        "body": {
+          "properties": {
+            "email": "e"
+          },
+          "associations": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.logActivity",
+    "task": "hubspot.logActivity",
+    "input": {
+      "contactId": "c",
+      "note": "note"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.objects.notes.basicApi.create",
+        "result": {
+          "id": "n"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "contactId": "c",
+        "engagementId": "n"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.objects.notes.basicApi.create",
+          "args": [
+            {
+              "properties": {
+                "hs_note_body": "note",
+                "hs_timestamp": "2026-09-04T00:00:00.000Z"
+              },
+              "associations": [
+                {
+                  "to": {
+                    "id": "c"
+                  },
+                  "types": [
+                    {
+                      "associationCategory": "HUBSPOT_DEFINED",
+                      "associationTypeId": 202
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/notes",
+        "body": {
+          "properties": {
+            "hs_note_body": "note",
+            "hs_timestamp": "2026-09-04T00:00:00.000Z"
+          },
+          "associations": [
+            {
+              "to": {
+                "id": "c"
+              },
+              "types": [
+                {
+                  "associationCategory": "HUBSPOT_DEFINED",
+                  "associationTypeId": 202
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.createDeal",
+    "task": "hubspot.createDeal",
+    "input": {
+      "name": "D",
+      "amount": 0,
+      "stage": "new",
+      "contactId": "c"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.deals.basicApi.create",
+        "result": {
+          "id": "d"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "dealId": "d"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.deals.basicApi.create",
+          "args": [
+            {
+              "properties": {
+                "dealname": "D",
+                "amount": "0",
+                "dealstage": "new"
+              },
+              "associations": [
+                {
+                  "to": {
+                    "id": "c"
+                  },
+                  "types": [
+                    {
+                      "associationCategory": "HUBSPOT_DEFINED",
+                      "associationTypeId": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/deals",
+        "body": {
+          "properties": {
+            "dealname": "D",
+            "amount": "0",
+            "dealstage": "new"
+          },
+          "associations": [
+            {
+              "to": {
+                "id": "c"
+              },
+              "types": [
+                {
+                  "associationCategory": "HUBSPOT_DEFINED",
+                  "associationTypeId": 3
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.getContact",
+    "task": "hubspot.getContact",
+    "input": {
+      "contactId": "c",
+      "properties": [
+        "email"
+      ]
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.contacts.basicApi.getById",
+        "result": {
+          "id": "c",
+          "properties": {
+            "email": "x",
+            "nullable": null
+          },
+          "createdAt": "2026-09-04T00:00:00.000Z",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "c",
+        "properties": {
+          "email": "x",
+          "nullable": null
+        },
+        "createdAt": "2026-09-04T00:00:00.000Z"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.contacts.basicApi.getById",
+          "args": [
+            "c",
+            [
+              "email"
+            ]
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "GET",
+        "path": "/crm/v3/objects/contacts/c?properties=email"
+      }
+    ]
+  },
+  {
+    "id": "hubspot.searchContacts",
+    "task": "hubspot.searchContacts",
+    "input": {
+      "query": "",
+      "limit": 0,
+      "properties": [],
+      "filterGroups": []
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.contacts.searchApi.doSearch",
+        "result": {
+          "results": [
+            {
+              "id": "c",
+              "properties": {
+                "email": "x",
+                "nullable": null
+              },
+              "createdAt": "2026-09-04T00:00:00.000Z",
+              "extra": true
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "contacts": [
+          {
+            "id": "c",
+            "properties": {
+              "email": "x",
+              "nullable": null
+            },
+            "createdAt": "2026-09-04T00:00:00.000Z"
+          }
+        ]
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.contacts.searchApi.doSearch",
+          "args": [
+            {
+              "limit": 0,
+              "query": "",
+              "filterGroups": [],
+              "properties": []
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/contacts/search",
+        "body": {
+          "limit": 0,
+          "query": "",
+          "filterGroups": [],
+          "properties": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.updateDeal",
+    "task": "hubspot.updateDeal",
+    "input": {
+      "dealId": "d",
+      "properties": {
+        "amount": "5"
+      }
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.deals.basicApi.update",
+        "result": {
+          "id": "c",
+          "properties": {
+            "email": "x",
+            "nullable": null
+          },
+          "createdAt": "2026-09-04T00:00:00.000Z",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "c",
+        "properties": {
+          "email": "x",
+          "nullable": null
+        },
+        "createdAt": "2026-09-04T00:00:00.000Z"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.deals.basicApi.update",
+          "args": [
+            "d",
+            {
+              "properties": {
+                "amount": "5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "PATCH",
+        "path": "/crm/v3/objects/deals/d",
+        "body": {
+          "properties": {
+            "amount": "5"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.moveDealStage",
+    "task": "hubspot.moveDealStage",
+    "input": {
+      "dealId": "d",
+      "stage": "won"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.deals.basicApi.update",
+        "result": {
+          "id": "c",
+          "properties": {
+            "email": "x",
+            "nullable": null
+          },
+          "createdAt": "2026-09-04T00:00:00.000Z",
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "c",
+        "properties": {
+          "email": "x",
+          "nullable": null
+        },
+        "createdAt": "2026-09-04T00:00:00.000Z"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.deals.basicApi.update",
+          "args": [
+            "d",
+            {
+              "properties": {
+                "dealstage": "won"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "PATCH",
+        "path": "/crm/v3/objects/deals/d",
+        "body": {
+          "properties": {
+            "dealstage": "won"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.createCompany",
+    "task": "hubspot.createCompany",
+    "input": {
+      "name": "Company",
+      "domain": "example.test",
+      "properties": {
+        "name": "overridden"
+      }
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.companies.basicApi.create",
+        "result": {
+          "id": "co",
+          "properties": {}
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "companyId": "co",
+        "name": "Company",
+        "domain": "example.test"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.companies.basicApi.create",
+          "args": [
+            {
+              "properties": {
+                "name": "Company",
+                "domain": "example.test"
+              },
+              "associations": []
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/companies",
+        "body": {
+          "properties": {
+            "name": "Company",
+            "domain": "example.test"
+          },
+          "associations": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.createTask",
+    "task": "hubspot.createTask",
+    "input": {
+      "subject": "Call",
+      "body": "",
+      "timestamp": "2026-09-04T00:00:00.000Z",
+      "contactId": "c"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.objects.tasks.basicApi.create",
+        "result": {
+          "id": "t"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "taskId": "t"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.objects.tasks.basicApi.create",
+          "args": [
+            {
+              "properties": {
+                "hs_task_subject": "Call",
+                "hs_timestamp": "2026-09-04T00:00:00.000Z",
+                "hs_task_body": ""
+              },
+              "associations": [
+                {
+                  "to": {
+                    "id": "c"
+                  },
+                  "types": [
+                    {
+                      "associationCategory": "HUBSPOT_DEFINED",
+                      "associationTypeId": 204
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/tasks",
+        "body": {
+          "properties": {
+            "hs_task_subject": "Call",
+            "hs_timestamp": "2026-09-04T00:00:00.000Z",
+            "hs_task_body": ""
+          },
+          "associations": [
+            {
+              "to": {
+                "id": "c"
+              },
+              "types": [
+                {
+                  "associationCategory": "HUBSPOT_DEFINED",
+                  "associationTypeId": 204
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.addToList",
+    "task": "hubspot.addToList",
+    "input": {
+      "listId": "l",
+      "contactId": "c"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.lists.membershipsApi.add",
+        "result": {
+          "recordsIdsAdded": [
+            "c"
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "listId": "l",
+        "added": true
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.lists.membershipsApi.add",
+          "args": [
+            "l",
+            [
+              "c"
+            ]
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "PUT",
+        "path": "/crm/v3/lists/l/memberships/add",
+        "body": [
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linear.createIssue",
+    "task": "linear.createIssue",
+    "input": {
+      "teamId": "t",
+      "title": "Issue",
+      "labelIds": [],
+      "priority": 0
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "createIssue",
+        "result": {
+          "issue": {
+            "id": "i",
+            "identifier": "ENG-1",
+            "url": "url",
+            "title": "Issue",
+            "state": {
+              "name": "Open"
+            },
+            "assignee": null,
+            "priority": 0,
+            "labelIds": [
+              "old",
+              "new"
+            ],
+            "extra": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "identifier": "ENG-1",
+        "url": "url",
+        "title": "Issue"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "createIssue",
+          "args": [
+            {
+              "teamId": "t",
+              "title": "Issue",
+              "labelIds": [],
+              "priority": 0
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "input": {
+            "teamId": "t",
+            "title": "Issue",
+            "labelIds": [],
+            "priority": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.moveIssue",
+    "task": "linear.moveIssue",
+    "input": {
+      "issueId": "i",
+      "stateId": "s"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "updateIssue",
+        "result": {
+          "issue": {
+            "id": "i",
+            "identifier": "ENG-1",
+            "url": "url",
+            "title": "Issue",
+            "state": {
+              "name": "Open"
+            },
+            "assignee": null,
+            "priority": 0,
+            "labelIds": [
+              "old",
+              "new"
+            ],
+            "extra": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "identifier": "ENG-1",
+        "url": "url",
+        "title": "Issue"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "updateIssue",
+          "args": [
+            "i",
+            {
+              "stateId": "s"
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "i",
+          "input": {
+            "stateId": "s"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.commentOnIssue",
+    "task": "linear.commentOnIssue",
+    "input": {
+      "issueId": "i",
+      "body": "Hi"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "createComment",
+        "result": {
+          "comment": {
+            "id": "c",
+            "url": "url"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "commentId": "c",
+        "issueId": "i",
+        "url": "url"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "createComment",
+          "args": [
+            {
+              "issueId": "i",
+              "body": "Hi"
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "input": {
+            "issueId": "i",
+            "body": "Hi"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.listCycleIssues",
+    "task": "linear.listCycleIssues",
+    "input": {
+      "teamId": "t",
+      "limit": 0
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "team",
+        "result": {
+          "activeCycle": {
+            "issues": {
+              "nodes": [
+                {
+                  "id": "i",
+                  "identifier": "ENG-1",
+                  "url": "url",
+                  "title": "Issue",
+                  "state": {
+                    "name": "Open"
+                  },
+                  "assignee": null,
+                  "priority": 0,
+                  "labelIds": [
+                    "old",
+                    "new"
+                  ],
+                  "extra": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "i",
+          "identifier": "ENG-1",
+          "url": "url",
+          "title": "Issue"
+        }
+      ],
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "team",
+          "args": [
+            "t"
+          ]
+        },
+        {
+          "method": "issues",
+          "args": [
+            {
+              "first": 0
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "t",
+          "first": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.linkPR",
+    "task": "linear.linkPR",
+    "input": {
+      "issueId": "i",
+      "prUrl": "https://example.test/pr",
+      "title": ""
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "attachmentLinkURL",
+        "result": {
+          "attachment": {
+            "id": "a",
+            "url": "url"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "issueId": "i",
+        "attachmentId": "a",
+        "url": "url"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "attachmentLinkURL",
+          "args": [
+            "i",
+            "https://example.test/pr",
+            {
+              "title": ""
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "issueId": "i",
+          "url": "https://example.test/pr",
+          "title": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.getIssue",
+    "task": "linear.getIssue",
+    "input": {
+      "id": "ENG-1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "issue",
+        "result": {
+          "id": "i",
+          "identifier": "ENG-1",
+          "url": "url",
+          "title": "Issue",
+          "state": {
+            "name": "Open"
+          },
+          "assignee": null,
+          "priority": 0,
+          "labelIds": [
+            "old",
+            "new"
+          ],
+          "extra": true
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "identifier": "ENG-1",
+        "url": "url",
+        "title": "Issue",
+        "state": "Open",
+        "assignee": null,
+        "priority": 0
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "issue",
+          "args": [
+            "ENG-1"
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "ENG-1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.searchIssues",
+    "task": "linear.searchIssues",
+    "input": {
+      "query": "",
+      "teamId": "t",
+      "state": "Open",
+      "assigneeId": "u",
+      "limit": 0
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "issues",
+        "result": {
+          "nodes": [
+            {
+              "id": "i",
+              "identifier": "ENG-1",
+              "url": "url",
+              "title": "Issue",
+              "state": {
+                "name": "Open"
+              },
+              "assignee": null,
+              "priority": 0,
+              "labelIds": [
+                "old",
+                "new"
+              ],
+              "extra": true
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "i",
+          "identifier": "ENG-1",
+          "url": "url",
+          "title": "Issue",
+          "state": "Open",
+          "assignee": null,
+          "priority": 0
+        }
+      ],
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "issues",
+          "args": [
+            {
+              "first": 0,
+              "filter": {
+                "searchableContent": {
+                  "contains": ""
+                },
+                "team": {
+                  "id": {
+                    "eq": "t"
+                  }
+                },
+                "state": {
+                  "name": {
+                    "eq": "Open"
+                  }
+                },
+                "assignee": {
+                  "id": {
+                    "eq": "u"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "first": 0,
+          "filter": {
+            "searchableContent": {
+              "contains": ""
+            },
+            "team": {
+              "id": {
+                "eq": "t"
+              }
+            },
+            "state": {
+              "name": {
+                "eq": "Open"
+              }
+            },
+            "assignee": {
+              "id": {
+                "eq": "u"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.assignIssue",
+    "task": "linear.assignIssue",
+    "input": {
+      "issueId": "i",
+      "assigneeId": "u"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "updateIssue",
+        "result": {
+          "issue": {
+            "id": "i",
+            "identifier": "ENG-1",
+            "url": "url",
+            "title": "Issue",
+            "state": {
+              "name": "Open"
+            },
+            "assignee": null,
+            "priority": 0,
+            "labelIds": [
+              "old",
+              "new"
+            ],
+            "extra": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "identifier": "ENG-1",
+        "url": "url",
+        "title": "Issue",
+        "state": "Open",
+        "assignee": null,
+        "priority": 0
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "updateIssue",
+          "args": [
+            "i",
+            {
+              "assigneeId": "u"
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "i",
+          "input": {
+            "assigneeId": "u"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.setPriority",
+    "task": "linear.setPriority",
+    "input": {
+      "issueId": "i",
+      "priority": 0
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "updateIssue",
+        "result": {
+          "issue": {
+            "id": "i",
+            "identifier": "ENG-1",
+            "url": "url",
+            "title": "Issue",
+            "state": {
+              "name": "Open"
+            },
+            "assignee": null,
+            "priority": 0,
+            "labelIds": [
+              "old",
+              "new"
+            ],
+            "extra": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "identifier": "ENG-1",
+        "url": "url",
+        "title": "Issue",
+        "state": "Open",
+        "assignee": null,
+        "priority": 0
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "updateIssue",
+          "args": [
+            "i",
+            {
+              "priority": 0
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "i",
+          "input": {
+            "priority": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.addLabel",
+    "task": "linear.addLabel",
+    "input": {
+      "issueId": "i",
+      "labelId": "new"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "issue",
+        "result": {
+          "id": "i",
+          "identifier": "ENG-1",
+          "url": "url",
+          "title": "Issue",
+          "state": {
+            "name": "Open"
+          },
+          "assignee": null,
+          "priority": 0,
+          "labelIds": [
+            "old",
+            "new"
+          ],
+          "extra": true
+        }
+      },
+      {
+        "method": "updateIssue",
+        "result": {
+          "issue": {
+            "id": "i",
+            "identifier": "ENG-1",
+            "url": "url",
+            "title": "Issue",
+            "state": {
+              "name": "Open"
+            },
+            "assignee": null,
+            "priority": 0,
+            "labelIds": [
+              "old",
+              "new"
+            ],
+            "extra": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "identifier": "ENG-1",
+        "url": "url",
+        "title": "Issue",
+        "state": "Open",
+        "assignee": null,
+        "priority": 0
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "issue",
+          "args": [
+            "i"
+          ]
+        },
+        {
+          "method": "updateIssue",
+          "args": [
+            "i",
+            {
+              "labelIds": [
+                "old",
+                "new"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "i"
+        }
+      },
+      {
+        "variables": {
+          "id": "i",
+          "input": {
+            "labelIds": [
+              "old",
+              "new"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.listTeams",
+    "task": "linear.listTeams",
+    "input": {
+      "limit": 0
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "teams",
+        "result": {
+          "nodes": [
+            {
+              "id": "t",
+              "key": "ENG",
+              "name": "Team",
+              "extra": true
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "t",
+          "key": "ENG",
+          "name": "Team"
+        }
+      ],
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "teams",
+          "args": [
+            {
+              "first": 0
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "first": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.createProject",
+    "task": "linear.createProject",
+    "input": {
+      "name": "Project",
+      "teamIds": [
+        "t"
+      ],
+      "description": ""
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "createProject",
+        "result": {
+          "project": {
+            "id": "p",
+            "name": "Project",
+            "url": "url"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "p",
+        "name": "Project",
+        "url": "url"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "createProject",
+          "args": [
+            {
+              "name": "Project",
+              "teamIds": [
+                "t"
+              ],
+              "description": ""
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "input": {
+            "name": "Project",
+            "teamIds": [
+              "t"
+            ],
+            "description": ""
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloudflare.purgeCache.default",
+    "task": "cloudflare.purgeCache",
+    "input": {},
+    "responses": [
+      {
+        "json": {
+          "success": true,
+          "result": {
+            "id": "dns",
+            "name": "example.test",
+            "extra": "omit"
+          }
+        }
+      }
+    ],
+    "environment": {
+      "CLOUDFLARE_API_TOKEN": "test-token",
+      "DISCORD_BOT_TOKEN": "test-token",
+      "FIGMA_TOKEN": "test-token",
+      "GITLAB_TOKEN": "test-token",
+      "HUBSPOT_ACCESS_TOKEN": "test-token",
+      "INTERCOM_ACCESS_TOKEN": "test-token",
+      "JIRA_API_TOKEN": "test-token",
+      "LINEAR_API_KEY": "test-token",
+      "PAGERDUTY_ROUTING_KEY": "test-token",
+      "PAGERDUTY_API_TOKEN": "test-token",
+      "SENTRY_AUTH_TOKEN": "test-token",
+      "CLOUDFLARE_ZONE_ID": "zone",
+      "CLOUDFLARE_ACCOUNT_ID": "account",
+      "CLOUDFLARE_KV_NAMESPACE_ID": "ns",
+      "JIRA_BASE_URL": "https://example.atlassian.net/",
+      "JIRA_EMAIL": "test@example.test",
+      "PAGERDUTY_FROM_EMAIL": "test@example.test",
+      "SENTRY_ORG": "org"
+    },
+    "expected": {
+      "output": {
+        "zoneId": "zone",
+        "purged": true
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/purge_cache",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          },
+          "body": {
+            "purge_everything": true
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudflare.listDnsRecords.empty",
+    "task": "cloudflare.listDnsRecords",
+    "input": {},
+    "responses": [
+      {
+        "json": {
+          "result": null
+        }
+      }
+    ],
+    "expected": {
+      "output": [],
+      "requests": [
+        {
+          "url": "https://api.cloudflare.com/client/v4/zones/zone/dns_records",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.listMessages.default",
+    "task": "discord.listMessages",
+    "input": {
+      "channelId": "c"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "m",
+            "author": {
+              "id": "u"
+            },
+            "content": "hey",
+            "timestamp": "now",
+            "extra": true
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "m",
+          "authorId": "u",
+          "content": "hey",
+          "timestamp": "now"
+        }
+      ],
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages?limit=50",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "discord.awaitReaction.wrong-user",
+    "task": "discord.awaitReaction",
+    "input": {
+      "channelId": "c",
+      "messageId": "m",
+      "emoji": "\ud83d\udc4d",
+      "userId": "u2"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "u1"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "error": "awaitReaction: no \ud83d\udc4d reaction yet on c/m from u2",
+      "requests": [
+        {
+          "url": "https://discord.com/api/v10/channels/c/messages/m/reactions/%F0%9F%91%8D",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bot test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.exportFrame.null-defaults",
+    "task": "figma.exportFrame",
+    "input": {
+      "fileKey": "f",
+      "nodeId": "1:2",
+      "format": null,
+      "scale": null
+    },
+    "responses": [
+      {
+        "json": {
+          "images": {
+            "1:2": "https://example.test/image"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "nodeId": "1:2",
+        "url": "https://example.test/image",
+        "format": "png"
+      },
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/images/f?ids=1%3A2&format=png&scale=1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "figma.exportFrame.no-url",
+    "task": "figma.exportFrame",
+    "input": {
+      "fileKey": "f",
+      "nodeId": "1:2",
+      "scale": 0
+    },
+    "responses": [
+      {
+        "json": {
+          "images": {}
+        }
+      }
+    ],
+    "expected": {
+      "error": "Figma image export returned no url for node 1:2",
+      "requests": [
+        {
+          "url": "https://api.figma.com/v1/images/f?ids=1%3A2&format=png&scale=0",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "x-figma-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gitlab.mergeWhenGreen.pipeline-fallback",
+    "task": "gitlab.mergeWhenGreen",
+    "input": {
+      "project": "group/name",
+      "iid": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "head_pipeline": null,
+          "pipeline": {
+            "status": "success"
+          }
+        }
+      },
+      {
+        "json": {
+          "state": "merged"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "iid": 1,
+        "merged": true,
+        "state": "merged"
+      },
+      "requests": [
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        },
+        {
+          "url": "https://gitlab.com/api/v4/projects/group%2Fname/merge_requests/1/merge",
+          "method": "PUT",
+          "headers": {
+            "content-type": "application/json",
+            "private-token": "test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "hubspot.upsertContact.existing",
+    "task": "hubspot.upsertContact",
+    "input": {
+      "email": "e",
+      "properties": {}
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.contacts.searchApi.doSearch",
+        "result": {
+          "results": [
+            {
+              "id": "c"
+            }
+          ]
+        }
+      },
+      {
+        "method": "crm.contacts.basicApi.update",
+        "result": {
+          "id": "c"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "contactId": "c",
+        "created": false
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.contacts.searchApi.doSearch",
+          "args": [
+            {
+              "filterGroups": [
+                {
+                  "filters": [
+                    {
+                      "propertyName": "email",
+                      "operator": "EQ",
+                      "value": "e"
+                    }
+                  ]
+                }
+              ],
+              "properties": [
+                "email"
+              ],
+              "limit": 1
+            }
+          ]
+        },
+        {
+          "method": "crm.contacts.basicApi.update",
+          "args": [
+            "c",
+            {
+              "properties": {
+                "email": "e"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/contacts/search",
+        "body": {
+          "filterGroups": [
+            {
+              "filters": [
+                {
+                  "propertyName": "email",
+                  "operator": "EQ",
+                  "value": "e"
+                }
+              ]
+            }
+          ],
+          "properties": [
+            "email"
+          ],
+          "limit": 1
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/crm/v3/objects/contacts/c",
+        "body": {
+          "properties": {
+            "email": "e"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.addToList.already-member",
+    "task": "hubspot.addToList",
+    "input": {
+      "listId": "l",
+      "contactId": "c"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.lists.membershipsApi.add",
+        "result": {
+          "recordsIdsAdded": []
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "listId": "l",
+        "added": false
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.lists.membershipsApi.add",
+          "args": [
+            "l",
+            [
+              "c"
+            ]
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "PUT",
+        "path": "/crm/v3/lists/l/memberships/add",
+        "body": [
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hubspot.createCompany.missing-domain",
+    "task": "hubspot.createCompany",
+    "input": {
+      "name": "Company"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.companies.basicApi.create",
+        "result": {
+          "id": "co",
+          "properties": {}
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "companyId": "co",
+        "name": "Company"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.companies.basicApi.create",
+          "args": [
+            {
+              "properties": {
+                "name": "Company"
+              },
+              "associations": []
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/companies",
+        "body": {
+          "properties": {
+            "name": "Company"
+          },
+          "associations": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "hubspot.createTask.default-time",
+    "task": "hubspot.createTask",
+    "input": {
+      "subject": "Call"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "crm.objects.tasks.basicApi.create",
+        "result": {
+          "id": "t"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "taskId": "t"
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "crm.objects.tasks.basicApi.create",
+          "args": [
+            {
+              "properties": {
+                "hs_task_subject": "Call",
+                "hs_timestamp": "2026-09-04T00:00:00.000Z"
+              },
+              "associations": []
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/tasks",
+        "body": {
+          "properties": {
+            "hs_task_subject": "Call",
+            "hs_timestamp": "2026-09-04T00:00:00.000Z"
+          },
+          "associations": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.listCycleIssues.no-active-cycle",
+    "task": "linear.listCycleIssues",
+    "input": {
+      "teamId": "t",
+      "limit": 0
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "team",
+        "result": {
+          "activeCycle": null
+        }
+      }
+    ],
+    "expected": {
+      "output": [],
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "team",
+          "args": [
+            "t"
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "t",
+          "first": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.listCycleIssues.explicit-cycle",
+    "task": "linear.listCycleIssues",
+    "input": {
+      "teamId": "t",
+      "cycleId": "cy"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "cycle",
+        "result": {
+          "issues": {
+            "nodes": []
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": [],
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "cycle",
+          "args": [
+            "cy"
+          ]
+        },
+        {
+          "method": "issues",
+          "args": [
+            {
+              "first": 50
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "cy",
+          "first": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": "linear.getIssue.missing",
+    "task": "linear.getIssue",
+    "input": {
+      "id": "ENG-1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "issue",
+        "result": null
+      }
+    ],
+    "expected": {
+      "error": "Linear getIssue found no issue ENG-1",
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "issue",
+          "args": [
+            "ENG-1"
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "variables": {
+          "id": "ENG-1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "intercom.getConversation.empty",
+    "task": "intercom.getConversation",
+    "input": {
+      "conversationId": "12"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "12",
+        "state": "unknown",
+        "contactId": null,
+        "parts": []
+      },
+      "requests": [
+        {
+          "url": "https://api.intercom.io/conversations/12",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token",
+            "accept": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sentry.getIssue.invalid-count",
+    "task": "sentry.getIssue",
+    "input": {
+      "issueId": "i"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "i",
+          "count": "invalid"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "i",
+        "shortId": "",
+        "title": "",
+        "culprit": "",
+        "level": "",
+        "count": null,
+        "permalink": "",
+        "firstSeen": "",
+        "lastSeen": "",
+        "status": ""
+      },
+      "requests": [
+        {
+          "url": "https://sentry.io/api/0/issues/i/",
+          "method": "GET",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]

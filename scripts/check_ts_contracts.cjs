@@ -1,0 +1,70 @@
+/** Run shared fixtures against a checkout of the pinned TS source, with no network.
+ * node scripts/check_ts_contracts.cjs SOURCE_CHECKOUT TYPESCRIPT_MODULE [--update]
+ * Install TypeScript in a temporary tools directory; no TS runtime ships in Python.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const cp = require('node:child_process');
+const [source, compiler, mode] = process.argv.slice(2);
+const ts = require(path.resolve(compiler));
+const pinned = JSON.parse(fs.readFileSync(path.join(__dirname, '../parity.json'))).sourceCommit;
+if (cp.execFileSync('git', ['rev-parse', 'HEAD'], {cwd:source, encoding:'utf8'}).trim() !== pinned) throw Error('TS checkout does not match parity.json');
+const fixtureFile = path.join(__dirname, 'fixtures/batch1.json');
+const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
+(async()=>{
+ for (const fixture of fixtures) {
+  const calls=[], sdkCalls=[], responses=structuredClone(fixture.responses || []), sdk=structuredClone(fixture.sdk || []), cache=new Map();
+  const env = {...fixtures[0].environment, ...(fixture.environment || {})};
+  async function fetch(url,init={}) {
+   const res = responses.shift(); if (!res) throw Error('Unexpected TS request '+url);
+   const headers=Object.fromEntries(Object.entries(init.headers||{}).map(([k,v])=>[k.toLowerCase(),v]));
+   let body; if (init.body !== undefined) {try{body=JSON.parse(init.body);}catch{body=init.body;}}
+   calls.push({url,method:init.method||'GET',headers,...(body !== undefined ? {body} : {})});
+   return {ok:(res.status||200)<300 && (res.status||200)>=200,status:res.status||200,headers:{get:()=>null},text:async()=>res.text ?? JSON.stringify(res.json),json:async()=>{if('json' in res)return res.json;return JSON.parse(res.text);}};
+  }
+  function hydrate(value) {
+   if(value === null || typeof value !== 'object')return value;
+   for(const key of Object.keys(value)) {
+    if(key==='issues' && value[key]?.nodes){const connection=value[key];value[key]=async(...args)=>{sdkCalls.push({method:'issues',args});return connection;};}
+    else value[key]=hydrate(value[key]);
+   }
+   return value;
+  }
+  function proxy(parts=[]) {
+   return new Proxy(function(){},{get:(_,key)=>key==='then'?undefined:proxy([...parts,key]),apply:(_,self,args)=>{
+    const item=sdk.shift(); const name=parts.join('.'); if(!item || item.method!==name)throw Error('Unexpected SDK call '+name+' expected '+item?.method);
+    sdkCalls.push({method:name,args});return Promise.resolve(hydrate(item.result));
+   }});
+  }
+  class FixedDate extends Date { constructor(...args){super(...(args.length?args:['2026-09-04T00:00:00.000Z']));} static now(){return 1788480000000;} }
+  function load(filename) {
+   filename=path.resolve(filename);if(cache.has(filename))return cache.get(filename).exports;
+   const module={exports:{}};cache.set(filename,module);
+   const text=fs.readFileSync(filename,'utf8');
+   const code=ts.transpileModule(text,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+   function requireLocal(name) {
+    if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>fn};
+    if(name==='@render-lab/tasks-core')return load(path.join(source,'packages/tasks-core/src/index.ts'));
+    if(name==='@linear/sdk')return {LinearClient:class {constructor(){return proxy();}}};
+    if(name==='@hubspot/api-client')return {Client:class {constructor(){return proxy();}}};
+    if(name.startsWith('.'))return load(path.resolve(path.dirname(filename),name.replace(/\.js$/,'.ts')));
+    if(name.startsWith('node:'))return require(name);
+    throw Error('Unexpected dependency '+name);
+   }
+   const context={module,exports:module.exports,require:requireLocal,process:{env},fetch,Buffer,URL,URLSearchParams,TextEncoder,Error,TypeError,Date:FixedDate,console};
+   vm.runInNewContext(code,context,{filename});return module.exports;
+  }
+  const [pack,operation]=fixture.task.split('.');
+  const exports=load(path.join(source,`packages/tasks-${pack}/src/${operation}.ts`));
+  let expected;
+  try { expected={output:JSON.parse(JSON.stringify(await exports[operation+'Impl']({},fixture.input)))}; }
+  catch(error) { expected={error:error.message}; }
+  if(responses.length || sdk.length)throw Error(fixture.id+': unconsumed responses '+JSON.stringify(expected));
+  expected.requests=calls;expected.sdkCalls=JSON.parse(JSON.stringify(sdkCalls));
+  if(mode==='--update')fixture.expected=expected;
+  else if(JSON.stringify(fixture.expected)!==JSON.stringify(expected))throw Error(fixture.id+': baseline changed\n'+JSON.stringify(expected));
+ }
+ if(mode==='--update')fs.writeFileSync(fixtureFile,JSON.stringify(fixtures,null,2)+'\n');
+ console.log(`Verified ${fixtures.length} fixtures against TS ${pinned}`);
+})().catch(error=>{console.error(error);process.exitCode=1;});
