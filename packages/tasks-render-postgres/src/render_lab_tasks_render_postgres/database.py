@@ -45,14 +45,20 @@ def json_value(value: Any) -> Any:
     raise ValueError(f"Postgres returned an unsupported JSON value of type {type(value).__name__}")
 
 
+def adapt_parameter(value: Any) -> Any:
+    if isinstance(value, dict):
+        return Jsonb(value)
+    if isinstance(value, list):
+        return [adapt_parameter(item) for item in value]
+    return value
+
+
 class Database:
     def __init__(self, connection: AsyncConnection[dict[str, Any]]) -> None:
         self.connection = connection
 
     async def query(self, sql: str, params: list[Any] | None = None) -> t.QueryResult:
-        adapted = (
-            None if params is None else [Jsonb(v) if isinstance(v, dict) else v for v in params]
-        )
+        adapted = None if params is None else [adapt_parameter(v) for v in params]
         async with AsyncRawCursor(self.connection, row_factory=dict_row) as cursor:
             await cursor.execute(sql, adapted)
             rows = await cursor.fetchall() if cursor.description else []

@@ -111,3 +111,15 @@ def test_json_conversion():
     for value in [float("nan"), float("inf"), object()]:
         with pytest.raises(ValueError):
             json_value(value)
+
+
+def test_actual_driver_encodes_json_objects_nested_in_sql_arrays():
+    from psycopg.adapt import PyFormat, Transformer
+    from render_lab_tasks_render_postgres.database import adapt_parameter
+
+    value = [[{"x": 1}, None], [{"x": 2}, {"nested": [1, 2]}]]
+    encoded = Transformer().dump_sequence([adapt_parameter(value)], [PyFormat.TEXT])
+    assert encoded[0] is not None
+    wire = bytes(encoded[0])
+    assert b"NULL" in wire and b"nested" in wire
+    assert value[0][0] == {"x": 1}  # No mutation of the caller's JSON input.
