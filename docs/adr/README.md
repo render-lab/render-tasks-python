@@ -13,3 +13,4 @@
 | [0009](0009-batch-two-rest-and-json-parity.md) | Batch-two REST and JSON parity | Accepted |
 | [0010](0010-batch-three-adapter-boundaries.md) | Batch-three adapter boundaries | Accepted |
 | [0011](0011-media-and-database-adapters.md) | Media validation and database adapters | Accepted |
+| [0012](0012-postgres-native-placeholders.md) | Native PostgreSQL placeholders and JSON results | Accepted |

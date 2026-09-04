@@ -2153,34 +2153,70 @@
       "sourceDistribution": "@render-lab/tasks-render-postgres",
       "pythonDistribution": "render-lab-tasks-render-postgres",
       "pythonImport": "render_lab_tasks_render_postgres",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "postgres.deleteVectors": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_vectors",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.execute": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "execute",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.migrate": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "migrate",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.query": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "query",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.searchVectors": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search_vectors",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.setupVectorStore": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "setup_vector_store",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.transaction": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "transaction",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.upsert": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upsert",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.upsertVectors": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upsert_vectors",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         }
       }
     },

@@ -1,0 +1,1037 @@
+[
+  {
+    "id": "postgres.query",
+    "task": "postgres.query",
+    "sourcePack": "render-postgres",
+    "sourceFile": "query.ts",
+    "pythonExport": "query",
+    "input": {
+      "sql": "SELECT $1 AS name",
+      "params": [
+        "Ada"
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [
+            {
+              "name": "Ada"
+            }
+          ],
+          "rowCount": 1
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "rows": [
+          {
+            "name": "Ada"
+          }
+        ],
+        "rowCount": 1
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "SELECT $1 AS name",
+            [
+              "Ada"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.execute",
+    "task": "postgres.execute",
+    "sourcePack": "render-postgres",
+    "sourceFile": "execute.ts",
+    "pythonExport": "execute",
+    "input": {
+      "sql": "UPDATE x SET y = $1",
+      "params": [
+        2
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 4
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "rowCount": 4
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "UPDATE x SET y = $1",
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.transaction",
+    "task": "postgres.transaction",
+    "sourcePack": "render-postgres",
+    "sourceFile": "transaction.ts",
+    "pythonExport": "transaction",
+    "input": {
+      "statements": [
+        {
+          "sql": "a"
+        },
+        {
+          "sql": "b",
+          "params": [
+            1
+          ]
+        }
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "batch",
+        "result": {
+          "rowCounts": [
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "rowCounts": [
+          1,
+          2
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "batch",
+          "args": [
+            [
+              {
+                "sql": "a"
+              },
+              {
+                "sql": "b",
+                "params": [
+                  1
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.upsert",
+    "task": "postgres.upsert",
+    "sourcePack": "render-postgres",
+    "sourceFile": "upsert.ts",
+    "pythonExport": "upsert",
+    "input": {
+      "table": "users",
+      "rows": [
+        {
+          "id": 1,
+          "name": "Ada"
+        },
+        {
+          "id": 2,
+          "name": "Grace"
+        }
+      ],
+      "conflictColumns": [
+        "id"
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 2
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "rowCount": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "INSERT INTO users (id, name) VALUES ($1, $2), ($3, $4) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name",
+            [
+              1,
+              "Ada",
+              2,
+              "Grace"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.upsert-empty",
+    "task": "postgres.upsert",
+    "sourcePack": "render-postgres",
+    "sourceFile": "upsert.ts",
+    "pythonExport": "upsert",
+    "input": {
+      "table": "users",
+      "rows": [],
+      "conflictColumns": [
+        "id"
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "output": {
+        "rowCount": 0
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "postgres.migrate",
+    "task": "postgres.migrate",
+    "sourcePack": "render-postgres",
+    "sourceFile": "migrate.ts",
+    "pythonExport": "migrate",
+    "input": {
+      "migrations": [
+        {
+          "name": "old",
+          "sql": "old"
+        },
+        {
+          "name": "new",
+          "sql": "CREATE TABLE x(id int)"
+        }
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 0
+        }
+      },
+      {
+        "method": "query",
+        "result": {
+          "rows": [
+            {
+              "name": "old"
+            }
+          ],
+          "rowCount": 1
+        }
+      },
+      {
+        "method": "batch",
+        "result": {
+          "rowCounts": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "applied": [
+          "new"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "CREATE TABLE IF NOT EXISTS _render_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())"
+          ]
+        },
+        {
+          "method": "query",
+          "args": [
+            "SELECT name FROM _render_migrations"
+          ]
+        },
+        {
+          "method": "batch",
+          "args": [
+            [
+              {
+                "sql": "CREATE TABLE x(id int)"
+              },
+              {
+                "sql": "INSERT INTO _render_migrations (name) VALUES ($1)",
+                "params": [
+                  "new"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.migrate-noop",
+    "task": "postgres.migrate",
+    "sourcePack": "render-postgres",
+    "sourceFile": "migrate.ts",
+    "pythonExport": "migrate",
+    "input": {
+      "migrations": [
+        {
+          "name": "old",
+          "sql": "old"
+        }
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 0
+        }
+      },
+      {
+        "method": "query",
+        "result": {
+          "rows": [
+            {
+              "name": "old"
+            }
+          ],
+          "rowCount": 1
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "applied": []
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "CREATE TABLE IF NOT EXISTS _render_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())"
+          ]
+        },
+        {
+          "method": "query",
+          "args": [
+            "SELECT name FROM _render_migrations"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.setupVectorStore",
+    "task": "postgres.setupVectorStore",
+    "sourcePack": "render-postgres",
+    "sourceFile": "setupVectorStore.ts",
+    "pythonExport": "setup_vector_store",
+    "input": {
+      "table": "docs",
+      "dimensions": 3
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 0
+        }
+      },
+      {
+        "method": "query",
+        "result": {
+          "rows": [
+            {
+              "r": null
+            }
+          ],
+          "rowCount": 1
+        }
+      },
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 0
+        }
+      },
+      {
+        "method": "query",
+        "result": {
+          "rows": [
+            {
+              "r": null
+            }
+          ],
+          "rowCount": 1
+        }
+      },
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 0
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "table": "docs",
+        "extensionReady": true,
+        "tableCreated": true,
+        "indexCreated": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "CREATE EXTENSION IF NOT EXISTS vector"
+          ]
+        },
+        {
+          "method": "query",
+          "args": [
+            "SELECT to_regclass($1) AS r",
+            [
+              "\"docs\""
+            ]
+          ]
+        },
+        {
+          "method": "query",
+          "args": [
+            "CREATE TABLE IF NOT EXISTS \"docs\" (id text PRIMARY KEY, content text, metadata jsonb, embedding vector(3) NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now())"
+          ]
+        },
+        {
+          "method": "query",
+          "args": [
+            "SELECT to_regclass($1) AS r",
+            [
+              "\"docs_embedding_idx\""
+            ]
+          ]
+        },
+        {
+          "method": "query",
+          "args": [
+            "CREATE INDEX IF NOT EXISTS \"docs_embedding_idx\" ON \"docs\" USING hnsw (embedding vector_cosine_ops)"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.setup-no-index",
+    "task": "postgres.setupVectorStore",
+    "sourcePack": "render-postgres",
+    "sourceFile": "setupVectorStore.ts",
+    "pythonExport": "setup_vector_store",
+    "input": {
+      "table": "docs",
+      "dimensions": 3,
+      "index": "none"
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 0
+        }
+      },
+      {
+        "method": "query",
+        "result": {
+          "rows": [
+            {
+              "r": "docs"
+            }
+          ],
+          "rowCount": 1
+        }
+      },
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 0
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "table": "docs",
+        "extensionReady": true,
+        "tableCreated": false,
+        "indexCreated": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "CREATE EXTENSION IF NOT EXISTS vector"
+          ]
+        },
+        {
+          "method": "query",
+          "args": [
+            "SELECT to_regclass($1) AS r",
+            [
+              "\"docs\""
+            ]
+          ]
+        },
+        {
+          "method": "query",
+          "args": [
+            "CREATE TABLE IF NOT EXISTS \"docs\" (id text PRIMARY KEY, content text, metadata jsonb, embedding vector(3) NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now())"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.setup-bad-dimensions",
+    "task": "postgres.setupVectorStore",
+    "sourcePack": "render-postgres",
+    "sourceFile": "setupVectorStore.ts",
+    "pythonExport": "setup_vector_store",
+    "input": {
+      "table": "docs",
+      "dimensions": 0
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "dimensions must be an integer between 1 and 16000 (pgvector's limit), got 0",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "postgres.upsertVectors",
+    "task": "postgres.upsertVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "upsertVectors.ts",
+    "pythonExport": "upsert_vectors",
+    "input": {
+      "table": "docs",
+      "rows": [
+        {
+          "id": "a",
+          "embedding": [
+            1,
+            2,
+            3
+          ],
+          "metadata": {
+            "k": "v"
+          }
+        }
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "batch",
+        "result": {
+          "rowCounts": [
+            1
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "table": "docs",
+        "upserted": 1
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "batch",
+          "args": [
+            [
+              {
+                "sql": "INSERT INTO \"docs\" (id, content, metadata, embedding, updated_at) VALUES ($1, $2, $3::jsonb, $4::vector, now()) ON CONFLICT (id) DO UPDATE SET content = EXCLUDED.content, metadata = EXCLUDED.metadata, embedding = EXCLUDED.embedding, updated_at = now()",
+                "params": [
+                  "a",
+                  null,
+                  {
+                    "k": "v"
+                  },
+                  "[1,2,3]"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.upsert-empty-vector",
+    "task": "postgres.upsertVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "upsertVectors.ts",
+    "pythonExport": "upsert_vectors",
+    "input": {
+      "table": "docs",
+      "rows": [
+        {
+          "id": "a",
+          "embedding": []
+        }
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "embedding must be a non-empty array of finite numbers",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "postgres.searchVectors",
+    "task": "postgres.searchVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "searchVectors.ts",
+    "pythonExport": "search_vectors",
+    "input": {
+      "table": "docs",
+      "embedding": [
+        1,
+        2,
+        3
+      ],
+      "filter": {
+        "tag": "x"
+      },
+      "limit": 2000
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [
+            {
+              "id": "a",
+              "content": null,
+              "metadata": {},
+              "similarity": 0.9
+            }
+          ],
+          "rowCount": 1
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "rows": [
+          {
+            "id": "a",
+            "content": null,
+            "metadata": {},
+            "similarity": 0.9
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "SELECT id, content, metadata, 1 - (embedding <=> $1::vector) AS similarity FROM \"docs\" WHERE ($2::jsonb IS NULL OR metadata @> $2::jsonb) AND ($3::float8 IS NULL OR (embedding <=> $1::vector) <= $3) ORDER BY embedding <=> $1::vector LIMIT $4",
+            [
+              "[1,2,3]",
+              "{\"tag\":\"x\"}",
+              null,
+              1000
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.search-empty-filter",
+    "task": "postgres.searchVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "searchVectors.ts",
+    "pythonExport": "search_vectors",
+    "input": {
+      "table": "docs",
+      "embedding": [
+        1
+      ],
+      "filter": {}
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "searchVectors: `filter` must contain at least one defined value (an empty filter would match every row — omit `filter` to search unfiltered)",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "postgres.deleteVectors",
+    "task": "postgres.deleteVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "deleteVectors.ts",
+    "pythonExport": "delete_vectors",
+    "input": {
+      "table": "docs",
+      "ids": [
+        "a"
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 1
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "table": "docs",
+        "deleted": 1
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "DELETE FROM \"docs\" WHERE id = ANY($1)",
+            [
+              [
+                "a"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.delete-filter",
+    "task": "postgres.deleteVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "deleteVectors.ts",
+    "pythonExport": "delete_vectors",
+    "input": {
+      "table": "docs",
+      "filter": {
+        "tag": "x"
+      }
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [
+      {
+        "method": "query",
+        "result": {
+          "rows": [],
+          "rowCount": 2
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "table": "docs",
+        "deleted": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "query",
+          "args": [
+            "DELETE FROM \"docs\" WHERE metadata @> $1::jsonb",
+            [
+              "{\"tag\":\"x\"}"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "postgres.delete-empty-filter",
+    "task": "postgres.deleteVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "deleteVectors.ts",
+    "pythonExport": "delete_vectors",
+    "input": {
+      "table": "docs",
+      "filter": {}
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "deleteVectors: `filter` must contain at least one defined value (an empty filter would delete every row)",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "postgres.delete-empty-ids",
+    "task": "postgres.deleteVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "deleteVectors.ts",
+    "pythonExport": "delete_vectors",
+    "input": {
+      "table": "docs",
+      "ids": []
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "deleteVectors: `ids` must be non-empty",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "postgres.delete-two-selectors",
+    "task": "postgres.deleteVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "deleteVectors.ts",
+    "pythonExport": "delete_vectors",
+    "input": {
+      "table": "docs",
+      "ids": [
+        "a"
+      ],
+      "filter": {
+        "a": 1
+      }
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "deleteVectors requires exactly one of `ids` or `filter`",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "postgres.delete-no-selectors",
+    "task": "postgres.deleteVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "deleteVectors.ts",
+    "pythonExport": "delete_vectors",
+    "input": {
+      "table": "docs"
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "deleteVectors requires exactly one of `ids` or `filter`",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "postgres.bad-identifier",
+    "task": "postgres.searchVectors",
+    "sourcePack": "render-postgres",
+    "sourceFile": "searchVectors.ts",
+    "pythonExport": "search_vectors",
+    "input": {
+      "table": "bad;DROP TABLE x",
+      "embedding": [
+        1
+      ]
+    },
+    "injectPort": "db",
+    "responses": [],
+    "sdk": [],
+    "expected": {
+      "error": "Invalid SQL identifier \"bad;DROP TABLE x\": must match /^[a-zA-Z_][a-zA-Z0-9_]{0,62}$/ (letters, digits, underscore; not starting with a digit; max 63 chars).",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  }
+]

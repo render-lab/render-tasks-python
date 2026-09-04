@@ -78,6 +78,8 @@ def isolated_credentials(monkeypatch):
         "LLM_MODEL",
         "LLM_PRICING",
         "REDIS_URL",
+        "DATABASE_URL",
+        "DATABASE_SSL",
         "LLM_COST_LEDGER_TTL_SECONDS",
         "TRIAGE_REPO",
         "TRIAGE_SINCE",
