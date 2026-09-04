@@ -1014,5 +1014,80 @@
       "requests": [],
       "sdkCalls": []
     }
+  },
+  {
+    "id": "twilio.normalized-19",
+    "task": "twilio.verifyWebhook",
+    "pythonExport": "verify_webhook",
+    "input": {
+      "url": "https://hooks.example/café",
+      "signature": "eFb5ed2RRmTxAvVSvQ4qFhyUWOw=",
+      "rawBody": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "valid": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.normalized-20",
+    "task": "twilio.verifyWebhook",
+    "pythonExport": "verify_webhook",
+    "input": {
+      "url": "https://hooks.example/a/../hook",
+      "signature": "Qwo60n0JzIzBtUdKH0Fz2Wh82qw=",
+      "rawBody": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "valid": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "twilio.non-ascii-signature",
+    "task": "twilio.verifyWebhook",
+    "pythonExport": "verify_webhook",
+    "input": {
+      "url": "https://hooks.example",
+      "signature": "é",
+      "rawBody": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "valid": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
   }
 ]

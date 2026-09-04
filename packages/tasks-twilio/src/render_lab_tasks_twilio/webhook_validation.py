@@ -6,6 +6,8 @@ import hmac
 import json
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
+import httpx
+
 from .types import VerifyWebhookInput
 
 
@@ -18,14 +20,14 @@ def verify_twilio_request(input: VerifyWebhookInput, auth_token: str) -> bool:
         params = {}
         expected_hash = dict(parse_qsl(urlsplit(input["url"]).query)).get("bodySHA256", "")
         if not hmac.compare_digest(
-            hashlib.sha256(input["rawBody"].encode()).hexdigest(), expected_hash
+            hashlib.sha256(input["rawBody"].encode()).hexdigest().encode(), expected_hash.encode()
         ):
             return False
     else:
         raise ValueError(
             "Unsupported Twilio webhook content type: " + json.dumps(input["contentType"])
         )
-    parsed = urlsplit(input["url"])
+    parsed = urlsplit(str(httpx.URL(input["url"])))
     if not parsed.hostname or parsed.scheme not in ("http", "https"):
         return False
     host = parsed.hostname.lower()
@@ -48,6 +50,6 @@ def verify_twilio_request(input: VerifyWebhookInput, auth_token: str) -> bool:
             expected = base64.b64encode(
                 hmac.new(auth_token.encode(), (url + suffix).encode(), hashlib.sha1).digest()
             ).decode()
-            if hmac.compare_digest(expected, input["signature"]):
+            if hmac.compare_digest(expected.encode(), input["signature"].encode()):
                 return True
     return False

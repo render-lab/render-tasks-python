@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import math
 import os
 import time
 from collections.abc import AsyncIterator, Mapping
@@ -14,7 +15,7 @@ from typing import Any, Protocol
 from urllib.parse import urlencode
 
 import httpx
-from render_lab_tasks_core.http import HttpClient, enc, nullish, query, required
+from render_lab_tasks_core.http import HttpClient, enc, js_string, nullish, query, required
 
 from . import types as t
 
@@ -76,7 +77,7 @@ def form(data: dict[str, Any]) -> str:
                 visit(f"{key}[{index}]", item)
         elif value is not None:
             pairs.append(
-                (key, "true" if value is True else "false" if value is False else str(value))
+                (key, "true" if value is True else "false" if value is False else js_string(value))
             )
 
     for key, value in data.items():
@@ -205,7 +206,7 @@ class Client:
                 key == "v1" and hmac.compare_digest(expected, value) for key, value in pieces
             ):
                 raise ValueError("No signatures found matching the expected signature for payload")
-            if self.now() - int(timestamp) > 300:
+            if math.floor(self.now()) - int(timestamp) > 300:
                 raise ValueError("Timestamp outside the tolerance zone")
             raw = json.loads(input["payload"])
             return {

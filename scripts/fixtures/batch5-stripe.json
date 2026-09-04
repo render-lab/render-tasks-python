@@ -902,5 +902,58 @@
       ],
       "sdkCalls": []
     }
+  },
+  {
+    "id": "stripe.integral-float",
+    "task": "stripe.createPaymentIntent",
+    "pythonExport": "create_payment_intent",
+    "input": {
+      "amount": 1000,
+      "currency": "usd",
+      "customerId": "cus_1",
+      "metadata": {
+        "tag": "one"
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "pi_1",
+          "client_secret": null,
+          "status": "requires_payment_method",
+          "amount": 1000,
+          "currency": "usd"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "pi_1",
+        "clientSecret": "",
+        "status": "requires_payment_method",
+        "amount": 1000,
+        "currency": "usd"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": "amount=1000&currency=usd&customer=cus_1&metadata[tag]=one"
+        }
+      ],
+      "sdkCalls": []
+    }
   }
 ]

@@ -133,7 +133,7 @@ async def test_webhook_rotation_and_age(age, valid):
         transport=httpx.MockTransport(lambda _: pytest.fail("network"))
     ) as http:
         client = Client(http, {"STRIPE_WEBHOOK_SECRET": "whsec_fixture"})
-        client.now = lambda: 1788480000
+        client.now = lambda: 1788480000.5
         request = {
             "payload": payload,
             "signature": f"t={timestamp},v1=old,v1={signature.hexdigest()}",
