@@ -259,10 +259,9 @@ class Client:
                 declared = response.headers.get("content-length")
                 if declared is not None and declared.isdigit() and int(declared) > maximum:
                     raise ValueError(
-                        f"Upload source is {declared} bytes, above the maxBytes "(
-                            f"limit of {maximum}. Narrow the source or upload it "
-                            f"out of band and pass its URL."
-                        )
+                        f"Upload source is {declared} bytes, above the maxBytes "
+                        f"limit of {maximum}. Narrow the source or upload it "
+                        "out of band and pass its URL."
                     )
                 chunks = bytearray()
                 async for chunk in response.aiter_bytes():

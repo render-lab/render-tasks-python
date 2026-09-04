@@ -153,3 +153,20 @@ async def test_rate_limit_is_one_http_attempt():
                 {"predictionId": "p1"}
             )
     assert attempts == 1
+
+
+async def test_declared_source_length_rejected_before_upload():
+    from render_lab_tasks_replicate.client import Client
+
+    async def handle(request):
+        assert request.url.host == "source.example"
+        return httpx.Response(200, headers={"content-length": "100"})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
+        with pytest.raises(ValueError, match="Upload source is 100 bytes"):
+            await Client(http, {}).upload_file(
+                {
+                    "source": {"kind": "url", "url": "https://source.example/file"},
+                    "maxSourceBytes": 5,
+                }
+            )
