@@ -30,6 +30,9 @@ async def issue_digest(ctx: TaskContext, input: DigestInput) -> DigestResult:
     if "sinceISO" in input:
         query["sinceISO"] = input["sinceISO"]
     issues = await ctx.run(list_new_issues, query)
+    # SDK 1.0.1 unwraps singleton list results; see ADR-0005.
+    if isinstance(issues, dict):
+        issues = [issues]
     message: PostMessageInput = {
         "text": f"{input['repo']}: {len(issues)} open issues",
         "title": "Issue digest",

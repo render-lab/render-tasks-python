@@ -6,3 +6,4 @@
 | [0002](0002-json-parity-and-rest-adapters.md) | Shared JSON contracts and async REST adapters | Accepted |
 | [0003](0003-llm-provider-and-usage-parity.md) | LLM provider and usage parity | Accepted |
 | [0004](0004-ledger-ttl-validation.md) | Reject ledger TTLs that round to zero | Accepted |
+| [0005](0005-sdk-singleton-list-results.md) | Normalize singleton SDK list results in examples | Accepted |

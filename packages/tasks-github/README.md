@@ -51,3 +51,16 @@ permission failures. HTTPX uses a 30-second timeout and no automatic retries.
 Render retries failed tasks up to three times with a 1000 ms base delay and 2x
 backoff. Pagination may make multiple requests within an attempt; writes may be
 retried and callers must account for vendor idempotency.
+
+## Render SDK 1.0.1 result limitation
+
+The raw implementation always returns a list. The pinned SDK unwraps a singleton
+list after a durable child run, so consumers should normalize the result:
+
+```python
+issues = await ctx.run(list_new_issues, {"repo": "owner/repo", "limit": 5})
+if isinstance(issues, dict):
+    issues = [issues]
+```
+
+Both examples include this workaround. See [ADR-0005](../../docs/adr/0005-sdk-singleton-list-results.md).

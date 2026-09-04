@@ -37,6 +37,9 @@ async def run_triage(ctx: TaskContext, input: TriageInput | None = None) -> Tria
     if config.since_iso is not None:
         query["sinceISO"] = config.since_iso
     issues = await ctx.run(list_new_issues, query)
+    # SDK 1.0.1 unwraps singleton list results; see ADR-0005.
+    if isinstance(issues, dict):
+        issues = [issues]
     if not issues:
         delivery = await ctx.run(
             post_message,
