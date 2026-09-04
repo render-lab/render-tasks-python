@@ -42,6 +42,7 @@ members = [
     "render-lab-tasks-sentry",
     "render-lab-tasks-shopify",
     "render-lab-tasks-slack",
+    "render-lab-tasks-snowflake",
     "render-lab-tasks-strapi",
     "render-lab-tasks-workos",
     "render-lab-tasks-zendesk",
@@ -1733,6 +1734,23 @@ dependencies = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.28,<0.29" },
     { name = "render", specifier = "==1.0.1" },
+]
+
+[[package]]
+name = "render-lab-tasks-snowflake"
+version = "0.1.0"
+source = { editable = "packages/tasks-snowflake" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
 ]
 
 [[package]]

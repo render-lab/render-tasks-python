@@ -2725,34 +2725,61 @@
       "sourceDistribution": "@render-lab/tasks-snowflake",
       "pythonDistribution": "render-lab-tasks-snowflake",
       "pythonImport": "render_lab_tasks_snowflake",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "snowflake.awaitStatement": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_statement",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "snowflake.cancelStatement": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_statement",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "snowflake.execute": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "execute",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "snowflake.executeMany": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "execute_many",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "snowflake.getStatementResults": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_statement_results",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "snowflake.getStatementStatus": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_statement_status",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "snowflake.insertRows": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "insert_rows",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "snowflake.query": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "query",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "snowflake.submitStatement": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "submit_statement",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
       }
     },

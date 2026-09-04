@@ -1,0 +1,1271 @@
+[
+  {
+    "id": "snowflake.query",
+    "task": "snowflake.query",
+    "pythonExport": "query",
+    "input": {
+      "statement": "SELECT 1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h/1",
+          "data": [
+            [
+              "9007199254740993",
+              null
+            ]
+          ],
+          "resultSetMetaData": {
+            "rowType": [
+              {
+                "name": "ID",
+                "type": "fixed",
+                "precision": 38
+              },
+              {
+                "name": "MISSING"
+              }
+            ],
+            "partitionInfo": [
+              {
+                "rowCount": 1,
+                "uncompressedSize": 30
+              }
+            ]
+          }
+        },
+        "status": 200
+      }
+    ],
+    "environment": {
+      "SNOWFLAKE_ACCOUNT_URL": "https://account.snowflakecomputing.com",
+      "SNOWFLAKE_TOKEN": "fixture-token",
+      "SNOWFLAKE_WAREHOUSE": "WAREHOUSE"
+    },
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "succeeded",
+        "partition": 0,
+        "columns": [
+          {
+            "name": "ID",
+            "type": "fixed",
+            "nullable": true,
+            "precision": 38,
+            "scale": null
+          },
+          {
+            "name": "MISSING",
+            "type": "",
+            "nullable": true,
+            "precision": null,
+            "scale": null
+          }
+        ],
+        "rows": [
+          [
+            "9007199254740993",
+            null
+          ]
+        ],
+        "partitions": [
+          {
+            "index": 0,
+            "rowCount": 1,
+            "uncompressedSize": 30
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "SELECT 1",
+            "timeout": 45,
+            "async": false,
+            "warehouse": "WAREHOUSE"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.query-zero",
+    "task": "snowflake.query",
+    "pythonExport": "query",
+    "input": {
+      "statement": "SELECT 1",
+      "requestId": "12345678-1234-1234-1234-123456789abc",
+      "maxRows": 0
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h/1",
+          "data": [
+            [
+              "9007199254740993",
+              null
+            ]
+          ],
+          "resultSetMetaData": {
+            "rowType": [
+              {
+                "name": "ID",
+                "type": "fixed",
+                "precision": 38
+              },
+              {
+                "name": "MISSING"
+              }
+            ],
+            "partitionInfo": [
+              {
+                "rowCount": 1,
+                "uncompressedSize": 30
+              }
+            ]
+          }
+        },
+        "status": 200
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "succeeded",
+        "partition": 0,
+        "columns": [
+          {
+            "name": "ID",
+            "type": "fixed",
+            "nullable": true,
+            "precision": 38,
+            "scale": null
+          },
+          {
+            "name": "MISSING",
+            "type": "",
+            "nullable": true,
+            "precision": null,
+            "scale": null
+          }
+        ],
+        "rows": [],
+        "partitions": [
+          {
+            "index": 0,
+            "rowCount": 1,
+            "uncompressedSize": 30
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "SELECT 1",
+            "timeout": 45,
+            "async": false,
+            "warehouse": "WAREHOUSE"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.query-running",
+    "task": "snowflake.query",
+    "pythonExport": "query",
+    "input": {
+      "statement": "SELECT 1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h"
+        },
+        "status": 202
+      }
+    ],
+    "expected": {
+      "error": "Snowflake query h did not complete synchronously. Use snowflake.submitStatement + snowflake.awaitStatement + snowflake.getStatementResults for statements that exceed the synchronous timeout.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "SELECT 1",
+            "timeout": 45,
+            "async": false,
+            "warehouse": "WAREHOUSE"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.execute",
+    "task": "snowflake.execute",
+    "pythonExport": "execute",
+    "input": {
+      "statement": "SELECT 1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h",
+          "data": [
+            [
+              "2",
+              "3",
+              "done"
+            ]
+          ]
+        },
+        "status": 200
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "succeeded",
+        "affectedRows": 5
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "SELECT 1",
+            "timeout": 45,
+            "async": false,
+            "warehouse": "WAREHOUSE"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.execute-running",
+    "task": "snowflake.execute",
+    "pythonExport": "execute",
+    "input": {
+      "statement": "SELECT 1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h"
+        },
+        "status": 202
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "running",
+        "affectedRows": null
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "SELECT 1",
+            "timeout": 45,
+            "async": false,
+            "warehouse": "WAREHOUSE"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.submitStatement",
+    "task": "snowflake.submitStatement",
+    "pythonExport": "submit_statement",
+    "input": {
+      "statement": "SELECT 1",
+      "requestId": "12345678-1234-1234-1234-123456789abc",
+      "bindings": [
+        {
+          "type": "FIXED",
+          "value": "9007199254740993"
+        }
+      ],
+      "database": "DB"
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h"
+        },
+        "status": 202
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h",
+        "requestId": "12345678-1234-1234-1234-123456789abc"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "SELECT 1",
+            "timeout": 45,
+            "async": true,
+            "database": "DB",
+            "warehouse": "WAREHOUSE",
+            "bindings": {
+              "1": {
+                "type": "FIXED",
+                "value": "9007199254740993"
+              }
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.executeMany",
+    "task": "snowflake.executeMany",
+    "pythonExport": "execute_many",
+    "input": {
+      "requestId": "12345678-1234-1234-1234-123456789abc",
+      "statements": [
+        " SELECT 1 ",
+        " SELECT 2 "
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandles": [
+            "a",
+            "b"
+          ]
+        },
+        "status": 200
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "a",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "statementHandles": [
+          "a",
+          "b"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "SELECT 1;\nSELECT 2",
+            "timeout": 45,
+            "async": false,
+            "warehouse": "WAREHOUSE",
+            "parameters": {
+              "MULTI_STATEMENT_COUNT": 2
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.multi-blank",
+    "task": "snowflake.executeMany",
+    "pythonExport": "execute_many",
+    "input": {
+      "requestId": "12345678-1234-1234-1234-123456789abc",
+      "statements": [
+        " "
+      ]
+    },
+    "responses": [],
+    "expected": {
+      "error": "statement 0 is empty.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.insertRows",
+    "task": "snowflake.insertRows",
+    "pythonExport": "insert_rows",
+    "input": {
+      "requestId": "12345678-1234-1234-1234-123456789abc",
+      "table": "weird\"table",
+      "columns": [
+        "ID",
+        "BOOL",
+        "VALUE"
+      ],
+      "rows": [
+        [
+          "9007199254740993",
+          true,
+          null
+        ],
+        [
+          1,
+          false,
+          1.5
+        ]
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h",
+          "data": [
+            [
+              "2"
+            ]
+          ]
+        },
+        "status": 200
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "insertedRows": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "INSERT INTO \"weird\"\"table\" (\"ID\", \"BOOL\", \"VALUE\") VALUES (?, ?, ?), (?, ?, ?)",
+            "timeout": 45,
+            "async": false,
+            "warehouse": "WAREHOUSE",
+            "bindings": {
+              "1": {
+                "type": "TEXT",
+                "value": "9007199254740993"
+              },
+              "2": {
+                "type": "BOOLEAN",
+                "value": "true"
+              },
+              "3": {
+                "type": "TEXT",
+                "value": null
+              },
+              "4": {
+                "type": "FIXED",
+                "value": "1"
+              },
+              "5": {
+                "type": "BOOLEAN",
+                "value": "false"
+              },
+              "6": {
+                "type": "REAL",
+                "value": "1.5"
+              }
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.insert-width",
+    "task": "snowflake.insertRows",
+    "pythonExport": "insert_rows",
+    "input": {
+      "requestId": "12345678-1234-1234-1234-123456789abc",
+      "table": "x",
+      "columns": [
+        "ID"
+      ],
+      "rows": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "responses": [],
+    "expected": {
+      "error": "row 0 has 2 values; expected 1",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.getStatementStatus",
+    "task": "snowflake.getStatementStatus",
+    "pythonExport": "get_statement_status",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 200
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "succeeded",
+        "code": null,
+        "message": null
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.status-running",
+    "task": "snowflake.getStatementStatus",
+    "pythonExport": "get_statement_status",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {
+          "code": "333",
+          "message": "queued"
+        },
+        "status": 202
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "running",
+        "code": "333",
+        "message": "queued"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.status-canceled",
+    "task": "snowflake.getStatementStatus",
+    "pythonExport": "get_statement_status",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {
+          "code": "000604",
+          "message": "cancel"
+        },
+        "status": 422
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "canceled",
+        "code": "000604",
+        "message": "cancel"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.awaitStatement",
+    "task": "snowflake.awaitStatement",
+    "pythonExport": "await_statement",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 200
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "succeeded",
+        "code": null,
+        "message": null
+      },
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.await-running",
+    "task": "snowflake.awaitStatement",
+    "pythonExport": "await_statement",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 202
+      }
+    ],
+    "expected": {
+      "error": "Snowflake statement h/1 is still running.",
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.await-failed",
+    "task": "snowflake.awaitStatement",
+    "pythonExport": "await_statement",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {
+          "code": "999",
+          "message": "bad"
+        },
+        "status": 422
+      }
+    ],
+    "expected": {
+      "error": "Snowflake statement h/1 ended with status failed (999): bad.",
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.getStatementResults",
+    "task": "snowflake.getStatementResults",
+    "pythonExport": "get_statement_results",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc",
+      "partition": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h/1",
+          "data": [
+            [
+              "9007199254740993",
+              null
+            ]
+          ],
+          "resultSetMetaData": {
+            "rowType": [
+              {
+                "name": "ID",
+                "type": "fixed",
+                "precision": 38
+              },
+              {
+                "name": "MISSING"
+              }
+            ],
+            "partitionInfo": [
+              {
+                "rowCount": 1,
+                "uncompressedSize": 30
+              }
+            ]
+          }
+        },
+        "status": 200
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "status": "succeeded",
+        "partition": 2,
+        "columns": [
+          {
+            "name": "ID",
+            "type": "fixed",
+            "nullable": true,
+            "precision": 38,
+            "scale": null
+          },
+          {
+            "name": "MISSING",
+            "type": "",
+            "nullable": true,
+            "precision": null,
+            "scale": null
+          }
+        ],
+        "rows": [
+          [
+            "9007199254740993",
+            null
+          ]
+        ],
+        "partitions": [
+          {
+            "index": 0,
+            "rowCount": 1,
+            "uncompressedSize": 30
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?partition=2&requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.results-running",
+    "task": "snowflake.getStatementResults",
+    "pythonExport": "get_statement_results",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 202
+      }
+    ],
+    "expected": {
+      "error": "Snowflake statement h/1 is still running; await completion before fetching results.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?partition=0&requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.results-size",
+    "task": "snowflake.getStatementResults",
+    "pythonExport": "get_statement_results",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc",
+      "maxBytes": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "statementHandle": "h/1",
+          "data": [
+            [
+              "9007199254740993",
+              null
+            ]
+          ],
+          "resultSetMetaData": {
+            "rowType": [
+              {
+                "name": "ID",
+                "type": "fixed",
+                "precision": 38
+              },
+              {
+                "name": "MISSING"
+              }
+            ],
+            "partitionInfo": [
+              {
+                "rowCount": 1,
+                "uncompressedSize": 30
+              }
+            ]
+          }
+        },
+        "status": 200
+      }
+    ],
+    "expected": {
+      "error": "Snowflake result partition is 212 bytes, exceeding maxBytes 1. Request a smaller partition or lower maxBytes.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?partition=0&requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.cancelStatement",
+    "task": "snowflake.cancelStatement",
+    "pythonExport": "cancel_statement",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 404
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "canceled": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1/cancel?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "DELETE",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.cancel-terminal",
+    "task": "snowflake.cancelStatement",
+    "pythonExport": "cancel_statement",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 422
+      }
+    ],
+    "expected": {
+      "output": {
+        "statementHandle": "h/1",
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "canceled": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1/cancel?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "DELETE",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.bad-request-id",
+    "task": "snowflake.submitStatement",
+    "pythonExport": "submit_statement",
+    "input": {
+      "statement": "SELECT 1",
+      "requestId": "bad"
+    },
+    "responses": [],
+    "expected": {
+      "error": "Snowflake requestId must be a UUID for replay-safe submission; received \"bad\".",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.execute-failed",
+    "task": "snowflake.execute",
+    "pythonExport": "execute",
+    "input": {
+      "statement": "SELECT 1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "json": {
+          "code": "x",
+          "message": "bad SQL"
+        },
+        "status": 422
+      }
+    ],
+    "expected": {
+      "error": "Snowflake statement failed (x): bad SQL",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements?requestId=12345678-1234-1234-1234-123456789abc&retry=true",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          },
+          "body": {
+            "statement": "SELECT 1",
+            "timeout": 45,
+            "async": false,
+            "warehouse": "WAREHOUSE"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "snowflake.throttle",
+    "task": "snowflake.getStatementStatus",
+    "pythonExport": "get_statement_status",
+    "input": {
+      "statementHandle": "h/1",
+      "requestId": "12345678-1234-1234-1234-123456789abc"
+    },
+    "responses": [
+      {
+        "status": 429,
+        "text": "slow down"
+      }
+    ],
+    "expected": {
+      "error": "Snowflake API GET /api/v2/statements/h/1 failed: 429 slow down",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://account.snowflakecomputing.com/api/v2/statements/h%2F1?requestId=12345678-1234-1234-1234-123456789abc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer fixture-token",
+            "content-type": "application/json",
+            "user-agent": "render-lab-tasks-snowflake/0.1.0",
+            "x-snowflake-authorization-token-type": "OAUTH"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]
