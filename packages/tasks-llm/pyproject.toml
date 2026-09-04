@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "render-lab-tasks-llm"
+version = "0.1.0"
+description = "Provider-agnostic classification and summarization for Render Workflows"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "render==1.0.1",
+  "openai>=2.54,<3",
+  "anthropic>=0.125,<1",
+  "httpx>=0.28,<0.29",
+  "redis>=6.4,<7",
+]
+
+[project.urls]
+Repository = "https://github.com/render-lab/render-tasks-python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/render_lab_tasks_llm"]

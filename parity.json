@@ -1075,13 +1075,20 @@
       "sourceDistribution": "@render-lab/tasks-llm",
       "pythonDistribution": "render-lab-tasks-llm",
       "pythonImport": "render_lab_tasks_llm",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "llm.chat": {
           "status": "not-started"
         },
         "llm.classify": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "classify",
+          "hermeticTests": true,
+          "localCLI": false,
+          "liveVerified": false,
+          "differences": [
+            "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend."
+          ]
         },
         "llm.complete": {
           "status": "not-started"
@@ -1111,7 +1118,14 @@
           "status": "not-started"
         },
         "llm.summarize": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "summarize",
+          "hermeticTests": true,
+          "localCLI": false,
+          "liveVerified": false,
+          "differences": [
+            "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend."
+          ]
         },
         "llm.translate": {
           "status": "not-started"

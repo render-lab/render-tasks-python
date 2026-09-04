@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from render import Workflows
 from render_lab_tasks_github.tasks import app as github_app
+from render_lab_tasks_llm.tasks import app as llm_app
 from render_lab_tasks_slack.tasks import app as slack_app
 
 from examples.issue_digest.main import app
@@ -38,7 +39,7 @@ def test_duplicate_pack_is_rejected():
         Workflows.from_workflows(github_app, slack_app, github_app)
 
 
-@pytest.mark.parametrize("pack", ["github", "slack"])
+@pytest.mark.parametrize("pack", ["github", "slack", "llm"])
 def test_fresh_root_import_is_inert(pack):
     code = f"""
 import os, sys
@@ -67,7 +68,17 @@ def test_parity_inventory_matches_registered_exports():
                 assert definition.name == name
                 implemented[name] = task
     assert set(implemented) == set(
-        Workflows.from_workflows(github_app, slack_app)._registry.get_task_names()
+        Workflows.from_workflows(github_app, slack_app, llm_app)._registry.get_task_names()
     )
     assert len(manifest["packages"]) == 51
     assert sum(len(pack["tasks"]) for pack in manifest["packages"]) == 518
+
+
+def test_llm_registration_and_retry_contract():
+    assert set(llm_app._registry.get_task_names()) == {"llm.classify", "llm.summarize"}
+    for name in llm_app._registry.get_task_names():
+        task = llm_app._registry.get_task(name)
+        assert list(inspect.signature(task.func).parameters) == ["ctx", "input"]
+        assert task.options.retry.max_retries == 5
+        assert task.options.retry.wait_duration_ms == 2000
+        assert task.options.retry.backoff_scaling == 2
