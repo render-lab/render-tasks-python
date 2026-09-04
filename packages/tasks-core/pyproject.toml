@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "render-lab-tasks-core"
+version = "0.1.0"
+description = "Registration-free HTTP and polling helpers for Render task packs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28,<0.29"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/render_lab_tasks_core"]
