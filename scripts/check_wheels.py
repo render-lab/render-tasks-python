@@ -1,0 +1,69 @@
+"""Build sdists/wheels and verify each pack outside the editable workspace."""
+
+import os
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(*args: str, cwd: Path) -> None:
+    subprocess.run(args, cwd=cwd, check=True)
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory(prefix="render-tasks-wheels-") as directory:
+        temp = Path(directory)
+        dist = temp / "dist"
+        run("uv", "build", "--all-packages", "--out-dir", str(dist), cwd=ROOT)
+        wheels = sorted(dist.glob("*.whl"))
+        if not wheels:
+            raise RuntimeError("No wheels were built")
+        modules = []
+        for wheel in wheels:
+            module = wheel.name.split("-", 1)[0]
+            modules.append(module)
+            with zipfile.ZipFile(wheel) as archive:
+                if f"{module}/py.typed" not in archive.namelist():
+                    raise RuntimeError(f"{wheel.name} is missing py.typed")
+            env = temp / module
+            run("uv", "venv", "--python", sys.executable, str(env), cwd=temp)
+            python = str(env / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+            run(
+                "uv",
+                "pip",
+                "install",
+                "--python",
+                python,
+                "--find-links",
+                str(dist),
+                str(wheel),
+                cwd=temp,
+            )
+            run("uv", "pip", "check", "--python", python, cwd=temp)
+            code = (
+                f"import {module}, sys; "
+                "assert 'render' not in sys.modules; "
+                f"from {module}.tasks import app; "
+                f"assert '.venv' not in {module}.__file__; "
+                "print(app)"
+            )
+            run(python, "-I", "-c", code, cwd=temp)
+        combined = temp / "combined"
+        run("uv", "venv", "--python", sys.executable, str(combined), cwd=temp)
+        python = str(combined / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+        run("uv", "pip", "install", "--python", python, *(str(w) for w in wheels), cwd=temp)
+        imports = "\n".join(
+            f"from {module}.tasks import app as app{i}" for i, module in enumerate(modules)
+        )
+        apps = ", ".join(f"app{i}" for i in range(len(modules)))
+        code = f"from render import Workflows\n{imports}\nprint(Workflows.from_workflows({apps}))"
+        run(python, "-I", "-c", code, cwd=temp)
+        print(f"Verified {len(wheels)} independent wheels and combined installation.")
+
+
+if __name__ == "__main__":
+    main()

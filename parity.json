@@ -1,0 +1,1981 @@
+{
+  "sourceRepository": "https://github.com/render-lab/render-tasks",
+  "sourceCommit": "45f9c2d44bd28e01ae9813e0d2ff56ee6c533816",
+  "packages": [
+    {
+      "sourceDistribution": "@render-lab/media-contract",
+      "pythonDistribution": "render-lab-media-contract",
+      "pythonImport": "render_lab_media_contract",
+      "version": null,
+      "tasks": {}
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-agent",
+      "pythonDistribution": "render-lab-tasks-agent",
+      "pythonImport": "render_lab_tasks_agent",
+      "version": null,
+      "tasks": {
+        "agent.compressHistory": {
+          "status": "not-started"
+        },
+        "agent.loop": {
+          "status": "not-started"
+        },
+        "agent.memory": {
+          "status": "not-started"
+        },
+        "agent.plan": {
+          "status": "not-started"
+        },
+        "agent.reflect": {
+          "status": "not-started"
+        },
+        "agent.route": {
+          "status": "not-started"
+        },
+        "agent.runTool": {
+          "status": "not-started"
+        },
+        "agent.step": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-braintrust",
+      "pythonDistribution": "render-lab-tasks-braintrust",
+      "pythonImport": "render_lab_tasks_braintrust",
+      "version": null,
+      "tasks": {
+        "braintrust.addFeedback": {
+          "status": "not-started"
+        },
+        "braintrust.awaitReview": {
+          "status": "not-started"
+        },
+        "braintrust.deleteDatasetRows": {
+          "status": "not-started"
+        },
+        "braintrust.ensureDataset": {
+          "status": "not-started"
+        },
+        "braintrust.ensureExperiment": {
+          "status": "not-started"
+        },
+        "braintrust.gateExperiment": {
+          "status": "not-started"
+        },
+        "braintrust.getReviewProgress": {
+          "status": "not-started"
+        },
+        "braintrust.listDatasetRows": {
+          "status": "not-started"
+        },
+        "braintrust.logExperimentResults": {
+          "status": "not-started"
+        },
+        "braintrust.runEval": {
+          "status": "not-started"
+        },
+        "braintrust.summarizeExperiment": {
+          "status": "not-started"
+        },
+        "braintrust.upsertDatasetRows": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-browserbase",
+      "pythonDistribution": "render-lab-tasks-browserbase",
+      "pythonImport": "render_lab_tasks_browserbase",
+      "version": null,
+      "tasks": {
+        "browserbase.captureScreenshot": {
+          "status": "not-started"
+        },
+        "browserbase.closeSession": {
+          "status": "not-started"
+        },
+        "browserbase.createContext": {
+          "status": "not-started"
+        },
+        "browserbase.createSession": {
+          "status": "not-started"
+        },
+        "browserbase.deleteContext": {
+          "status": "not-started"
+        },
+        "browserbase.getDownload": {
+          "status": "not-started"
+        },
+        "browserbase.getSession": {
+          "status": "not-started"
+        },
+        "browserbase.getSessionLogs": {
+          "status": "not-started"
+        },
+        "browserbase.getSessionReplay": {
+          "status": "not-started"
+        },
+        "browserbase.listDownloads": {
+          "status": "not-started"
+        },
+        "browserbase.runActions": {
+          "status": "not-started"
+        },
+        "browserbase.uploadFiles": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-cloudflare",
+      "pythonDistribution": "render-lab-tasks-cloudflare",
+      "pythonImport": "render_lab_tasks_cloudflare",
+      "version": null,
+      "tasks": {
+        "cloudflare.deleteDnsRecord": {
+          "status": "not-started"
+        },
+        "cloudflare.deployWorker": {
+          "status": "not-started"
+        },
+        "cloudflare.dnsUpsert": {
+          "status": "not-started"
+        },
+        "cloudflare.listDnsRecords": {
+          "status": "not-started"
+        },
+        "cloudflare.purgeCache": {
+          "status": "not-started"
+        },
+        "cloudflare.workersKvGet": {
+          "status": "not-started"
+        },
+        "cloudflare.workersKvPut": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-cloudinary",
+      "pythonDistribution": "render-lab-tasks-cloudinary",
+      "pythonImport": "render_lab_tasks_cloudinary",
+      "version": null,
+      "tasks": {
+        "cloudinary.addTags": {
+          "status": "not-started"
+        },
+        "cloudinary.deleteAsset": {
+          "status": "not-started"
+        },
+        "cloudinary.generateDerivatives": {
+          "status": "not-started"
+        },
+        "cloudinary.getAsset": {
+          "status": "not-started"
+        },
+        "cloudinary.removeTags": {
+          "status": "not-started"
+        },
+        "cloudinary.renameAsset": {
+          "status": "not-started"
+        },
+        "cloudinary.replaceAsset": {
+          "status": "not-started"
+        },
+        "cloudinary.restoreAssets": {
+          "status": "not-started"
+        },
+        "cloudinary.searchAssets": {
+          "status": "not-started"
+        },
+        "cloudinary.updateAsset": {
+          "status": "not-started"
+        },
+        "cloudinary.uploadAsset": {
+          "status": "not-started"
+        },
+        "cloudinary.uploadLargeAsset": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-contentful",
+      "pythonDistribution": "render-lab-tasks-contentful",
+      "pythonImport": "render_lab_tasks_contentful",
+      "version": null,
+      "tasks": {
+        "contentful.createAsset": {
+          "status": "not-started"
+        },
+        "contentful.createEntry": {
+          "status": "not-started"
+        },
+        "contentful.deleteEntry": {
+          "status": "not-started"
+        },
+        "contentful.getAssets": {
+          "status": "not-started"
+        },
+        "contentful.getContentTypes": {
+          "status": "not-started"
+        },
+        "contentful.getEntries": {
+          "status": "not-started"
+        },
+        "contentful.getEntry": {
+          "status": "not-started"
+        },
+        "contentful.publishAsset": {
+          "status": "not-started"
+        },
+        "contentful.publishEntry": {
+          "status": "not-started"
+        },
+        "contentful.unpublishEntry": {
+          "status": "not-started"
+        },
+        "contentful.updateEntry": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-core",
+      "pythonDistribution": "render-lab-tasks-core",
+      "pythonImport": "render_lab_tasks_core",
+      "version": null,
+      "tasks": {}
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-datadog",
+      "pythonDistribution": "render-lab-tasks-datadog",
+      "pythonImport": "render_lab_tasks_datadog",
+      "version": null,
+      "tasks": {
+        "datadog.awaitMonitorRecovery": {
+          "status": "not-started"
+        },
+        "datadog.cancelDowntime": {
+          "status": "not-started"
+        },
+        "datadog.createIncident": {
+          "status": "not-started"
+        },
+        "datadog.createIncidentTodo": {
+          "status": "not-started"
+        },
+        "datadog.getIncident": {
+          "status": "not-started"
+        },
+        "datadog.getMonitor": {
+          "status": "not-started"
+        },
+        "datadog.postEvent": {
+          "status": "not-started"
+        },
+        "datadog.scheduleDowntime": {
+          "status": "not-started"
+        },
+        "datadog.searchEvents": {
+          "status": "not-started"
+        },
+        "datadog.searchMonitors": {
+          "status": "not-started"
+        },
+        "datadog.updateIncident": {
+          "status": "not-started"
+        },
+        "datadog.updateIncidentTodo": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-discord",
+      "pythonDistribution": "render-lab-tasks-discord",
+      "pythonImport": "render_lab_tasks_discord",
+      "version": null,
+      "tasks": {
+        "discord.addReaction": {
+          "status": "not-started"
+        },
+        "discord.awaitButton": {
+          "status": "not-started"
+        },
+        "discord.awaitReaction": {
+          "status": "not-started"
+        },
+        "discord.createThread": {
+          "status": "not-started"
+        },
+        "discord.createWebhookMessage": {
+          "status": "not-started"
+        },
+        "discord.editMessage": {
+          "status": "not-started"
+        },
+        "discord.listMessages": {
+          "status": "not-started"
+        },
+        "discord.postMessage": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-e2b",
+      "pythonDistribution": "render-lab-tasks-e2b",
+      "pythonImport": "render_lab_tasks_e2b",
+      "version": null,
+      "tasks": {
+        "e2b.createSandbox": {
+          "status": "not-started"
+        },
+        "e2b.getSandbox": {
+          "status": "not-started"
+        },
+        "e2b.getSandboxLogs": {
+          "status": "not-started"
+        },
+        "e2b.getSandboxMetrics": {
+          "status": "not-started"
+        },
+        "e2b.killSandbox": {
+          "status": "not-started"
+        },
+        "e2b.listFiles": {
+          "status": "not-started"
+        },
+        "e2b.pauseSandbox": {
+          "status": "not-started"
+        },
+        "e2b.readFile": {
+          "status": "not-started"
+        },
+        "e2b.resumeSandbox": {
+          "status": "not-started"
+        },
+        "e2b.runCode": {
+          "status": "not-started"
+        },
+        "e2b.runCommand": {
+          "status": "not-started"
+        },
+        "e2b.writeFiles": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-elevenlabs",
+      "pythonDistribution": "render-lab-tasks-elevenlabs",
+      "pythonImport": "render_lab_tasks_elevenlabs",
+      "version": null,
+      "tasks": {
+        "elevenlabs.awaitDubbing": {
+          "status": "not-started"
+        },
+        "elevenlabs.cloneVoice": {
+          "status": "not-started"
+        },
+        "elevenlabs.createDubbing": {
+          "status": "not-started"
+        },
+        "elevenlabs.createSoundEffect": {
+          "status": "not-started"
+        },
+        "elevenlabs.createSpeech": {
+          "status": "not-started"
+        },
+        "elevenlabs.deleteDubbing": {
+          "status": "not-started"
+        },
+        "elevenlabs.deleteVoice": {
+          "status": "not-started"
+        },
+        "elevenlabs.exportDubbing": {
+          "status": "not-started"
+        },
+        "elevenlabs.getDubbing": {
+          "status": "not-started"
+        },
+        "elevenlabs.isolateAudio": {
+          "status": "not-started"
+        },
+        "elevenlabs.listVoices": {
+          "status": "not-started"
+        },
+        "elevenlabs.transformVoice": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-exa",
+      "pythonDistribution": "render-lab-tasks-exa",
+      "pythonImport": "render_lab_tasks_exa",
+      "version": null,
+      "tasks": {
+        "exa.answer": {
+          "status": "not-started"
+        },
+        "exa.awaitAgent": {
+          "status": "not-started"
+        },
+        "exa.awaitWebset": {
+          "status": "not-started"
+        },
+        "exa.cancelAgent": {
+          "status": "not-started"
+        },
+        "exa.cancelWebset": {
+          "status": "not-started"
+        },
+        "exa.createWebset": {
+          "status": "not-started"
+        },
+        "exa.createWebsetMonitor": {
+          "status": "not-started"
+        },
+        "exa.deleteWebset": {
+          "status": "not-started"
+        },
+        "exa.getContents": {
+          "status": "not-started"
+        },
+        "exa.listWebsetItems": {
+          "status": "not-started"
+        },
+        "exa.search": {
+          "status": "not-started"
+        },
+        "exa.startAgent": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-figma",
+      "pythonDistribution": "render-lab-tasks-figma",
+      "pythonImport": "render_lab_tasks_figma",
+      "version": null,
+      "tasks": {
+        "figma.exportFrame": {
+          "status": "not-started"
+        },
+        "figma.getComponents": {
+          "status": "not-started"
+        },
+        "figma.getFile": {
+          "status": "not-started"
+        },
+        "figma.getFileNodes": {
+          "status": "not-started"
+        },
+        "figma.getStyles": {
+          "status": "not-started"
+        },
+        "figma.getVersions": {
+          "status": "not-started"
+        },
+        "figma.listComments": {
+          "status": "not-started"
+        },
+        "figma.postComment": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-firecrawl",
+      "pythonDistribution": "render-lab-tasks-firecrawl",
+      "pythonImport": "render_lab_tasks_firecrawl",
+      "version": null,
+      "tasks": {
+        "firecrawl.awaitBatchScrape": {
+          "status": "not-started"
+        },
+        "firecrawl.awaitCrawl": {
+          "status": "not-started"
+        },
+        "firecrawl.awaitExtract": {
+          "status": "not-started"
+        },
+        "firecrawl.cancelBatchScrape": {
+          "status": "not-started"
+        },
+        "firecrawl.cancelCrawl": {
+          "status": "not-started"
+        },
+        "firecrawl.getJobResults": {
+          "status": "not-started"
+        },
+        "firecrawl.map": {
+          "status": "not-started"
+        },
+        "firecrawl.scrape": {
+          "status": "not-started"
+        },
+        "firecrawl.search": {
+          "status": "not-started"
+        },
+        "firecrawl.startBatchScrape": {
+          "status": "not-started"
+        },
+        "firecrawl.startCrawl": {
+          "status": "not-started"
+        },
+        "firecrawl.startExtract": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-gcal",
+      "pythonDistribution": "render-lab-tasks-gcal",
+      "pythonImport": "render_lab_tasks_gcal",
+      "version": null,
+      "tasks": {
+        "gcal.createEvent": {
+          "status": "not-started"
+        },
+        "gcal.deleteEvent": {
+          "status": "not-started"
+        },
+        "gcal.findFreeBusy": {
+          "status": "not-started"
+        },
+        "gcal.getEvent": {
+          "status": "not-started"
+        },
+        "gcal.listEvents": {
+          "status": "not-started"
+        },
+        "gcal.quickAdd": {
+          "status": "not-started"
+        },
+        "gcal.respond": {
+          "status": "not-started"
+        },
+        "gcal.suggestTime": {
+          "status": "not-started"
+        },
+        "gcal.updateEvent": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-gdrive",
+      "pythonDistribution": "render-lab-tasks-gdrive",
+      "pythonImport": "render_lab_tasks_gdrive",
+      "version": null,
+      "tasks": {
+        "gdrive.copy": {
+          "status": "not-started"
+        },
+        "gdrive.createFolder": {
+          "status": "not-started"
+        },
+        "gdrive.delete": {
+          "status": "not-started"
+        },
+        "gdrive.download": {
+          "status": "not-started"
+        },
+        "gdrive.export": {
+          "status": "not-started"
+        },
+        "gdrive.getFile": {
+          "status": "not-started"
+        },
+        "gdrive.move": {
+          "status": "not-started"
+        },
+        "gdrive.search": {
+          "status": "not-started"
+        },
+        "gdrive.share": {
+          "status": "not-started"
+        },
+        "gdrive.upload": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-github",
+      "pythonDistribution": "render-lab-tasks-github",
+      "pythonImport": "render_lab_tasks_github",
+      "version": "0.1.0",
+      "tasks": {
+        "github.applyLabels": {
+          "status": "implemented",
+          "pythonExport": "apply_labels",
+          "hermeticTests": true,
+          "localCLI": false,
+          "liveVerified": false,
+          "differences": []
+        },
+        "github.commentOnIssue": {
+          "status": "not-started"
+        },
+        "github.commitFile": {
+          "status": "not-started"
+        },
+        "github.commitFiles": {
+          "status": "not-started"
+        },
+        "github.createBranch": {
+          "status": "not-started"
+        },
+        "github.createIssue": {
+          "status": "not-started"
+        },
+        "github.deleteBranch": {
+          "status": "not-started"
+        },
+        "github.deleteRepository": {
+          "status": "not-started"
+        },
+        "github.dispatchWorkflow": {
+          "status": "not-started"
+        },
+        "github.ensureOrganizationRepository": {
+          "status": "not-started"
+        },
+        "github.getBranch": {
+          "status": "not-started"
+        },
+        "github.getFileContents": {
+          "status": "not-started"
+        },
+        "github.getIssue": {
+          "status": "not-started"
+        },
+        "github.getPR": {
+          "status": "not-started"
+        },
+        "github.getRepository": {
+          "status": "not-started"
+        },
+        "github.listNewIssues": {
+          "status": "implemented",
+          "pythonExport": "list_new_issues",
+          "hermeticTests": true,
+          "localCLI": false,
+          "liveVerified": false,
+          "differences": [
+            "Rejects negative, boolean, or nonintegral limits explicitly."
+          ]
+        },
+        "github.listOrganizationRepositories": {
+          "status": "not-started"
+        },
+        "github.listPRs": {
+          "status": "not-started"
+        },
+        "github.listTree": {
+          "status": "not-started"
+        },
+        "github.mergeWhenGreen": {
+          "status": "not-started"
+        },
+        "github.openPR": {
+          "status": "not-started"
+        },
+        "github.reviewPR": {
+          "status": "not-started"
+        },
+        "github.searchCode": {
+          "status": "not-started"
+        },
+        "github.searchRepositories": {
+          "status": "not-started"
+        },
+        "github.updateIssue": {
+          "status": "not-started"
+        },
+        "github.updateRepository": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-gitlab",
+      "pythonDistribution": "render-lab-tasks-gitlab",
+      "pythonImport": "render_lab_tasks_gitlab",
+      "version": null,
+      "tasks": {
+        "gitlab.closeIssue": {
+          "status": "not-started"
+        },
+        "gitlab.comment": {
+          "status": "not-started"
+        },
+        "gitlab.createIssue": {
+          "status": "not-started"
+        },
+        "gitlab.createMergeRequest": {
+          "status": "not-started"
+        },
+        "gitlab.getIssue": {
+          "status": "not-started"
+        },
+        "gitlab.getMergeRequest": {
+          "status": "not-started"
+        },
+        "gitlab.getPipelineStatus": {
+          "status": "not-started"
+        },
+        "gitlab.listMergeRequests": {
+          "status": "not-started"
+        },
+        "gitlab.mergeWhenGreen": {
+          "status": "not-started"
+        },
+        "gitlab.triggerPipeline": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-gmail",
+      "pythonDistribution": "render-lab-tasks-gmail",
+      "pythonImport": "render_lab_tasks_gmail",
+      "version": null,
+      "tasks": {
+        "gmail.archive": {
+          "status": "not-started"
+        },
+        "gmail.awaitReply": {
+          "status": "not-started"
+        },
+        "gmail.createLabel": {
+          "status": "not-started"
+        },
+        "gmail.draft": {
+          "status": "not-started"
+        },
+        "gmail.draftReply": {
+          "status": "not-started"
+        },
+        "gmail.forward": {
+          "status": "not-started"
+        },
+        "gmail.getFullThread": {
+          "status": "not-started"
+        },
+        "gmail.getMessage": {
+          "status": "not-started"
+        },
+        "gmail.getThread": {
+          "status": "not-started"
+        },
+        "gmail.label": {
+          "status": "not-started"
+        },
+        "gmail.labelThread": {
+          "status": "not-started"
+        },
+        "gmail.listLabels": {
+          "status": "not-started"
+        },
+        "gmail.reply": {
+          "status": "not-started"
+        },
+        "gmail.search": {
+          "status": "not-started"
+        },
+        "gmail.send": {
+          "status": "not-started"
+        },
+        "gmail.trash": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-http",
+      "pythonDistribution": "render-lab-tasks-http",
+      "pythonImport": "render_lab_tasks_http",
+      "version": null,
+      "tasks": {
+        "http.download": {
+          "status": "not-started"
+        },
+        "http.graphql": {
+          "status": "not-started"
+        },
+        "http.paginate": {
+          "status": "not-started"
+        },
+        "http.poll": {
+          "status": "not-started"
+        },
+        "http.request": {
+          "status": "not-started"
+        },
+        "http.webhookVerify": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-hubspot",
+      "pythonDistribution": "render-lab-tasks-hubspot",
+      "pythonImport": "render_lab_tasks_hubspot",
+      "version": null,
+      "tasks": {
+        "hubspot.addToList": {
+          "status": "not-started"
+        },
+        "hubspot.createCompany": {
+          "status": "not-started"
+        },
+        "hubspot.createDeal": {
+          "status": "not-started"
+        },
+        "hubspot.createTask": {
+          "status": "not-started"
+        },
+        "hubspot.getContact": {
+          "status": "not-started"
+        },
+        "hubspot.logActivity": {
+          "status": "not-started"
+        },
+        "hubspot.moveDealStage": {
+          "status": "not-started"
+        },
+        "hubspot.searchContacts": {
+          "status": "not-started"
+        },
+        "hubspot.updateDeal": {
+          "status": "not-started"
+        },
+        "hubspot.upsertContact": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-intercom",
+      "pythonDistribution": "render-lab-tasks-intercom",
+      "pythonImport": "render_lab_tasks_intercom",
+      "version": null,
+      "tasks": {
+        "intercom.addNote": {
+          "status": "not-started"
+        },
+        "intercom.assignConversation": {
+          "status": "not-started"
+        },
+        "intercom.closeConversation": {
+          "status": "not-started"
+        },
+        "intercom.createTicket": {
+          "status": "not-started"
+        },
+        "intercom.getContact": {
+          "status": "not-started"
+        },
+        "intercom.getConversation": {
+          "status": "not-started"
+        },
+        "intercom.reply": {
+          "status": "not-started"
+        },
+        "intercom.searchConversations": {
+          "status": "not-started"
+        },
+        "intercom.tagUser": {
+          "status": "not-started"
+        },
+        "intercom.updateContact": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-jira",
+      "pythonDistribution": "render-lab-tasks-jira",
+      "pythonImport": "render_lab_tasks_jira",
+      "version": null,
+      "tasks": {
+        "jira.addAttachment": {
+          "status": "not-started"
+        },
+        "jira.assignIssue": {
+          "status": "not-started"
+        },
+        "jira.comment": {
+          "status": "not-started"
+        },
+        "jira.createIssue": {
+          "status": "not-started"
+        },
+        "jira.getIssue": {
+          "status": "not-started"
+        },
+        "jira.jql": {
+          "status": "not-started"
+        },
+        "jira.linkIssues": {
+          "status": "not-started"
+        },
+        "jira.listTransitions": {
+          "status": "not-started"
+        },
+        "jira.transition": {
+          "status": "not-started"
+        },
+        "jira.updateIssue": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-langsmith",
+      "pythonDistribution": "render-lab-tasks-langsmith",
+      "pythonImport": "render_lab_tasks_langsmith",
+      "version": null,
+      "tasks": {
+        "langsmith.addFeedback": {
+          "status": "not-started"
+        },
+        "langsmith.awaitReview": {
+          "status": "not-started"
+        },
+        "langsmith.closeExperiment": {
+          "status": "not-started"
+        },
+        "langsmith.createComparison": {
+          "status": "not-started"
+        },
+        "langsmith.ensureDataset": {
+          "status": "not-started"
+        },
+        "langsmith.ensureExperiment": {
+          "status": "not-started"
+        },
+        "langsmith.gateExperiment": {
+          "status": "not-started"
+        },
+        "langsmith.getExperimentStats": {
+          "status": "not-started"
+        },
+        "langsmith.listExamples": {
+          "status": "not-started"
+        },
+        "langsmith.logExperimentRuns": {
+          "status": "not-started"
+        },
+        "langsmith.startReview": {
+          "status": "not-started"
+        },
+        "langsmith.upsertExamples": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-launchdarkly",
+      "pythonDistribution": "render-lab-tasks-launchdarkly",
+      "pythonImport": "render_lab_tasks_launchdarkly",
+      "version": null,
+      "tasks": {
+        "launchdarkly.addFlagTarget": {
+          "status": "not-started"
+        },
+        "launchdarkly.applyApprovalRequest": {
+          "status": "not-started"
+        },
+        "launchdarkly.awaitApproval": {
+          "status": "not-started"
+        },
+        "launchdarkly.createApprovalRequest": {
+          "status": "not-started"
+        },
+        "launchdarkly.createFlag": {
+          "status": "not-started"
+        },
+        "launchdarkly.getApprovalRequest": {
+          "status": "not-started"
+        },
+        "launchdarkly.getFlag": {
+          "status": "not-started"
+        },
+        "launchdarkly.removeFlagTarget": {
+          "status": "not-started"
+        },
+        "launchdarkly.reviewApprovalRequest": {
+          "status": "not-started"
+        },
+        "launchdarkly.scheduleFlagChange": {
+          "status": "not-started"
+        },
+        "launchdarkly.setFlagEnabled": {
+          "status": "not-started"
+        },
+        "launchdarkly.setFlagRollout": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-linear",
+      "pythonDistribution": "render-lab-tasks-linear",
+      "pythonImport": "render_lab_tasks_linear",
+      "version": null,
+      "tasks": {
+        "linear.addLabel": {
+          "status": "not-started"
+        },
+        "linear.assignIssue": {
+          "status": "not-started"
+        },
+        "linear.commentOnIssue": {
+          "status": "not-started"
+        },
+        "linear.createIssue": {
+          "status": "not-started"
+        },
+        "linear.createProject": {
+          "status": "not-started"
+        },
+        "linear.getIssue": {
+          "status": "not-started"
+        },
+        "linear.linkPR": {
+          "status": "not-started"
+        },
+        "linear.listCycleIssues": {
+          "status": "not-started"
+        },
+        "linear.listTeams": {
+          "status": "not-started"
+        },
+        "linear.moveIssue": {
+          "status": "not-started"
+        },
+        "linear.searchIssues": {
+          "status": "not-started"
+        },
+        "linear.setPriority": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-llm",
+      "pythonDistribution": "render-lab-tasks-llm",
+      "pythonImport": "render_lab_tasks_llm",
+      "version": null,
+      "tasks": {
+        "llm.chat": {
+          "status": "not-started"
+        },
+        "llm.classify": {
+          "status": "not-started"
+        },
+        "llm.complete": {
+          "status": "not-started"
+        },
+        "llm.costReport": {
+          "status": "not-started"
+        },
+        "llm.embed": {
+          "status": "not-started"
+        },
+        "llm.extract": {
+          "status": "not-started"
+        },
+        "llm.extractStrict": {
+          "status": "not-started"
+        },
+        "llm.loadSkill": {
+          "status": "not-started"
+        },
+        "llm.moderate": {
+          "status": "not-started"
+        },
+        "llm.openCostLedger": {
+          "status": "not-started"
+        },
+        "llm.rerank": {
+          "status": "not-started"
+        },
+        "llm.summarize": {
+          "status": "not-started"
+        },
+        "llm.translate": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-notion",
+      "pythonDistribution": "render-lab-tasks-notion",
+      "pythonImport": "render_lab_tasks_notion",
+      "version": null,
+      "tasks": {
+        "notion.appendBlock": {
+          "status": "not-started"
+        },
+        "notion.archivePage": {
+          "status": "not-started"
+        },
+        "notion.createComment": {
+          "status": "not-started"
+        },
+        "notion.createDatabase": {
+          "status": "not-started"
+        },
+        "notion.getPage": {
+          "status": "not-started"
+        },
+        "notion.listComments": {
+          "status": "not-started"
+        },
+        "notion.listUsers": {
+          "status": "not-started"
+        },
+        "notion.pageToMarkdown": {
+          "status": "not-started"
+        },
+        "notion.queryDatabase": {
+          "status": "not-started"
+        },
+        "notion.queryDataSource": {
+          "status": "not-started"
+        },
+        "notion.search": {
+          "status": "not-started"
+        },
+        "notion.updateProperties": {
+          "status": "not-started"
+        },
+        "notion.upsertByProperty": {
+          "status": "not-started"
+        },
+        "notion.upsertPage": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-pagerduty",
+      "pythonDistribution": "render-lab-tasks-pagerduty",
+      "pythonImport": "render_lab_tasks_pagerduty",
+      "version": null,
+      "tasks": {
+        "pagerduty.acknowledge": {
+          "status": "not-started"
+        },
+        "pagerduty.addNote": {
+          "status": "not-started"
+        },
+        "pagerduty.assignIncident": {
+          "status": "not-started"
+        },
+        "pagerduty.getIncident": {
+          "status": "not-started"
+        },
+        "pagerduty.listIncidents": {
+          "status": "not-started"
+        },
+        "pagerduty.listOnCall": {
+          "status": "not-started"
+        },
+        "pagerduty.resolve": {
+          "status": "not-started"
+        },
+        "pagerduty.snooze": {
+          "status": "not-started"
+        },
+        "pagerduty.trigger": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-pinecone",
+      "pythonDistribution": "render-lab-tasks-pinecone",
+      "pythonImport": "render_lab_tasks_pinecone",
+      "version": null,
+      "tasks": {
+        "pinecone.awaitImport": {
+          "status": "not-started"
+        },
+        "pinecone.cancelImport": {
+          "status": "not-started"
+        },
+        "pinecone.createNamespace": {
+          "status": "not-started"
+        },
+        "pinecone.deleteIndex": {
+          "status": "not-started"
+        },
+        "pinecone.deleteNamespace": {
+          "status": "not-started"
+        },
+        "pinecone.deleteVectors": {
+          "status": "not-started"
+        },
+        "pinecone.fetchVectors": {
+          "status": "not-started"
+        },
+        "pinecone.listNamespaces": {
+          "status": "not-started"
+        },
+        "pinecone.provisionIndex": {
+          "status": "not-started"
+        },
+        "pinecone.search": {
+          "status": "not-started"
+        },
+        "pinecone.startImport": {
+          "status": "not-started"
+        },
+        "pinecone.upsertVectors": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-posthog",
+      "pythonDistribution": "render-lab-tasks-posthog",
+      "pythonImport": "render_lab_tasks_posthog",
+      "version": null,
+      "tasks": {
+        "posthog.awaitExport": {
+          "status": "not-started"
+        },
+        "posthog.awaitQuery": {
+          "status": "not-started"
+        },
+        "posthog.capture": {
+          "status": "not-started"
+        },
+        "posthog.captureBatch": {
+          "status": "not-started"
+        },
+        "posthog.createAnnotation": {
+          "status": "not-started"
+        },
+        "posthog.createExport": {
+          "status": "not-started"
+        },
+        "posthog.createFeatureFlag": {
+          "status": "not-started"
+        },
+        "posthog.evaluateFlags": {
+          "status": "not-started"
+        },
+        "posthog.groupIdentify": {
+          "status": "not-started"
+        },
+        "posthog.identify": {
+          "status": "not-started"
+        },
+        "posthog.runQuery": {
+          "status": "not-started"
+        },
+        "posthog.updateFeatureFlag": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-render",
+      "pythonDistribution": "render-lab-tasks-render",
+      "pythonImport": "render_lab_tasks_render",
+      "version": null,
+      "tasks": {
+        "render.awaitDeploy": {
+          "status": "not-started"
+        },
+        "render.createPrivateService": {
+          "status": "not-started"
+        },
+        "render.createProject": {
+          "status": "not-started"
+        },
+        "render.deleteProject": {
+          "status": "not-started"
+        },
+        "render.deleteResource": {
+          "status": "not-started"
+        },
+        "render.ensureService": {
+          "status": "not-started"
+        },
+        "render.getDeployDiagnostics": {
+          "status": "not-started"
+        },
+        "render.getService": {
+          "status": "not-started"
+        },
+        "render.provisionKeyValue": {
+          "status": "not-started"
+        },
+        "render.provisionPostgres": {
+          "status": "not-started"
+        },
+        "render.provisionService": {
+          "status": "not-started"
+        },
+        "render.resumeService": {
+          "status": "not-started"
+        },
+        "render.scaleService": {
+          "status": "not-started"
+        },
+        "render.suspendService": {
+          "status": "not-started"
+        },
+        "render.triggerDeploy": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-render-kv",
+      "pythonDistribution": "render-lab-tasks-render-kv",
+      "pythonImport": "render_lab_tasks_render_kv",
+      "version": null,
+      "tasks": {
+        "kv.delete": {
+          "status": "not-started"
+        },
+        "kv.expire": {
+          "status": "not-started"
+        },
+        "kv.get": {
+          "status": "not-started"
+        },
+        "kv.incr": {
+          "status": "not-started"
+        },
+        "kv.listPush": {
+          "status": "not-started"
+        },
+        "kv.listRange": {
+          "status": "not-started"
+        },
+        "kv.lock": {
+          "status": "not-started"
+        },
+        "kv.set": {
+          "status": "not-started"
+        },
+        "kv.unlock": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-render-postgres",
+      "pythonDistribution": "render-lab-tasks-render-postgres",
+      "pythonImport": "render_lab_tasks_render_postgres",
+      "version": null,
+      "tasks": {
+        "postgres.deleteVectors": {
+          "status": "not-started"
+        },
+        "postgres.execute": {
+          "status": "not-started"
+        },
+        "postgres.migrate": {
+          "status": "not-started"
+        },
+        "postgres.query": {
+          "status": "not-started"
+        },
+        "postgres.searchVectors": {
+          "status": "not-started"
+        },
+        "postgres.setupVectorStore": {
+          "status": "not-started"
+        },
+        "postgres.transaction": {
+          "status": "not-started"
+        },
+        "postgres.upsert": {
+          "status": "not-started"
+        },
+        "postgres.upsertVectors": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-replicate",
+      "pythonDistribution": "render-lab-tasks-replicate",
+      "pythonImport": "render_lab_tasks_replicate",
+      "version": null,
+      "tasks": {
+        "replicate.awaitPrediction": {
+          "status": "not-started"
+        },
+        "replicate.awaitTraining": {
+          "status": "not-started"
+        },
+        "replicate.cancelPrediction": {
+          "status": "not-started"
+        },
+        "replicate.cancelTraining": {
+          "status": "not-started"
+        },
+        "replicate.createPrediction": {
+          "status": "not-started"
+        },
+        "replicate.createTraining": {
+          "status": "not-started"
+        },
+        "replicate.deleteFile": {
+          "status": "not-started"
+        },
+        "replicate.getFile": {
+          "status": "not-started"
+        },
+        "replicate.getModel": {
+          "status": "not-started"
+        },
+        "replicate.getPrediction": {
+          "status": "not-started"
+        },
+        "replicate.getTraining": {
+          "status": "not-started"
+        },
+        "replicate.uploadFile": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-resend",
+      "pythonDistribution": "render-lab-tasks-resend",
+      "pythonImport": "render_lab_tasks_resend",
+      "version": null,
+      "tasks": {
+        "resend.addContact": {
+          "status": "not-started"
+        },
+        "resend.awaitReply": {
+          "status": "not-started"
+        },
+        "resend.createBroadcast": {
+          "status": "not-started"
+        },
+        "resend.getDeliveryStatus": {
+          "status": "not-started"
+        },
+        "resend.listAudiences": {
+          "status": "not-started"
+        },
+        "resend.send": {
+          "status": "not-started"
+        },
+        "resend.sendBatch": {
+          "status": "not-started"
+        },
+        "resend.sendBroadcast": {
+          "status": "not-started"
+        },
+        "resend.template": {
+          "status": "not-started"
+        },
+        "resend.verifyWebhook": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-salesforce",
+      "pythonDistribution": "render-lab-tasks-salesforce",
+      "pythonImport": "render_lab_tasks_salesforce",
+      "version": null,
+      "tasks": {
+        "salesforce.awaitBulkJob": {
+          "status": "not-started"
+        },
+        "salesforce.cancelBulkJob": {
+          "status": "not-started"
+        },
+        "salesforce.createRecord": {
+          "status": "not-started"
+        },
+        "salesforce.deleteRecord": {
+          "status": "not-started"
+        },
+        "salesforce.getBulkJob": {
+          "status": "not-started"
+        },
+        "salesforce.getBulkResults": {
+          "status": "not-started"
+        },
+        "salesforce.getRecord": {
+          "status": "not-started"
+        },
+        "salesforce.queryRecords": {
+          "status": "not-started"
+        },
+        "salesforce.submitBulkIngest": {
+          "status": "not-started"
+        },
+        "salesforce.submitBulkQuery": {
+          "status": "not-started"
+        },
+        "salesforce.updateRecord": {
+          "status": "not-started"
+        },
+        "salesforce.upsertRecord": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-sanity",
+      "pythonDistribution": "render-lab-tasks-sanity",
+      "pythonImport": "render_lab_tasks_sanity",
+      "version": null,
+      "tasks": {
+        "sanity.createDocument": {
+          "status": "not-started"
+        },
+        "sanity.deleteAsset": {
+          "status": "not-started"
+        },
+        "sanity.deleteByQuery": {
+          "status": "not-started"
+        },
+        "sanity.deleteDocument": {
+          "status": "not-started"
+        },
+        "sanity.getDocument": {
+          "status": "not-started"
+        },
+        "sanity.getDocuments": {
+          "status": "not-started"
+        },
+        "sanity.mutate": {
+          "status": "not-started"
+        },
+        "sanity.patchDocument": {
+          "status": "not-started"
+        },
+        "sanity.query": {
+          "status": "not-started"
+        },
+        "sanity.uploadAsset": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-scrape",
+      "pythonDistribution": "render-lab-tasks-scrape",
+      "pythonImport": "render_lab_tasks_scrape",
+      "version": null,
+      "tasks": {
+        "scrape.crawl": {
+          "status": "not-started"
+        },
+        "scrape.extract": {
+          "status": "not-started"
+        },
+        "scrape.extractLinks": {
+          "status": "not-started"
+        },
+        "scrape.extractMetadata": {
+          "status": "not-started"
+        },
+        "scrape.fetch": {
+          "status": "not-started"
+        },
+        "scrape.sitemap": {
+          "status": "not-started"
+        },
+        "scrape.toMarkdown": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-sentry",
+      "pythonDistribution": "render-lab-tasks-sentry",
+      "pythonImport": "render_lab_tasks_sentry",
+      "version": null,
+      "tasks": {
+        "sentry.addComment": {
+          "status": "not-started"
+        },
+        "sentry.assignIssue": {
+          "status": "not-started"
+        },
+        "sentry.getIssue": {
+          "status": "not-started"
+        },
+        "sentry.getLatestEvent": {
+          "status": "not-started"
+        },
+        "sentry.ignoreIssue": {
+          "status": "not-started"
+        },
+        "sentry.listEvents": {
+          "status": "not-started"
+        },
+        "sentry.listNewErrors": {
+          "status": "not-started"
+        },
+        "sentry.listProjects": {
+          "status": "not-started"
+        },
+        "sentry.resolveIssue": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-shopify",
+      "pythonDistribution": "render-lab-tasks-shopify",
+      "pythonImport": "render_lab_tasks_shopify",
+      "version": null,
+      "tasks": {
+        "shopify.cancelOrder": {
+          "status": "not-started"
+        },
+        "shopify.createProduct": {
+          "status": "not-started"
+        },
+        "shopify.fulfillOrder": {
+          "status": "not-started"
+        },
+        "shopify.getCustomer": {
+          "status": "not-started"
+        },
+        "shopify.getOrder": {
+          "status": "not-started"
+        },
+        "shopify.getProduct": {
+          "status": "not-started"
+        },
+        "shopify.listOrders": {
+          "status": "not-started"
+        },
+        "shopify.listProducts": {
+          "status": "not-started"
+        },
+        "shopify.refundOrder": {
+          "status": "not-started"
+        },
+        "shopify.searchCustomers": {
+          "status": "not-started"
+        },
+        "shopify.updateInventory": {
+          "status": "not-started"
+        },
+        "shopify.updateProduct": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-slack",
+      "pythonDistribution": "render-lab-tasks-slack",
+      "pythonImport": "render_lab_tasks_slack",
+      "version": "0.1.0",
+      "tasks": {
+        "slack.addReaction": {
+          "status": "not-started"
+        },
+        "slack.awaitReaction": {
+          "status": "not-started"
+        },
+        "slack.awaitReply": {
+          "status": "not-started"
+        },
+        "slack.getPermalink": {
+          "status": "not-started"
+        },
+        "slack.listChannelHistory": {
+          "status": "not-started"
+        },
+        "slack.openThread": {
+          "status": "not-started"
+        },
+        "slack.postMessage": {
+          "status": "implemented",
+          "pythonExport": "post_message",
+          "hermeticTests": true,
+          "localCLI": false,
+          "liveVerified": false,
+          "differences": []
+        },
+        "slack.scheduleMessage": {
+          "status": "not-started"
+        },
+        "slack.updateMessage": {
+          "status": "not-started"
+        },
+        "slack.uploadFile": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-snowflake",
+      "pythonDistribution": "render-lab-tasks-snowflake",
+      "pythonImport": "render_lab_tasks_snowflake",
+      "version": null,
+      "tasks": {
+        "snowflake.awaitStatement": {
+          "status": "not-started"
+        },
+        "snowflake.cancelStatement": {
+          "status": "not-started"
+        },
+        "snowflake.execute": {
+          "status": "not-started"
+        },
+        "snowflake.executeMany": {
+          "status": "not-started"
+        },
+        "snowflake.getStatementResults": {
+          "status": "not-started"
+        },
+        "snowflake.getStatementStatus": {
+          "status": "not-started"
+        },
+        "snowflake.insertRows": {
+          "status": "not-started"
+        },
+        "snowflake.query": {
+          "status": "not-started"
+        },
+        "snowflake.submitStatement": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-strapi",
+      "pythonDistribution": "render-lab-tasks-strapi",
+      "pythonImport": "render_lab_tasks_strapi",
+      "version": null,
+      "tasks": {
+        "strapi.create": {
+          "status": "not-started"
+        },
+        "strapi.delete": {
+          "status": "not-started"
+        },
+        "strapi.deleteMedia": {
+          "status": "not-started"
+        },
+        "strapi.find": {
+          "status": "not-started"
+        },
+        "strapi.findMedia": {
+          "status": "not-started"
+        },
+        "strapi.findOne": {
+          "status": "not-started"
+        },
+        "strapi.update": {
+          "status": "not-started"
+        },
+        "strapi.upload": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-stripe",
+      "pythonDistribution": "render-lab-tasks-stripe",
+      "pythonImport": "render_lab_tasks_stripe",
+      "version": null,
+      "tasks": {
+        "stripe.cancelSubscription": {
+          "status": "not-started"
+        },
+        "stripe.createCheckoutSession": {
+          "status": "not-started"
+        },
+        "stripe.createCustomer": {
+          "status": "not-started"
+        },
+        "stripe.createInvoice": {
+          "status": "not-started"
+        },
+        "stripe.createPaymentIntent": {
+          "status": "not-started"
+        },
+        "stripe.dunningStep": {
+          "status": "not-started"
+        },
+        "stripe.getCustomer": {
+          "status": "not-started"
+        },
+        "stripe.getFailedInvoice": {
+          "status": "not-started"
+        },
+        "stripe.listSubscriptions": {
+          "status": "not-started"
+        },
+        "stripe.refund": {
+          "status": "not-started"
+        },
+        "stripe.retryCharge": {
+          "status": "not-started"
+        },
+        "stripe.verifyWebhook": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-twilio",
+      "pythonDistribution": "render-lab-tasks-twilio",
+      "pythonImport": "render_lab_tasks_twilio",
+      "version": null,
+      "tasks": {
+        "twilio.awaitMessageDelivery": {
+          "status": "not-started"
+        },
+        "twilio.cancelScheduledMessage": {
+          "status": "not-started"
+        },
+        "twilio.checkVerification": {
+          "status": "not-started"
+        },
+        "twilio.getMessage": {
+          "status": "not-started"
+        },
+        "twilio.listConversationMessages": {
+          "status": "not-started"
+        },
+        "twilio.listMessages": {
+          "status": "not-started"
+        },
+        "twilio.replyToConversation": {
+          "status": "not-started"
+        },
+        "twilio.sendMessage": {
+          "status": "not-started"
+        },
+        "twilio.startVerification": {
+          "status": "not-started"
+        },
+        "twilio.verifyWebhook": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-workos",
+      "pythonDistribution": "render-lab-tasks-workos",
+      "pythonImport": "render_lab_tasks_workos",
+      "version": null,
+      "tasks": {
+        "workos.awaitEvent": {
+          "status": "not-started"
+        },
+        "workos.createInvitation": {
+          "status": "not-started"
+        },
+        "workos.createOrganization": {
+          "status": "not-started"
+        },
+        "workos.createPortalLink": {
+          "status": "not-started"
+        },
+        "workos.getDirectoryUser": {
+          "status": "not-started"
+        },
+        "workos.listDirectories": {
+          "status": "not-started"
+        },
+        "workos.listDirectoryGroups": {
+          "status": "not-started"
+        },
+        "workos.listDirectoryUsers": {
+          "status": "not-started"
+        },
+        "workos.listEvents": {
+          "status": "not-started"
+        },
+        "workos.listGroupUsers": {
+          "status": "not-started"
+        },
+        "workos.revokeInvitation": {
+          "status": "not-started"
+        },
+        "workos.updateOrganization": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/tasks-zendesk",
+      "pythonDistribution": "render-lab-tasks-zendesk",
+      "pythonImport": "render_lab_tasks_zendesk",
+      "version": null,
+      "tasks": {
+        "zendesk.awaitJob": {
+          "status": "not-started"
+        },
+        "zendesk.createTicket": {
+          "status": "not-started"
+        },
+        "zendesk.getJobStatus": {
+          "status": "not-started"
+        },
+        "zendesk.getTicket": {
+          "status": "not-started"
+        },
+        "zendesk.incrementalExportTickets": {
+          "status": "not-started"
+        },
+        "zendesk.listTicketComments": {
+          "status": "not-started"
+        },
+        "zendesk.replyToTicket": {
+          "status": "not-started"
+        },
+        "zendesk.searchTickets": {
+          "status": "not-started"
+        },
+        "zendesk.startBulkUpdate": {
+          "status": "not-started"
+        },
+        "zendesk.updateTicket": {
+          "status": "not-started"
+        },
+        "zendesk.verifyWebhook": {
+          "status": "not-started"
+        }
+      }
+    },
+    {
+      "sourceDistribution": "@render-lab/test-utils",
+      "pythonDistribution": "render-lab-test-utils",
+      "pythonImport": "render_lab_test_utils",
+      "version": null,
+      "tasks": {}
+    },
+    {
+      "sourceDistribution": "@render-lab/triggers",
+      "pythonDistribution": "render-lab-triggers",
+      "pythonImport": "render_lab_triggers",
+      "version": null,
+      "tasks": {}
+    }
+  ]
+}
