@@ -8290,7 +8290,9 @@
         },
         "body": {
           "query": "test",
-          "text": true
+          "text": true,
+          "stream": false,
+          "model": "exa"
         }
       }
     ],
@@ -11053,6 +11055,124 @@
       },
       "requests": [],
       "sdkCalls": []
+    }
+  },
+  {
+    "id": "exa.search-default-content",
+    "task": "exa.search",
+    "pythonExport": "search",
+    "sourceFile": "search.ts",
+    "input": {
+      "query": "test",
+      "numResults": 2,
+      "type": "auto",
+      "maxContentChars": 1000
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "search",
+        "result": {
+          "requestId": "req",
+          "results": [
+            {
+              "id": "d",
+              "url": "https://example.com",
+              "title": "Test",
+              "text": "Default text",
+              "highlights": [
+                "hello"
+              ],
+              "summary": "Brief"
+            }
+          ],
+          "resolvedSearchType": "auto",
+          "costDollars": {
+            "total": 0.1
+          }
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "requestId": "req",
+          "results": [
+            {
+              "id": "d",
+              "url": "https://example.com",
+              "title": "Test",
+              "text": "Default text",
+              "highlights": [
+                "hello"
+              ],
+              "summary": "Brief"
+            }
+          ],
+          "resolvedSearchType": "auto",
+          "costDollars": {
+            "total": 0.1
+          }
+        }
+      }
+    ],
+    "pythonRequests": [
+      {
+        "url": "https://api.exa.ai/search",
+        "method": "POST",
+        "headers": {
+          "x-api-key": "fixture-secret"
+        },
+        "body": {
+          "query": "test",
+          "numResults": 2,
+          "type": "auto",
+          "contents": {
+            "text": {
+              "maxCharacters": 10000
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "requestId": "req",
+        "searchType": "auto",
+        "results": [
+          {
+            "id": "d",
+            "url": "https://example.com",
+            "title": "Test",
+            "publishedDate": null,
+            "author": null,
+            "text": "Default text",
+            "highlights": [
+              "hello"
+            ],
+            "summary": "Brief"
+          }
+        ],
+        "costDollars": 0.1
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "search",
+          "args": [
+            "test",
+            {
+              "numResults": 2,
+              "type": "auto"
+            }
+          ]
+        }
+      ]
     }
   }
 ]

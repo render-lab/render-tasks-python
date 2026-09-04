@@ -167,9 +167,9 @@ class Client:
         )
 
     async def search(self, input: t.SearchInput) -> t.SearchResult:
-        row = obj(
-            await self.api.call("/search", method="POST", body=without(input, "maxContentChars"))
-        )
+        body = without(input, "maxContentChars")
+        body.setdefault("contents", {"text": {"maxCharacters": 10000}})
+        row = obj(await self.api.call("/search", method="POST", body=body))
         docs = [document(v) for v in array(row.get("results"))]
         content_budget(
             docs, input["maxContentChars"], "exa.search", "Reduce numResults or maxContentChars."
@@ -219,7 +219,12 @@ class Client:
             await self.api.call(
                 "/answer",
                 method="POST",
-                body={"query": input["query"], "text": input.get("includeCitationText", False)},
+                body={
+                    "query": input["query"],
+                    "text": input.get("includeCitationText", False),
+                    "stream": False,
+                    "model": "exa",
+                },
             )
         )
         docs = [document(v) for v in array(row.get("citations"))]
