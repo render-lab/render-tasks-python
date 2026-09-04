@@ -240,3 +240,8 @@ No actionable findings in the batch or the string-conversion follow-up. The
 review compared all ten adapters with the TS source and checked SDK request
 translations. Deferred supporting exports and absent live verification remain
 explicitly documented; they are not claimed complete.
+
+GitHub CI also passed on Python 3.12, 3.13, and 3.14 for final code commit
+`57570f98359097290bc5603f8f11359862fe8e5b`:
+[run 33874016224](https://github.com/render-lab/render-tasks-python/actions/runs/33874016224).
+Each matrix job includes the full suite and independent-wheel checker.
