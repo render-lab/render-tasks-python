@@ -9,6 +9,8 @@ from contextlib import suppress
 
 import httpx
 
+from .http import loads_json
+
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 
 
@@ -25,7 +27,7 @@ class GoogleAccessToken:
         self.now = now
         self._cached: tuple[str, float] | None = None
         self._in_flight: asyncio.Task[str] | None = None
-        self._waiters = 0
+        self._waiters: dict[asyncio.Task[str], int] = {}
 
     async def _mint(self) -> str:
         response = await self.http.post(
@@ -41,7 +43,7 @@ class GoogleAccessToken:
             # OAuth responses may echo secrets. Report status without the raw body.
             raise RuntimeError(f"Google OAuth token exchange failed ({response.status_code})")
         try:
-            data = response.json()
+            data = loads_json(response.content)
         except ValueError as error:
             raise ValueError("Google OAuth token exchange returned unparseable JSON") from error
         token = data.get("access_token") if isinstance(data, dict) else None
@@ -80,17 +82,22 @@ class GoogleAccessToken:
         if self._in_flight is None:
             self._in_flight = asyncio.create_task(self._mint())
         task = self._in_flight
-        self._waiters += 1
+        self._waiters[task] = self._waiters.get(task, 0) + 1
         try:
             return await asyncio.shield(task)
         finally:
-            self._waiters -= 1
-            if not self._waiters and not task.done():
-                task.cancel()
-                with suppress(asyncio.CancelledError):
-                    await task
-            if task.done() and self._in_flight is task:
-                self._in_flight = None
+            remaining = self._waiters[task] - 1
+            if remaining:
+                self._waiters[task] = remaining
+            else:
+                del self._waiters[task]
+                # Retire before awaiting cancellation: a new caller needs a new refresh.
+                if self._in_flight is task:
+                    self._in_flight = None
+                if not task.done():
+                    task.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await task
 
     async def headers(self) -> dict[str, str]:
         return {"authorization": "Bearer " + await self()}

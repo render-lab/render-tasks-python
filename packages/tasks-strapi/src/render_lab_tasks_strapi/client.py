@@ -16,6 +16,7 @@ from render_lab_tasks_core.http import (
     HttpClient,
     enc,
     js_string,
+    loads_json,
     required,
 )
 
@@ -157,7 +158,7 @@ class Client:
         )
         if not response.is_success:
             raise ApiError(response.status_code, f"Strapi upload failed: {response.status_code}")
-        rows = response.json()
+        rows = loads_json((response).content)
         return [media(row) for row in rows] if isinstance(rows, list) else []
 
     async def find_media(self, input: t.FindMediaInput) -> list[t.MediaFile]:

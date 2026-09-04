@@ -68,6 +68,21 @@ def required(env: Mapping[str, str], key: str) -> str:
     return value
 
 
+def loads_json(value: str | bytes) -> Any:
+    """Decode JSON without Python's nonstandard NaN/Infinity extensions."""
+
+    def invalid_constant(value: str) -> Any:
+        raise ValueError(f"Invalid JSON number: {value}")
+
+    def finite_float(value: str) -> float:
+        parsed = float(value)
+        if not math.isfinite(parsed):
+            raise ValueError("JSON number exceeds finite range")
+        return parsed
+
+    return json.loads(value, parse_constant=invalid_constant, parse_float=finite_float)
+
+
 class HttpClient:
     def __init__(
         self,
@@ -108,6 +123,6 @@ class HttpClient:
         if response_type == "text":
             return response.text
         try:
-            return response.json()
+            return loads_json(response.content)
         except ValueError:
             return None

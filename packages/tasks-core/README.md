@@ -21,7 +21,8 @@ helper accepts either `GOOGLE_ACCESS_TOKEN` or `GOOGLE_CLIENT_ID`,
 `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN`; it shares concurrent refreshes
 and caches tokens for the caller-owned client's lifetime with a 60-second margin.
 Default task dependencies live for one operation, so reuse an injected client
-when cross-call caching is useful. Failed OAuth responses never echo their body.
+when cross-call caching is useful. Failed OAuth responses never echo their body. `.http.loads_json` rejects
+non-finite numbers so Python-specific NaN/Infinity values cannot escape a DTO.
 
 Cadence construction and the opt-in in-process retry exception remain unported. Vendor packages
 own their explicit Render Retry values. No Render SDK dependency or registration.

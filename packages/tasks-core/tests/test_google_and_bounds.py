@@ -135,3 +135,40 @@ async def test_last_cancelled_waiter_closes_refresh_before_returning():
             await waiter
         assert cancelled.is_set()
         assert token._in_flight is None
+
+
+async def test_new_caller_during_cancel_cleanup_starts_fresh_refresh():
+    entered, cleaning, finish = asyncio.Event(), asyncio.Event(), asyncio.Event()
+    calls = 0
+
+    async def handle(request):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            entered.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                cleaning.set()
+                await finish.wait()
+        return httpx.Response(200, json={"access_token": "replacement"})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
+        token = GoogleAccessToken(http, ENV)
+        retiring = asyncio.create_task(token())
+        await entered.wait()
+        retiring.cancel()
+        await cleaning.wait()
+        assert await token() == "replacement"
+        finish.set()
+        with pytest.raises(asyncio.CancelledError):
+            await retiring
+        assert calls == 2
+
+
+@pytest.mark.parametrize("payload", ["NaN", "Infinity", "-Infinity", '{"x": [NaN]}', "1e400"])
+def test_json_decoder_rejects_nonfinite_numbers(payload):
+    from render_lab_tasks_core.http import loads_json
+
+    with pytest.raises(ValueError):
+        loads_json(payload)

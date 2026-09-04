@@ -5,7 +5,6 @@ from __future__ import annotations
 import base64
 import binascii
 import hmac
-import json
 import os
 import re
 from collections.abc import AsyncIterator, Mapping
@@ -19,6 +18,7 @@ from render_lab_tasks_core.http import (
     HttpClient,
     enc,
     js_string,
+    loads_json,
     nullish,
     pick,
     required,
@@ -196,7 +196,7 @@ class Client:
             if part.startswith("v1,")
         ):
             raise ValueError("Invalid Resend webhook signature.")
-        parsed = json.loads(input["payload"])
+        parsed = loads_json(input["payload"])
         data = parsed.get("data") if isinstance(parsed, dict) else None
         resource_id = id
         if isinstance(data, dict):

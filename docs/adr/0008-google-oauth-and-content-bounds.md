@@ -19,6 +19,10 @@ refresh when its last waiter leaves, before its HTTP client closes. Do not echo
 OAuth error bodies, which may contain credentials. Direct access tokens take
 precedence and are read on each use.
 
+The HTTP decoder rejects nonstandard NaN/Infinity and numeric overflow. Python
+accepts these by default, but returning non-finite numbers violates the JSON-only
+contract. HTTP tasks preserve their existing malformed-JSON behavior.
+
 ## Consequences
 
 Core 0.1.1 must be published before dependent batch packages. It remains unreleased

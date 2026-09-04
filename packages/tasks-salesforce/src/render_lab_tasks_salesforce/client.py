@@ -11,7 +11,7 @@ from typing import Any, Protocol
 
 import httpx
 from render_lab_tasks_core.bounded import assert_byte_limit, validate_byte_limit
-from render_lab_tasks_core.http import ApiError, enc, nullish, pick, query, required
+from render_lab_tasks_core.http import ApiError, enc, loads_json, nullish, pick, query, required
 
 from . import types as t
 
@@ -92,7 +92,7 @@ class Client:
         path = API + "/sobjects/" + enc(input["object"]) + "/" + enc(input["recordId"])
         if input.get("fields"):
             path += "?fields=" + ",".join(input["fields"])
-        row = (await self._call(path)).json()
+        row = loads_json((await self._call(path)).content)
         return record(row, input["object"])
 
     async def query_records(self, input: t.QueryRecordsInput) -> t.QueryRecordsResult:
@@ -103,7 +103,7 @@ class Client:
         path = input.get("nextRecordsUrl")
         if path is None:
             path = API + "/query?q=" + enc(input["soql"])
-        row = (await self._call(path)).json()
+        row = loads_json((await self._call(path)).content)
         rows = row.get("records", [])
         return {
             "records": [record(r, "") for r in rows],
@@ -113,9 +113,11 @@ class Client:
         }
 
     async def create_record(self, input: t.CreateRecordInput) -> t.RecordMutationResult:
-        row = (
-            await self._call(API + "/sobjects/" + enc(input["object"]), "POST", input["fields"])
-        ).json()
+        row = loads_json(
+            (
+                await self._call(API + "/sobjects/" + enc(input["object"]), "POST", input["fields"])
+            ).content
+        )
         return {"id": row["id"], "object": input["object"], "created": True}
 
     async def update_record(self, input: t.UpdateRecordInput) -> t.UpdateRecordResult:
@@ -141,7 +143,7 @@ class Client:
         row: dict[str, Any] = {}
         if response.status_code != 204:
             try:
-                row = response.json()
+                row = loads_json((response).content)
             except ValueError:
                 pass
         id = row.get("id") or response.headers.get("location", "").split("/")[-1]
@@ -168,17 +170,19 @@ class Client:
             ),
             "contentType": "CSV",
         }
-        row = (await self._call(API + "/jobs/ingest", "POST", body)).json()
+        row = loads_json((await self._call(API + "/jobs/ingest", "POST", body)).content)
         id = row["id"]
         try:
             await self._call(
                 API + "/jobs/ingest/" + enc(id) + "/batches", "PUT", input["csv"], raw=True
             )
-            closed = (
-                await self._call(
-                    API + "/jobs/ingest/" + enc(id), "PATCH", {"state": "UploadComplete"}
-                )
-            ).json()
+            closed = loads_json(
+                (
+                    await self._call(
+                        API + "/jobs/ingest/" + enc(id), "PATCH", {"state": "UploadComplete"}
+                    )
+                ).content
+            )
         except Exception as error:
             raise RuntimeError(
                 f"Salesforce bulk ingest job {id} was created but upload/close failed. "
@@ -193,11 +197,11 @@ class Client:
             "contentType": "CSV",
             **pick(input, "columnDelimiter", "lineEnding"),
         }
-        row = (await self._call(API + "/jobs/query", "POST", body)).json()
+        row = loads_json((await self._call(API + "/jobs/query", "POST", body)).content)
         return {"id": row["id"], "kind": "query", "state": row.get("state", "UploadComplete")}
 
     async def get_bulk_job(self, input: t.GetBulkJobInput) -> t.BulkJob:
-        row = (await self._call(job_path(input))).json()
+        row = loads_json((await self._call(job_path(input))).content)
         return {
             "id": row.get("id", ""),
             "kind": input["kind"],
@@ -262,7 +266,7 @@ class Client:
         row: dict[str, Any] = {}
         if response.status_code != 404:
             try:
-                row = response.json()
+                row = loads_json((response).content)
             except ValueError:
                 pass
         return {
