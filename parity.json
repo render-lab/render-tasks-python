@@ -668,9 +668,10 @@
           "pythonExport": "list_new_issues",
           "hermeticTests": true,
           "localCLI": true,
-          "liveVerified": false,
+          "liveVerified": true,
           "differences": [
-            "Rejects negative, boolean, or nonintegral limits explicitly."
+            "Rejects negative, boolean, or nonintegral limits explicitly.",
+            "Render SDK 1.0.1 unwraps singleton child lists; example consumers normalize the result. Raw implementation returns the original list DTO. See ADR-0005."
           ]
         },
         "github.listOrganizationRepositories": {
@@ -1084,8 +1085,8 @@
           "status": "implemented",
           "pythonExport": "classify",
           "hermeticTests": true,
-          "localCLI": false,
-          "liveVerified": false,
+          "localCLI": true,
+          "liveVerified": true,
           "differences": [
             "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend.",
             "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
@@ -1122,8 +1123,8 @@
           "status": "implemented",
           "pythonExport": "summarize",
           "hermeticTests": true,
-          "localCLI": false,
-          "liveVerified": false,
+          "localCLI": true,
+          "liveVerified": true,
           "differences": [
             "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend.",
             "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."

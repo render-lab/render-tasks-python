@@ -4,7 +4,7 @@ Namespaced durable tasks that Python Render Workflows can install and compose.
 The Python sister repository of [Render Tasks](https://github.com/render-lab/render-tasks).
 
 **Experimental.** Full package coverage is the destination; the first milestone
-is independently installable GitHub and Slack packs composing in one workflow.
+now includes independently installable GitHub, Slack, and LLM starter packs.
 Packages are not yet published to PyPI.
 
 See [proposal.md](proposal.md) for scope, [the ADRs](docs/adr/README.md) for
@@ -16,8 +16,9 @@ design decisions, and [verification](docs/verification-tracker.md) for evidence.
 | --- | --- | --- |
 | render-lab-tasks-github | github.listNewIssues, github.applyLabels | [GitHub pack](packages/tasks-github/README.md) |
 | render-lab-tasks-slack | slack.postMessage | [Slack pack](packages/tasks-slack/README.md) |
+| render-lab-tasks-llm | llm.classify, llm.summarize | [LLM pack](packages/tasks-llm/README.md) |
 
-These are starter subsets, not complete ports of either TypeScript pack.
+These are starter subsets, not complete ports of the TypeScript packs.
 [parity.json](parity.json) tracks all 51 baseline packages and 518 tasks.
 
 ## Develop
@@ -37,7 +38,7 @@ uv run python scripts/check_wheels.py
 Unit and composition tests block network sockets and clear vendor credentials.
 The wheel check builds both sdists and wheels, installs each pack in a separate
 temporary environment, checks dependencies and typing metadata, then installs
-and composes both together. It may download build/runtime dependencies.
+and composes all packs together. It may download build/runtime dependencies.
 
 ## Run the example
 
@@ -58,10 +59,30 @@ smoke run, and delivery behavior. GitHub reads can work without a token; Slack
 falls back to console unless configured. Set up credentials only for calls you
 intend to perform.
 
+## Issue triage with an LLM
+
+[Issue triage](examples/issue_triage/README.md) reads GitHub issues, classifies
+them in parallel, optionally applies labels, and summarizes a Slack digest.
+It defaults to dry-run mode. Configure an LLM provider key in an ignored
+`.env.local`, then run:
+
+```sh
+render workflows dev --env-file .env.local -- uv run python -m examples.issue_triage.main
+```
+
+```sh
+render workflows tasks runs start triage.runTriage --local \
+  --input='[{"repo":"microsoft/vscode","maxIssues":1,"model":"openai/gpt-4o-mini","dryRun":true}]'
+```
+
+Dry-run skips label writes but still calls the LLM and delivers Slack messages
+if Slack credentials are configured. Leave Slack credentials unset for console
+output. See [verification](docs/verification-tracker.md) for the tested surfaces.
+
 ## Package conventions
 
 Import definitions from `render_lab_tasks_github.tasks` or
-`render_lab_tasks_slack.tasks`; combine their `app` objects using
+`render_lab_tasks_slack.tasks` or `render_lab_tasks_llm.tasks`; combine their `app` objects using
 `Workflows.from_workflows(...)`. Call tasks with `await ctx.run(task, input)`.
 Package roots are inert. Each operation also exports `*_impl` with typed,
 injectable dependencies for tests and custom wrappers. Task names and JSON keys

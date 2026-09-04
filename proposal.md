@@ -1,6 +1,6 @@
 # A Python sister repository for Render Tasks
 
-Status: implementation started, 2026-09-04.
+Status: three starter packs and issue-triage implemented, 2026-09-04.
 
 ## Purpose and baseline
 
@@ -24,6 +24,7 @@ and source distribution. The root is development tooling, not an umbrella packag
 | --- | --- | --- |
 | @render-lab/tasks-github | render-lab-tasks-github | render_lab_tasks_github |
 | @render-lab/tasks-slack | render-lab-tasks-slack | render_lab_tasks_slack |
+| @render-lab/tasks-llm | render-lab-tasks-llm | render_lab_tasks_llm |
 | @render-lab/tasks-core | render-lab-tasks-core | render_lab_tasks_core |
 | @render-lab/media-contract | render-lab-media-contract | render_lab_media_contract |
 | @render-lab/triggers | render-lab-triggers | render_lab_triggers |
