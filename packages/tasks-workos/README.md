@@ -1,0 +1,65 @@
+# render-lab-tasks-workos
+
+Unreleased Python port: **12 registered tasks** from
+[render-lab/render-tasks](https://github.com/render-lab/render-tasks/tree/45f9c2d44bd28e01ae9813e0d2ff56ee6c533816/packages/tasks-workos).
+Python 3.12+, Render SDK 1.0.1. Version 0.1.0 is source-only; this pack is not
+published on PyPI. Requires the unreleased core 0.1.1.
+
+From the repository root:
+
+```sh
+uv sync --all-packages --locked
+```
+
+Import `render_lab_tasks_workos.tasks` to register tasks. The package root is inert.
+Compose the exported `app` with `Workflows.from_workflows`; call tasks through
+`ctx.run`. Every operation also exports `*_impl(ctx, input, *, deps=None)` for
+injection. `Client(http, env)` accepts a caller-owned HTTPX client, and
+`Deps(workos=client)` injects it. Default dependencies open and close the HTTP
+client per invocation; credentials are read lazily at use. No HTTP retries or
+background vendor polling occur; `retry.py` owns the durable retry policies.
+
+## Task surface
+
+| Registered task | Python export |
+| --- | --- |
+| `workos.awaitEvent` | `await_event` |
+| `workos.createInvitation` | `create_invitation` |
+| `workos.createOrganization` | `create_organization` |
+| `workos.createPortalLink` | `create_portal_link` |
+| `workos.getDirectoryUser` | `get_directory_user` |
+| `workos.listDirectories` | `list_directories` |
+| `workos.listDirectoryGroups` | `list_directory_groups` |
+| `workos.listDirectoryUsers` | `list_directory_users` |
+| `workos.listEvents` | `list_events` |
+| `workos.listGroupUsers` | `list_group_users` |
+| `workos.revokeInvitation` | `revoke_invitation` |
+| `workos.updateOrganization` | `update_organization` |
+
+Typed JSON inputs and results are in `types.py`. Task names and JSON field names
+match the pinned source; Python function names use snake_case.
+
+## Environment
+
+| Variable | Requirement |
+| --- | --- |
+| `WORKOS_API_KEY` | Required at first API call. |
+
+## Behavior and limits
+
+Directory pages preserve before/after cursors, validate limits 1–100, and omit embedded group expansion from directory-user DTOs. Event filters use repeated query keys. await_event reads at most 100 events and returns the first matching event plus its ID as the resume cursor. Organization/invitation/portal creates disable retries; revoke treats 404 as success. Directory resources and event fixtures need a real test organization.
+
+## Verification
+
+All registered tasks have hermetic contract fixtures executed independently against
+the pinned TS implementation. SDK-backed tasks also have explicit HTTP request
+fixtures. See `tests/test_batch3_contracts.py` and `tests/test_batch3_edges.py`.
+These are not live vendor results.
+
+Vendor webhooks subpaths and other registration-free TS exports are outside this
+batch unless explicitly listed above. Full registered-task coverage does not
+imply all supporting exports are ported.
+
+Pending scopes, test resources, replay, and hosted checks are in the
+[live-testing backlog](https://github.com/render-lab/render-tasks-python/issues/1)
+and [verification tracker](../../docs/verification-tracker.md).
