@@ -36,3 +36,8 @@ The tested commands are documented in the example README. Production restart
 replay, real API behavior, and PyPI installation remain unverified.
 
 No PyPI publication or production deployment has been performed.
+
+GitHub Actions is not enabled yet: the creating OAuth login could push source
+code but could not create workflow files. `ci/python-checks.yml` preserves the
+check matrix as a template. Move it to `.github/workflows/ci.yml` using an
+authorized login to enable CI. Only Python 3.12 has been exercised locally.
