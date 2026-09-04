@@ -1,5 +1,6 @@
 """Build sdists/wheels and verify each pack outside the editable workspace."""
 
+import argparse
 import os
 import subprocess
 import sys
@@ -15,10 +16,16 @@ def run(*args: str, cwd: Path) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dist-dir", type=Path, help="Verify existing release artifacts without rebuilding them"
+    )
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="render-tasks-wheels-") as directory:
         temp = Path(directory)
-        dist = temp / "dist"
-        run("uv", "build", "--all-packages", "--out-dir", str(dist), cwd=ROOT)
+        dist = args.dist_dir.resolve() if args.dist_dir else temp / "dist"
+        if args.dist_dir is None:
+            run("uv", "build", "--all-packages", "--out-dir", str(dist), cwd=ROOT)
         wheels = sorted(dist.glob("*.whl"))
         if not wheels:
             raise RuntimeError("No wheels were built")
