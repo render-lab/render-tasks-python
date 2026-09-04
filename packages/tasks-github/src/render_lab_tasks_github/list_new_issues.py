@@ -11,7 +11,9 @@ async def list_new_issues_impl(
 ) -> list[IssueDTO]:
     """List open issues newest first, filtering PRs before applying the limit."""
     owner, repo = parse_repo(input["repo"])
-    limit = input.get("limit", 50)
+    limit = input.get("limit")
+    if limit is None:
+        limit = 50
     if isinstance(limit, bool) or not isinstance(limit, int) or limit < 0:
         raise ValueError("limit must be a nonnegative integer")
     if limit == 0:

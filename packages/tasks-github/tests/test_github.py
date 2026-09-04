@@ -75,10 +75,11 @@ async def test_more_than_one_hundred_issues(ctx):
     assert result[-1]["number"] == 31
 
 
-async def test_default_limit_and_injected_port(ctx):
+@pytest.mark.parametrize("options", [{}, {"limit": None}])
+async def test_default_limit_and_injected_port(ctx, options):
     port = AsyncMock()
     port.list_issues.return_value = []
-    assert await list_new_issues_impl(ctx, {"repo": "o/r"}, deps=GitHubDeps(port)) == []
+    assert await list_new_issues_impl(ctx, {"repo": "o/r", **options}, deps=GitHubDeps(port)) == []
     port.list_issues.assert_awaited_once_with("o", "r", None, 50)
 
 

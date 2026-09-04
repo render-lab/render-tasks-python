@@ -29,7 +29,8 @@ task directly. Use `await ctx.run(task, input)`.
 ## Contract
 
 `list_new_issues` takes `repo` (`owner/name`), optional `sinceISO`, and optional
-nonnegative integer `limit` (default 50). Returns plain issue dictionaries with
+nonnegative integer `limit` (default 50; explicit null also selects 50, matching
+TypeScript). Returns plain issue dictionaries with
 `number`, `title`, `body`, `url`, `labels`, `createdAt`, and nullable `author`.
 Lists open issues newest-created first, skips pull requests, and follows pages
 until the requested issue count or the end. `sinceISO` filters by GitHub's

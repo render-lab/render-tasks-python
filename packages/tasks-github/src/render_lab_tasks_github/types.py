@@ -14,7 +14,7 @@ class IssueDTO(TypedDict):
 class ListNewIssuesInput(TypedDict):
     repo: str
     sinceISO: NotRequired[str]
-    limit: NotRequired[int]
+    limit: NotRequired[int | None]
 
 
 class ApplyLabelsInput(TypedDict):

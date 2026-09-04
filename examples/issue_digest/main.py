@@ -13,7 +13,7 @@ app = Workflows.from_workflows(github_app, slack_app)
 
 class DigestInput(TypedDict):
     repo: str
-    limit: NotRequired[int]
+    limit: NotRequired[int | None]
     sinceISO: NotRequired[str]
     channel: NotRequired[str]
 
