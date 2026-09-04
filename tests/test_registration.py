@@ -60,16 +60,17 @@ assert 'render_lab_tasks_{pack}._app' not in sys.modules
 def test_parity_inventory_matches_registered_exports():
     manifest = json.loads((Path(__file__).resolve().parents[1] / "parity.json").read_text())
     implemented = {}
+    apps = []
     for pack in manifest["packages"]:
+        if pack["version"] and pack["tasks"]:
+            apps.append(importlib.import_module(f"{pack['pythonImport']}.tasks").app)
         for name, task in pack["tasks"].items():
             if task["status"] == "implemented":
                 module = importlib.import_module(f"{pack['pythonImport']}.tasks")
                 definition = getattr(module, task["pythonExport"])
                 assert definition.name == name
                 implemented[name] = task
-    assert set(implemented) == set(
-        Workflows.from_workflows(github_app, slack_app, llm_app)._registry.get_task_names()
-    )
+    assert set(implemented) == set(Workflows.from_workflows(*apps)._registry.get_task_names())
     assert len(manifest["packages"]) == 51
     assert sum(len(pack["tasks"]) for pack in manifest["packages"]) == 518
 

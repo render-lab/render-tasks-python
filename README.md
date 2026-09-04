@@ -25,6 +25,18 @@ design decisions, and [verification](docs/verification-tracker.md) for evidence.
 These are starter subsets, not complete ports of the TypeScript packs.
 [parity.json](parity.json) tracks all 51 baseline packages and 518 tasks.
 
+## Batch 1 ports (unpublished)
+
+Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty,
+and Sentry now implement all 93 registered tasks from their pinned TS packs.
+A supporting core subset provides HTTP/polling mechanisms. These packages are
+not yet on PyPI; install from the workspace. GitHub, Slack, and LLM above remain
+published starter subsets. There are now 98 implemented tasks out of 518.
+
+See [the batch plan](docs/porting-batches.md), each package README for credentials
+and inherited limitations, and [incident response](examples/incident_response/README.md)
+for a four-pack composition. Live vendor verification remains separate.
+
 ## Develop
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). For local task runs,

@@ -8,8 +8,19 @@ resolution-markers = [
 
 [manifest]
 members = [
+    "render-lab-tasks-cloudflare",
+    "render-lab-tasks-core",
+    "render-lab-tasks-discord",
+    "render-lab-tasks-figma",
     "render-lab-tasks-github",
+    "render-lab-tasks-gitlab",
+    "render-lab-tasks-hubspot",
+    "render-lab-tasks-intercom",
+    "render-lab-tasks-jira",
+    "render-lab-tasks-linear",
     "render-lab-tasks-llm",
+    "render-lab-tasks-pagerduty",
+    "render-lab-tasks-sentry",
     "render-lab-tasks-slack",
     "render-tasks-python-workspace",
 ]
@@ -1078,6 +1089,68 @@ wheels = [
 ]
 
 [[package]]
+name = "render-lab-tasks-cloudflare"
+version = "0.1.0"
+source = { editable = "packages/tasks-cloudflare" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-core"
+version = "0.1.0"
+source = { editable = "packages/tasks-core" }
+dependencies = [
+    { name = "httpx" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "httpx", specifier = ">=0.28,<0.29" }]
+
+[[package]]
+name = "render-lab-tasks-discord"
+version = "0.1.0"
+source = { editable = "packages/tasks-discord" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-figma"
+version = "0.1.0"
+source = { editable = "packages/tasks-figma" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
 name = "render-lab-tasks-github"
 version = "0.1.0"
 source = { editable = "packages/tasks-github" }
@@ -1090,6 +1163,91 @@ dependencies = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.28,<0.29" },
     { name = "render", specifier = "==1.0.1" },
+]
+
+[[package]]
+name = "render-lab-tasks-gitlab"
+version = "0.1.0"
+source = { editable = "packages/tasks-gitlab" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-hubspot"
+version = "0.1.0"
+source = { editable = "packages/tasks-hubspot" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-intercom"
+version = "0.1.0"
+source = { editable = "packages/tasks-intercom" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-jira"
+version = "0.1.0"
+source = { editable = "packages/tasks-jira" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-linear"
+version = "0.1.0"
+source = { editable = "packages/tasks-linear" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
 ]
 
 [[package]]
@@ -1111,6 +1269,40 @@ requires-dist = [
     { name = "openai", specifier = ">=2.54,<3" },
     { name = "redis", specifier = ">=6.4,<7" },
     { name = "render", specifier = "==1.0.1" },
+]
+
+[[package]]
+name = "render-lab-tasks-pagerduty"
+version = "0.1.0"
+source = { editable = "packages/tasks-pagerduty" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-sentry"
+version = "0.1.0"
+source = { editable = "packages/tasks-sentry" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
 ]
 
 [[package]]

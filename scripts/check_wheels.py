@@ -33,8 +33,10 @@ def main() -> None:
         modules = []
         for wheel in wheels:
             module = wheel.name.split("-", 1)[0]
-            modules.append(module)
             with zipfile.ZipFile(wheel) as archive:
+                has_tasks = f"{module}/tasks.py" in archive.namelist()
+                if has_tasks:
+                    modules.append(module)
                 if f"{module}/py.typed" not in archive.namelist():
                     raise RuntimeError(f"{wheel.name} is missing py.typed")
                 metadata_path = next(
@@ -64,9 +66,9 @@ def main() -> None:
             code = (
                 f"import {module}, sys; "
                 "assert 'render' not in sys.modules; "
-                f"from {module}.tasks import app; "
-                f"assert '.venv' not in {module}.__file__; "
-                "print(app)"
+                + (f"from {module}.tasks import app; print(app); " if has_tasks else "")
+                + f"assert '.venv' not in {module}.__file__; "
+                "print('Verified import')"
             )
             run(python, "-I", "-c", code, cwd=temp)
         combined = temp / "combined"
