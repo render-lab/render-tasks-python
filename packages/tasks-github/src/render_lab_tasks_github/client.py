@@ -468,10 +468,10 @@ class GitHubClient:
                 )
             )
             return {"repository": result, "created": True}
-        except ApiError as error:
+        except Exception as error:
             try:
                 return {"repository": await existing(), "created": True}
-            except (ApiError, ValueError):
+            except Exception:
                 raise error from None
 
     async def delete_repository(self, input: t.DeleteRepositoryInput) -> t.DeleteRepositoryResult:

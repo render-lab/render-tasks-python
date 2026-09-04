@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 
 from render import TaskContext
+from render_lab_tasks_core.http import nullish
 
 from ._app import app
 from .client import ToolBinding, tool_registry
@@ -22,7 +23,7 @@ async def run_tool_impl(
             f'agent.runTool: unknown tool "{input["tool"]}". Register it with '
             f"registerAgentTool(...) before calling it."
         )
-    output = await tools[input["tool"]].run(ctx, input.get("args", {}))
+    output = await tools[input["tool"]].run(ctx, nullish(input.get("args"), {}))
     if not isinstance(output, str):
         raise TypeError("Agent tools must return a string observation")
     return {"tool": input["tool"], "output": output}

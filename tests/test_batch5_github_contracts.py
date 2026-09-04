@@ -122,3 +122,28 @@ async def test_ts_contract(case):
             assert sorted(parse_qsl(actual_body)) == sorted(parse_qsl(wanted_body))
         else:
             assert actual_body == wanted_body
+
+
+async def test_uncertain_repository_create_reads_back_before_retrying():
+    from render_lab_tasks_github.client import GitHubClient
+
+    calls = []
+    fixture = next(
+        c
+        for c in FIXTURES
+        if c["pythonExport"] == "ensure_organization_repository" and "output" in c["expected"]
+    )
+    existing = fixture["responses"][-1]["json"]
+
+    async def handle(request):
+        calls.append(request.method)
+        if len(calls) == 1:
+            return httpx.Response(404, json={"message": "Not Found"})
+        if len(calls) == 2:
+            raise httpx.ReadTimeout("response lost after create")
+        return httpx.Response(200, json=existing)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
+        result = await GitHubClient(http, ENV).ensure_organization_repository(fixture["input"])
+    assert result["created"] is True
+    assert calls == ["GET", "POST", "GET"]

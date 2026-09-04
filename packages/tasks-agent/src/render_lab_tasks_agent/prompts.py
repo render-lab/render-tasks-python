@@ -2,6 +2,8 @@
 
 import json
 
+from render_lab_tasks_core.http import js_string, nullish
+
 from . import types as t
 
 
@@ -102,7 +104,7 @@ def build_reflect_prompt(input: t.ReflectInput) -> tuple[str, str]:
 
 
 def build_compress_prompt(input: t.CompressHistoryInput) -> tuple[str, str]:
-    maximum = input.get("maxWords", 150)
+    maximum = js_string(nullish(input.get("maxWords"), 150))
     system = "\n".join(
         [
             "You compress an AI agent's scratchpad into a short summary so it fits in a",

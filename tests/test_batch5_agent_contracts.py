@@ -74,3 +74,34 @@ async def test_default_loop_dispatches_wrapped_step():
             return {"type": "final", "answer": "done", "model": "fixture"}
 
     assert (await loop_impl(Context(), {"goal": "goal"}))["answer"] == "done"
+
+
+async def test_explicit_null_decision_defaults_match_typescript():
+    from render_lab_tasks_agent.loop import loop_impl
+    from render_lab_tasks_agent.run_tool import run_tool_impl
+
+    seen = []
+
+    async def run(ctx, args):
+        seen.append(args)
+        return "observed"
+
+    spec = {"name": "lookup", "description": "lookup", "parameters": {}}
+    binding = ToolBinding(spec=spec, run=run)
+    actions = iter(
+        [{"type": "tool", "tool": "lookup", "args": None}, {"type": "final", "answer": None}]
+    )
+
+    async def step(request):
+        return next(actions)
+
+    result = await loop_impl(
+        None, {"goal": "test"}, deps=AgentDeps(step=step, tools={"lookup": binding})
+    )
+    assert result["answer"] == ""
+    assert result["steps"][0]["args"] is None
+    assert seen == [{}]
+    await run_tool_impl(
+        None, {"tool": "lookup", "args": None}, deps=RunToolDeps(tools={"lookup": binding})
+    )
+    assert seen == [{}, {}]
