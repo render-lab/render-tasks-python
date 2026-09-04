@@ -145,3 +145,18 @@ All three target render-lab/render-tasks-python and publish.yml:
 PyPI displayed each entry after submission. These are pending publishers only;
 no registry upload, project creation, or OIDC exchange has been performed.
 License selection and authorization for the first public release remain pending.
+
+## MIT licensing on 2026-09-04
+
+The user selected the TypeScript project's intended MIT license. Its
+`docs/npm-publishing-plan.md` explicitly specifies MIT and copyright
+"2026 Render Lab"; four TS package manifests also declare MIT, although the TS
+repository has no root LICENSE file. The Python repository now includes the
+standard MIT notice at the root and in each of the three package directories,
+with license="MIT" and license-files=["LICENSE"] in package metadata.
+
+All 103 tests, lint, formatting, and strict typing passed. All three source
+archives contain the matching license notice. Wheels rebuilt from those sdists
+passed independent and combined installs; the wheel checker now verifies the
+MIT License-Expression and the embedded notice against the root LICENSE.
+The first public release still requires authorization; nothing was uploaded.

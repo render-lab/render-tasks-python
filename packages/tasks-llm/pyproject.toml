@@ -7,6 +7,8 @@ name = "render-lab-tasks-llm"
 version = "0.1.0"
 description = "Provider-agnostic classification and summarization for Render Workflows"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
   "render==1.0.1",

@@ -97,3 +97,5 @@ publishing guidance is in [docs/publishing.md](docs/publishing.md).
 and pull request: lint, formatting, types, hermetic tests, and isolated package
 installs. See [Actions](https://github.com/render-lab/render-tasks-python/actions)
 for current results.
+
+Licensed under [MIT](LICENSE), matching the TypeScript publishing plan.

@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from email.parser import BytesParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +37,15 @@ def main() -> None:
             with zipfile.ZipFile(wheel) as archive:
                 if f"{module}/py.typed" not in archive.namelist():
                     raise RuntimeError(f"{wheel.name} is missing py.typed")
+                metadata_path = next(
+                    name for name in archive.namelist() if name.endswith(".dist-info/METADATA")
+                )
+                metadata = BytesParser().parsebytes(archive.read(metadata_path))
+                if metadata["License-Expression"] != "MIT":
+                    raise RuntimeError(f"{wheel.name} does not declare MIT licensing")
+                license_path = metadata_path.removesuffix("METADATA") + "licenses/LICENSE"
+                if archive.read(license_path) != (ROOT / "LICENSE").read_bytes():
+                    raise RuntimeError(f"{wheel.name} has a missing or inconsistent license")
             env = temp / module
             run("uv", "venv", "--python", sys.executable, str(env), cwd=temp)
             python = str(env / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))

@@ -7,6 +7,8 @@ name = "render-lab-tasks-github"
 version = "0.1.0"
 description = "GitHub issue tasks for Render Workflows"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = ["render==1.0.1", "httpx>=0.28,<0.29"]
 
