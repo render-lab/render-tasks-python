@@ -5,12 +5,12 @@ from __future__ import annotations
 from typing import Literal, NotRequired, TypedDict
 
 
-class MemoryResultValueVariant2(TypedDict):
+class MemorySetResult(TypedDict):
     key: str
     ok: Literal[True]
 
 
-class MemoryResultValueVariant1(TypedDict):
+class MemoryGetResult(TypedDict):
     key: str
     value: str | None
 
@@ -137,4 +137,4 @@ class MemoryInput(TypedDict):
     value: NotRequired[str]
 
 
-type MemoryResult = MemoryResultValueVariant1 | MemoryResultValueVariant2
+type MemoryResult = MemoryGetResult | MemorySetResult

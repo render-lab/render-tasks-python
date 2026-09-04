@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "render-lab-triggers"
+version = "0.1.0"
+description = "HTTP, webhook, and cron dispatch for Render workflows"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["render==1.0.1", "uvicorn>=0.35,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/render_lab_triggers"]

@@ -27,3 +27,4 @@
 - [0018: Preserve Unicode characters at text boundaries](0018-python-unicode-text-boundaries.md)
 
 - [0019: Complete the Python LLM provider contract](0019-complete-llm-provider-contract.md)
+| [0020](0020-python-trigger-runtime.md) | Registration-free Python trigger runtime | Accepted |

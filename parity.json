@@ -1164,7 +1164,7 @@
       "sourceDistribution": "@render-lab/tasks-github",
       "pythonDistribution": "render-lab-tasks-github",
       "pythonImport": "render_lab_tasks_github",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "tasks": {
         "github.applyLabels": {
           "status": "implemented",
@@ -2031,7 +2031,7 @@
       "sourceDistribution": "@render-lab/tasks-llm",
       "pythonDistribution": "render-lab-tasks-llm",
       "pythonImport": "render_lab_tasks_llm",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "tasks": {
         "llm.chat": {
           "status": "implemented",
@@ -3215,7 +3215,7 @@
       "sourceDistribution": "@render-lab/tasks-slack",
       "pythonDistribution": "render-lab-tasks-slack",
       "pythonImport": "render_lab_tasks_slack",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "tasks": {
         "slack.addReaction": {
           "status": "implemented",
@@ -3720,8 +3720,11 @@
       "sourceDistribution": "@render-lab/triggers",
       "pythonDistribution": "render-lab-triggers",
       "pythonImport": "render_lab_triggers",
-      "version": null,
-      "tasks": {}
+      "version": "0.1.0",
+      "tasks": {},
+      "supportingStatus": "implemented",
+      "contractTests": "passed",
+      "deviation": "docs/adr/0020-python-trigger-runtime.md"
     }
   ]
 }
