@@ -1,0 +1,1291 @@
+[
+  {
+    "id": "replicate.createPrediction",
+    "task": "replicate.createPrediction",
+    "pythonExport": "create_prediction",
+    "input": {
+      "version": "version1",
+      "input": {
+        "prompt": "test",
+        "image": {
+          "kind": "dataUri",
+          "dataUri": "data:text/plain;base64,aGVsbG8=",
+          "contentType": "text/plain",
+          "byteCount": 5
+        }
+      },
+      "webhookUrl": "https://callback.example/hook",
+      "webhookEvents": [
+        "completed"
+      ],
+      "cancelAfter": "5m"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "urls": {
+            "web": "https://replicate.com/p/p1"
+          },
+          "logs": "done"
+        }
+      }
+    ],
+    "realSdk": true,
+    "environment": {
+      "REPLICATE_API_TOKEN": "fixture"
+    },
+    "expected": {
+      "output": {
+        "prediction": {
+          "predictionId": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/test.png",
+              "metadata": {
+                "contentType": "image/png",
+                "byteCount": null,
+                "truncated": false
+              }
+            },
+            {
+              "kind": "url",
+              "url": "https://media.example/audio.mp3",
+              "metadata": {
+                "contentType": "audio/mpeg",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null,
+          "logs": "done",
+          "webUrl": "https://replicate.com/p/p1"
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/predictions",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "webhook": "https://callback.example/hook",
+            "webhook_events_filter": [
+              "completed"
+            ],
+            "cancelAfter": "5m",
+            "input": {
+              "prompt": "test",
+              "image": "data:text/plain;base64,aGVsbG8="
+            },
+            "version": "version1"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.getPrediction",
+    "task": "replicate.getPrediction",
+    "pythonExport": "get_prediction",
+    "input": {
+      "predictionId": "p1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "urls": {
+            "web": "https://replicate.com/p/p1"
+          },
+          "logs": "done"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "prediction": {
+          "predictionId": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/test.png",
+              "metadata": {
+                "contentType": "image/png",
+                "byteCount": null,
+                "truncated": false
+              }
+            },
+            {
+              "kind": "url",
+              "url": "https://media.example/audio.mp3",
+              "metadata": {
+                "contentType": "audio/mpeg",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null,
+          "logs": "done",
+          "webUrl": "https://replicate.com/p/p1"
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/predictions/p1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.cancelPrediction",
+    "task": "replicate.cancelPrediction",
+    "pythonExport": "cancel_prediction",
+    "input": {
+      "predictionId": "p1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "urls": {
+            "web": "https://replicate.com/p/p1"
+          },
+          "logs": "done"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "prediction": {
+          "predictionId": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/test.png",
+              "metadata": {
+                "contentType": "image/png",
+                "byteCount": null,
+                "truncated": false
+              }
+            },
+            {
+              "kind": "url",
+              "url": "https://media.example/audio.mp3",
+              "metadata": {
+                "contentType": "audio/mpeg",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null,
+          "logs": "done",
+          "webUrl": "https://replicate.com/p/p1"
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/predictions/p1/cancel",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.awaitPrediction",
+    "task": "replicate.awaitPrediction",
+    "pythonExport": "await_prediction",
+    "input": {
+      "predictionId": "p1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "urls": {
+            "web": "https://replicate.com/p/p1"
+          },
+          "logs": "done"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "prediction": {
+          "predictionId": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/test.png",
+              "metadata": {
+                "contentType": "image/png",
+                "byteCount": null,
+                "truncated": false
+              }
+            },
+            {
+              "kind": "url",
+              "url": "https://media.example/audio.mp3",
+              "metadata": {
+                "contentType": "audio/mpeg",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null,
+          "logs": "done",
+          "webUrl": "https://replicate.com/p/p1"
+        }
+      },
+      "retry": {
+        "maxRetries": 720,
+        "waitDurationMs": 5000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/predictions/p1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.createTraining",
+    "task": "replicate.createTraining",
+    "pythonExport": "create_training",
+    "input": {
+      "owner": "owner",
+      "model": "model",
+      "versionId": "v1",
+      "destination": "owner/out",
+      "input": {
+        "data": {
+          "kind": "dataUri",
+          "dataUri": "data:text/plain;base64,aGVsbG8=",
+          "contentType": "text/plain",
+          "byteCount": 5
+        }
+      },
+      "webhookUrl": "https://callback.example/hook"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "training": {
+          "trainingId": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/weights.tar",
+              "metadata": {
+                "contentType": "application/octet-stream",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/models/owner/model/versions/v1/trainings",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "destination": "owner/out",
+            "input": {
+              "data": "data:text/plain;base64,aGVsbG8="
+            },
+            "webhook": "https://callback.example/hook"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.getTraining",
+    "task": "replicate.getTraining",
+    "pythonExport": "get_training",
+    "input": {
+      "trainingId": "t1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "training": {
+          "trainingId": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/weights.tar",
+              "metadata": {
+                "contentType": "application/octet-stream",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/trainings/t1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.cancelTraining",
+    "task": "replicate.cancelTraining",
+    "pythonExport": "cancel_training",
+    "input": {
+      "trainingId": "t1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "training": {
+          "trainingId": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/weights.tar",
+              "metadata": {
+                "contentType": "application/octet-stream",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/trainings/t1/cancel",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.awaitTraining",
+    "task": "replicate.awaitTraining",
+    "pythonExport": "await_training",
+    "input": {
+      "trainingId": "t1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "training": {
+          "trainingId": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/weights.tar",
+              "metadata": {
+                "contentType": "application/octet-stream",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null
+        }
+      },
+      "retry": {
+        "maxRetries": 2880,
+        "waitDurationMs": 30000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/trainings/t1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.uploadFile",
+    "task": "replicate.uploadFile",
+    "pythonExport": "upload_file",
+    "input": {
+      "source": {
+        "kind": "dataUri",
+        "dataUri": "data:text/plain;base64,aGVsbG8=",
+        "contentType": "text/plain",
+        "byteCount": 5
+      },
+      "name": "hello.txt"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "f1",
+          "metadata": {
+            "filename": "hello.txt"
+          },
+          "content_type": "text/plain",
+          "size": 5,
+          "urls": {
+            "get": "https://media.example/hello.txt"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "file": {
+          "fileId": "f1",
+          "name": "hello.txt",
+          "contentType": "text/plain",
+          "byteCount": 5,
+          "url": "https://media.example/hello.txt",
+          "expiresAt": null
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/files",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture"
+          },
+          "body": [
+            {
+              "name": "content",
+              "filename": "blob_0",
+              "contentType": "text/plain",
+              "base64": "aGVsbG8="
+            },
+            {
+              "name": "metadata",
+              "filename": "blob",
+              "contentType": "application/json",
+              "base64": "eyJmaWxlbmFtZSI6ImhlbGxvLnR4dCJ9"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.getFile",
+    "task": "replicate.getFile",
+    "pythonExport": "get_file",
+    "input": {
+      "fileId": "f1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "f1",
+          "metadata": {
+            "filename": "hello.txt"
+          },
+          "content_type": "text/plain",
+          "size": 5,
+          "urls": {
+            "get": "https://media.example/hello.txt"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "file": {
+          "fileId": "f1",
+          "name": "hello.txt",
+          "contentType": "text/plain",
+          "byteCount": 5,
+          "url": "https://media.example/hello.txt",
+          "expiresAt": null
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/files/f1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.deleteFile",
+    "task": "replicate.deleteFile",
+    "pythonExport": "delete_file",
+    "input": {
+      "fileId": "f1"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "fileId": "f1",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/files/f1",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.getModel",
+    "task": "replicate.getModel",
+    "pythonExport": "get_model",
+    "input": {
+      "owner": "owner",
+      "name": "model"
+    },
+    "responses": [
+      {
+        "json": {
+          "owner": "owner",
+          "name": "model",
+          "latest_version": {
+            "id": "v1"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "model": {
+          "owner": "owner",
+          "name": "model",
+          "description": null,
+          "visibility": null,
+          "latestVersionId": "v1"
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/models/owner/model",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.prediction-processing",
+    "task": "replicate.awaitPrediction",
+    "pythonExport": "await_prediction",
+    "input": {
+      "predictionId": "p1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "p1",
+          "status": "processing",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "urls": {
+            "web": "https://replicate.com/p/p1"
+          },
+          "logs": "done",
+          "error": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Prediction p1 is still running.",
+      "retry": {
+        "maxRetries": 720,
+        "waitDurationMs": 5000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/predictions/p1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.prediction-failed",
+    "task": "replicate.awaitPrediction",
+    "pythonExport": "await_prediction",
+    "input": {
+      "predictionId": "p1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "p1",
+          "status": "failed",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "urls": {
+            "web": "https://replicate.com/p/p1"
+          },
+          "logs": "done",
+          "error": {
+            "detail": "bad"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Prediction p1 failed: {\"detail\":\"bad\"}",
+      "retry": {
+        "maxRetries": 720,
+        "waitDurationMs": 5000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/predictions/p1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.prediction-aborted",
+    "task": "replicate.awaitPrediction",
+    "pythonExport": "await_prediction",
+    "input": {
+      "predictionId": "p1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "p1",
+          "status": "aborted",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "urls": {
+            "web": "https://replicate.com/p/p1"
+          },
+          "logs": "done",
+          "error": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Prediction p1 was canceled.",
+      "retry": {
+        "maxRetries": 720,
+        "waitDurationMs": 5000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/predictions/p1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.prediction-cancel-race",
+    "task": "replicate.cancelPrediction",
+    "pythonExport": "cancel_prediction",
+    "input": {
+      "predictionId": "p1"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 409
+      },
+      {
+        "json": {
+          "id": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "urls": {
+            "web": "https://replicate.com/p/p1"
+          },
+          "logs": "done"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "prediction": {
+          "predictionId": "p1",
+          "status": "succeeded",
+          "output": {
+            "image": "https://media.example/test.png",
+            "nested": [
+              "text",
+              "https://media.example/audio.mp3"
+            ]
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/test.png",
+              "metadata": {
+                "contentType": "image/png",
+                "byteCount": null,
+                "truncated": false
+              }
+            },
+            {
+              "kind": "url",
+              "url": "https://media.example/audio.mp3",
+              "metadata": {
+                "contentType": "audio/mpeg",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null,
+          "logs": "done",
+          "webUrl": "https://replicate.com/p/p1"
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/predictions/p1/cancel",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.replicate.com/v1/predictions/p1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.training-processing",
+    "task": "replicate.awaitTraining",
+    "pythonExport": "await_training",
+    "input": {
+      "trainingId": "t1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t1",
+          "status": "processing",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          },
+          "error": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Training t1 is still running.",
+      "retry": {
+        "maxRetries": 2880,
+        "waitDurationMs": 30000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/trainings/t1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.training-failed",
+    "task": "replicate.awaitTraining",
+    "pythonExport": "await_training",
+    "input": {
+      "trainingId": "t1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t1",
+          "status": "failed",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          },
+          "error": {
+            "detail": "bad"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Training t1 failed: {\"detail\":\"bad\"}",
+      "retry": {
+        "maxRetries": 2880,
+        "waitDurationMs": 30000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/trainings/t1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.training-aborted",
+    "task": "replicate.awaitTraining",
+    "pythonExport": "await_training",
+    "input": {
+      "trainingId": "t1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "t1",
+          "status": "aborted",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          },
+          "error": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Training t1 was canceled.",
+      "retry": {
+        "maxRetries": 2880,
+        "waitDurationMs": 30000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/trainings/t1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.training-cancel-race",
+    "task": "replicate.cancelTraining",
+    "pythonExport": "cancel_training",
+    "input": {
+      "trainingId": "t1"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 409
+      },
+      {
+        "json": {
+          "id": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "training": {
+          "trainingId": "t1",
+          "status": "succeeded",
+          "output": {
+            "weights": "https://media.example/weights.tar"
+          },
+          "outputMedia": [
+            {
+              "kind": "url",
+              "url": "https://media.example/weights.tar",
+              "metadata": {
+                "contentType": "application/octet-stream",
+                "byteCount": null,
+                "truncated": false
+              }
+            }
+          ],
+          "error": null
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/trainings/t1/cancel",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.replicate.com/v1/trainings/t1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "replicate.delete-absent",
+    "task": "replicate.deleteFile",
+    "pythonExport": "delete_file",
+    "input": {
+      "fileId": "gone"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 404
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "fileId": "gone",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.replicate.com/v1/files/gone",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]

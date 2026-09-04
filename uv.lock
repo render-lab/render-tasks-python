@@ -37,6 +37,7 @@ members = [
     "render-lab-tasks-render",
     "render-lab-tasks-render-kv",
     "render-lab-tasks-render-postgres",
+    "render-lab-tasks-replicate",
     "render-lab-tasks-resend",
     "render-lab-tasks-salesforce",
     "render-lab-tasks-sanity",
@@ -1652,6 +1653,25 @@ dependencies = [
 requires-dist = [
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2,<4" },
     { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-replicate"
+version = "0.1.0"
+source = { editable = "packages/tasks-replicate" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-media-contract" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-media-contract", editable = "packages/media-contract" },
     { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
 ]
 

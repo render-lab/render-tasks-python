@@ -2332,43 +2332,79 @@
       "sourceDistribution": "@render-lab/tasks-replicate",
       "pythonDistribution": "render-lab-tasks-replicate",
       "pythonImport": "render_lab_tasks_replicate",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "replicate.awaitPrediction": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.awaitTraining": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.cancelPrediction": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.cancelTraining": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.createPrediction": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.createTraining": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.deleteFile": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.getFile": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.getModel": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.getPrediction": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.getTraining": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "replicate.uploadFile": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         }
       }
     },

@@ -21,11 +21,11 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const headers=batch==='batch1'?Object.fromEntries(Object.entries(init.headers||{}).map(([k,v])=>[k.toLowerCase(),v])):Object.fromEntries(new Headers(init.headers||{}).entries());
    let body; if (init.body !== undefined) {try{body=JSON.parse(init.body);}catch{body=init.body;}}
    if(init.body instanceof FormData) {
-     body=[];for(const [name,value] of init.body.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name,contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
+     body=[];for(const [name,value] of init.body.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name.replace(/^blob_\d+$/, "blob_0"),contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
    }
    if(fixture.realSdk)delete headers['user-agent'];
    calls.push({url,method:init.method||'GET',headers,...(body !== undefined ? {body} : {})});
-   if(fixture.realSdk)return new Response(res.text ?? JSON.stringify(res.json),{status:res.status||200,headers:res.headers||{'content-type':'application/json'}});
+   if(fixture.realSdk)return new Response(res.base64 ? Buffer.from(res.base64,'base64') : res.text ?? JSON.stringify(res.json),{status:res.status||200,headers:res.headers||{'content-type':'application/json'}});
    return {ok:(res.status||200)<300 && (res.status||200)>=200,status:res.status||200,url:res.url||url,headers:new Headers(res.headers||{}),text:async()=>res.text ?? JSON.stringify(res.json),json:async()=>{if('json' in res)return res.json;return JSON.parse(res.text);}};
   }
   function hydrate(value) {
@@ -50,6 +50,8 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
+    if(name==='replicate')return {default:require(path.resolve(vendorModule))};
+    if(name==='@render-lab/media-contract')return load(path.join(source,'packages/media-contract/src/index.ts'));
     if(name==='@render-lab/tasks-core')return load(path.join(source,'packages/tasks-core/src/index.ts'));
     if(name==='@pinecone-database/pinecone') {if(!vendorModule)throw Error('Pass installed Pinecone SDK path as final argument');const Real=require(path.resolve(vendorModule)).Pinecone;return {Pinecone:class{constructor(config){return new Real({...config,fetchApi:fetch});}}};}
     if(name==='pg')return {Pool:class{constructor(){return proxy();}}};
