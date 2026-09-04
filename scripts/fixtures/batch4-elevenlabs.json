@@ -1,0 +1,938 @@
+[
+  {
+    "id": "elevenlabs.listVoices",
+    "task": "elevenlabs.listVoices",
+    "pythonExport": "list_voices",
+    "input": {
+      "search": "test"
+    },
+    "responses": [
+      {
+        "json": {
+          "voices": [
+            {
+              "voice_id": "v1",
+              "name": "test",
+              "category": "cloned"
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "environment": {
+      "ELEVENLABS_API_KEY": "fixture"
+    },
+    "expected": {
+      "output": {
+        "voices": [
+          {
+            "voiceId": "v1",
+            "name": "test",
+            "category": "cloned",
+            "description": null
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/voices",
+          "method": "GET",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.cloneVoice",
+    "task": "elevenlabs.cloneVoice",
+    "pythonExport": "clone_voice",
+    "input": {
+      "name": "test",
+      "samples": [
+        {
+          "kind": "dataUri",
+          "dataUri": "data:audio/mpeg;base64,aGVsbG8=",
+          "contentType": "audio/mpeg",
+          "byteCount": 5
+        }
+      ],
+      "description": "voice"
+    },
+    "responses": [
+      {
+        "json": {
+          "voice_id": "v1",
+          "requires_verification": false
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "voice": {
+          "voiceId": "v1",
+          "name": "test",
+          "category": null,
+          "description": "voice"
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/voices/add",
+          "method": "POST",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          },
+          "body": [
+            {
+              "name": "name",
+              "value": "test"
+            },
+            {
+              "name": "files",
+              "filename": "blob",
+              "contentType": "audio/mpeg",
+              "base64": "aGVsbG8="
+            },
+            {
+              "name": "description",
+              "value": "voice"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.deleteVoice",
+    "task": "elevenlabs.deleteVoice",
+    "pythonExport": "delete_voice",
+    "input": {
+      "voiceId": "v1"
+    },
+    "responses": [
+      {
+        "json": {
+          "status": "ok"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "voiceId": "v1",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/voices/v1",
+          "method": "DELETE",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.createSpeech",
+    "task": "elevenlabs.createSpeech",
+    "pythonExport": "create_speech",
+    "input": {
+      "voiceId": "v1",
+      "text": "hello",
+      "modelId": "model",
+      "outputFormat": "pcm_16000"
+    },
+    "responses": [
+      {
+        "base64": "aGVsbG8=",
+        "headers": {
+          "content-type": "audio/mpeg"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "media": {
+          "kind": "base64",
+          "base64": "aGVsbG8=",
+          "metadata": {
+            "contentType": "audio/pcm",
+            "byteCount": 5,
+            "truncated": false
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/text-to-speech/v1?output_format=pcm_16000",
+          "method": "POST",
+          "headers": {
+            "accept": "*/*",
+            "content-type": "application/json",
+            "xi-api-key": "fixture"
+          },
+          "body": {
+            "text": "hello",
+            "model_id": "model"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.transformVoice",
+    "task": "elevenlabs.transformVoice",
+    "pythonExport": "transform_voice",
+    "input": {
+      "voiceId": "v1",
+      "source": {
+        "kind": "dataUri",
+        "dataUri": "data:audio/mpeg;base64,aGVsbG8=",
+        "contentType": "audio/mpeg",
+        "byteCount": 5
+      },
+      "modelId": "model",
+      "outputFormat": "mp3_44100_128"
+    },
+    "responses": [
+      {
+        "base64": "aGVsbG8=",
+        "headers": {
+          "content-type": "audio/mpeg"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "media": {
+          "kind": "base64",
+          "base64": "aGVsbG8=",
+          "metadata": {
+            "contentType": "audio/mpeg",
+            "byteCount": 5,
+            "truncated": false
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/speech-to-speech/v1?output_format=mp3_44100_128",
+          "method": "POST",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          },
+          "body": [
+            {
+              "name": "audio",
+              "filename": "blob",
+              "contentType": "audio/mpeg",
+              "base64": "aGVsbG8="
+            },
+            {
+              "name": "model_id",
+              "value": "model"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.createSoundEffect",
+    "task": "elevenlabs.createSoundEffect",
+    "pythonExport": "create_sound_effect",
+    "input": {
+      "text": "boom",
+      "durationSeconds": 2,
+      "promptInfluence": 0
+    },
+    "responses": [
+      {
+        "base64": "aGVsbG8=",
+        "headers": {
+          "content-type": "audio/mpeg"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "media": {
+          "kind": "base64",
+          "base64": "aGVsbG8=",
+          "metadata": {
+            "contentType": "audio/mpeg",
+            "byteCount": 5,
+            "truncated": false
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/sound-generation",
+          "method": "POST",
+          "headers": {
+            "accept": "*/*",
+            "content-type": "application/json",
+            "xi-api-key": "fixture"
+          },
+          "body": {
+            "text": "boom",
+            "duration_seconds": 2,
+            "prompt_influence": 0
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.isolateAudio",
+    "task": "elevenlabs.isolateAudio",
+    "pythonExport": "isolate_audio",
+    "input": {
+      "source": {
+        "kind": "dataUri",
+        "dataUri": "data:audio/mpeg;base64,aGVsbG8=",
+        "contentType": "audio/mpeg",
+        "byteCount": 5
+      }
+    },
+    "responses": [
+      {
+        "base64": "aGVsbG8=",
+        "headers": {
+          "content-type": "audio/mpeg"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "media": {
+          "kind": "base64",
+          "base64": "aGVsbG8=",
+          "metadata": {
+            "contentType": "audio/mpeg",
+            "byteCount": 5,
+            "truncated": false
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/audio-isolation",
+          "method": "POST",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          },
+          "body": [
+            {
+              "name": "audio",
+              "filename": "blob",
+              "contentType": "audio/mpeg",
+              "base64": "aGVsbG8="
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.createDubbing",
+    "task": "elevenlabs.createDubbing",
+    "pythonExport": "create_dubbing",
+    "input": {
+      "source": {
+        "kind": "url",
+        "url": "https://source.example/file"
+      },
+      "targetLanguage": "fr",
+      "sourceLanguage": "en",
+      "name": "test"
+    },
+    "responses": [
+      {
+        "json": {
+          "dubbing_id": "d1",
+          "expected_duration_sec": 2
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "dubbingId": "d1",
+        "status": "queued"
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/dubbing",
+          "method": "POST",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          },
+          "body": [
+            {
+              "name": "name",
+              "value": "test"
+            },
+            {
+              "name": "source_url",
+              "value": "https://source.example/file"
+            },
+            {
+              "name": "source_lang",
+              "value": "en"
+            },
+            {
+              "name": "target_lang",
+              "value": "fr"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.getDubbing",
+    "task": "elevenlabs.getDubbing",
+    "pythonExport": "get_dubbing",
+    "input": {
+      "dubbingId": "d1"
+    },
+    "responses": [
+      {
+        "json": {
+          "dubbing_id": "d1",
+          "status": "dubbed",
+          "name": "test",
+          "target_languages": [
+            "fr"
+          ],
+          "created_at": "2026-09-04T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "dubbing": {
+          "dubbingId": "d1",
+          "name": "test",
+          "status": "dubbed",
+          "targetLanguages": [
+            "fr"
+          ],
+          "error": null
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/dubbing/d1",
+          "method": "GET",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.awaitDubbing",
+    "task": "elevenlabs.awaitDubbing",
+    "pythonExport": "await_dubbing",
+    "input": {
+      "dubbingId": "d1"
+    },
+    "responses": [
+      {
+        "json": {
+          "dubbing_id": "d1",
+          "status": "dubbed",
+          "name": "test",
+          "target_languages": [
+            "fr"
+          ],
+          "created_at": "2026-09-04T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "dubbing": {
+          "dubbingId": "d1",
+          "name": "test",
+          "status": "dubbed",
+          "targetLanguages": [
+            "fr"
+          ],
+          "error": null
+        }
+      },
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/dubbing/d1",
+          "method": "GET",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.exportDubbing",
+    "task": "elevenlabs.exportDubbing",
+    "pythonExport": "export_dubbing",
+    "input": {
+      "dubbingId": "d1",
+      "targetLanguage": "fr"
+    },
+    "responses": [
+      {
+        "base64": "aGVsbG8=",
+        "headers": {
+          "content-type": "audio/mpeg"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "media": {
+          "kind": "base64",
+          "base64": "aGVsbG8=",
+          "metadata": {
+            "contentType": "audio/mpeg",
+            "byteCount": 5,
+            "truncated": false
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/dubbing/d1/audio/fr",
+          "method": "GET",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.deleteDubbing",
+    "task": "elevenlabs.deleteDubbing",
+    "pythonExport": "delete_dubbing",
+    "input": {
+      "dubbingId": "d1"
+    },
+    "responses": [
+      {
+        "json": {
+          "status": "ok"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "dubbingId": "d1",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/dubbing/d1",
+          "method": "DELETE",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.empty-samples",
+    "task": "elevenlabs.cloneVoice",
+    "pythonExport": "clone_voice",
+    "input": {
+      "name": "test",
+      "samples": []
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "cloneVoice requires at least one audio sample.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.await-pending",
+    "task": "elevenlabs.awaitDubbing",
+    "pythonExport": "await_dubbing",
+    "input": {
+      "dubbingId": "d1"
+    },
+    "responses": [
+      {
+        "json": {
+          "dubbing_id": "d1",
+          "status": "pending",
+          "name": "test",
+          "target_languages": [
+            "fr"
+          ],
+          "error": null,
+          "created_at": "2026-09-04T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Dubbing d1 is still queued.",
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/dubbing/d1",
+          "method": "GET",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.await-dubbing",
+    "task": "elevenlabs.awaitDubbing",
+    "pythonExport": "await_dubbing",
+    "input": {
+      "dubbingId": "d1"
+    },
+    "responses": [
+      {
+        "json": {
+          "dubbing_id": "d1",
+          "status": "dubbing",
+          "name": "test",
+          "target_languages": [
+            "fr"
+          ],
+          "error": null,
+          "created_at": "2026-09-04T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Dubbing d1 is still dubbing.",
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/dubbing/d1",
+          "method": "GET",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.await-failed",
+    "task": "elevenlabs.awaitDubbing",
+    "pythonExport": "await_dubbing",
+    "input": {
+      "dubbingId": "d1"
+    },
+    "responses": [
+      {
+        "json": {
+          "dubbing_id": "d1",
+          "status": "failed",
+          "name": "test",
+          "target_languages": [
+            "fr"
+          ],
+          "error": "broken",
+          "created_at": "2026-09-04T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Dubbing d1 failed: broken",
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 10000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/dubbing/d1",
+          "method": "GET",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.voice-absent",
+    "task": "elevenlabs.deleteVoice",
+    "pythonExport": "delete_voice",
+    "input": {
+      "voiceId": "gone"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 404
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "voiceId": "gone",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/voices/gone",
+          "method": "DELETE",
+          "headers": {
+            "accept": "*/*",
+            "xi-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.inline-limit",
+    "task": "elevenlabs.createSpeech",
+    "pythonExport": "create_speech",
+    "input": {
+      "voiceId": "v1",
+      "text": "hello",
+      "maxInlineBytes": 2
+    },
+    "responses": [
+      {
+        "base64": "aGVsbG8=",
+        "headers": {
+          "content-type": "audio/mpeg"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "Generated media exceeds the 2-byte inline limit. Provide a signed PUT destination for large media.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/text-to-speech/v1",
+          "method": "POST",
+          "headers": {
+            "accept": "*/*",
+            "content-type": "application/json",
+            "xi-api-key": "fixture"
+          },
+          "body": {
+            "text": "hello"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "elevenlabs.signed-put",
+    "task": "elevenlabs.createSpeech",
+    "pythonExport": "create_speech",
+    "input": {
+      "voiceId": "v1",
+      "text": "hello",
+      "destination": {
+        "kind": "signedPut",
+        "url": "https://storage.example/signed?secret=fixture",
+        "reference": "audio-1",
+        "maxBytes": 20
+      }
+    },
+    "responses": [
+      {
+        "base64": "aGVsbG8=",
+        "headers": {
+          "content-type": "audio/mpeg"
+        }
+      },
+      {
+        "text": ""
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "media": {
+          "kind": "uploaded",
+          "reference": "audio-1",
+          "metadata": {
+            "contentType": "audio/mpeg",
+            "byteCount": 5,
+            "truncated": false
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.elevenlabs.io/v1/text-to-speech/v1",
+          "method": "POST",
+          "headers": {
+            "accept": "*/*",
+            "content-type": "application/json",
+            "xi-api-key": "fixture"
+          },
+          "body": {
+            "text": "hello"
+          }
+        },
+        {
+          "url": "https://storage.example/signed?secret=fixture",
+          "method": "PUT",
+          "headers": {
+            "content-type": "audio/mpeg"
+          },
+          "body": "hello"
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]

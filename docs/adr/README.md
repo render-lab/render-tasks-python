@@ -19,3 +19,5 @@
 - [ADR-0014: Browser sessions and bounded artifacts](0014-browser-session-adapters-and-bounds.md)
 
 - [ADR-0015: Cloudinary async transfers and signing](0015-cloudinary-async-transfer-and-signing.md)
+
+- [ADR-0016: ElevenLabs media delivery](0016-elevenlabs-media-delivery.md)

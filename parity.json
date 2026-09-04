@@ -624,43 +624,79 @@
       "sourceDistribution": "@render-lab/tasks-elevenlabs",
       "pythonDistribution": "render-lab-tasks-elevenlabs",
       "pythonImport": "render_lab_tasks_elevenlabs",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "elevenlabs.awaitDubbing": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.cloneVoice": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.createDubbing": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.createSoundEffect": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.createSpeech": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.deleteDubbing": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.deleteVoice": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.exportDubbing": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.getDubbing": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.isolateAudio": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.listVoices": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         },
         "elevenlabs.transformVoice": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
         }
       }
     },

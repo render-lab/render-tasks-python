@@ -23,8 +23,8 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    if(init.body instanceof FormData) {
      body=[];for(const [name,value] of init.body.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name.replace(/^blob_\d+$/, "blob_0"),contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
    }
-   if(Buffer.isBuffer(body))body=body.toString('utf8');
-   if(fixture.realSdk)for(const key of Object.keys(headers))if(key==='user-agent'||key==='content-length'||key.startsWith('x-stainless-'))delete headers[key];
+   if(Buffer.isBuffer(body)||ArrayBuffer.isView(body))body=Buffer.from(body).toString('utf8');
+   if(fixture.realSdk)for(const key of Object.keys(headers))if(key==='user-agent'||key==='content-length'||key.startsWith('x-stainless-')||key.startsWith('x-fern-'))delete headers[key];
    if(headers['content-type']?.startsWith('multipart/form-data') && !(init.body instanceof FormData)) {
      const chunks=[];if(Buffer.isBuffer(init.body))chunks.push(init.body);else for await(const chunk of init.body)chunks.push(Buffer.from(chunk));
      const form=await new Response(Buffer.concat(chunks),{headers:{'content-type':headers['content-type']}}).formData();
@@ -57,6 +57,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
+    if(name==='@elevenlabs/elevenlabs-js'){const Real=require(path.resolve(vendorModule)).ElevenLabsClient;return {ElevenLabsClient:class{constructor(config){return new Real({...config,fetch});}}};}
     if(name==='cloudinary') {
       const https=require('node:https');const {Writable,Readable}=require('node:stream');
       https.request=(options, callback)=>{

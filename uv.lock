@@ -17,6 +17,7 @@ members = [
     "render-lab-tasks-core",
     "render-lab-tasks-datadog",
     "render-lab-tasks-discord",
+    "render-lab-tasks-elevenlabs",
     "render-lab-tasks-exa",
     "render-lab-tasks-figma",
     "render-lab-tasks-firecrawl",
@@ -1415,6 +1416,25 @@ dependencies = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.28,<0.29" },
     { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-elevenlabs"
+version = "0.1.0"
+source = { editable = "packages/tasks-elevenlabs" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-media-contract" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-media-contract", editable = "packages/media-contract" },
     { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
 ]
 
