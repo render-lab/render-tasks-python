@@ -134,73 +134,85 @@
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "capture_screenshot"
         },
         "browserbase.closeSession": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "close_session"
         },
         "browserbase.createContext": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "create_context"
         },
         "browserbase.createSession": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "create_session"
         },
         "browserbase.deleteContext": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "delete_context"
         },
         "browserbase.getDownload": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "get_download"
         },
         "browserbase.getSession": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "get_session"
         },
         "browserbase.getSessionLogs": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "get_session_logs"
         },
         "browserbase.getSessionReplay": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "get_session_replay"
         },
         "browserbase.listDownloads": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "list_downloads"
         },
         "browserbase.runActions": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "run_actions"
         },
         "browserbase.uploadFiles": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
+          "pythonExport": "upload_files"
         }
       }
     },
@@ -267,73 +279,85 @@
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "add_tags"
         },
         "cloudinary.deleteAsset": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "delete_asset"
         },
         "cloudinary.generateDerivatives": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "generate_derivatives"
         },
         "cloudinary.getAsset": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "get_asset"
         },
         "cloudinary.removeTags": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "remove_tags"
         },
         "cloudinary.renameAsset": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "rename_asset"
         },
         "cloudinary.replaceAsset": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "replace_asset"
         },
         "cloudinary.restoreAssets": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "restore_assets"
         },
         "cloudinary.searchAssets": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "search_assets"
         },
         "cloudinary.updateAsset": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "update_asset"
         },
         "cloudinary.uploadAsset": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "upload_asset"
         },
         "cloudinary.uploadLargeAsset": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
+          "pythonExport": "upload_large_asset"
         }
       }
     },
@@ -586,73 +610,85 @@
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "create_sandbox"
         },
         "e2b.getSandbox": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "get_sandbox"
         },
         "e2b.getSandboxLogs": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "get_sandbox_logs"
         },
         "e2b.getSandboxMetrics": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "get_sandbox_metrics"
         },
         "e2b.killSandbox": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "kill_sandbox"
         },
         "e2b.listFiles": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "list_files"
         },
         "e2b.pauseSandbox": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "pause_sandbox"
         },
         "e2b.readFile": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "read_file"
         },
         "e2b.resumeSandbox": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "resume_sandbox"
         },
         "e2b.runCode": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "run_code"
         },
         "e2b.runCommand": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "run_command"
         },
         "e2b.writeFiles": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md"
+          "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
+          "pythonExport": "write_files"
         }
       }
     },
@@ -666,73 +702,85 @@
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "await_dubbing"
         },
         "elevenlabs.cloneVoice": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "clone_voice"
         },
         "elevenlabs.createDubbing": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "create_dubbing"
         },
         "elevenlabs.createSoundEffect": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "create_sound_effect"
         },
         "elevenlabs.createSpeech": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "create_speech"
         },
         "elevenlabs.deleteDubbing": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "delete_dubbing"
         },
         "elevenlabs.deleteVoice": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "delete_voice"
         },
         "elevenlabs.exportDubbing": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "export_dubbing"
         },
         "elevenlabs.getDubbing": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "get_dubbing"
         },
         "elevenlabs.isolateAudio": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "isolate_audio"
         },
         "elevenlabs.listVoices": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "list_voices"
         },
         "elevenlabs.transformVoice": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md"
+          "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
+          "pythonExport": "transform_voice"
         }
       }
     },
@@ -2482,73 +2530,85 @@
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "await_prediction"
         },
         "replicate.awaitTraining": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "await_training"
         },
         "replicate.cancelPrediction": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "cancel_prediction"
         },
         "replicate.cancelTraining": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "cancel_training"
         },
         "replicate.createPrediction": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "create_prediction"
         },
         "replicate.createTraining": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "create_training"
         },
         "replicate.deleteFile": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "delete_file"
         },
         "replicate.getFile": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "get_file"
         },
         "replicate.getModel": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "get_model"
         },
         "replicate.getPrediction": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "get_prediction"
         },
         "replicate.getTraining": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "get_training"
         },
         "replicate.uploadFile": {
           "status": "implemented",
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
-          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+          "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
+          "pythonExport": "upload_file"
         }
       }
     },
