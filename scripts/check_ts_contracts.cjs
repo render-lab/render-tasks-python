@@ -19,13 +19,14 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   async function fetch(url,init={}) {
    const res = responses.shift(); if (!res) throw Error('Unexpected TS request '+url);
    const headers=batch==='batch1'?Object.fromEntries(Object.entries(init.headers||{}).map(([k,v])=>[k.toLowerCase(),v])):Object.fromEntries(new Headers(init.headers||{}).entries());
-   let body; if (init.body !== undefined) {try{body=JSON.parse(init.body);}catch{body=init.body;}}
+   let body; if (init.body !== undefined && !(Buffer.isBuffer(init.body)&&init.body.length===0)) {try{body=JSON.parse(init.body);}catch{body=init.body;}}
    if(init.body instanceof FormData) {
      body=[];for(const [name,value] of init.body.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name.replace(/^blob_\d+$/, "blob_0"),contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
    }
+   if(Buffer.isBuffer(body))body=body.toString('utf8');
    if(fixture.realSdk)for(const key of Object.keys(headers))if(key==='user-agent'||key==='content-length'||key.startsWith('x-stainless-'))delete headers[key];
    if(headers['content-type']?.startsWith('multipart/form-data') && !(init.body instanceof FormData)) {
-     const chunks=[];for await(const chunk of init.body)chunks.push(Buffer.from(chunk));
+     const chunks=[];if(Buffer.isBuffer(init.body))chunks.push(init.body);else for await(const chunk of init.body)chunks.push(Buffer.from(chunk));
      const form=await new Response(Buffer.concat(chunks),{headers:{'content-type':headers['content-type']}}).formData();
      body=[];for(const [name,value] of form.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name,contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
    }
@@ -56,6 +57,17 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
+    if(name==='cloudinary') {
+      const https=require('node:https');const {Writable,Readable}=require('node:stream');
+      https.request=(options, callback)=>{
+       const chunks=[];const request=new Writable({write(chunk,encoding,done){chunks.push(Buffer.from(chunk));done();},final(done){
+        fetch('https://'+(options.hostname||options.host)+(options.port?':'+options.port:'')+options.path,{method:options.method,headers:{...options.headers,...(options.auth?{Authorization:'Basic '+Buffer.from(options.auth).toString('base64')}:{})},body:Buffer.concat(chunks)}).then(async response=>{
+         const incoming=Readable.from([Buffer.from(await response.arrayBuffer())]);incoming.statusCode=response.status;incoming.headers=Object.fromEntries(response.headers);callback(incoming);done();
+        }).catch(error=>request.destroy(error));
+       }});request.setTimeout=()=>request;return request;
+      };
+      const real=require(path.resolve(vendorModule));real.utils.timestamp=()=>1788480000;return real;
+    }
     if(name==='@browserbasehq/sdk'){const real=require(path.resolve(vendorModule));return {...real,default:class{constructor(config){return new real.default({...config,fetch});}}};}
     if(name==='playwright-core')return {chromium:{connectOverCDP:async()=>({contexts:()=>[{pages:()=>[{
       goto:async()=>{},locator:()=>({click:async()=>{},fill:async()=>{},press:async()=>{},selectOption:async()=>{},waitFor:async()=>{},innerText:async()=>fixture.browser.text}),keyboard:{press:async()=>{}},screenshot:async()=>Buffer.from(fixture.browser.base64,'base64'),url:()=>fixture.browser.url,title:async()=>fixture.browser.title

@@ -17,3 +17,5 @@
 | [0013](0013-control-plane-and-model-rest-adapters.md) | Control-plane and model REST adapters | Accepted |
 
 - [ADR-0014: Browser sessions and bounded artifacts](0014-browser-session-adapters-and-bounds.md)
+
+- [ADR-0015: Cloudinary async transfers and signing](0015-cloudinary-async-transfer-and-signing.md)

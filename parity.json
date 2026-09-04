@@ -261,43 +261,79 @@
       "sourceDistribution": "@render-lab/tasks-cloudinary",
       "pythonDistribution": "render-lab-tasks-cloudinary",
       "pythonImport": "render_lab_tasks_cloudinary",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "cloudinary.addTags": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.deleteAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.generateDerivatives": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.getAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.removeTags": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.renameAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.replaceAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.restoreAssets": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.searchAssets": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.updateAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.uploadAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         },
         "cloudinary.uploadLargeAsset": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md"
         }
       }
     },

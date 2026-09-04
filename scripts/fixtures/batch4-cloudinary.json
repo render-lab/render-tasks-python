@@ -1,0 +1,1248 @@
+[
+  {
+    "id": "cloudinary.getAsset",
+    "task": "cloudinary.getAsset",
+    "pythonExport": "get_asset",
+    "input": {
+      "publicId": "test"
+    },
+    "responses": [
+      {
+        "json": {
+          "asset_id": "a1",
+          "public_id": "test",
+          "version": 1,
+          "resource_type": "image",
+          "type": "upload",
+          "format": "png",
+          "bytes": 5,
+          "secure_url": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "custom": {
+              "ok": true,
+              "ignored": {}
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "environment": {
+      "CLOUDINARY_CLOUD_NAME": "cloud",
+      "CLOUDINARY_API_KEY": "key",
+      "CLOUDINARY_API_SECRET": "secret"
+    },
+    "expected": {
+      "output": {
+        "asset": {
+          "assetId": "a1",
+          "publicId": "test",
+          "version": 1,
+          "resourceType": "image",
+          "deliveryType": "upload",
+          "format": "png",
+          "contentType": "image/png",
+          "byteCount": 5,
+          "width": null,
+          "height": null,
+          "secureUrl": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "ok": "true"
+          },
+          "createdAt": ""
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/resources/image/upload/test",
+          "method": "GET",
+          "headers": {
+            "authorization": "Basic a2V5OnNlY3JldA==",
+            "content-type": "application/x-www-form-urlencoded"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.uploadAsset",
+    "task": "cloudinary.uploadAsset",
+    "pythonExport": "upload_asset",
+    "input": {
+      "publicId": "test",
+      "source": {
+        "kind": "dataUri",
+        "dataUri": "data:image/png;base64,aGVsbG8=",
+        "contentType": "image/png",
+        "byteCount": 5
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "asset_id": "a1",
+          "public_id": "test",
+          "version": 1,
+          "resource_type": "image",
+          "type": "upload",
+          "format": "png",
+          "bytes": 5,
+          "secure_url": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "custom": {
+              "ok": true,
+              "ignored": {}
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "asset": {
+          "assetId": "a1",
+          "publicId": "test",
+          "version": 1,
+          "resourceType": "image",
+          "deliveryType": "upload",
+          "format": "png",
+          "contentType": "image/png",
+          "byteCount": 5,
+          "width": null,
+          "height": null,
+          "secureUrl": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "ok": "true"
+          },
+          "createdAt": ""
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/resources/image/upload/test",
+          "method": "GET",
+          "headers": {
+            "authorization": "Basic a2V5OnNlY3JldA==",
+            "content-type": "application/x-www-form-urlencoded"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.uploadLargeAsset",
+    "task": "cloudinary.uploadLargeAsset",
+    "pythonExport": "upload_large_asset",
+    "input": {
+      "publicId": "test",
+      "source": {
+        "kind": "dataUri",
+        "dataUri": "data:image/png;base64,aGVsbG8=",
+        "contentType": "image/png",
+        "byteCount": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 404,
+        "json": {
+          "error": {
+            "message": "missing"
+          }
+        }
+      },
+      {
+        "json": {
+          "asset_id": "a1",
+          "public_id": "test",
+          "version": 1,
+          "resource_type": "image",
+          "type": "upload",
+          "format": "png",
+          "bytes": 5,
+          "secure_url": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "custom": {
+              "ok": true,
+              "ignored": {}
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "asset": {
+          "assetId": "a1",
+          "publicId": "test",
+          "version": 1,
+          "resourceType": "image",
+          "deliveryType": "upload",
+          "format": "png",
+          "contentType": "image/png",
+          "byteCount": 5,
+          "width": null,
+          "height": null,
+          "secureUrl": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "ok": "true"
+          },
+          "createdAt": ""
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/resources/image/upload/test",
+          "method": "GET",
+          "headers": {
+            "authorization": "Basic a2V5OnNlY3JldA==",
+            "content-type": "application/x-www-form-urlencoded"
+          }
+        },
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/upload",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "overwrite",
+              "value": "0"
+            },
+            {
+              "name": "public_id",
+              "value": "test"
+            },
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "type",
+              "value": "upload"
+            },
+            {
+              "name": "signature",
+              "value": "042a79359df77949e83698488132bd87fe5be69a"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            },
+            {
+              "name": "file",
+              "value": "data:image/png;base64,aGVsbG8="
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.replaceAsset",
+    "task": "cloudinary.replaceAsset",
+    "pythonExport": "replace_asset",
+    "input": {
+      "publicId": "test",
+      "source": {
+        "kind": "dataUri",
+        "dataUri": "data:image/png;base64,aGVsbG8=",
+        "contentType": "image/png",
+        "byteCount": 5
+      },
+      "tags": [
+        "one",
+        "two"
+      ],
+      "context": {
+        "a": "b|c"
+      },
+      "invalidate": false
+    },
+    "responses": [
+      {
+        "json": {
+          "asset_id": "a1",
+          "public_id": "test",
+          "version": 1,
+          "resource_type": "image",
+          "type": "upload",
+          "format": "png",
+          "bytes": 5,
+          "secure_url": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "custom": {
+              "ok": true,
+              "ignored": {}
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "asset": {
+          "assetId": "a1",
+          "publicId": "test",
+          "version": 1,
+          "resourceType": "image",
+          "deliveryType": "upload",
+          "format": "png",
+          "contentType": "image/png",
+          "byteCount": 5,
+          "width": null,
+          "height": null,
+          "secureUrl": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "ok": "true"
+          },
+          "createdAt": ""
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/upload",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "invalidate",
+              "value": "0"
+            },
+            {
+              "name": "overwrite",
+              "value": "1"
+            },
+            {
+              "name": "public_id",
+              "value": "test"
+            },
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "type",
+              "value": "upload"
+            },
+            {
+              "name": "context",
+              "value": "a=b\\|c"
+            },
+            {
+              "name": "tags",
+              "value": "one,two"
+            },
+            {
+              "name": "signature",
+              "value": "206772c293951863516cb01459bafbd83b83137a"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            },
+            {
+              "name": "file",
+              "value": "data:image/png;base64,aGVsbG8="
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.searchAssets",
+    "task": "cloudinary.searchAssets",
+    "pythonExport": "search_assets",
+    "input": {
+      "expression": "tags=one",
+      "maxResults": 5,
+      "nextCursor": "page"
+    },
+    "responses": [
+      {
+        "json": {
+          "resources": [
+            {
+              "asset_id": "a1",
+              "public_id": "test",
+              "version": 1,
+              "resource_type": "image",
+              "type": "upload",
+              "format": "png",
+              "bytes": 5,
+              "secure_url": "https://cdn.example/test.png",
+              "tags": [
+                "one"
+              ],
+              "context": {
+                "custom": {
+                  "ok": true,
+                  "ignored": {}
+                }
+              }
+            }
+          ],
+          "total_count": 1,
+          "next_cursor": "next"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "assets": [
+          {
+            "assetId": "a1",
+            "publicId": "test",
+            "version": 1,
+            "resourceType": "image",
+            "deliveryType": "upload",
+            "format": "png",
+            "contentType": "image/png",
+            "byteCount": 5,
+            "width": null,
+            "height": null,
+            "secureUrl": "https://cdn.example/test.png",
+            "tags": [
+              "one"
+            ],
+            "context": {
+              "ok": "true"
+            },
+            "createdAt": ""
+          }
+        ],
+        "nextCursor": "next",
+        "totalCount": 1
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/resources%2Fsearch",
+          "method": "POST",
+          "headers": {
+            "authorization": "Basic a2V5OnNlY3JldA==",
+            "content-type": "application/json"
+          },
+          "body": {
+            "expression": "tags=one",
+            "max_results": 5,
+            "next_cursor": "page"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.updateAsset",
+    "task": "cloudinary.updateAsset",
+    "pythonExport": "update_asset",
+    "input": {
+      "publicId": "test",
+      "tags": [
+        "one"
+      ],
+      "context": {
+        "a": "b"
+      },
+      "moderationStatus": "approved"
+    },
+    "responses": [
+      {
+        "json": {
+          "asset_id": "a1",
+          "public_id": "test",
+          "version": 1,
+          "resource_type": "image",
+          "type": "upload",
+          "format": "png",
+          "bytes": 5,
+          "secure_url": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "custom": {
+              "ok": true,
+              "ignored": {}
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "asset": {
+          "assetId": "a1",
+          "publicId": "test",
+          "version": 1,
+          "resourceType": "image",
+          "deliveryType": "upload",
+          "format": "png",
+          "contentType": "image/png",
+          "byteCount": 5,
+          "width": null,
+          "height": null,
+          "secureUrl": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "ok": "true"
+          },
+          "createdAt": ""
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/resources/image/upload/test",
+          "method": "POST",
+          "headers": {
+            "authorization": "Basic a2V5OnNlY3JldA==",
+            "content-type": "application/x-www-form-urlencoded"
+          },
+          "body": "context=a%3Db&tags=one&moderation_status=approved"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.renameAsset",
+    "task": "cloudinary.renameAsset",
+    "pythonExport": "rename_asset",
+    "input": {
+      "publicId": "test",
+      "toPublicId": "renamed",
+      "invalidate": true
+    },
+    "responses": [
+      {
+        "json": {
+          "asset_id": "a1",
+          "public_id": "renamed",
+          "version": 1,
+          "resource_type": "image",
+          "type": "upload",
+          "format": "png",
+          "bytes": 5,
+          "secure_url": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "custom": {
+              "ok": true,
+              "ignored": {}
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "asset": {
+          "assetId": "a1",
+          "publicId": "renamed",
+          "version": 1,
+          "resourceType": "image",
+          "deliveryType": "upload",
+          "format": "png",
+          "contentType": "image/png",
+          "byteCount": 5,
+          "width": null,
+          "height": null,
+          "secureUrl": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "ok": "true"
+          },
+          "createdAt": ""
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/rename",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "type",
+              "value": "upload"
+            },
+            {
+              "name": "from_public_id",
+              "value": "test"
+            },
+            {
+              "name": "to_public_id",
+              "value": "renamed"
+            },
+            {
+              "name": "overwrite",
+              "value": "false"
+            },
+            {
+              "name": "invalidate",
+              "value": "true"
+            },
+            {
+              "name": "signature",
+              "value": "36ac4704b362d45d229e58f94bb4ac14dcb122a2"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.deleteAsset",
+    "task": "cloudinary.deleteAsset",
+    "pythonExport": "delete_asset",
+    "input": {
+      "publicId": "test"
+    },
+    "responses": [
+      {
+        "json": {
+          "result": "not found"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "publicId": "test",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/destroy",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "type",
+              "value": "upload"
+            },
+            {
+              "name": "public_id",
+              "value": "test"
+            },
+            {
+              "name": "signature",
+              "value": "1dd922c1cefcd5e1ab1f57cf9e8374b6b82aee37"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.restoreAssets",
+    "task": "cloudinary.restoreAssets",
+    "pythonExport": "restore_assets",
+    "input": {
+      "assetIds": [
+        "test"
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "test": {
+            "asset_id": "a1",
+            "public_id": "test",
+            "version": 1,
+            "resource_type": "image",
+            "type": "upload",
+            "format": "png",
+            "bytes": 5,
+            "secure_url": "https://cdn.example/test.png",
+            "tags": [
+              "one"
+            ],
+            "context": {
+              "custom": {
+                "ok": true,
+                "ignored": {}
+              }
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "assets": [
+          {
+            "assetId": "a1",
+            "publicId": "test",
+            "version": 1,
+            "resourceType": "image",
+            "deliveryType": "upload",
+            "format": "png",
+            "contentType": "image/png",
+            "byteCount": 5,
+            "width": null,
+            "height": null,
+            "secureUrl": "https://cdn.example/test.png",
+            "tags": [
+              "one"
+            ],
+            "context": {
+              "ok": "true"
+            },
+            "createdAt": ""
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/resources/image/upload/restore",
+          "method": "POST",
+          "headers": {
+            "authorization": "Basic a2V5OnNlY3JldA==",
+            "content-type": "application/json"
+          },
+          "body": {
+            "public_ids": [
+              "test"
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.generateDerivatives",
+    "task": "cloudinary.generateDerivatives",
+    "pythonExport": "generate_derivatives",
+    "input": {
+      "publicId": "test",
+      "transformations": [
+        "w_100",
+        "h_50"
+      ],
+      "notificationUrl": "https://notify.example/hook"
+    },
+    "responses": [
+      {
+        "json": {
+          "eager": [
+            {
+              "secure_url": "https://cdn.example/one"
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "publicId": "test",
+        "accepted": true,
+        "transformations": [
+          {
+            "transformation": "w_100",
+            "secureUrl": "https://cdn.example/one"
+          },
+          {
+            "transformation": "h_50",
+            "secureUrl": null
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/explicit",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "eager",
+              "value": "w_100|h_50"
+            },
+            {
+              "name": "eager_async",
+              "value": "1"
+            },
+            {
+              "name": "eager_notification_url",
+              "value": "https://notify.example/hook"
+            },
+            {
+              "name": "public_id",
+              "value": "test"
+            },
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "type",
+              "value": "upload"
+            },
+            {
+              "name": "signature",
+              "value": "a82f0d91c11a3eec1ad5b6d25fdf56b9719de0e7"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.addTags",
+    "task": "cloudinary.addTags",
+    "pythonExport": "add_tags",
+    "input": {
+      "publicIds": [
+        "test",
+        "two"
+      ],
+      "tags": [
+        "one",
+        "two"
+      ]
+    },
+    "responses": [
+      {
+        "json": {}
+      },
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "publicIds": [
+          "test",
+          "two"
+        ],
+        "tags": [
+          "one",
+          "two"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/tags",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "public_ids[]",
+              "value": "test"
+            },
+            {
+              "name": "public_ids[]",
+              "value": "two"
+            },
+            {
+              "name": "command",
+              "value": "add"
+            },
+            {
+              "name": "tag",
+              "value": "one"
+            },
+            {
+              "name": "signature",
+              "value": "62b975edc94cc0a90c210eccb6ddea7c2c18c715"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            }
+          ]
+        },
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/tags",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "public_ids[]",
+              "value": "test"
+            },
+            {
+              "name": "public_ids[]",
+              "value": "two"
+            },
+            {
+              "name": "command",
+              "value": "add"
+            },
+            {
+              "name": "tag",
+              "value": "two"
+            },
+            {
+              "name": "signature",
+              "value": "3e3db3acd40cf81548c422b699d49741a122cfef"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.removeTags",
+    "task": "cloudinary.removeTags",
+    "pythonExport": "remove_tags",
+    "input": {
+      "publicIds": [
+        "test"
+      ],
+      "tags": [
+        "one"
+      ]
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "publicIds": [
+          "test"
+        ],
+        "tags": [
+          "one"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/tags",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "public_ids[]",
+              "value": "test"
+            },
+            {
+              "name": "command",
+              "value": "remove"
+            },
+            {
+              "name": "tag",
+              "value": "one"
+            },
+            {
+              "name": "signature",
+              "value": "8cbc508b0577d754ccfe9f6512597ffdc4debbbc"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.empty-ids",
+    "task": "cloudinary.addTags",
+    "pythonExport": "add_tags",
+    "input": {
+      "publicIds": [],
+      "tags": [
+        "one"
+      ]
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "cloudinary.addTags requires a non-empty publicIds list.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.empty-transformations",
+    "task": "cloudinary.generateDerivatives",
+    "pythonExport": "generate_derivatives",
+    "input": {
+      "publicId": "test",
+      "transformations": [],
+      "notificationUrl": "x"
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "cloudinary.generateDerivatives requires a non-empty transformations list.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "cloudinary.rename-existing",
+    "task": "cloudinary.renameAsset",
+    "pythonExport": "rename_asset",
+    "input": {
+      "publicId": "test",
+      "toPublicId": "renamed"
+    },
+    "responses": [
+      {
+        "status": 404,
+        "json": {
+          "error": {
+            "message": "missing"
+          }
+        }
+      },
+      {
+        "json": {
+          "asset_id": "a1",
+          "public_id": "test",
+          "version": 1,
+          "resource_type": "image",
+          "type": "upload",
+          "format": "png",
+          "bytes": 5,
+          "secure_url": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "custom": {
+              "ok": true,
+              "ignored": {}
+            }
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "asset": {
+          "assetId": "a1",
+          "publicId": "test",
+          "version": 1,
+          "resourceType": "image",
+          "deliveryType": "upload",
+          "format": "png",
+          "contentType": "image/png",
+          "byteCount": 5,
+          "width": null,
+          "height": null,
+          "secureUrl": "https://cdn.example/test.png",
+          "tags": [
+            "one"
+          ],
+          "context": {
+            "ok": "true"
+          },
+          "createdAt": ""
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/image/rename",
+          "method": "POST",
+          "headers": {},
+          "body": [
+            {
+              "name": "timestamp",
+              "value": "1788480000"
+            },
+            {
+              "name": "type",
+              "value": "upload"
+            },
+            {
+              "name": "from_public_id",
+              "value": "test"
+            },
+            {
+              "name": "to_public_id",
+              "value": "renamed"
+            },
+            {
+              "name": "overwrite",
+              "value": "false"
+            },
+            {
+              "name": "signature",
+              "value": "2f91fceffad579125a53507fb8f4ac8c4c6c5b15"
+            },
+            {
+              "name": "api_key",
+              "value": "key"
+            }
+          ]
+        },
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/resources/image/upload/renamed",
+          "method": "GET",
+          "headers": {
+            "authorization": "Basic a2V5OnNlY3JldA==",
+            "content-type": "application/x-www-form-urlencoded"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]

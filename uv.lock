@@ -12,6 +12,7 @@ members = [
     "render-lab-tasks-braintrust",
     "render-lab-tasks-browserbase",
     "render-lab-tasks-cloudflare",
+    "render-lab-tasks-cloudinary",
     "render-lab-tasks-contentful",
     "render-lab-tasks-core",
     "render-lab-tasks-datadog",
@@ -1333,6 +1334,25 @@ dependencies = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.28,<0.29" },
     { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
+]
+
+[[package]]
+name = "render-lab-tasks-cloudinary"
+version = "0.1.0"
+source = { editable = "packages/tasks-cloudinary" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-media-contract" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-media-contract", editable = "packages/media-contract" },
     { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
 ]
 
