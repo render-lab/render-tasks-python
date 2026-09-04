@@ -16,12 +16,14 @@ def openai_events(text="Hello", finish="stop", usage=True):
         },
         {**base, "choices": [{"index": 0, "delta": {}, "finish_reason": finish}]},
     ]
-    if usage:
+    if usage is not False:
         chunks.append(
             {
                 **base,
                 "choices": [],
-                "usage": {"prompt_tokens": 15, "completion_tokens": 54, "total_tokens": 377},
+                "usage": usage
+                if isinstance(usage, dict)
+                else {"prompt_tokens": 15, "completion_tokens": 54, "total_tokens": 377},
             }
         )
     return "".join(f"data: {json.dumps(chunk)}\n\n" for chunk in chunks) + "data: [DONE]\n\n"
@@ -115,6 +117,30 @@ async def test_partial_text_and_absent_usage_preserve_ts_behavior(finish):
     )
     assert result["text"] == "partial"
     assert result["usage"] == {}
+
+
+@pytest.mark.parametrize(
+    "usage,expected",
+    [
+        ({"prompt_tokens": 15}, {"inputTokens": 15}),
+        ({"completion_tokens": 5}, {"outputTokens": 5}),
+        ({"prompt_tokens": 15, "total_tokens": 20}, {"inputTokens": 15, "outputTokens": 5}),
+        ({}, {}),
+    ],
+)
+async def test_partial_gateway_usage(usage, expected):
+    result = await chat(
+        {"model": "openai/test", "messages": []},
+        env={"OPENAI_API_KEY": "test-key"},
+        transport=httpx.MockTransport(
+            lambda _: httpx.Response(
+                200,
+                text=openai_events(usage=usage),
+                headers={"Content-Type": "text/event-stream"},
+            )
+        ),
+    )
+    assert result["usage"] == expected
 
 
 def anthropic_events():

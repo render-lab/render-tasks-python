@@ -128,11 +128,15 @@ async def chat(
                 if chunk.choices and chunk.choices[0].delta.content:
                     parts.append(chunk.choices[0].delta.content)
                 if chunk.usage is not None:
-                    usage["inputTokens"] = chunk.usage.prompt_tokens
-                    usage["outputTokens"] = max(
-                        chunk.usage.completion_tokens,
-                        chunk.usage.total_tokens - chunk.usage.prompt_tokens,
-                    )
+                    prompt = getattr(chunk.usage, "prompt_tokens", None)
+                    output = getattr(chunk.usage, "completion_tokens", None)
+                    total = getattr(chunk.usage, "total_tokens", None)
+                    if prompt is not None:
+                        usage["inputTokens"] = prompt
+                    if total is not None and prompt is not None and total - prompt > (output or 0):
+                        output = total - prompt
+                    if output is not None:
+                        usage["outputTokens"] = output
         return {
             "text": "".join(parts),
             "model": resolved.model,
