@@ -58,3 +58,12 @@ claim live readiness or all supporting TS exports. See the root verification
 tracker and docs/porting-batches.md. Licensed under MIT.
 
 [API reference](https://linear.app/developers/graphql).
+
+## Webhook adapter
+
+`render_lab_tasks_linear.webhooks.linear_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `LINEAR_WEBHOOK_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.
