@@ -135,14 +135,15 @@ website. The website integration follows initial package validation.
 
 Record implemented architecture in Python-specific ADRs. The existing TS-only POC
 ADR remains the historical scope of that repository. Pending decisions include
-the ongoing parity cadence, the first PyPI release date, and how shared fixtures
-are distributed between repositories.
+the ongoing parity cadence and how shared fixtures are distributed between
+repositories.
 
 The GitHub/Slack foundation, LLM classify/summarize, and issue-triage composition
 now pass local and hosted Render verification. CI is active on Python 3.12–3.14,
-and a release rehearsal passes without publication. The three pending PyPI
-publishers are configured and MIT licensing matches the TypeScript publishing
-plan. Next, authorize the first public release and build shared parity fixtures. Production restart/replay needs separate verification.
+and all three starter packs were published to PyPI at 0.1.0 on 2026-09-04.
+Fresh PyPI installs pass the 103-test suite, including composition tests. MIT
+licensing matches the TypeScript publishing plan. Next, build shared parity
+fixtures. Production restart/replay needs separate verification.
 
 ## References
 

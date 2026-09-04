@@ -37,7 +37,8 @@ were unset. No real GitHub/Slack request or production Render run was performed.
 Local run IDs are ephemeral and stop resolving when the dev server exits.
 The tested commands are documented in the example README. These foundation
 runs did not exercise real APIs; later live evidence appears below. Production
-restart/replay and PyPI installation remain unverified. No packages are published.
+restart/replay and PyPI installation were unverified at this milestone. The
+initial PyPI release and install verification are recorded below.
 
 GitHub workflow authorization was granted on 2026-09-04. The prepared checks
 are now in `.github/workflows/ci.yml`; the hosted matrix and release rehearsal
@@ -160,3 +161,31 @@ archives contain the matching license notice. Wheels rebuilt from those sdists
 passed independent and combined installs; the wheel checker now verifies the
 MIT License-Expression and the embedded notice against the root LICENSE.
 The first public release still requires authorization; nothing was uploaded.
+
+
+## First PyPI release on 2026-09-04
+
+The owner authorized public publication of all three MIT-licensed 0.1.0 packs.
+The following workflows released commit `6edfc03f2dd9272307ade3b69ae7480f7ac7fd85`:
+
+| Package | Successful release run | PyPI |
+| --- | --- | --- |
+| GitHub | [33871968639](https://github.com/render-lab/render-tasks-python/actions/runs/33871968639) | [0.1.0](https://pypi.org/project/render-lab-tasks-github/0.1.0/) |
+| Slack | [33871974453](https://github.com/render-lab/render-tasks-python/actions/runs/33871974453) | [0.1.0](https://pypi.org/project/render-lab-tasks-slack/0.1.0/) |
+| LLM | [33871980149](https://github.com/render-lab/render-tasks-python/actions/runs/33871980149) | [0.1.0](https://pypi.org/project/render-lab-tasks-llm/0.1.0/) |
+
+Each run passed lint, formatting, types, and 103 tests on Python 3.12, 3.13,
+and 3.14, then verified its built wheel in isolation. The exact wheel and sdist
+were inspected for version and MIT notices before the environment gate was
+approved under the owner's release authorization. All uploads succeeded through
+Trusted Publishing; PyPI's SHA-256 values match all six reviewed artifacts.
+
+A fresh Python 3.12 environment installed all three version pins directly from
+`https://pypi.org/simple` with caching disabled. Dependency checks passed.
+All 103 hermetic tests passed against these installed distributions, including
+issue-triage composition and the real SDK's singleton-list regression tests.
+Only tests, example code, and their configuration/fixtures were copied into
+the verification directory; package source trees were absent. Import paths
+resolved to site-packages and package roots remained registration-free.
+This verification used fake vendor boundaries; the earlier hosted live run
+remains the evidence for GitHub/OpenAI calls and durable task execution.

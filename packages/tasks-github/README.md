@@ -3,10 +3,10 @@
 GitHub issue tasks for Render Workflows. Initial subset: `github.listNewIssues`
 and `github.applyLabels`. Other TypeScript GitHub tasks have not yet been ported.
 
-This distribution is not yet on PyPI. From this repository:
+Install from [PyPI](https://pypi.org/project/render-lab-tasks-github/) with Python 3.12+:
 
 ```sh
-uv pip install ./packages/tasks-github
+pip install render-lab-tasks-github==0.1.0
 ```
 
 ```python

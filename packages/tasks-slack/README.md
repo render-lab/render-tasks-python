@@ -3,10 +3,10 @@
 Slack messaging for Render Workflows. Initial subset: `slack.postMessage`.
 The other TypeScript Slack tasks and inbound webhook adapter are not yet ported.
 
-This distribution is not yet on PyPI. From this repository:
+Install from [PyPI](https://pypi.org/project/render-lab-tasks-slack/) with Python 3.12+:
 
 ```sh
-uv pip install ./packages/tasks-slack
+pip install render-lab-tasks-slack==0.1.0
 ```
 
 ```python

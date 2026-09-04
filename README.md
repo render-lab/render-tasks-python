@@ -5,7 +5,11 @@ The Python sister repository of [Render Tasks](https://github.com/render-lab/ren
 
 **Experimental.** Full package coverage is the destination; the first milestone
 now includes independently installable GitHub, Slack, and LLM starter packs.
-Packages are not yet published to PyPI.
+All three are available on PyPI at version 0.1.0 (Python 3.12+).
+
+```sh
+pip install render-lab-tasks-github==0.1.0 render-lab-tasks-slack==0.1.0 render-lab-tasks-llm==0.1.0
+```
 
 See [proposal.md](proposal.md) for scope, [the ADRs](docs/adr/README.md) for
 design decisions, and [verification](docs/verification-tracker.md) for evidence.

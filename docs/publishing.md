@@ -1,8 +1,9 @@
 # Packaging and releases
 
-Three starter packs are ready for release preparation: GitHub, Slack, and LLM,
-all currently at 0.1.0. They are not published to PyPI. The repository is internal;
-the first public upload still requires explicit release authorization.
+GitHub, Slack, and LLM starter packs were published to PyPI at 0.1.0 on
+2026-09-04 with explicit release authorization. The repository remains internal.
+See the [verification tracker](verification-tracker.md) for release runs and
+checks against the published packages.
 The license is MIT, with copyright held by Render Lab as specified in the
 TypeScript publishing plan. The root LICENSE is mirrored into each package
 so independently built sdists and wheels carry the full notice. Keep these
@@ -10,8 +11,9 @@ copies synchronized when updating the notice.
 
 ## Configure PyPI Trusted Publishing
 
-All three pending publishers below were registered and visually verified on
-2026-09-04 under R4ph_t. These instructions also document the setup for future packs.
+All three publishers below were registered under R4ph_t on 2026-09-04 and
+successfully used for the initial uploads. These instructions also document
+pending publisher setup for future packs.
 
 Create an individual PyPI account, verify its email, and enable two-factor
 authentication. Open [account publishing](https://pypi.org/manage/account/publishing/)
@@ -85,7 +87,7 @@ once and publishes the same checked files in a separate OIDC-enabled job.
 ## Publish an authorized release
 
 1. Confirm the public release and package ownership. MIT metadata and license
-   files are included; the three pending publishers are already configured.
+   files are included; the three publishers are already configured.
 2. Choose each package's version and release scope. Update install instructions
    only when the package is available. Version numbers do not imply TS parity.
 3. Dispatch the same workflow on `main` with the chosen package/version and

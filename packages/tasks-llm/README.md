@@ -4,10 +4,10 @@ Provider-agnostic `llm.classify` and `llm.summarize` tasks for Render Workflows.
 This is a starter subset of the TypeScript pack. Other LLM tasks, including
 ledger opening/reporting and skill loading, have not yet been ported.
 
-Not yet published to PyPI. Install from this repository:
+Install from [PyPI](https://pypi.org/project/render-lab-tasks-llm/) with Python 3.12+:
 
 ```sh
-uv pip install ./packages/tasks-llm
+pip install render-lab-tasks-llm==0.1.0
 ```
 
 Import `app`, `classify`, `classify_impl`, `summarize`, and `summarize_impl` from
