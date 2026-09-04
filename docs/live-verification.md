@@ -1,4 +1,4 @@
-# Batch 1 live verification
+# Live verification
 
 Start with one read per vendor. Keep credentials in the ignored `.env.local`,
 not shell arguments or committed files. `scripts/verify_batch_live.py` reports
@@ -53,3 +53,24 @@ is separate; no new test service has been deployed for this batch yet.
 
 Publish core before dependent packs. Keep the ten vendor packs unpublished while
 current API corrections and live checks are pending.
+
+
+## Batch 2 setup (all pending)
+
+The script above currently covers batch one. Batch-two checks remain explicit
+manual task runs after a test account is available; none have been run.
+
+| Pack | Credentials / target | First live checks |
+| --- | --- | --- |
+| HTTP / scrape | Dedicated test URLs; auth headers only if needed | Redirects, content types, 429/5xx, pagination/crawl boundaries, valid/invalid signatures. |
+| Google Calendar | GOOGLE_ACCESS_TOKEN or GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET + GOOGLE_REFRESH_TOKEN; optional GCAL_CALENDAR_ID | OAuth refresh and scopes, all-day events, free/busy, sandbox create/respond/update/delete. |
+| Google Drive | Same Google OAuth credentials, sandbox folder | Search/get, text upload/export/download, move/copy/share/delete and permission cleanup. |
+| Gmail | Same Google OAuth credentials, test mailbox + send-as alias | Read/MIME/threading, labels, draft/send/reply/forward/archive/trash; verify recipients and duplicate handling. |
+| Contentful | CONTENTFUL_SPACE_ID, CONTENTFUL_CDA_TOKEN, CONTENTFUL_CMA_TOKEN; optional CONTENTFUL_ENVIRONMENT | CDA vs CMA reads; stale-version conflict; localized entry and asynchronous asset processing lifecycle. |
+| Resend | RESEND_API_KEY, RESEND_WEBHOOK_SECRET; test domain/audience/recipients; injected inbox | Delivery status, actual signed events, reply correlation, contacts/broadcast lifecycle and replay protection. |
+| Salesforce | SALESFORCE_INSTANCE_URL, SALESFORCE_ACCESS_TOKEN; sandbox objects | v67.0 access, CRUD/upsert, CSV ingest/query, terminal failure, result cursors, cancellation and orphan-job cleanup. |
+| Sanity | SANITY_PROJECT_ID, SANITY_DATASET, SANITY_API_TOKEN; optional SANITY_API_VERSION | REST response parity, revision conflicts, GROQ params, document/null ordering, mutations and asset lifecycle. |
+| Strapi | STRAPI_URL, STRAPI_API_TOKEN; sandbox v5 collection | Nested filters/population, documentId lifecycle, media upload/ref association/deletion. |
+
+Track individual tasks in [issue #1](https://github.com/render-lab/render-tasks-python/issues/1).
+Core 0.1.1 and all ten batch-two packs remain unpublished.

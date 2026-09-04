@@ -287,3 +287,26 @@ A fresh, cache-free PyPI install in an isolated Python 3.12 environment passed
 all 17 core tests against the installed package. The Render SDK was absent.
 PyPI JSON metadata confirmed both published artifact hashes match the reviewed
 GitHub artifacts. The ten vendor packs remain unpublished and not live-verified.
+
+
+## Batch 2 hermetic verification on 2026-09-04
+
+HTTP, scrape, Contentful, Google Calendar, Google Drive, Gmail, Resend, Salesforce,
+Sanity, and Strapi add 99 registered tasks. Total: 197 tasks, 23 task distributions
+and one supporting core distribution. Core 0.1.1 adds OAuth and byte budgets and
+is unreleased; published core 0.1.0 remains unchanged.
+
+- 490 hermetic tests passed, including 112 independently executed TS fixtures for
+  all 99 task names, request mapping, source retry policies, and boundary cases.
+- The previous 123 TS fixtures still match their pinned source.
+- Lint/format and strict typing passed (433 Python files / 356 typed source files).
+- All 24 sdists/wheels built and installed independently; combined installation
+  registered 197 tasks without collisions.
+- Meeting preparation composes Calendar + Drive + Gmail, defaults to read-only
+  dry run, and has six hermetic dispatch/registration tests.
+
+No real vendor request, local CLI run, deployment, or PyPI publication was made
+for this batch. These checks do not establish Google scopes, live token refresh,
+mail delivery, CMS revisions, bulk-job lifecycle, or hosted durability. Those
+remain unchecked in issue #1 and the TS companion issue #26. All future new
+Render-DX test services belong to taskpack-test/testing.
