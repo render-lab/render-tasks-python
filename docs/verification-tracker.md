@@ -296,7 +296,7 @@ Sanity, and Strapi add 99 registered tasks. Total: 197 tasks, 23 task distributi
 and one supporting core distribution. Core 0.1.1 adds OAuth and byte budgets and
 is unreleased; published core 0.1.0 remains unchanged.
 
-- 490 hermetic tests passed, including 112 independently executed TS fixtures for
+- 513 hermetic tests passed, including 115 independently executed TS fixtures for
   all 99 task names, request mapping, source retry policies, and boundary cases.
 - The previous 123 TS fixtures still match their pinned source.
 - Lint/format and strict typing passed (433 Python files / 356 typed source files).
@@ -310,3 +310,7 @@ for this batch. These checks do not establish Google scopes, live token refresh,
 mail delivery, CMS revisions, bulk-job lifecycle, or hosted durability. Those
 remain unchecked in issue #1 and the TS companion issue #26. All future new
 Render-DX test services belong to taskpack-test/testing.
+
+The final standards/spec review identified and fixed OAuth cancellation ownership,
+non-finite JSON parsing, numeric equality in HTTP poll predicates, and normalized
+host comparison in scraping. Regression cases cover each fix.

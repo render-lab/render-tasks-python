@@ -1,6 +1,6 @@
 # A Python sister repository for Render Tasks
 
-Status: three published starter packs; first ten-pack batch implemented and hermetically verified, 2026-09-04.
+Status: three published starter packs; two ten-pack batches implemented and hermetically verified (197 tasks total), 2026-09-04.
 
 ## Purpose and baseline
 
