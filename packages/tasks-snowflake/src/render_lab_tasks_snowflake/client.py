@@ -158,7 +158,16 @@ class Client:
             if body is None
             else json.dumps(body, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
         )
-        return await self.http.request(method, base + path, headers=headers, content=content)
+        read_timeout = 30.0
+        if body is not None and body.get("async") is False:
+            read_timeout = max(read_timeout, float(body.get("timeout", 45)) + 30)
+        return await self.http.request(
+            method,
+            base + path,
+            headers=headers,
+            content=content,
+            timeout=httpx.Timeout(30, read=read_timeout),
+        )
 
     async def _submit(
         self, input: t.StatementInput, asynchronous: bool, count: int | None = None

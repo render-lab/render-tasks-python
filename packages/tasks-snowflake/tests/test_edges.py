@@ -53,3 +53,23 @@ def test_all_three_pack_wrapper_signatures_and_source_retry_policies():
             assert policy.max_retries == expected["maxRetries"]
             assert policy.wait_duration_ms == expected["waitDurationMs"]
             assert policy.backoff_scaling == expected["backoffScaling"]
+
+
+@pytest.mark.parametrize("seconds,expected", [(None, 75), (120, 150)])
+async def test_sync_read_timeout_allows_statement_window(seconds, expected):
+    captured = []
+
+    async def handle(request):
+        captured.append(request.extensions["timeout"])
+        return httpx.Response(202, json={"statementHandle": "h"})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
+        client = Client(
+            http, {"SNOWFLAKE_ACCOUNT_URL": "https://fixture.invalid", "SNOWFLAKE_TOKEN": "fake"}
+        )
+        data = {"statement": "SELECT 1", "requestId": "12345678-1234-1234-1234-123456789abc"}
+        if seconds is not None:
+            data["timeoutSeconds"] = seconds
+        await client.execute(data)
+    assert captured[0]["read"] == expected
+    assert captured[0]["connect"] == 30
