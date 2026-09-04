@@ -9,7 +9,9 @@ proposal.md, docs/adr/, and parity.json before expanding the task surface.
 - Export tasks and the pack app through .tasks. Keep package __init__.py inert.
 - Preserve registered names and JSON field names from the pinned TS reference.
 - Return plain JSON DTOs. Read credentials only when executing an operation.
-- Own vendor retry policies in retry.py. No HTTP/vendor retry loops.
+- Own vendor retry policies in retry.py. Default task clients have no HTTP/vendor retry loops.
+  Core exposes explicit caller-configured bounded response retries (ADR-0021);
+  task packs must not enable these by default.
 - SDK dependency is currently render==1.0.1. Do not vendor or wrap its registry.
 - Vendor-first package boundaries; core and media contracts stay registration-free.
 - Hermetic tests use injected interfaces or MockTransport; no secrets or network.

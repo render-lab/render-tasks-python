@@ -169,14 +169,21 @@ def test_invalid_config_and_mutable_defaults():
 
 
 def test_registration_includes_all_children():
-    assert set(app._registry.get_task_names()) == {
+    from render_lab_tasks_github.tasks import app as github_app
+    from render_lab_tasks_llm.tasks import app as llm_app
+    from render_lab_tasks_slack.tasks import app as slack_app
+
+    expected = {"triage.runTriage"}
+    for child in [github_app, llm_app, slack_app]:
+        expected.update(child._registry.get_task_names())
+    assert set(app._registry.get_task_names()) == expected
+    assert {
         "github.listNewIssues",
         "github.applyLabels",
         "llm.classify",
         "llm.summarize",
         "slack.postMessage",
-        "triage.runTriage",
-    }
+    } <= expected
 
 
 @pytest.mark.parametrize("variable", ["TRIAGE_MAX_ISSUES", "TRIAGE_MAX_LABELS"])

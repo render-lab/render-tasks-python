@@ -1,9 +1,14 @@
-"""One-attempt async HTTP transport with lazy authentication."""
+"""Async HTTP transport with lazy authentication; one attempt unless explicitly configured."""
 
+import asyncio
 import inspect
 import json
 import math
+import random
+import time
 from collections.abc import Awaitable, Callable, Mapping
+from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from typing import Any
 from urllib.parse import quote, urlencode
 
@@ -83,6 +88,45 @@ def loads_json(value: str | bytes) -> Any:
     return json.loads(value, parse_constant=invalid_constant, parse_float=finite_float)
 
 
+async def _sleep_ms(milliseconds: float) -> None:
+    await asyncio.sleep(milliseconds / 1000)
+
+
+@dataclass(frozen=True)
+class HttpRetryOptions:
+    """Explicit bounded response retries; omitted by every pack's default client."""
+
+    max_retries: int
+    base_delay_ms: float
+    max_delay_ms: float = 30_000
+    sleep: Callable[[float], Awaitable[None]] = _sleep_ms
+    random: Callable[[], float] = random.random
+
+    def __post_init__(self) -> None:
+        if self.max_retries < 0 or not isinstance(self.max_retries, int):
+            raise ValueError("max_retries must be a nonnegative integer")
+        if any(
+            not math.isfinite(value) or value < 0
+            for value in [self.base_delay_ms, self.max_delay_ms]
+        ):
+            raise ValueError("Retry delays must be finite and nonnegative")
+
+    def delay(self, attempt: int, response: httpx.Response) -> float:
+        value = response.headers.get("retry-after", "").strip()
+        if value.isascii() and value.isdigit():
+            return float(value) * 1000
+        if value:
+            try:
+                return max(0, parsedate_to_datetime(value).timestamp() - time.time()) * 1000
+            except (ValueError, TypeError, OverflowError):
+                pass
+        try:
+            ceiling = min(self.max_delay_ms, self.base_delay_ms * 2.0**attempt)
+        except OverflowError:
+            ceiling = self.max_delay_ms
+        return self.random() * ceiling
+
+
 class HttpClient:
     def __init__(
         self,
@@ -91,8 +135,10 @@ class HttpClient:
         *,
         auth: Auth | None = None,
         label: str = "HTTP",
+        retry: HttpRetryOptions | None = None,
     ) -> None:
         self.http, self.base_url, self.auth, self.label = http, base_url, auth, label
+        self.retry = retry
 
     async def call(
         self,
@@ -114,7 +160,21 @@ class HttpClient:
         content = raw_body
         if raw_body is None and body is not _MISSING:
             content = json.dumps(body, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
-        response = await self.http.request(method, base + path, headers=merged, content=content)
+        attempt = 0
+        while True:
+            response = await self.http.request(method, base + path, headers=merged, content=content)
+            if (
+                self.retry is None
+                or not is_retryable(response.status_code)
+                or attempt >= self.retry.max_retries
+            ):
+                break
+            delay = self.retry.delay(attempt, response)
+            if delay > self.retry.max_delay_ms:
+                break
+            await response.aclose()
+            await self.retry.sleep(delay)
+            attempt += 1
         if not response.is_success:
             raise ApiError(
                 response.status_code,

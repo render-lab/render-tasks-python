@@ -20,7 +20,7 @@ async def run_tool_impl(
     if input["tool"] not in tools:
         raise ValueError(
             f'agent.runTool: unknown tool "{input["tool"]}". Register it with '
-            f'registerAgentTool(...) before calling it.'
+            f"registerAgentTool(...) before calling it."
         )
     output = await tools[input["tool"]].run(ctx, input.get("args", {}))
     if not isinstance(output, str):

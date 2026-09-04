@@ -12,7 +12,7 @@ Registration-free shared HTTP and polling mechanisms. This initial subset expose
 
 Clients use a caller-owned async HTTPX client. Authentication and base URLs resolve
 at call time, per-call headers override defaults, empty/malformed JSON maps to None
-like the TS reference, and every request makes one attempt. Polling checks once and
+like the TS reference, and every request makes one attempt by default. Polling checks once and
 throws so the durable task policy schedules the next attempt; it never sleeps.
 
 Source version 0.1.1 (unreleased) additionally provides UTF-8 byte budgets from
@@ -24,5 +24,13 @@ Default task dependencies live for one operation, so reuse an injected client
 when cross-call caching is useful. Failed OAuth responses never echo their body. `.http.loads_json` rejects
 non-finite numbers so Python-specific NaN/Infinity values cannot escape a DTO.
 
-Cadence construction and the opt-in in-process retry exception remain unported. Vendor packages
-own their explicit Render Retry values. No Render SDK dependency or registration.
+`.poll.await_retry(every_ms=..., for_ms=...)` returns SDK Retry keyword arguments:
+`Retry(**await_retry(every_ms=3000, for_ms=10000))`. The SDK import belongs to the
+caller; core has no Render dependency.
+
+`.http.HttpRetryOptions` enables bounded retries only when explicitly passed as
+`HttpClient(..., retry=options)`. It retries 429/5xx responses, honors Retry-After,
+and otherwise uses capped exponential full jitter. Transport errors propagate.
+Sleep and randomness are injectable. All pack defaults remain single-attempt.
+`.signatures` provides pure byte comparisons, HMAC encoding, header parsing,
+and timestamp-window mechanisms for vendor-owned webhook adapters.

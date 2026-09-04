@@ -28,3 +28,4 @@
 
 - [0019: Complete the Python LLM provider contract](0019-complete-llm-provider-contract.md)
 | [0020](0020-python-trigger-runtime.md) | Registration-free Python trigger runtime | Accepted |
+| [0021](0021-opt-in-core-response-retries.md) | Explicit core response retries | Accepted |

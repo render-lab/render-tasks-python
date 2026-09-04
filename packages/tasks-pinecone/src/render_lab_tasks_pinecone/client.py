@@ -111,10 +111,8 @@ class Client:
         key = self.env.get("PINECONE_API_KEY")
         if not key:
             raise ValueError(
-                
-                    "PINECONE_API_KEY is not set. Pinecone tasks read it lazily on "
-                    "first use; set it in the environment."
-                
+                "PINECONE_API_KEY is not set. Pinecone tasks read it lazily on "
+                "first use; set it in the environment."
             )
         return {"Api-Key": key, "X-Pinecone-API-Version": "2026-04"}
 
@@ -142,10 +140,8 @@ class Client:
             ]
             if mismatches:
                 raise ValueError(
-                    
-                        f'Pinecone index "{input["name"]}" exists with incompatible '
-                        f"immutable settings: {', '.join(mismatches)}"
-                    
+                    f'Pinecone index "{input["name"]}" exists with incompatible '
+                    f"immutable settings: {', '.join(mismatches)}"
                 )
         except ApiError as error:
             if error.status != 404:
@@ -199,10 +195,8 @@ class Client:
     async def list_namespaces(self, input: t.ListNamespacesInput) -> t.ListNamespacesResult:
         if input.get("limit", 0) > 1000:
             raise ValueError(
-                
-                    f"pinecone.listNamespaces limit {input['limit']} exceeds the "
-                    f"1,000-item maximum. Lower the limit and page with paginationToken."
-                
+                f"pinecone.listNamespaces limit {input['limit']} exceeds the "
+                f"1,000-item maximum. Lower the limit and page with paginationToken."
             )
         api = await self._data(input["indexName"])
         params = pick(input, "limit", "prefix")
@@ -228,10 +222,8 @@ class Client:
             raise ValueError("pinecone.upsertVectors requires at least one vector.")
         if len(vectors) > 1000:
             raise ValueError(
-                
-                    f"pinecone.upsertVectors accepts at most 1,000 vectors per call; "
-                    f"got {len(vectors)}. Split the batch."
-                
+                f"pinecone.upsertVectors accepts at most 1,000 vectors per call; "
+                f"got {len(vectors)}. Split the batch."
             )
         seen = set()
         dimension = len(vectors[0]["values"])
@@ -248,18 +240,14 @@ class Client:
                 raise ValueError(f'pinecone.upsertVectors vector "{identifier}" has empty values.')
             if len(vector["values"]) != dimension:
                 raise ValueError(
-                    
-                        f'pinecone.upsertVectors vector "{identifier}" has dimension '
-                        f"{len(vector['values'])}, expected {dimension}."
-                    
+                    f'pinecone.upsertVectors vector "{identifier}" has dimension '
+                    f"{len(vector['values'])}, expected {dimension}."
                 )
             sparse = vector.get("sparseValues")
             if sparse is not None and len(sparse["indices"]) != len(sparse["values"]):
                 raise ValueError(
-                    
-                        f'pinecone.upsertVectors vector "{identifier}" sparse indices/values '
-                        f"length mismatch."
-                    
+                    f'pinecone.upsertVectors vector "{identifier}" sparse indices/values '
+                    f"length mismatch."
                 )
         api = await self._data(input["indexName"])
         await api.call(
@@ -274,10 +262,8 @@ class Client:
             raise ValueError("pinecone.fetchVectors requires at least one id.")
         if len(input["ids"]) > 1000:
             raise ValueError(
-                
-                    f"pinecone.fetchVectors accepts at most 1,000 ids per call; got "
-                    f"{len(input['ids'])}. Split the batch."
-                
+                f"pinecone.fetchVectors accepts at most 1,000 ids per call; got "
+                f"{len(input['ids'])}. Split the batch."
             )
         api = await self._data(input["indexName"])
         params = [("ids", identifier) for identifier in input["ids"]] + [
@@ -305,10 +291,8 @@ class Client:
         modes = [k for k in ("ids", "deleteAll", "filter") if k in input]
         if len(modes) != 1:
             raise ValueError(
-                
-                    f"pinecone.deleteVectors requires exactly one of ids, deleteAll, "
-                    f"or filter; got {', '.join(modes) if modes else 'none'}."
-                
+                f"pinecone.deleteVectors requires exactly one of ids, deleteAll, "
+                f"or filter; got {', '.join(modes) if modes else 'none'}."
             )
         api = await self._data(input["indexName"])
         body = {
@@ -358,10 +342,8 @@ class Client:
         api = await self._data(input["indexName"])
         if not input["uri"]:
             raise ValueError(
-                
-                    "`uri` field is required and must start with the scheme of a "
-                    "supported storage provider."
-                
+                "`uri` field is required and must start with the scheme of a "
+                "supported storage provider."
             )
         body: dict[str, Any] = {
             "uri": input["uri"],

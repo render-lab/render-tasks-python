@@ -48,7 +48,7 @@ def build_step_prompt(input: t.StepInput) -> tuple[str, str]:
             'To call a tool: {"type":"tool","tool":"<name>","args":{ ... },"thought":"<why>"}',
             'To finish: {"type":"final","answer":"<the answer>","thought":"<why>"}',
             'The tool name MUST be one of the names listed above. Use type "final" '
-            'once you have enough information.',
+            "once you have enough information.",
         ]
     )
     prompt = "\n".join(
