@@ -1,0 +1,6565 @@
+[
+  {
+    "id": "http.request",
+    "task": "http.request",
+    "pythonExport": "request",
+    "sourceFile": "request.ts",
+    "implExport": "requestImpl",
+    "input": {
+      "url": "https://api.example.test/data",
+      "method": "POST",
+      "query": {
+        "q": "a b"
+      },
+      "body": {
+        "ok": false
+      },
+      "headers": {
+        "x-test": "yes"
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "value": 2
+        },
+        "headers": {
+          "content-type": "application/json",
+          "x-result": "yes"
+        }
+      }
+    ],
+    "environment": {
+      "GOOGLE_ACCESS_TOKEN": "google-test",
+      "CONTENTFUL_SPACE_ID": "space",
+      "CONTENTFUL_CDA_TOKEN": "cda-test",
+      "CONTENTFUL_CMA_TOKEN": "cma-test",
+      "STRAPI_URL": "https://cms.example.test",
+      "STRAPI_API_TOKEN": "strapi-test",
+      "RESEND_API_KEY": "resend-test",
+      "SALESFORCE_INSTANCE_URL": "https://sales.example.test",
+      "SALESFORCE_ACCESS_TOKEN": "sales-test",
+      "SANITY_PROJECT_ID": "example",
+      "SANITY_DATASET": "production",
+      "SANITY_API_TOKEN": "sanity-test"
+    },
+    "expected": {
+      "output": {
+        "status": 200,
+        "ok": true,
+        "headers": {
+          "content-type": "application/json",
+          "x-result": "yes"
+        },
+        "body": "{\"value\":2}",
+        "json": {
+          "value": 2
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/data?q=a+b",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json",
+            "x-test": "yes"
+          },
+          "body": {
+            "ok": false
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "http.graphql",
+    "task": "http.graphql",
+    "pythonExport": "graphql",
+    "sourceFile": "graphql.ts",
+    "implExport": "graphqlImpl",
+    "input": {
+      "url": "https://api.example.test/graphql",
+      "query": "query Q { id }",
+      "variables": {
+        "n": 3
+      },
+      "operationName": "Q"
+    },
+    "responses": [
+      {
+        "json": {
+          "data": {
+            "id": "1"
+          },
+          "errors": [
+            {
+              "message": "partial"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "data": {
+          "id": "1"
+        },
+        "errors": [
+          {
+            "message": "partial"
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/graphql",
+          "method": "POST",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": {
+            "query": "query Q { id }",
+            "variables": {
+              "n": 3
+            },
+            "operationName": "Q"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "http.poll",
+    "task": "http.poll",
+    "pythonExport": "poll",
+    "sourceFile": "poll.ts",
+    "implExport": "pollImpl",
+    "input": {
+      "url": "https://api.example.test/job",
+      "until": {
+        "status": 200,
+        "jsonEquals": {
+          "path": "job.done",
+          "value": true
+        }
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "job": {
+            "done": true
+          }
+        },
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "status": 200,
+        "body": "{\"job\":{\"done\":true}}",
+        "matched": true,
+        "json": {
+          "job": {
+            "done": true
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 5000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/job",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "http.poll-pending",
+    "task": "http.poll",
+    "pythonExport": "poll",
+    "sourceFile": "poll.ts",
+    "implExport": "pollImpl",
+    "input": {
+      "url": "https://api.example.test/job",
+      "until": {
+        "jsonEquals": {
+          "path": "missing",
+          "value": null
+        }
+      }
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "error": "http.poll: condition not met (status 200)",
+      "retry": {
+        "maxRetries": 360,
+        "waitDurationMs": 5000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/job",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "http.paginate",
+    "task": "http.paginate",
+    "pythonExport": "paginate",
+    "sourceFile": "paginate.ts",
+    "implExport": "paginateImpl",
+    "input": {
+      "url": "https://api.example.test/list",
+      "itemsPath": "data",
+      "maxPages": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "data": [
+            1,
+            2
+          ]
+        },
+        "headers": {
+          "link": "<https://api.example.test/next>; rel=\"next\""
+        }
+      },
+      {
+        "json": {
+          "data": [
+            3
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "pages": [
+          {
+            "data": [
+              1,
+              2
+            ]
+          },
+          {
+            "data": [
+              3
+            ]
+          }
+        ],
+        "items": [
+          1,
+          2,
+          3
+        ],
+        "count": 3
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/list",
+          "method": "GET",
+          "headers": {}
+        },
+        {
+          "url": "https://api.example.test/next",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "http.download",
+    "task": "http.download",
+    "pythonExport": "download",
+    "sourceFile": "download.ts",
+    "implExport": "downloadImpl",
+    "input": {
+      "url": "https://api.example.test/text"
+    },
+    "responses": [
+      {
+        "text": "héllo",
+        "headers": {
+          "content-type": "text/plain"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "url": "https://api.example.test/text",
+        "status": 200,
+        "contentType": "text/plain",
+        "base64": "aMOpbGxv",
+        "bytes": 6
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/text",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "http.webhookVerify",
+    "task": "http.webhookVerify",
+    "pythonExport": "webhook_verify",
+    "sourceFile": "webhookVerify.ts",
+    "implExport": "webhookVerifyImpl",
+    "input": {
+      "payload": "hello",
+      "secret": "test",
+      "signature": "f151ea24bda91a18e89b8bb5793ef324b2a02133cce15a28a719acbd2e58a986"
+    },
+    "responses": [],
+    "expected": {
+      "output": {
+        "valid": true
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.fetch",
+    "task": "scrape.fetch",
+    "pythonExport": "fetch",
+    "sourceFile": "fetch.ts",
+    "implExport": "fetchUrlImpl",
+    "input": {
+      "url": "https://example.test/page"
+    },
+    "responses": [
+      {
+        "text": "<title>A &amp; B</title><meta name=\"description\" content=\"a &quot;quote&quot;\"><meta property=\"og:title\" content=\"Open\"><link rel=\"canonical\" href=\"/home\"><h1>Hello</h1><p>A <strong>bold</strong> <a href=\"/next\">link</a></p><a href=\"mailto:x\">mail</a><script>hidden</script>",
+        "headers": {
+          "content-type": "text/html"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "url": "https://example.test/page",
+        "status": 200,
+        "ok": true,
+        "contentType": "text/html",
+        "body": "<title>A &amp; B</title><meta name=\"description\" content=\"a &quot;quote&quot;\"><meta property=\"og:title\" content=\"Open\"><link rel=\"canonical\" href=\"/home\"><h1>Hello</h1><p>A <strong>bold</strong> <a href=\"/next\">link</a></p><a href=\"mailto:x\">mail</a><script>hidden</script>"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://example.test/page",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.extractLinks",
+    "task": "scrape.extractLinks",
+    "pythonExport": "extract_links",
+    "sourceFile": "links.ts",
+    "implExport": "extractPageLinksImpl",
+    "input": {
+      "url": "https://example.test/page"
+    },
+    "responses": [
+      {
+        "text": "<title>A &amp; B</title><meta name=\"description\" content=\"a &quot;quote&quot;\"><meta property=\"og:title\" content=\"Open\"><link rel=\"canonical\" href=\"/home\"><h1>Hello</h1><p>A <strong>bold</strong> <a href=\"/next\">link</a></p><a href=\"mailto:x\">mail</a><script>hidden</script>",
+        "headers": {
+          "content-type": "text/html"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "url": "https://example.test/page",
+        "links": [
+          "https://example.test/next"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://example.test/page",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.extractMetadata",
+    "task": "scrape.extractMetadata",
+    "pythonExport": "extract_metadata",
+    "sourceFile": "metadata.ts",
+    "implExport": "extractPageMetadataImpl",
+    "input": {
+      "url": "https://example.test/page"
+    },
+    "responses": [
+      {
+        "text": "<title>A &amp; B</title><meta name=\"description\" content=\"a &quot;quote&quot;\"><meta property=\"og:title\" content=\"Open\"><link rel=\"canonical\" href=\"/home\"><h1>Hello</h1><p>A <strong>bold</strong> <a href=\"/next\">link</a></p><a href=\"mailto:x\">mail</a><script>hidden</script>",
+        "headers": {
+          "content-type": "text/html"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "url": "https://example.test/page",
+        "title": "A & B",
+        "description": "a \"quote\"",
+        "ogTitle": "Open",
+        "canonical": "/home"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://example.test/page",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.toMarkdown",
+    "task": "scrape.toMarkdown",
+    "pythonExport": "to_markdown",
+    "sourceFile": "toMarkdown.ts",
+    "implExport": "toMarkdownImpl",
+    "input": {
+      "url": "https://example.test/page"
+    },
+    "responses": [
+      {
+        "text": "<title>A &amp; B</title><meta name=\"description\" content=\"a &quot;quote&quot;\"><meta property=\"og:title\" content=\"Open\"><link rel=\"canonical\" href=\"/home\"><h1>Hello</h1><p>A <strong>bold</strong> <a href=\"/next\">link</a></p><a href=\"mailto:x\">mail</a><script>hidden</script>",
+        "headers": {
+          "content-type": "text/html"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "url": "https://example.test/page",
+        "title": "A & B",
+        "markdown": "# Hello\n\nA **bold** [link](https://example.test/next)\n\n[mail](mailto:x)"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://example.test/page",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.extract",
+    "task": "scrape.extract",
+    "pythonExport": "extract",
+    "sourceFile": "extract.ts",
+    "implExport": "extractImpl",
+    "input": {
+      "html": "<title>A &amp; B</title><meta name=\"description\" content=\"a &quot;quote&quot;\"><meta property=\"og:title\" content=\"Open\"><link rel=\"canonical\" href=\"/home\"><h1>Hello</h1><p>A <strong>bold</strong> <a href=\"/next\">link</a></p><a href=\"mailto:x\">mail</a><script>hidden</script>",
+      "baseUrl": "https://example.test/page"
+    },
+    "responses": [],
+    "expected": {
+      "output": {
+        "title": "A & B",
+        "text": "Hello\nA bold link\nmail",
+        "links": [
+          "https://example.test/next"
+        ]
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.sitemap",
+    "task": "scrape.sitemap",
+    "pythonExport": "sitemap",
+    "sourceFile": "sitemap.ts",
+    "implExport": "sitemapImpl",
+    "input": {
+      "url": "https://example.test/sitemap.xml"
+    },
+    "responses": [
+      {
+        "text": "<urlset><url><loc>https://example.test/?a=1&amp;b=2</loc></url></urlset>"
+      }
+    ],
+    "expected": {
+      "output": {
+        "url": "https://example.test/sitemap.xml",
+        "urls": [
+          "https://example.test/?a=1&b=2"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://example.test/sitemap.xml",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.crawl",
+    "task": "scrape.crawl",
+    "pythonExport": "crawl",
+    "sourceFile": "crawl.ts",
+    "implExport": "crawlImpl",
+    "input": {
+      "startUrl": "https://example.test/",
+      "maxPages": 2
+    },
+    "responses": [
+      {
+        "text": "<title>Home</title><a href=\"/child\">c</a><a href=\"https://other.test/\">x</a>"
+      },
+      {
+        "text": "<title>Child</title><a href=\"/\">home</a>"
+      }
+    ],
+    "expected": {
+      "output": {
+        "pages": [
+          {
+            "url": "https://example.test/",
+            "title": "Home"
+          },
+          {
+            "url": "https://example.test/child",
+            "title": "Child"
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://example.test/",
+          "method": "GET",
+          "headers": {}
+        },
+        {
+          "url": "https://example.test/child",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.listEvents",
+    "task": "gcal.listEvents",
+    "pythonExport": "list_events",
+    "sourceFile": "listEvents.ts",
+    "implExport": "listEventsImpl",
+    "input": {
+      "calendarId": "team@example.test",
+      "timeMin": "2026-09-04T00:00:00Z",
+      "limit": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "items": [
+            {
+              "id": "event1",
+              "summary": "Meeting",
+              "start": {
+                "dateTime": "2026-09-04T01:00:00Z"
+              },
+              "end": {
+                "dateTime": "2026-09-04T02:00:00Z"
+              },
+              "attendees": [
+                {
+                  "email": "a@example.test"
+                },
+                {}
+              ],
+              "htmlLink": "https://calendar.example.test/e"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "event1",
+          "summary": "Meeting",
+          "start": "2026-09-04T01:00:00Z",
+          "end": "2026-09-04T02:00:00Z",
+          "htmlLink": "https://calendar.example.test/e",
+          "attendees": [
+            "a@example.test"
+          ]
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/calendars/team%40example.test/events?singleEvents=true&orderBy=startTime&timeMin=2026-09-04T00%3A00%3A00Z&maxResults=2",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.createEvent",
+    "task": "gcal.createEvent",
+    "pythonExport": "create_event",
+    "sourceFile": "createEvent.ts",
+    "implExport": "createEventImpl",
+    "input": {
+      "summary": "Meeting",
+      "start": "2026-09-04T01:00:00Z",
+      "end": "2026-09-04T02:00:00Z",
+      "attendees": [
+        "a@example.test"
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "event1",
+          "summary": "Meeting",
+          "start": {
+            "dateTime": "2026-09-04T01:00:00Z"
+          },
+          "end": {
+            "dateTime": "2026-09-04T02:00:00Z"
+          },
+          "attendees": [
+            {
+              "email": "a@example.test"
+            },
+            {}
+          ],
+          "htmlLink": "https://calendar.example.test/e"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "event1",
+        "summary": "Meeting",
+        "start": "2026-09-04T01:00:00Z",
+        "end": "2026-09-04T02:00:00Z",
+        "htmlLink": "https://calendar.example.test/e",
+        "attendees": [
+          "a@example.test"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "summary": "Meeting",
+            "start": {
+              "dateTime": "2026-09-04T01:00:00Z"
+            },
+            "end": {
+              "dateTime": "2026-09-04T02:00:00Z"
+            },
+            "attendees": [
+              {
+                "email": "a@example.test"
+              }
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.getEvent",
+    "task": "gcal.getEvent",
+    "pythonExport": "get_event",
+    "sourceFile": "getEvent.ts",
+    "implExport": "getEventImpl",
+    "input": {
+      "eventId": "event1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "event1",
+          "summary": "Meeting",
+          "start": {
+            "dateTime": "2026-09-04T01:00:00Z"
+          },
+          "end": {
+            "dateTime": "2026-09-04T02:00:00Z"
+          },
+          "attendees": [
+            {
+              "email": "a@example.test"
+            },
+            {}
+          ],
+          "htmlLink": "https://calendar.example.test/e"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "event1",
+        "summary": "Meeting",
+        "start": "2026-09-04T01:00:00Z",
+        "end": "2026-09-04T02:00:00Z",
+        "htmlLink": "https://calendar.example.test/e",
+        "attendees": [
+          "a@example.test"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events/event1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.updateEvent",
+    "task": "gcal.updateEvent",
+    "pythonExport": "update_event",
+    "sourceFile": "updateEvent.ts",
+    "implExport": "updateEventImpl",
+    "input": {
+      "eventId": "event1",
+      "summary": "Renamed",
+      "attendees": []
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "event1",
+          "summary": "Meeting",
+          "start": {
+            "dateTime": "2026-09-04T01:00:00Z"
+          },
+          "end": {
+            "dateTime": "2026-09-04T02:00:00Z"
+          },
+          "attendees": [
+            {
+              "email": "a@example.test"
+            },
+            {}
+          ],
+          "htmlLink": "https://calendar.example.test/e"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "event1",
+        "summary": "Meeting",
+        "start": "2026-09-04T01:00:00Z",
+        "end": "2026-09-04T02:00:00Z",
+        "htmlLink": "https://calendar.example.test/e",
+        "attendees": [
+          "a@example.test"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events/event1",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "summary": "Renamed",
+            "attendees": []
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.deleteEvent",
+    "task": "gcal.deleteEvent",
+    "pythonExport": "delete_event",
+    "sourceFile": "deleteEvent.ts",
+    "implExport": "deleteEventImpl",
+    "input": {
+      "eventId": "event1"
+    },
+    "responses": [
+      {
+        "text": "",
+        "status": 204
+      }
+    ],
+    "expected": {
+      "output": {
+        "eventId": "event1",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events/event1",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.respond",
+    "task": "gcal.respond",
+    "pythonExport": "respond",
+    "sourceFile": "respond.ts",
+    "implExport": "respondImpl",
+    "input": {
+      "eventId": "event1",
+      "response": "accepted"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "event1",
+          "summary": "Meeting",
+          "start": {
+            "dateTime": "2026-09-04T01:00:00Z"
+          },
+          "end": {
+            "dateTime": "2026-09-04T02:00:00Z"
+          },
+          "attendees": [
+            {
+              "email": "a@example.test"
+            },
+            {}
+          ],
+          "htmlLink": "https://calendar.example.test/e"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "eventId": "event1",
+        "response": "accepted"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events/event1?sendUpdates=all",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "attendees": [
+              {
+                "self": true,
+                "responseStatus": "accepted"
+              }
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.quickAdd",
+    "task": "gcal.quickAdd",
+    "pythonExport": "quick_add",
+    "sourceFile": "quickAdd.ts",
+    "implExport": "quickAddImpl",
+    "input": {
+      "text": "Meeting tomorrow at noon"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "event1",
+          "summary": "Meeting",
+          "start": {
+            "dateTime": "2026-09-04T01:00:00Z"
+          },
+          "end": {
+            "dateTime": "2026-09-04T02:00:00Z"
+          },
+          "attendees": [
+            {
+              "email": "a@example.test"
+            },
+            {}
+          ],
+          "htmlLink": "https://calendar.example.test/e"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "event1",
+        "summary": "Meeting",
+        "start": "2026-09-04T01:00:00Z",
+        "end": "2026-09-04T02:00:00Z",
+        "htmlLink": "https://calendar.example.test/e",
+        "attendees": [
+          "a@example.test"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events/quickAdd?text=Meeting%20tomorrow%20at%20noon",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.findFreeBusy",
+    "task": "gcal.findFreeBusy",
+    "pythonExport": "find_free_busy",
+    "sourceFile": "findFreeBusy.ts",
+    "implExport": "findFreeBusyImpl",
+    "input": {
+      "timeMin": "a",
+      "timeMax": "b",
+      "calendarIds": [
+        "primary",
+        "team"
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "calendars": {
+            "primary": {
+              "busy": [
+                {
+                  "start": "a",
+                  "end": "b"
+                }
+              ]
+            },
+            "team": {}
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "calendarId": "primary",
+          "busy": [
+            {
+              "start": "a",
+              "end": "b"
+            }
+          ]
+        },
+        {
+          "calendarId": "team",
+          "busy": []
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/freeBusy",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "timeMin": "a",
+            "timeMax": "b",
+            "items": [
+              {
+                "id": "primary"
+              },
+              {
+                "id": "team"
+              }
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gcal.suggestTime",
+    "task": "gcal.suggestTime",
+    "pythonExport": "suggest_time",
+    "sourceFile": "suggestTime.ts",
+    "implExport": "suggestTimeImpl",
+    "input": {
+      "durationMinutes": 30,
+      "withinDays": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "items": [
+            {
+              "id": "event1",
+              "summary": "Meeting",
+              "start": {
+                "dateTime": "2026-09-04T01:00:00Z"
+              },
+              "end": {
+                "dateTime": "2026-09-04T02:00:00Z"
+              },
+              "attendees": [
+                {
+                  "email": "a@example.test"
+                },
+                {}
+              ],
+              "htmlLink": "https://calendar.example.test/e"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "start": "2026-09-04T00:00:00.000Z",
+        "end": "2026-09-04T00:30:00.000Z"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&timeMin=2026-09-04T00%3A00%3A00.000Z&timeMax=2026-09-05T00%3A00%3A00.000Z&maxResults=250",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.upload",
+    "task": "gdrive.upload",
+    "pythonExport": "upload",
+    "sourceFile": "upload.ts",
+    "implExport": "uploadImpl",
+    "input": {
+      "name": "hello.txt",
+      "content": "héllo",
+      "parentId": "folder1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "file1",
+          "name": "hello.txt",
+          "mimeType": "text/plain",
+          "webViewLink": "https://drive.example.test/file1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "fileId": "file1",
+        "webViewLink": "https://drive.example.test/file1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "multipart/related; boundary=render-tasks-gdrive-boundary"
+          },
+          "body": "--render-tasks-gdrive-boundary\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"hello.txt\",\"mimeType\":\"text/plain\",\"parents\":[\"folder1\"]}\r\n--render-tasks-gdrive-boundary\r\nContent-Type: text/plain\r\n\r\nhéllo\r\n--render-tasks-gdrive-boundary--"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.search",
+    "task": "gdrive.search",
+    "pythonExport": "search",
+    "sourceFile": "search.ts",
+    "implExport": "searchImpl",
+    "input": {
+      "query": "name = 'hello.txt'",
+      "limit": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "files": [
+            {
+              "id": "file1",
+              "name": "hello.txt",
+              "mimeType": "text/plain",
+              "webViewLink": "https://drive.example.test/file1"
+            },
+            {
+              "id": "file2"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "file1",
+          "name": "hello.txt",
+          "mimeType": "text/plain",
+          "webViewLink": "https://drive.example.test/file1"
+        },
+        {
+          "id": "file2",
+          "name": "",
+          "mimeType": "",
+          "webViewLink": ""
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files?q=name+%3D+%27hello.txt%27&fields=files%28id%2Cname%2CmimeType%2CwebViewLink%29&pageSize=2",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.getFile",
+    "task": "gdrive.getFile",
+    "pythonExport": "get_file",
+    "sourceFile": "get-file.ts",
+    "implExport": "getFileImpl",
+    "input": {
+      "fileId": "file1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "file1",
+          "name": "hello.txt",
+          "mimeType": "text/plain",
+          "webViewLink": "https://drive.example.test/file1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "file1",
+        "name": "hello.txt",
+        "mimeType": "text/plain",
+        "webViewLink": "https://drive.example.test/file1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files/file1?fields=id,name,mimeType,webViewLink",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.download",
+    "task": "gdrive.download",
+    "pythonExport": "download",
+    "sourceFile": "download.ts",
+    "implExport": "downloadImpl",
+    "input": {
+      "fileId": "file1"
+    },
+    "responses": [
+      {
+        "text": "héllo"
+      }
+    ],
+    "expected": {
+      "output": {
+        "fileId": "file1",
+        "content": "héllo"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files/file1?alt=media",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.export",
+    "task": "gdrive.export",
+    "pythonExport": "export",
+    "sourceFile": "export.ts",
+    "implExport": "exportFileImpl",
+    "input": {
+      "fileId": "file1",
+      "mimeType": "text/plain"
+    },
+    "responses": [
+      {
+        "text": "héllo"
+      }
+    ],
+    "expected": {
+      "output": {
+        "fileId": "file1",
+        "content": "héllo"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files/file1/export?mimeType=text%2Fplain",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.share",
+    "task": "gdrive.share",
+    "pythonExport": "share",
+    "sourceFile": "share.ts",
+    "implExport": "shareImpl",
+    "input": {
+      "fileId": "file1",
+      "role": "reader",
+      "type": "user",
+      "emailAddress": "a@example.test"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "permission",
+          "role": "reader",
+          "type": "user"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "permissionId": "permission",
+        "role": "reader",
+        "type": "user"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files/file1/permissions",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "role": "reader",
+            "type": "user",
+            "emailAddress": "a@example.test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.move",
+    "task": "gdrive.move",
+    "pythonExport": "move",
+    "sourceFile": "move.ts",
+    "implExport": "moveImpl",
+    "input": {
+      "fileId": "file1",
+      "addParents": "folder2",
+      "removeParents": "folder1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "file1",
+          "name": "hello.txt",
+          "mimeType": "text/plain",
+          "webViewLink": "https://drive.example.test/file1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "file1",
+        "name": "hello.txt",
+        "mimeType": "text/plain",
+        "webViewLink": "https://drive.example.test/file1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files/file1?addParents=folder2&removeParents=folder1&fields=id%2Cname%2CmimeType%2CwebViewLink",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.copy",
+    "task": "gdrive.copy",
+    "pythonExport": "copy",
+    "sourceFile": "copy.ts",
+    "implExport": "copyImpl",
+    "input": {
+      "fileId": "file1",
+      "name": "copy.txt"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "file1",
+          "name": "hello.txt",
+          "mimeType": "text/plain",
+          "webViewLink": "https://drive.example.test/file1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "file1",
+        "name": "hello.txt",
+        "mimeType": "text/plain",
+        "webViewLink": "https://drive.example.test/file1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files/file1/copy?fields=id,name,mimeType,webViewLink",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "name": "copy.txt"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.delete",
+    "task": "gdrive.delete",
+    "pythonExport": "delete",
+    "sourceFile": "delete.ts",
+    "implExport": "deleteFileImpl",
+    "input": {
+      "fileId": "file1"
+    },
+    "responses": [
+      {
+        "text": "",
+        "status": 204
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "file1",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files/file1",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gdrive.createFolder",
+    "task": "gdrive.createFolder",
+    "pythonExport": "create_folder",
+    "sourceFile": "create-folder.ts",
+    "implExport": "createFolderImpl",
+    "input": {
+      "name": "folder",
+      "parentId": "root"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "file1",
+          "name": "hello.txt",
+          "mimeType": "text/plain",
+          "webViewLink": "https://drive.example.test/file1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "file1",
+        "name": "hello.txt",
+        "mimeType": "text/plain",
+        "webViewLink": "https://drive.example.test/file1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://www.googleapis.com/drive/v3/files?fields=id,name,mimeType,webViewLink",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "name": "folder",
+            "mimeType": "application/vnd.google-apps.folder",
+            "parents": [
+              "root"
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.search",
+    "task": "gmail.search",
+    "pythonExport": "search",
+    "sourceFile": "search.ts",
+    "implExport": "searchImpl",
+    "input": {
+      "query": "is:unread",
+      "limit": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "messages": [
+            {
+              "id": "msg1"
+            }
+          ]
+        }
+      },
+      {
+        "json": {
+          "id": "msg1",
+          "threadId": "thread1",
+          "snippet": "hello",
+          "payload": {
+            "mimeType": "multipart/alternative",
+            "headers": [
+              {
+                "name": "From",
+                "value": "Alice <alice@example.test>"
+              },
+              {
+                "name": "To",
+                "value": "me@example.test"
+              },
+              {
+                "name": "Subject",
+                "value": "Test"
+              },
+              {
+                "name": "Date",
+                "value": "Fri, 4 Sep 2026"
+              },
+              {
+                "name": "Message-ID",
+                "value": "<original@example.test>"
+              },
+              {
+                "name": "References",
+                "value": "<older@example.test>"
+              }
+            ],
+            "parts": [
+              {
+                "mimeType": "text/html",
+                "body": {
+                  "data": "PGI-SFRNTDwvYj4="
+                }
+              },
+              {
+                "mimeType": "text/plain",
+                "body": {
+                  "data": "aMOpbGxv"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "msg1",
+          "threadId": "thread1",
+          "from": "Alice <alice@example.test>",
+          "subject": "Test",
+          "snippet": "hello",
+          "date": "Fri, 4 Sep 2026"
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages?q=is%3Aunread&maxResults=2",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.getMessage",
+    "task": "gmail.getMessage",
+    "pythonExport": "get_message",
+    "sourceFile": "getMessage.ts",
+    "implExport": "getMessageImpl",
+    "input": {
+      "id": "msg1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "msg1",
+          "threadId": "thread1",
+          "snippet": "hello",
+          "payload": {
+            "mimeType": "multipart/alternative",
+            "headers": [
+              {
+                "name": "From",
+                "value": "Alice <alice@example.test>"
+              },
+              {
+                "name": "To",
+                "value": "me@example.test"
+              },
+              {
+                "name": "Subject",
+                "value": "Test"
+              },
+              {
+                "name": "Date",
+                "value": "Fri, 4 Sep 2026"
+              },
+              {
+                "name": "Message-ID",
+                "value": "<original@example.test>"
+              },
+              {
+                "name": "References",
+                "value": "<older@example.test>"
+              }
+            ],
+            "parts": [
+              {
+                "mimeType": "text/html",
+                "body": {
+                  "data": "PGI-SFRNTDwvYj4="
+                }
+              },
+              {
+                "mimeType": "text/plain",
+                "body": {
+                  "data": "aMOpbGxv"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "msg1",
+        "threadId": "thread1",
+        "from": "Alice <alice@example.test>",
+        "subject": "Test",
+        "snippet": "hello",
+        "date": "Fri, 4 Sep 2026",
+        "to": "me@example.test",
+        "body": "héllo"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1?format=full",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.getThread",
+    "task": "gmail.getThread",
+    "pythonExport": "get_thread",
+    "sourceFile": "getThread.ts",
+    "implExport": "getThreadImpl",
+    "input": {
+      "id": "thread1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "thread1",
+          "messages": [
+            {
+              "id": "msg1",
+              "threadId": "thread1",
+              "snippet": "hello",
+              "payload": {
+                "mimeType": "multipart/alternative",
+                "headers": [
+                  {
+                    "name": "From",
+                    "value": "Alice <alice@example.test>"
+                  },
+                  {
+                    "name": "To",
+                    "value": "me@example.test"
+                  },
+                  {
+                    "name": "Subject",
+                    "value": "Test"
+                  },
+                  {
+                    "name": "Date",
+                    "value": "Fri, 4 Sep 2026"
+                  },
+                  {
+                    "name": "Message-ID",
+                    "value": "<original@example.test>"
+                  },
+                  {
+                    "name": "References",
+                    "value": "<older@example.test>"
+                  }
+                ],
+                "parts": [
+                  {
+                    "mimeType": "text/html",
+                    "body": {
+                      "data": "PGI-SFRNTDwvYj4="
+                    }
+                  },
+                  {
+                    "mimeType": "text/plain",
+                    "body": {
+                      "data": "aMOpbGxv"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "thread1",
+        "messages": [
+          {
+            "id": "msg1",
+            "threadId": "thread1",
+            "from": "Alice <alice@example.test>",
+            "subject": "Test",
+            "snippet": "hello",
+            "date": "Fri, 4 Sep 2026"
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/threads/thread1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.getFullThread",
+    "task": "gmail.getFullThread",
+    "pythonExport": "get_full_thread",
+    "sourceFile": "getFullThread.ts",
+    "implExport": "getFullThreadImpl",
+    "input": {
+      "id": "thread1",
+      "maxBodyChars": 3
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "thread1",
+          "messages": [
+            {
+              "id": "msg1",
+              "threadId": "thread1",
+              "snippet": "hello",
+              "payload": {
+                "mimeType": "multipart/alternative",
+                "headers": [
+                  {
+                    "name": "From",
+                    "value": "Alice <alice@example.test>"
+                  },
+                  {
+                    "name": "To",
+                    "value": "me@example.test"
+                  },
+                  {
+                    "name": "Subject",
+                    "value": "Test"
+                  },
+                  {
+                    "name": "Date",
+                    "value": "Fri, 4 Sep 2026"
+                  },
+                  {
+                    "name": "Message-ID",
+                    "value": "<original@example.test>"
+                  },
+                  {
+                    "name": "References",
+                    "value": "<older@example.test>"
+                  }
+                ],
+                "parts": [
+                  {
+                    "mimeType": "text/html",
+                    "body": {
+                      "data": "PGI-SFRNTDwvYj4="
+                    }
+                  },
+                  {
+                    "mimeType": "text/plain",
+                    "body": {
+                      "data": "aMOpbGxv"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "json": {
+          "id": "msg1",
+          "threadId": "thread1",
+          "snippet": "hello",
+          "payload": {
+            "mimeType": "multipart/alternative",
+            "headers": [
+              {
+                "name": "From",
+                "value": "Alice <alice@example.test>"
+              },
+              {
+                "name": "To",
+                "value": "me@example.test"
+              },
+              {
+                "name": "Subject",
+                "value": "Test"
+              },
+              {
+                "name": "Date",
+                "value": "Fri, 4 Sep 2026"
+              },
+              {
+                "name": "Message-ID",
+                "value": "<original@example.test>"
+              },
+              {
+                "name": "References",
+                "value": "<older@example.test>"
+              }
+            ],
+            "parts": [
+              {
+                "mimeType": "text/html",
+                "body": {
+                  "data": "PGI-SFRNTDwvYj4="
+                }
+              },
+              {
+                "mimeType": "text/plain",
+                "body": {
+                  "data": "aMOpbGxv"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "thread1",
+        "messages": [
+          {
+            "id": "msg1",
+            "threadId": "thread1",
+            "from": "Alice <alice@example.test>",
+            "subject": "Test",
+            "snippet": "hello",
+            "date": "Fri, 4 Sep 2026",
+            "to": "me@example.test",
+            "body": "hél"
+          }
+        ],
+        "truncated": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/threads/thread1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1?format=full",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.draft",
+    "task": "gmail.draft",
+    "pythonExport": "draft",
+    "sourceFile": "draft.ts",
+    "implExport": "draftImpl",
+    "input": {
+      "to": "a@example.test",
+      "subject": "Test",
+      "body": "Hello\nworld"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "draft1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "draftId": "draft1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/drafts",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "message": {
+              "raw": "VG86IGFAZXhhbXBsZS50ZXN0DQpTdWJqZWN0OiBUZXN0DQpDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgNCk1JTUUtVmVyc2lvbjogMS4wDQoNCkhlbGxvCndvcmxk"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.send",
+    "task": "gmail.send",
+    "pythonExport": "send",
+    "sourceFile": "send.ts",
+    "implExport": "sendImpl",
+    "input": {
+      "to": "a@example.test",
+      "subject": "Test",
+      "body": "Hello\nworld"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "send1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "messageId": "send1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "raw": "VG86IGFAZXhhbXBsZS50ZXN0DQpTdWJqZWN0OiBUZXN0DQpDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgNCk1JTUUtVmVyc2lvbjogMS4wDQoNCkhlbGxvCndvcmxk"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.reply",
+    "task": "gmail.reply",
+    "pythonExport": "reply",
+    "sourceFile": "reply.ts",
+    "implExport": "replyImpl",
+    "input": {
+      "messageId": "msg1",
+      "body": "Reply"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "msg1",
+          "threadId": "thread1",
+          "snippet": "hello",
+          "payload": {
+            "mimeType": "multipart/alternative",
+            "headers": [
+              {
+                "name": "From",
+                "value": "Alice <alice@example.test>"
+              },
+              {
+                "name": "To",
+                "value": "me@example.test"
+              },
+              {
+                "name": "Subject",
+                "value": "Test"
+              },
+              {
+                "name": "Date",
+                "value": "Fri, 4 Sep 2026"
+              },
+              {
+                "name": "Message-ID",
+                "value": "<original@example.test>"
+              },
+              {
+                "name": "References",
+                "value": "<older@example.test>"
+              }
+            ],
+            "parts": [
+              {
+                "mimeType": "text/html",
+                "body": {
+                  "data": "PGI-SFRNTDwvYj4="
+                }
+              },
+              {
+                "mimeType": "text/plain",
+                "body": {
+                  "data": "aMOpbGxv"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "reply1",
+          "threadId": "thread1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "messageId": "reply1",
+        "threadId": "thread1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Message-ID&metadataHeaders=References",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "raw": "VG86IEFsaWNlIDxhbGljZUBleGFtcGxlLnRlc3Q-DQpTdWJqZWN0OiBSZTogVGVzdA0KSW4tUmVwbHktVG86IDxvcmlnaW5hbEBleGFtcGxlLnRlc3Q-DQpSZWZlcmVuY2VzOiA8b2xkZXJAZXhhbXBsZS50ZXN0PiA8b3JpZ2luYWxAZXhhbXBsZS50ZXN0Pg0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04DQpNSU1FLVZlcnNpb246IDEuMA0KDQpSZXBseQ",
+            "threadId": "thread1"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.forward",
+    "task": "gmail.forward",
+    "pythonExport": "forward",
+    "sourceFile": "forward.ts",
+    "implExport": "forwardImpl",
+    "input": {
+      "messageId": "msg1",
+      "to": "b@example.test",
+      "note": "FYI"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "msg1",
+          "threadId": "thread1",
+          "snippet": "hello",
+          "payload": {
+            "mimeType": "multipart/alternative",
+            "headers": [
+              {
+                "name": "From",
+                "value": "Alice <alice@example.test>"
+              },
+              {
+                "name": "To",
+                "value": "me@example.test"
+              },
+              {
+                "name": "Subject",
+                "value": "Test"
+              },
+              {
+                "name": "Date",
+                "value": "Fri, 4 Sep 2026"
+              },
+              {
+                "name": "Message-ID",
+                "value": "<original@example.test>"
+              },
+              {
+                "name": "References",
+                "value": "<older@example.test>"
+              }
+            ],
+            "parts": [
+              {
+                "mimeType": "text/html",
+                "body": {
+                  "data": "PGI-SFRNTDwvYj4="
+                }
+              },
+              {
+                "mimeType": "text/plain",
+                "body": {
+                  "data": "aMOpbGxv"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "forward1",
+          "threadId": "thread2"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "messageId": "forward1",
+        "threadId": "thread2"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1?format=full",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "raw": "VG86IGJAZXhhbXBsZS50ZXN0DQpTdWJqZWN0OiBGd2Q6IFRlc3QNCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD1VVEYtOA0KTUlNRS1WZXJzaW9uOiAxLjANCg0KRllJCgotLS0tLS0tLS0tIEZvcndhcmRlZCBtZXNzYWdlIC0tLS0tLS0tLS0KRnJvbTogQWxpY2UgPGFsaWNlQGV4YW1wbGUudGVzdD4KRGF0ZTogRnJpLCA0IFNlcCAyMDI2ClN1YmplY3Q6IFRlc3QKVG86IG1lQGV4YW1wbGUudGVzdAoKaMOpbGxv"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.draftReply",
+    "task": "gmail.draftReply",
+    "pythonExport": "draft_reply",
+    "sourceFile": "draftReply.ts",
+    "implExport": "draftReplyImpl",
+    "input": {
+      "threadId": "thread1",
+      "body": "Reply",
+      "from": "alias@example.test"
+    },
+    "responses": [
+      {
+        "json": {
+          "messages": [
+            {
+              "id": "msg1",
+              "threadId": "thread1",
+              "snippet": "hello",
+              "payload": {
+                "mimeType": "multipart/alternative",
+                "headers": [
+                  {
+                    "name": "From",
+                    "value": "Alice <alice@example.test>"
+                  },
+                  {
+                    "name": "To",
+                    "value": "me@example.test"
+                  },
+                  {
+                    "name": "Subject",
+                    "value": "Test"
+                  },
+                  {
+                    "name": "Date",
+                    "value": "Fri, 4 Sep 2026"
+                  },
+                  {
+                    "name": "Message-ID",
+                    "value": "<original@example.test>"
+                  },
+                  {
+                    "name": "References",
+                    "value": "<older@example.test>"
+                  }
+                ],
+                "parts": [
+                  {
+                    "mimeType": "text/html",
+                    "body": {
+                      "data": "PGI-SFRNTDwvYj4="
+                    }
+                  },
+                  {
+                    "mimeType": "text/plain",
+                    "body": {
+                      "data": "aMOpbGxv"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "self",
+              "threadId": "thread1",
+              "snippet": "hello",
+              "payload": {
+                "headers": [
+                  {
+                    "name": "From",
+                    "value": "me@example.test"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "json": {
+          "emailAddress": "me@example.test"
+        }
+      },
+      {
+        "json": {
+          "id": "draft1",
+          "message": {
+            "id": "dm1",
+            "threadId": "thread1"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "draftId": "draft1",
+        "threadId": "thread1",
+        "messageId": "dm1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/threads/thread1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/drafts",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "message": {
+              "threadId": "thread1",
+              "raw": "VG86IEFsaWNlIDxhbGljZUBleGFtcGxlLnRlc3Q-DQpTdWJqZWN0OiBSZTogVGVzdA0KSW4tUmVwbHktVG86IDxvcmlnaW5hbEBleGFtcGxlLnRlc3Q-DQpSZWZlcmVuY2VzOiA8b2xkZXJAZXhhbXBsZS50ZXN0PiA8b3JpZ2luYWxAZXhhbXBsZS50ZXN0Pg0KRnJvbTogYWxpYXNAZXhhbXBsZS50ZXN0DQpDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgNCk1JTUUtVmVyc2lvbjogMS4wDQoNClJlcGx5"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.label",
+    "task": "gmail.label",
+    "pythonExport": "label",
+    "sourceFile": "label.ts",
+    "implExport": "labelImpl",
+    "input": {
+      "messageId": "msg1",
+      "addLabels": [
+        "LABEL"
+      ],
+      "removeLabels": [
+        "INBOX"
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "msg1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "messageId": "msg1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1/modify",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "addLabelIds": [
+              "LABEL"
+            ],
+            "removeLabelIds": [
+              "INBOX"
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.archive",
+    "task": "gmail.archive",
+    "pythonExport": "archive",
+    "sourceFile": "archive.ts",
+    "implExport": "archiveImpl",
+    "input": {
+      "messageId": "msg1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "msg1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "messageId": "msg1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1/modify",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "removeLabelIds": [
+              "INBOX"
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.trash",
+    "task": "gmail.trash",
+    "pythonExport": "trash",
+    "sourceFile": "trash.ts",
+    "implExport": "trashImpl",
+    "input": {
+      "messageId": "msg1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "msg1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "messageId": "msg1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1/trash",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.labelThread",
+    "task": "gmail.labelThread",
+    "pythonExport": "label_thread",
+    "sourceFile": "labelThread.ts",
+    "implExport": "labelThreadImpl",
+    "input": {
+      "threadId": "thread1",
+      "addLabels": [
+        "LABEL"
+      ]
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "threadId": "thread1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/threads/thread1/modify",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "addLabelIds": [
+              "LABEL"
+            ],
+            "removeLabelIds": []
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.listLabels",
+    "task": "gmail.listLabels",
+    "pythonExport": "list_labels",
+    "sourceFile": "listLabels.ts",
+    "implExport": "listLabelsImpl",
+    "input": {},
+    "responses": [
+      {
+        "json": {
+          "labels": [
+            {
+              "id": "LABEL",
+              "name": "Todo"
+            }
+          ]
+        }
+      }
+    ],
+    "noInput": true,
+    "expected": {
+      "output": {
+        "labels": [
+          {
+            "id": "LABEL",
+            "name": "Todo"
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/labels",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.createLabel",
+    "task": "gmail.createLabel",
+    "pythonExport": "create_label",
+    "sourceFile": "createLabel.ts",
+    "implExport": "createLabelImpl",
+    "input": {
+      "name": "Todo"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "LABEL"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "LABEL",
+        "name": "Todo"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/labels",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "name": "Todo"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.awaitReply",
+    "task": "gmail.awaitReply",
+    "pythonExport": "await_reply",
+    "sourceFile": "awaitReply.ts",
+    "implExport": "awaitReplyImpl",
+    "input": {
+      "threadId": "thread1",
+      "query": "from:alice",
+      "afterEpoch": 1788480000000
+    },
+    "responses": [
+      {
+        "json": {
+          "messages": [
+            {
+              "id": "msg1"
+            }
+          ]
+        }
+      },
+      {
+        "json": {
+          "id": "msg1",
+          "threadId": "thread1",
+          "snippet": "hello",
+          "payload": {
+            "mimeType": "multipart/alternative",
+            "headers": [
+              {
+                "name": "From",
+                "value": "Alice <alice@example.test>"
+              },
+              {
+                "name": "To",
+                "value": "me@example.test"
+              },
+              {
+                "name": "Subject",
+                "value": "Test"
+              },
+              {
+                "name": "Date",
+                "value": "Fri, 4 Sep 2026"
+              },
+              {
+                "name": "Message-ID",
+                "value": "<original@example.test>"
+              },
+              {
+                "name": "References",
+                "value": "<older@example.test>"
+              }
+            ],
+            "parts": [
+              {
+                "mimeType": "text/html",
+                "body": {
+                  "data": "PGI-SFRNTDwvYj4="
+                }
+              },
+              {
+                "mimeType": "text/plain",
+                "body": {
+                  "data": "aMOpbGxv"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "msg1",
+        "threadId": "thread1",
+        "from": "Alice <alice@example.test>",
+        "subject": "Test",
+        "snippet": "hello",
+        "date": "Fri, 4 Sep 2026"
+      },
+      "retry": {
+        "maxRetries": 240,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages?q=from%3Aalice+after%3A1788480000&maxResults=10",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/msg1?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.getEntries",
+    "task": "contentful.getEntries",
+    "pythonExport": "get_entries",
+    "sourceFile": "getEntries.ts",
+    "implExport": "getEntriesImpl",
+    "input": {
+      "query": {
+        "limit": 2,
+        "select": [
+          "sys",
+          "fields"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "items": [
+            {
+              "sys": {
+                "id": "entry1",
+                "type": "Entry",
+                "contentType": {
+                  "sys": {
+                    "id": "article"
+                  }
+                },
+                "version": 2,
+                "createdAt": "now"
+              },
+              "fields": {
+                "title": {
+                  "en-US": "Hello"
+                }
+              }
+            }
+          ],
+          "total": 1,
+          "skip": 0,
+          "limit": 2
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "items": [
+          {
+            "id": "entry1",
+            "type": "Entry",
+            "contentType": "article",
+            "version": 2,
+            "publishedVersion": null,
+            "createdAt": "now",
+            "updatedAt": null,
+            "fields": {
+              "title": {
+                "en-US": "Hello"
+              }
+            }
+          }
+        ],
+        "total": 1,
+        "skip": 0,
+        "limit": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cdn.contentful.com/spaces/space/environments/master/entries?limit=2&select=sys%2Cfields",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer cda-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.getAssets",
+    "task": "contentful.getAssets",
+    "pythonExport": "get_assets",
+    "sourceFile": "getAssets.ts",
+    "implExport": "getAssetsImpl",
+    "input": {
+      "query": {
+        "limit": 2,
+        "select": [
+          "sys",
+          "fields"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "items": [
+            {
+              "sys": {
+                "id": "asset1",
+                "version": 3
+              },
+              "fields": {
+                "file": {
+                  "en-US": {
+                    "url": "//image.example.test/a"
+                  }
+                }
+              }
+            }
+          ],
+          "total": 1,
+          "skip": 0,
+          "limit": 2
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "items": [
+          {
+            "id": "asset1",
+            "type": "Asset",
+            "version": 3,
+            "publishedVersion": null,
+            "createdAt": null,
+            "updatedAt": null,
+            "fields": {
+              "file": {
+                "en-US": {
+                  "url": "//image.example.test/a"
+                }
+              }
+            }
+          }
+        ],
+        "total": 1,
+        "skip": 0,
+        "limit": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cdn.contentful.com/spaces/space/environments/master/assets?limit=2&select=sys%2Cfields",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer cda-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.getContentTypes",
+    "task": "contentful.getContentTypes",
+    "pythonExport": "get_content_types",
+    "sourceFile": "getContentTypes.ts",
+    "implExport": "getContentTypesImpl",
+    "input": {
+      "query": {
+        "limit": 2,
+        "select": [
+          "sys",
+          "fields"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "items": [
+            {
+              "sys": {
+                "id": "article"
+              },
+              "name": "Article",
+              "fields": [
+                {
+                  "id": "title",
+                  "type": "Symbol",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "total": 1,
+          "skip": 0,
+          "limit": 2
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "items": [
+          {
+            "id": "article",
+            "name": "Article",
+            "displayField": null,
+            "fields": [
+              {
+                "id": "title",
+                "name": "",
+                "type": "Symbol",
+                "required": true,
+                "localized": false
+              }
+            ]
+          }
+        ],
+        "total": 1,
+        "skip": 0,
+        "limit": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/content_types?limit=2&select=sys%2Cfields",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.getEntry",
+    "task": "contentful.getEntry",
+    "pythonExport": "get_entry",
+    "sourceFile": "getEntry.ts",
+    "implExport": "getEntryImpl",
+    "input": {
+      "id": "entry1"
+    },
+    "responses": [
+      {
+        "json": {
+          "sys": {
+            "id": "entry1",
+            "type": "Entry",
+            "contentType": {
+              "sys": {
+                "id": "article"
+              }
+            },
+            "version": 2,
+            "createdAt": "now"
+          },
+          "fields": {
+            "title": {
+              "en-US": "Hello"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "entry1",
+        "type": "Entry",
+        "contentType": "article",
+        "version": 2,
+        "publishedVersion": null,
+        "createdAt": "now",
+        "updatedAt": null,
+        "fields": {
+          "title": {
+            "en-US": "Hello"
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/entries/entry1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.createEntry",
+    "task": "contentful.createEntry",
+    "pythonExport": "create_entry",
+    "sourceFile": "createEntry.ts",
+    "implExport": "createEntryImpl",
+    "input": {
+      "contentType": "article",
+      "entryId": "entry1",
+      "fields": {
+        "title": {
+          "en-US": "Hello"
+        }
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "sys": {
+            "id": "entry1",
+            "type": "Entry",
+            "contentType": {
+              "sys": {
+                "id": "article"
+              }
+            },
+            "version": 2,
+            "createdAt": "now"
+          },
+          "fields": {
+            "title": {
+              "en-US": "Hello"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "entry1",
+        "type": "Entry",
+        "contentType": "article",
+        "version": 2,
+        "publishedVersion": null,
+        "createdAt": "now",
+        "updatedAt": null,
+        "fields": {
+          "title": {
+            "en-US": "Hello"
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/entries/entry1",
+          "method": "PUT",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json",
+            "x-contentful-content-type": "article"
+          },
+          "body": {
+            "fields": {
+              "title": {
+                "en-US": "Hello"
+              }
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.updateEntry",
+    "task": "contentful.updateEntry",
+    "pythonExport": "update_entry",
+    "sourceFile": "updateEntry.ts",
+    "implExport": "updateEntryImpl",
+    "input": {
+      "id": "entry1",
+      "version": 2,
+      "fields": {
+        "title": {
+          "en-US": "Hello"
+        }
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "sys": {
+            "id": "entry1",
+            "type": "Entry",
+            "contentType": {
+              "sys": {
+                "id": "article"
+              }
+            },
+            "version": 2,
+            "createdAt": "now"
+          },
+          "fields": {
+            "title": {
+              "en-US": "Hello"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "entry1",
+        "type": "Entry",
+        "contentType": "article",
+        "version": 2,
+        "publishedVersion": null,
+        "createdAt": "now",
+        "updatedAt": null,
+        "fields": {
+          "title": {
+            "en-US": "Hello"
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/entries/entry1",
+          "method": "PUT",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json",
+            "x-contentful-version": "2"
+          },
+          "body": {
+            "fields": {
+              "title": {
+                "en-US": "Hello"
+              }
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.publishEntry",
+    "task": "contentful.publishEntry",
+    "pythonExport": "publish_entry",
+    "sourceFile": "publishEntry.ts",
+    "implExport": "publishEntryImpl",
+    "input": {
+      "id": "entry1",
+      "version": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "sys": {
+            "id": "entry1",
+            "type": "Entry",
+            "contentType": {
+              "sys": {
+                "id": "article"
+              }
+            },
+            "version": 2,
+            "createdAt": "now"
+          },
+          "fields": {
+            "title": {
+              "en-US": "Hello"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "entry1",
+        "type": "Entry",
+        "contentType": "article",
+        "version": 2,
+        "publishedVersion": null,
+        "createdAt": "now",
+        "updatedAt": null,
+        "fields": {
+          "title": {
+            "en-US": "Hello"
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/entries/entry1/published",
+          "method": "PUT",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json",
+            "x-contentful-version": "2"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.unpublishEntry",
+    "task": "contentful.unpublishEntry",
+    "pythonExport": "unpublish_entry",
+    "sourceFile": "unpublishEntry.ts",
+    "implExport": "unpublishEntryImpl",
+    "input": {
+      "id": "entry1",
+      "version": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "sys": {
+            "id": "entry1",
+            "type": "Entry",
+            "contentType": {
+              "sys": {
+                "id": "article"
+              }
+            },
+            "version": 2,
+            "createdAt": "now"
+          },
+          "fields": {
+            "title": {
+              "en-US": "Hello"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "entry1",
+        "type": "Entry",
+        "contentType": "article",
+        "version": 2,
+        "publishedVersion": null,
+        "createdAt": "now",
+        "updatedAt": null,
+        "fields": {
+          "title": {
+            "en-US": "Hello"
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/entries/entry1/published",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json",
+            "x-contentful-version": "2"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.publishAsset",
+    "task": "contentful.publishAsset",
+    "pythonExport": "publish_asset",
+    "sourceFile": "publishAsset.ts",
+    "implExport": "publishAssetImpl",
+    "input": {
+      "id": "asset1",
+      "version": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "sys": {
+            "id": "asset1",
+            "version": 3
+          },
+          "fields": {
+            "file": {
+              "en-US": {
+                "url": "//image.example.test/a"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "asset1",
+        "type": "Asset",
+        "version": 3,
+        "publishedVersion": null,
+        "createdAt": null,
+        "updatedAt": null,
+        "fields": {
+          "file": {
+            "en-US": {
+              "url": "//image.example.test/a"
+            }
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/assets/asset1/published",
+          "method": "PUT",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json",
+            "x-contentful-version": "2"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.deleteEntry",
+    "task": "contentful.deleteEntry",
+    "pythonExport": "delete_entry",
+    "sourceFile": "deleteEntry.ts",
+    "implExport": "deleteEntryImpl",
+    "input": {
+      "id": "entry1"
+    },
+    "responses": [
+      {
+        "text": "",
+        "status": 404
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "entry1",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/entries/entry1",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "contentful.createAsset",
+    "task": "contentful.createAsset",
+    "pythonExport": "create_asset",
+    "sourceFile": "createAsset.ts",
+    "implExport": "createAssetImpl",
+    "input": {
+      "assetId": "asset1",
+      "fields": {
+        "file": {
+          "en-US": {
+            "contentType": "image/png",
+            "fileName": "a.png",
+            "upload": "https://image.example.test/a.png"
+          }
+        }
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "sys": {
+            "id": "asset1",
+            "version": 3
+          },
+          "fields": {
+            "file": {
+              "en-US": {
+                "url": "//image.example.test/a"
+              }
+            }
+          }
+        }
+      },
+      {
+        "text": "",
+        "status": 204
+      },
+      {
+        "json": {
+          "sys": {
+            "id": "asset1",
+            "version": 4
+          },
+          "fields": {
+            "file": {
+              "en-US": {
+                "url": "//image.example.test/a"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "asset1",
+        "type": "Asset",
+        "version": 4,
+        "publishedVersion": null,
+        "createdAt": null,
+        "updatedAt": null,
+        "fields": {
+          "file": {
+            "en-US": {
+              "url": "//image.example.test/a"
+            }
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/assets/asset1",
+          "method": "PUT",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json"
+          },
+          "body": {
+            "fields": {
+              "file": {
+                "en-US": {
+                  "contentType": "image/png",
+                  "fileName": "a.png",
+                  "upload": "https://image.example.test/a.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/assets/asset1/files/en-US/process",
+          "method": "PUT",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json",
+            "x-contentful-version": "3"
+          }
+        },
+        {
+          "url": "https://api.contentful.com/spaces/space/environments/master/assets/asset1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer cma-test",
+            "content-type": "application/vnd.contentful.management.v1+json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "strapi.find",
+    "task": "strapi.find",
+    "pythonExport": "find",
+    "sourceFile": "find.ts",
+    "implExport": "findImpl",
+    "input": {
+      "pluralApiId": "articles",
+      "query": {
+        "filters": {
+          "title": {
+            "$eq": "Hello"
+          }
+        },
+        "populate": [
+          "author"
+        ],
+        "pagination": {
+          "pageSize": 2,
+          "withCount": false
+        }
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "data": [
+            {
+              "id": 1,
+              "documentId": "doc1",
+              "title": "Hello",
+              "extra": {
+                "nested": [
+                  true,
+                  null
+                ]
+              }
+            }
+          ],
+          "meta": {
+            "pagination": {
+              "total": 1
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "data": [
+          {
+            "id": 1,
+            "documentId": "doc1",
+            "title": "Hello",
+            "extra": {
+              "nested": [
+                true,
+                null
+              ]
+            }
+          }
+        ],
+        "meta": {
+          "pagination": {
+            "total": 1
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cms.example.test/api/articles?filters%5Btitle%5D%5B%24eq%5D=Hello&populate%5B0%5D=author&pagination%5BpageSize%5D=2&pagination%5BwithCount%5D=false",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer strapi-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "strapi.findOne",
+    "task": "strapi.findOne",
+    "pythonExport": "find_one",
+    "sourceFile": "findOne.ts",
+    "implExport": "findOneImpl",
+    "input": {
+      "pluralApiId": "articles",
+      "documentId": "doc1"
+    },
+    "responses": [
+      {
+        "json": {
+          "data": {
+            "id": 1,
+            "documentId": "doc1",
+            "title": "Hello",
+            "extra": {
+              "nested": [
+                true,
+                null
+              ]
+            }
+          },
+          "meta": {
+            "pagination": {
+              "total": 1
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "data": {
+          "id": 1,
+          "documentId": "doc1",
+          "title": "Hello",
+          "extra": {
+            "nested": [
+              true,
+              null
+            ]
+          }
+        },
+        "meta": {
+          "pagination": {
+            "total": 1
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cms.example.test/api/articles/doc1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer strapi-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "strapi.create",
+    "task": "strapi.create",
+    "pythonExport": "create",
+    "sourceFile": "create.ts",
+    "implExport": "createImpl",
+    "input": {
+      "pluralApiId": "articles",
+      "data": {
+        "title": "Hello"
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "data": {
+            "id": 1,
+            "documentId": "doc1",
+            "title": "Hello",
+            "extra": {
+              "nested": [
+                true,
+                null
+              ]
+            }
+          },
+          "meta": {
+            "pagination": {
+              "total": 1
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "data": {
+          "id": 1,
+          "documentId": "doc1",
+          "title": "Hello",
+          "extra": {
+            "nested": [
+              true,
+              null
+            ]
+          }
+        },
+        "meta": {
+          "pagination": {
+            "total": 1
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://cms.example.test/api/articles",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer strapi-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "data": {
+              "title": "Hello"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "strapi.update",
+    "task": "strapi.update",
+    "pythonExport": "update",
+    "sourceFile": "update.ts",
+    "implExport": "updateImpl",
+    "input": {
+      "pluralApiId": "articles",
+      "documentId": "doc1",
+      "data": {
+        "title": "Hello"
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "data": {
+            "id": 1,
+            "documentId": "doc1",
+            "title": "Hello",
+            "extra": {
+              "nested": [
+                true,
+                null
+              ]
+            }
+          },
+          "meta": {
+            "pagination": {
+              "total": 1
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "data": {
+          "id": 1,
+          "documentId": "doc1",
+          "title": "Hello",
+          "extra": {
+            "nested": [
+              true,
+              null
+            ]
+          }
+        },
+        "meta": {
+          "pagination": {
+            "total": 1
+          }
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cms.example.test/api/articles/doc1",
+          "method": "PUT",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer strapi-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "data": {
+              "title": "Hello"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "strapi.delete",
+    "task": "strapi.delete",
+    "pythonExport": "delete",
+    "sourceFile": "deleteDocument.ts",
+    "implExport": "deleteDocumentImpl",
+    "input": {
+      "pluralApiId": "articles",
+      "documentId": "doc1"
+    },
+    "responses": [
+      {
+        "text": "",
+        "status": 204
+      }
+    ],
+    "expected": {
+      "output": {
+        "documentId": "doc1",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cms.example.test/api/articles/doc1",
+          "method": "DELETE",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer strapi-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "strapi.upload",
+    "task": "strapi.upload",
+    "pythonExport": "upload",
+    "sourceFile": "upload.ts",
+    "implExport": "uploadImpl",
+    "input": {
+      "base64": "aGVsbG8=",
+      "contentType": "text/plain",
+      "filename": "a.txt",
+      "ref": {
+        "uid": "api::article.article",
+        "documentId": "doc1",
+        "field": "file"
+      }
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": 2,
+            "name": "a.txt",
+            "url": "/uploads/a.txt",
+            "mime": "text/plain",
+            "size": 0.1,
+            "caption": "Hello"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": 2,
+          "name": "a.txt",
+          "url": "/uploads/a.txt",
+          "mime": "text/plain",
+          "size": 0.1,
+          "alternativeText": null,
+          "caption": "Hello"
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cms.example.test/api/upload",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer strapi-test"
+          },
+          "body": [
+            {
+              "name": "files",
+              "filename": "a.txt",
+              "contentType": "text/plain",
+              "base64": "aGVsbG8="
+            },
+            {
+              "name": "ref",
+              "value": "api::article.article"
+            },
+            {
+              "name": "refId",
+              "value": "doc1"
+            },
+            {
+              "name": "field",
+              "value": "file"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "strapi.findMedia",
+    "task": "strapi.findMedia",
+    "pythonExport": "find_media",
+    "sourceFile": "findMedia.ts",
+    "implExport": "findMediaImpl",
+    "input": {
+      "query": {
+        "sort": "name:asc"
+      }
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": 2,
+            "name": "a.txt",
+            "url": "/uploads/a.txt",
+            "mime": "text/plain",
+            "size": 0.1,
+            "caption": "Hello"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": 2,
+          "name": "a.txt",
+          "url": "/uploads/a.txt",
+          "mime": "text/plain",
+          "size": 0.1,
+          "alternativeText": null,
+          "caption": "Hello"
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cms.example.test/api/upload/files?sort=name%3Aasc",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer strapi-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "strapi.deleteMedia",
+    "task": "strapi.deleteMedia",
+    "pythonExport": "delete_media",
+    "sourceFile": "deleteMedia.ts",
+    "implExport": "deleteMediaImpl",
+    "input": {
+      "id": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 2,
+          "name": "a.txt",
+          "url": "/uploads/a.txt",
+          "mime": "text/plain",
+          "size": 0.1,
+          "caption": "Hello"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": 2,
+        "name": "a.txt",
+        "url": "/uploads/a.txt",
+        "mime": "text/plain",
+        "size": 0.1,
+        "alternativeText": null,
+        "caption": "Hello"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://cms.example.test/api/upload/files/2",
+          "method": "DELETE",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer strapi-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.send",
+    "task": "resend.send",
+    "pythonExport": "send",
+    "sourceFile": "send.ts",
+    "implExport": "sendImpl",
+    "input": {
+      "to": [
+        "a@example.test"
+      ],
+      "from": "b@example.test",
+      "subject": "Hello",
+      "text": "Body",
+      "replyTo": "reply@example.test"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "email1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "email1",
+        "delivered": true
+      },
+      "retry": {
+        "maxRetries": 4,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.resend.com/emails",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer resend-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "to": [
+              "a@example.test"
+            ],
+            "from": "b@example.test",
+            "subject": "Hello",
+            "text": "Body",
+            "reply_to": "reply@example.test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.sendBatch",
+    "task": "resend.sendBatch",
+    "pythonExport": "send_batch",
+    "sourceFile": "sendBatch.ts",
+    "implExport": "sendBatchImpl",
+    "input": {
+      "messages": [
+        {
+          "to": [
+            "a@example.test"
+          ],
+          "from": "b@example.test",
+          "subject": "Hello",
+          "text": "Body",
+          "replyTo": "reply@example.test"
+        },
+        {
+          "to": [
+            "a@example.test"
+          ],
+          "from": "b@example.test",
+          "subject": "Hello",
+          "text": "Body",
+          "replyTo": "reply@example.test"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "data": [
+            {
+              "id": "e1"
+            },
+            {
+              "id": "e2"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "ids": [
+          "e1",
+          "e2"
+        ]
+      },
+      "retry": {
+        "maxRetries": 4,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.resend.com/emails/batch",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer resend-test",
+            "content-type": "application/json"
+          },
+          "body": [
+            {
+              "to": [
+                "a@example.test"
+              ],
+              "from": "b@example.test",
+              "subject": "Hello",
+              "text": "Body",
+              "reply_to": "reply@example.test"
+            },
+            {
+              "to": [
+                "a@example.test"
+              ],
+              "from": "b@example.test",
+              "subject": "Hello",
+              "text": "Body",
+              "reply_to": "reply@example.test"
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.createBroadcast",
+    "task": "resend.createBroadcast",
+    "pythonExport": "create_broadcast",
+    "sourceFile": "createBroadcast.ts",
+    "implExport": "createBroadcastImpl",
+    "input": {
+      "audienceId": "a1",
+      "from": "b@example.test",
+      "subject": "Hello",
+      "text": "Body",
+      "replyTo": "reply@example.test"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "b1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "b1"
+      },
+      "retry": {
+        "maxRetries": 4,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.resend.com/broadcasts",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer resend-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "audience_id": "a1",
+            "from": "b@example.test",
+            "subject": "Hello",
+            "text": "Body",
+            "reply_to": "reply@example.test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.sendBroadcast",
+    "task": "resend.sendBroadcast",
+    "pythonExport": "send_broadcast",
+    "sourceFile": "sendBroadcast.ts",
+    "implExport": "sendBroadcastImpl",
+    "input": {
+      "id": "b1",
+      "scheduledAt": "2026-09-05T00:00:00Z"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "b1"
+      },
+      "retry": {
+        "maxRetries": 4,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.resend.com/broadcasts/b1/send",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer resend-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "scheduled_at": "2026-09-05T00:00:00Z"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.addContact",
+    "task": "resend.addContact",
+    "pythonExport": "add_contact",
+    "sourceFile": "addContact.ts",
+    "implExport": "addContactImpl",
+    "input": {
+      "audienceId": "a1",
+      "email": "a@example.test",
+      "firstName": "Alice",
+      "unsubscribed": false
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "c1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "c1"
+      },
+      "retry": {
+        "maxRetries": 4,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.resend.com/audiences/a1/contacts",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer resend-test",
+            "content-type": "application/json"
+          },
+          "body": {
+            "email": "a@example.test",
+            "first_name": "Alice",
+            "unsubscribed": false
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.listAudiences",
+    "task": "resend.listAudiences",
+    "pythonExport": "list_audiences",
+    "sourceFile": "listAudiences.ts",
+    "implExport": "listAudiencesImpl",
+    "input": {},
+    "responses": [
+      {
+        "json": {
+          "data": [
+            {
+              "id": "a1",
+              "name": "Test"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": [
+        {
+          "id": "a1",
+          "name": "Test"
+        }
+      ],
+      "retry": {
+        "maxRetries": 4,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.resend.com/audiences",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer resend-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.getDeliveryStatus",
+    "task": "resend.getDeliveryStatus",
+    "pythonExport": "get_delivery_status",
+    "sourceFile": "getDeliveryStatus.ts",
+    "implExport": "getDeliveryStatusImpl",
+    "input": {
+      "id": "e1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "e1",
+          "last_event": "delivered"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "e1",
+        "status": "delivered",
+        "lastEvent": "delivered"
+      },
+      "retry": {
+        "maxRetries": 4,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.resend.com/emails/e1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer resend-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.template",
+    "task": "resend.template",
+    "pythonExport": "template",
+    "sourceFile": "template.ts",
+    "implExport": "templateImpl",
+    "input": {
+      "subject": "Hi {{name}}",
+      "body": "Hello {{name}}\n\n{{n}} <yes> & {{missing}}",
+      "data": {
+        "name": "Alice",
+        "n": 2
+      }
+    },
+    "responses": [],
+    "expected": {
+      "output": {
+        "subject": "Hi Alice",
+        "text": "Hello Alice\n\n2 <yes> & {{missing}}",
+        "html": "<p>Hello Alice</p>\n<p>2 &lt;yes&gt; &amp; {{missing}}</p>"
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.awaitReply",
+    "task": "resend.awaitReply",
+    "pythonExport": "await_reply",
+    "sourceFile": "awaitReply.ts",
+    "implExport": "awaitReplyImpl",
+    "input": {
+      "toAddress": "a@example.test",
+      "correlationId": "id"
+    },
+    "responses": [],
+    "expected": {
+      "error": "No inbox configured for resend.awaitReply. Inject deps.inbox with an InboxPort (POC limitation: there is no default inbox provider).",
+      "retry": {
+        "maxRetries": 240,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.verifyWebhook",
+    "task": "resend.verifyWebhook",
+    "pythonExport": "verify_webhook",
+    "sourceFile": "verifyWebhook.ts",
+    "implExport": "verifyWebhookImpl",
+    "input": {
+      "payload": "{\"type\":\"email.delivered\",\"data\":{\"email_id\":\"email1\"}}",
+      "secret": "whsec_a2V5",
+      "headers": {
+        "svix-id": "svix1",
+        "svix-timestamp": "1788480000",
+        "svix-signature": "v1,mc1W1OMLqWdnImhK1vPtZ1OJasvLulqP3JpipFuRACE="
+      }
+    },
+    "responses": [],
+    "expected": {
+      "output": {
+        "id": "email1",
+        "type": "email.delivered",
+        "verified": true,
+        "data": {
+          "email_id": "email1"
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.getRecord",
+    "task": "salesforce.getRecord",
+    "pythonExport": "get_record",
+    "sourceFile": "getRecord.ts",
+    "implExport": "getRecordImpl",
+    "input": {
+      "object": "Contact",
+      "recordId": "r1",
+      "fields": [
+        "Id",
+        "Name"
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "Id": "r1",
+          "attributes": {
+            "type": "Contact"
+          },
+          "Name": "Alice"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "r1",
+        "object": "Contact",
+        "fields": {
+          "Name": "Alice"
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/sobjects/Contact/r1?fields=Id,Name",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.queryRecords",
+    "task": "salesforce.queryRecords",
+    "pythonExport": "query_records",
+    "sourceFile": "queryRecords.ts",
+    "implExport": "queryRecordsImpl",
+    "input": {
+      "soql": "SELECT Id, Name FROM Contact"
+    },
+    "responses": [
+      {
+        "json": {
+          "records": [
+            {
+              "Id": "r1",
+              "attributes": {
+                "type": "Contact"
+              },
+              "Name": "Alice"
+            }
+          ],
+          "totalSize": 2,
+          "done": false,
+          "nextRecordsUrl": "/services/data/v67.0/query/cursor"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "records": [
+          {
+            "id": "r1",
+            "object": "Contact",
+            "fields": {
+              "Name": "Alice"
+            }
+          }
+        ],
+        "totalSize": 2,
+        "done": false,
+        "nextRecordsUrl": "/services/data/v67.0/query/cursor"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/query?q=SELECT%20Id%2C%20Name%20FROM%20Contact",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.createRecord",
+    "task": "salesforce.createRecord",
+    "pythonExport": "create_record",
+    "sourceFile": "createRecord.ts",
+    "implExport": "createRecordImpl",
+    "input": {
+      "object": "Contact",
+      "fields": {
+        "LastName": "Alice"
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "r1"
+        },
+        "status": 201
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "r1",
+        "object": "Contact",
+        "created": true
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/sobjects/Contact",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          },
+          "body": {
+            "LastName": "Alice"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.updateRecord",
+    "task": "salesforce.updateRecord",
+    "pythonExport": "update_record",
+    "sourceFile": "updateRecord.ts",
+    "implExport": "updateRecordImpl",
+    "input": {
+      "object": "Contact",
+      "recordId": "r1",
+      "fields": {
+        "LastName": "Alice"
+      }
+    },
+    "responses": [
+      {
+        "text": "",
+        "status": 204
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "r1",
+        "object": "Contact",
+        "updated": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/sobjects/Contact/r1",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          },
+          "body": {
+            "LastName": "Alice"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.upsertRecord",
+    "task": "salesforce.upsertRecord",
+    "pythonExport": "upsert_record",
+    "sourceFile": "upsertRecord.ts",
+    "implExport": "upsertRecordImpl",
+    "input": {
+      "object": "Contact",
+      "externalIdField": "External__c",
+      "externalId": "a/b",
+      "fields": {
+        "LastName": "Alice"
+      }
+    },
+    "responses": [
+      {
+        "text": "",
+        "status": 204,
+        "headers": {
+          "location": "/services/data/v67.0/sobjects/Contact/r1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "r1",
+        "object": "Contact",
+        "created": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/sobjects/Contact/External__c/a%2Fb",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          },
+          "body": {
+            "LastName": "Alice"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.deleteRecord",
+    "task": "salesforce.deleteRecord",
+    "pythonExport": "delete_record",
+    "sourceFile": "deleteRecord.ts",
+    "implExport": "deleteRecordImpl",
+    "input": {
+      "object": "Contact",
+      "recordId": "r1"
+    },
+    "responses": [
+      {
+        "text": "",
+        "status": 404
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "r1",
+        "object": "Contact",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/sobjects/Contact/r1",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.submitBulkIngest",
+    "task": "salesforce.submitBulkIngest",
+    "pythonExport": "submit_bulk_ingest",
+    "sourceFile": "submitBulkIngest.ts",
+    "implExport": "submitBulkIngestImpl",
+    "input": {
+      "object": "Contact",
+      "operation": "upsert",
+      "externalIdFieldName": "External__c",
+      "csv": "External__c,LastName\n1,Alice\n"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "j1"
+        }
+      },
+      {
+        "text": "",
+        "status": 201
+      },
+      {
+        "json": {
+          "state": "UploadComplete"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "j1",
+        "kind": "ingest",
+        "state": "UploadComplete"
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/ingest",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          },
+          "body": {
+            "object": "Contact",
+            "operation": "upsert",
+            "contentType": "CSV",
+            "externalIdFieldName": "External__c"
+          }
+        },
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/ingest/j1/batches",
+          "method": "PUT",
+          "headers": {
+            "authorization": "Bearer sales-test",
+            "content-type": "text/csv"
+          },
+          "body": "External__c,LastName\n1,Alice\n"
+        },
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/ingest/j1",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          },
+          "body": {
+            "state": "UploadComplete"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.submitBulkQuery",
+    "task": "salesforce.submitBulkQuery",
+    "pythonExport": "submit_bulk_query",
+    "sourceFile": "submitBulkQuery.ts",
+    "implExport": "submitBulkQueryImpl",
+    "input": {
+      "soql": "SELECT Id FROM Contact"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "j1",
+          "state": "UploadComplete"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "j1",
+        "kind": "query",
+        "state": "UploadComplete"
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/query",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          },
+          "body": {
+            "operation": "query",
+            "query": "SELECT Id FROM Contact",
+            "contentType": "CSV"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.getBulkJob",
+    "task": "salesforce.getBulkJob",
+    "pythonExport": "get_bulk_job",
+    "sourceFile": "getBulkJob.ts",
+    "implExport": "getBulkJobImpl",
+    "input": {
+      "kind": "query",
+      "jobId": "j1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "j1",
+          "state": "JobComplete",
+          "object": "Contact",
+          "operation": "query",
+          "numberRecordsProcessed": 1,
+          "createdDate": "now"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "j1",
+        "kind": "query",
+        "state": "JobComplete",
+        "object": "Contact",
+        "operation": "query",
+        "createdAt": "now",
+        "processedRecords": 1,
+        "failedRecords": 0,
+        "errorMessage": null
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/query/j1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.awaitBulkJob",
+    "task": "salesforce.awaitBulkJob",
+    "pythonExport": "await_bulk_job",
+    "sourceFile": "awaitBulkJob.ts",
+    "implExport": "awaitBulkJobImpl",
+    "input": {
+      "kind": "query",
+      "jobId": "j1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "j1",
+          "state": "JobComplete",
+          "object": "Contact",
+          "operation": "query",
+          "numberRecordsProcessed": 1,
+          "createdDate": "now"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "j1",
+        "kind": "query",
+        "state": "JobComplete",
+        "object": "Contact",
+        "operation": "query",
+        "createdAt": "now",
+        "processedRecords": 1,
+        "failedRecords": 0,
+        "errorMessage": null
+      },
+      "retry": {
+        "maxRetries": 240,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/query/j1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.getBulkResults",
+    "task": "salesforce.getBulkResults",
+    "pythonExport": "get_bulk_results",
+    "sourceFile": "getBulkResults.ts",
+    "implExport": "getBulkResultsImpl",
+    "input": {
+      "kind": "query",
+      "jobId": "j1",
+      "resultType": "query",
+      "maxRecords": 5,
+      "locator": "next"
+    },
+    "responses": [
+      {
+        "text": "Id\nr1\n",
+        "headers": {
+          "sforce-locator": "null",
+          "sforce-numberofrecords": "1"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "jobId": "j1",
+        "resultType": "query",
+        "csv": "Id\nr1\n",
+        "nextLocator": null,
+        "recordCount": 1,
+        "byteCount": 6
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/query/j1/results?maxRecords=5&locator=next",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.cancelBulkJob",
+    "task": "salesforce.cancelBulkJob",
+    "pythonExport": "cancel_bulk_job",
+    "sourceFile": "cancelBulkJob.ts",
+    "implExport": "cancelBulkJobImpl",
+    "input": {
+      "kind": "query",
+      "jobId": "j1"
+    },
+    "responses": [
+      {
+        "text": "",
+        "status": 404
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "j1",
+        "kind": "query",
+        "state": "Aborted"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/query/j1",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          },
+          "body": {
+            "state": "Aborted"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sanity.query",
+    "task": "sanity.query",
+    "pythonExport": "query",
+    "sourceFile": "query.ts",
+    "implExport": "queryImpl",
+    "input": {
+      "query": "*[_type == $type]",
+      "params": {
+        "type": "article"
+      }
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "fetch",
+        "result": [
+          {
+            "_id": "doc1",
+            "_type": "article",
+            "title": "Hello"
+          }
+        ]
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "result": [
+            {
+              "_id": "doc1",
+              "_type": "article",
+              "title": "Hello"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "result": [
+          {
+            "_id": "doc1",
+            "_type": "article",
+            "title": "Hello"
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "fetch",
+          "args": [
+            "*[_type == $type]",
+            {
+              "type": "article"
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/query/production",
+        "method": "POST",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "query": "*[_type == $type]",
+          "params": {
+            "type": "article"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.getDocument",
+    "task": "sanity.getDocument",
+    "pythonExport": "get_document",
+    "sourceFile": "getDocument.ts",
+    "implExport": "getDocumentImpl",
+    "input": {
+      "id": "doc1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "getDocument",
+        "result": {
+          "_id": "doc1",
+          "_type": "article",
+          "title": "Hello"
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "documents": [
+            {
+              "_id": "doc1",
+              "_type": "article",
+              "title": "Hello"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "_id": "doc1",
+        "_type": "article",
+        "title": "Hello"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "getDocument",
+          "args": [
+            "doc1"
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/doc/production/doc1",
+        "method": "GET",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.getDocuments",
+    "task": "sanity.getDocuments",
+    "pythonExport": "get_documents",
+    "sourceFile": "getDocuments.ts",
+    "implExport": "getDocumentsImpl",
+    "input": {
+      "ids": [
+        "doc1",
+        "missing",
+        "doc1"
+      ]
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "getDocuments",
+        "result": [
+          {
+            "_id": "doc1",
+            "_type": "article",
+            "title": "Hello"
+          },
+          null,
+          {
+            "_id": "doc1",
+            "_type": "article",
+            "title": "Hello"
+          }
+        ]
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "documents": [
+            {
+              "_id": "doc1",
+              "_type": "article",
+              "title": "Hello"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "documents": [
+          {
+            "_id": "doc1",
+            "_type": "article",
+            "title": "Hello"
+          },
+          null,
+          {
+            "_id": "doc1",
+            "_type": "article",
+            "title": "Hello"
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "getDocuments",
+          "args": [
+            [
+              "doc1",
+              "missing",
+              "doc1"
+            ]
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/doc/production/doc1,missing,doc1",
+        "method": "GET",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.createDocument",
+    "task": "sanity.createDocument",
+    "pythonExport": "create_document",
+    "sourceFile": "createDocument.ts",
+    "implExport": "createDocumentImpl",
+    "input": {
+      "document": {
+        "_id": "doc1",
+        "_type": "article",
+        "title": "Hello"
+      }
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "createOrReplace",
+        "result": {
+          "_id": "doc1",
+          "_type": "article",
+          "title": "Hello"
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update",
+              "document": {
+                "_id": "doc1",
+                "_type": "article",
+                "title": "Hello"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "_id": "doc1",
+        "_type": "article",
+        "title": "Hello"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "createOrReplace",
+          "args": [
+            {
+              "_id": "doc1",
+              "_type": "article",
+              "title": "Hello"
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/mutate/production?returnIds=true&returnDocuments=true&visibility=sync",
+        "method": "POST",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "mutations": [
+            {
+              "createOrReplace": {
+                "_id": "doc1",
+                "_type": "article",
+                "title": "Hello"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.patchDocument",
+    "task": "sanity.patchDocument",
+    "pythonExport": "patch_document",
+    "sourceFile": "patchDocument.ts",
+    "implExport": "patchDocumentImpl",
+    "input": {
+      "id": "doc1",
+      "set": {
+        "title": "Hello"
+      },
+      "ifRevisionId": "rev1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "patch",
+        "result": {}
+      },
+      {
+        "method": "patch.commit",
+        "result": {
+          "_id": "doc1",
+          "_type": "article",
+          "title": "Hello"
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update",
+              "document": {
+                "_id": "doc1",
+                "_type": "article",
+                "title": "Hello"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "_id": "doc1",
+        "_type": "article",
+        "title": "Hello"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "patch",
+          "args": [
+            "doc1",
+            {
+              "set": {
+                "title": "Hello"
+              }
+            }
+          ]
+        },
+        {
+          "method": "patch.commit",
+          "args": [
+            {
+              "ifRevisionId": "rev1"
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/mutate/production?returnIds=true&returnDocuments=true&visibility=sync",
+        "method": "POST",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "mutations": [
+            {
+              "patch": {
+                "id": "doc1",
+                "set": {
+                  "title": "Hello"
+                },
+                "ifRevisionID": "rev1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.deleteDocument",
+    "task": "sanity.deleteDocument",
+    "pythonExport": "delete_document",
+    "sourceFile": "deleteDocument.ts",
+    "implExport": "deleteDocumentImpl",
+    "input": {
+      "id": "doc1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "delete",
+        "result": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update"
+            }
+          ]
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "deletedIds": [
+          "doc1"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "delete",
+          "args": [
+            "doc1"
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/mutate/production?returnIds=true&returnDocuments=true&visibility=sync",
+        "method": "POST",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "mutations": [
+            {
+              "delete": {
+                "id": "doc1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.deleteAsset",
+    "task": "sanity.deleteAsset",
+    "pythonExport": "delete_asset",
+    "sourceFile": "deleteAsset.ts",
+    "implExport": "deleteAssetImpl",
+    "input": {
+      "id": "doc1"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "delete",
+        "result": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update"
+            }
+          ]
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "deletedIds": [
+          "doc1"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "delete",
+          "args": [
+            "doc1"
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/mutate/production?returnIds=true&returnDocuments=true&visibility=sync",
+        "method": "POST",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "mutations": [
+            {
+              "delete": {
+                "id": "doc1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.deleteByQuery",
+    "task": "sanity.deleteByQuery",
+    "pythonExport": "delete_by_query",
+    "sourceFile": "deleteByQuery.ts",
+    "implExport": "deleteByQueryImpl",
+    "input": {
+      "query": "*[_type == $type]",
+      "params": {
+        "type": "article"
+      }
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "delete",
+        "result": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update"
+            }
+          ]
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "deletedIds": [
+          "doc1"
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "delete",
+          "args": [
+            {
+              "query": "*[_type == $type]",
+              "params": {
+                "type": "article"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/mutate/production?returnIds=true&returnDocuments=true&visibility=sync",
+        "method": "POST",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "mutations": [
+            {
+              "delete": {
+                "query": "*[_type == $type]",
+                "params": {
+                  "type": "article"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.mutate",
+    "task": "sanity.mutate",
+    "pythonExport": "mutate",
+    "sourceFile": "mutate.ts",
+    "implExport": "mutateImpl",
+    "input": {
+      "mutations": [
+        {
+          "patch": {
+            "id": "doc1",
+            "inc": {
+              "views": 1
+            }
+          }
+        }
+      ]
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "mutate",
+        "result": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update"
+            }
+          ]
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "transactionId": "tx1",
+          "results": [
+            {
+              "id": "doc1",
+              "operation": "update"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "transactionId": "tx1",
+        "results": [
+          {
+            "id": "doc1",
+            "operation": "update"
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "mutate",
+          "args": [
+            [
+              {
+                "patch": {
+                  "id": "doc1",
+                  "inc": {
+                    "views": 1
+                  }
+                }
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/data/mutate/production?returnIds=true&returnDocuments=true&visibility=sync",
+        "method": "POST",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "mutations": [
+            {
+              "patch": {
+                "id": "doc1",
+                "inc": {
+                  "views": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sanity.uploadAsset",
+    "task": "sanity.uploadAsset",
+    "pythonExport": "upload_asset",
+    "sourceFile": "uploadAsset.ts",
+    "implExport": "uploadAssetImpl",
+    "input": {
+      "assetType": "file",
+      "base64": "aGVsbG8=",
+      "contentType": "text/plain",
+      "filename": "a.txt"
+    },
+    "responses": [],
+    "sdk": [
+      {
+        "method": "assets.upload",
+        "result": {
+          "_id": "file1",
+          "url": "https://cdn.sanity.io/files/a.txt",
+          "mimeType": "text/plain",
+          "size": 5,
+          "originalFilename": "a.txt"
+        }
+      }
+    ],
+    "pythonResponses": [
+      {
+        "json": {
+          "document": {
+            "_id": "file1",
+            "url": "https://cdn.sanity.io/files/a.txt",
+            "mimeType": "text/plain",
+            "size": 5,
+            "originalFilename": "a.txt"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "_id": "file1",
+        "url": "https://cdn.sanity.io/files/a.txt",
+        "assetType": "file",
+        "contentType": "text/plain",
+        "size": 5,
+        "originalFilename": "a.txt"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "assets.upload",
+          "args": [
+            "file",
+            {
+              "type": "Buffer",
+              "data": [
+                104,
+                101,
+                108,
+                108,
+                111
+              ]
+            },
+            {
+              "contentType": "text/plain",
+              "filename": "a.txt"
+            }
+          ]
+        }
+      ]
+    },
+    "pythonRequests": [
+      {
+        "url": "https://example.api.sanity.io/v2025-02-19/assets/files/production?filename=a.txt",
+        "method": "POST",
+        "headers": {
+          "authorization": "Bearer sanity-test",
+          "content-type": "text/plain"
+        },
+        "body": "hello"
+      }
+    ]
+  },
+  {
+    "id": "http.request-404",
+    "task": "http.request",
+    "pythonExport": "request",
+    "sourceFile": "request.ts",
+    "implExport": "requestImpl",
+    "input": {
+      "url": "https://api.example.test/missing"
+    },
+    "responses": [
+      {
+        "text": "missing",
+        "status": 404
+      }
+    ],
+    "expected": {
+      "output": {
+        "status": 404,
+        "ok": false,
+        "headers": {},
+        "body": "missing"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/missing",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "http.request-503",
+    "task": "http.request",
+    "pythonExport": "request",
+    "sourceFile": "request.ts",
+    "implExport": "requestImpl",
+    "input": {
+      "url": "https://api.example.test/busy"
+    },
+    "responses": [
+      {
+        "text": "busy",
+        "status": 503
+      }
+    ],
+    "expected": {
+      "error": "http.request GET https://api.example.test/busy failed: 503 busy",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.example.test/busy",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.fetch-429",
+    "task": "scrape.fetch",
+    "pythonExport": "fetch",
+    "sourceFile": "fetch.ts",
+    "implExport": "fetchUrlImpl",
+    "input": {
+      "url": "https://example.test/busy"
+    },
+    "responses": [
+      {
+        "text": "busy",
+        "status": 429
+      }
+    ],
+    "expected": {
+      "error": "scrape.fetch https://example.test/busy failed: 429",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://example.test/busy",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "scrape.fetch-404",
+    "task": "scrape.fetch",
+    "pythonExport": "fetch",
+    "sourceFile": "fetch.ts",
+    "implExport": "fetchUrlImpl",
+    "input": {
+      "url": "https://example.test/missing"
+    },
+    "responses": [
+      {
+        "text": "missing",
+        "status": 404
+      }
+    ],
+    "expected": {
+      "output": {
+        "url": "https://example.test/missing",
+        "status": 404,
+        "ok": false,
+        "contentType": "",
+        "body": "missing"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://example.test/missing",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "gmail.awaitReply-pending",
+    "task": "gmail.awaitReply",
+    "pythonExport": "await_reply",
+    "sourceFile": "awaitReply.ts",
+    "implExport": "awaitReplyImpl",
+    "input": {
+      "threadId": "t"
+    },
+    "responses": [
+      {
+        "json": {
+          "messages": []
+        }
+      }
+    ],
+    "expected": {
+      "error": "No reply yet for t",
+      "retry": {
+        "maxRetries": 240,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages?q=newer_than%3A1d&maxResults=10",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer google-test",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.awaitBulkJob-pending",
+    "task": "salesforce.awaitBulkJob",
+    "pythonExport": "await_bulk_job",
+    "sourceFile": "awaitBulkJob.ts",
+    "implExport": "awaitBulkJobImpl",
+    "input": {
+      "kind": "query",
+      "jobId": "j1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "j1",
+          "state": "InProgress"
+        }
+      }
+    ],
+    "expected": {
+      "error": "Salesforce bulk job j1 is InProgress; still processing.",
+      "retry": {
+        "maxRetries": 240,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/query/j1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.awaitBulkJob-failed",
+    "task": "salesforce.awaitBulkJob",
+    "pythonExport": "await_bulk_job",
+    "sourceFile": "awaitBulkJob.ts",
+    "implExport": "awaitBulkJobImpl",
+    "input": {
+      "kind": "query",
+      "jobId": "j1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "j1",
+          "state": "Failed",
+          "errorMessage": "bad query"
+        }
+      }
+    ],
+    "expected": {
+      "error": "Salesforce bulk job j1 ended terminally with state Failed: bad query",
+      "retry": {
+        "maxRetries": 240,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://sales.example.test/services/data/v67.0/jobs/query/j1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer sales-test"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "salesforce.submitBulkIngest-missing-key",
+    "task": "salesforce.submitBulkIngest",
+    "pythonExport": "submit_bulk_ingest",
+    "sourceFile": "submitBulkIngest.ts",
+    "implExport": "submitBulkIngestImpl",
+    "input": {
+      "object": "Contact",
+      "operation": "upsert",
+      "csv": ""
+    },
+    "responses": [],
+    "expected": {
+      "error": "salesforce.submitBulkIngest requires externalIdFieldName when operation is 'upsert'.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 1000,
+        "backoffScaling": 1
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sanity.patchDocument-no-operations",
+    "task": "sanity.patchDocument",
+    "pythonExport": "patch_document",
+    "sourceFile": "patchDocument.ts",
+    "implExport": "patchDocumentImpl",
+    "input": {
+      "id": "doc1"
+    },
+    "responses": [],
+    "expected": {
+      "error": "sanity.patchDocument requires at least one of set/setIfMissing/unset/inc/dec.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "sanity.getDocuments-empty",
+    "task": "sanity.getDocuments",
+    "pythonExport": "get_documents",
+    "sourceFile": "getDocuments.ts",
+    "implExport": "getDocumentsImpl",
+    "input": {
+      "ids": []
+    },
+    "responses": [],
+    "expected": {
+      "error": "sanity.getDocuments requires at least one id.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.send-console",
+    "task": "resend.send",
+    "pythonExport": "send",
+    "sourceFile": "send.ts",
+    "implExport": "sendImpl",
+    "input": {
+      "to": [
+        "a@example.test"
+      ],
+      "from": "b@example.test",
+      "subject": "Hello",
+      "text": "Body",
+      "replyTo": "reply@example.test"
+    },
+    "responses": [],
+    "environment": {
+      "RESEND_API_KEY": ""
+    },
+    "expected": {
+      "output": {
+        "id": null,
+        "delivered": false
+      },
+      "retry": {
+        "maxRetries": 4,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "resend.verifyWebhook-invalid",
+    "task": "resend.verifyWebhook",
+    "pythonExport": "verify_webhook",
+    "sourceFile": "verifyWebhook.ts",
+    "implExport": "verifyWebhookImpl",
+    "input": {
+      "payload": "{}",
+      "secret": "whsec_a2V5",
+      "headers": {
+        "svix-id": "x",
+        "svix-timestamp": "1",
+        "svix-signature": "v1,invalid"
+      }
+    },
+    "responses": [],
+    "expected": {
+      "error": "Invalid Resend webhook signature.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  }
+]
