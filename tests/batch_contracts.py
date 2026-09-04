@@ -3,6 +3,8 @@
 import importlib
 import json
 import re
+from email import policy
+from email.parser import BytesParser
 from pathlib import Path
 
 import httpx
@@ -56,6 +58,7 @@ async def check_fixture(case, ctx, monkeypatch):
     if pack == "hubspot":
         monkeypatch.setattr(client, "now_iso", lambda: "2026-09-04T00:00:00.000Z")
     calls = []
+    expected_result = case.get("pythonExpected", case["expected"])
 
     async def handle(request):
         index = len(calls)
@@ -77,18 +80,18 @@ async def check_fixture(case, ctx, monkeypatch):
         if case["id"].endswith("whole-float"):
             field = "scale" if pack == "figma" else "limit"
             input[field] = float(input[field])
-        if "error" in case["expected"]:
+        if "error" in expected_result:
             # Missing interaction guidance is intentionally Python-specific.
             match = (
                 "no interaction source configured"
                 if operation == "awaitButton"
-                else re.escape(case["expected"]["error"])
+                else re.escape(expected_result["error"])
             )
             with pytest.raises((ValueError, RuntimeError), match=match):
                 await impl(ctx, input, deps=deps)
         else:
             result = await impl(ctx, input, deps=deps)
-            assert json.loads(json.dumps(result, allow_nan=False)) == case["expected"]["output"]
+            assert json.loads(json.dumps(result, allow_nan=False)) == expected_result["output"]
     expected = case.get("pythonRequests", case["expected"]["requests"])
     assert len(calls) == len(expected)
     for actual, want in zip(calls, expected, strict=True):
@@ -107,6 +110,20 @@ async def check_fixture(case, ctx, monkeypatch):
             assert str(actual.url) == want["url"]
             for key, value in want["headers"].items():
                 assert normalize_multipart(actual.headers[key]) == normalize_multipart(value)
+        if "multipart" in want:
+            message = BytesParser(policy=policy.default).parsebytes(
+                f"Content-Type: {actual.headers['content-type']}\r\n\r\n".encode() + actual.content
+            )
+            parts = {}
+            for part in message.iter_parts():
+                value = {"contentType": part.get_content_type(), "text": part.get_content()}
+                if part.get_filename():
+                    value["filename"] = part.get_filename()
+                if isinstance(value["text"], bytes):
+                    value["text"] = value["text"].decode("utf-8")
+                parts[part.get_param("name", header="content-disposition")] = value
+            assert parts == want["multipart"]
+            continue
         if "body" in want:
             try:
                 body = json.loads(actual.content)

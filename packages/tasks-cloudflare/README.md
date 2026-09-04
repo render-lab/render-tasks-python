@@ -46,7 +46,7 @@ operation. Credentials resolve at first use. HTTP and SDK retries are disabled;
 
 ## Verification and limitations
 
-DNS upsert is a read-then-write operation and is not atomic. Worker upload preserves the pinned TS JSON body_part request shape; it has not been verified against the live Workers API. KV GET returns null on 404 and preserves empty text values.
+DNS upsert is a read-then-write operation and is not atomic. Worker upload sends a multipart ES module (`worker.js`) plus JSON metadata, correcting the pinned TS request (ADR-0007). Supply a single JavaScript ES module in `script`. Bindings, assets, routes, and compatibility dates are outside this input surface; Cloudflare applies its default compatibility date. Live Worker validation remains pending. KV GET returns null on 404 and preserves empty text values.
 
 Shared JSON fixtures compare the Python task output with the actual pinned TS
 implementation. REST fixtures also compare HTTP requests; HubSpot and Linear

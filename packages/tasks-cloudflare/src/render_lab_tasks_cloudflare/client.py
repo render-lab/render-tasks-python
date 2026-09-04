@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
@@ -95,10 +96,25 @@ class Client:
 
     async def deploy_worker(self, input: t.DeployWorkerInput) -> Any:
         account = self._id(input, "accountId", "CLOUDFLARE_ACCOUNT_ID")
+        path = f"/accounts/{account}/workers/scripts/{enc(input['scriptName'])}"
+        # Use HTTPX's multipart encoder; only the script content comes from the caller.
+        upload = httpx.Request(
+            "PUT",
+            "https://api.cloudflare.com/client/v4" + path,
+            files={
+                "metadata": (
+                    None,
+                    json.dumps({"main_module": "worker.js"}),
+                    "application/json",
+                ),
+                "worker.js": ("worker.js", input["script"], "application/javascript+module"),
+            },
+        )
         await self._call(
-            f"/accounts/{account}/workers/scripts/{input['scriptName']}",
+            path,
             method="PUT",
-            body={"body_part": input["script"]},
+            raw_body=upload.read().decode("utf-8"),
+            headers={"content-type": upload.headers["content-type"]},
         )
         return {"scriptName": input["scriptName"], "deployed": True}
 

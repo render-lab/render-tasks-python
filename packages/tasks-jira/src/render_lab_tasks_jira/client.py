@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 import os
 import uuid
 from collections.abc import AsyncIterator, Mapping
@@ -132,10 +133,25 @@ class Client:
         return {"issueKey": input["issueKey"], "commentId": js_string(data, "id")}
 
     async def jql(self, input: t.JqlInput) -> Any:
+        limit = nullish(input.get("limit"), 50)
+        if (
+            isinstance(limit, bool)
+            or not isinstance(limit, (int, float))
+            or not math.isfinite(limit)
+            or limit < 0
+            or int(limit) != limit
+        ):
+            raise ValueError("limit must be a non-negative integer")
+        if limit == 0:
+            return []
         data = await self._json(
-            "/search",
+            "/search/jql",
             method="POST",
-            body={"jql": input["jql"], "maxResults": nullish(input.get("limit"), 50)},
+            body={
+                "jql": input["jql"],
+                "maxResults": int(limit),
+                "fields": ["summary", "status"],
+            },
         )
         return [
             pick(to_issue(r, self.base_url()), "key", "summary", "status", "url")

@@ -144,8 +144,9 @@
         "cloudflare.deployWorker": {
           "status": "implemented",
           "pythonExport": "deploy_worker",
-          "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0007-current-jira-search-and-worker-uploads.md"
         },
         "cloudflare.dnsUpsert": {
           "status": "implemented",
@@ -1133,8 +1134,9 @@
         "jira.jql": {
           "status": "implemented",
           "pythonExport": "jql",
-          "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0007-current-jira-search-and-worker-uploads.md"
         },
         "jira.linkIssues": {
           "status": "implemented",

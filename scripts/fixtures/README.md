@@ -27,3 +27,8 @@ for HubSpot. No credential in these fixtures is a real secret.
 These checks do not prove vendor account permissions, current endpoint support,
 real HTTP integration, durable replay, or exactly-once writes. Those need separate
 live verification. TypeScript's inherited limitations stay visible in pack READMEs.
+
+ADR-0007 documents current-API corrections for Jira JQL and Cloudflare Worker
+uploads. Their explicit `pythonRequests` / `pythonExpected` overrides describe
+intentional deviations; `expected` remains the actual pinned TypeScript result.
+Multipart requests are parsed into named parts with content types and filenames.

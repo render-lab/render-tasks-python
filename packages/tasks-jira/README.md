@@ -48,7 +48,7 @@ operation. Credentials resolve at first use. HTTP and SDK retries are disabled;
 
 ## Verification and limitations
 
-Plain text descriptions/comments become Atlassian Document Format, with one paragraph per line. JQL preserves the pinned TS /rest/api/3/search endpoint; it has not been verified against current Jira Cloud. Attachments use UTF-8 text and reject CR/LF/quotes in filenames before HTTP (ADR-0006). This is not a binary media upload API.
+Plain text descriptions/comments become Atlassian Document Format, with one paragraph per line. JQL uses the current `/rest/api/3/search/jql` endpoint and requests summary/status fields explicitly. It returns one page (default 50); `limit: 0` makes no request. Limits must be non-negative integers. This deliberately corrects the pinned TS transport (ADR-0007); live Jira validation remains pending. Attachments use UTF-8 text and reject CR/LF/quotes in filenames before HTTP (ADR-0006). This is not a binary media upload API.
 
 Shared JSON fixtures compare the Python task output with the actual pinned TS
 implementation. REST fixtures also compare HTTP requests; HubSpot and Linear

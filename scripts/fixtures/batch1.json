@@ -224,7 +224,27 @@
         }
       ],
       "sdkCalls": []
-    }
+    },
+    "pythonRequests": [
+      {
+        "url": "https://api.cloudflare.com/client/v4/accounts/account/workers/scripts/worker",
+        "method": "PUT",
+        "headers": {
+          "authorization": "Bearer test-token"
+        },
+        "multipart": {
+          "metadata": {
+            "contentType": "application/json",
+            "text": "{\"main_module\": \"worker.js\"}"
+          },
+          "worker.js": {
+            "filename": "worker.js",
+            "contentType": "application/javascript+module",
+            "text": "export default {}"
+          }
+        }
+      }
+    ]
   },
   {
     "id": "cloudflare.listDnsRecords",
@@ -312,7 +332,7 @@
     "id": "cloudflare.workersKvPut",
     "task": "cloudflare.workersKvPut",
     "input": {
-      "key": "a/b ü",
+      "key": "a/b \u00fc",
       "value": "hello"
     },
     "responses": [
@@ -329,7 +349,7 @@
     ],
     "expected": {
       "output": {
-        "key": "a/b ü",
+        "key": "a/b \u00fc",
         "stored": true
       },
       "requests": [
@@ -350,7 +370,7 @@
     "id": "cloudflare.workersKvGet",
     "task": "cloudflare.workersKvGet",
     "input": {
-      "key": "a/b ü"
+      "key": "a/b \u00fc"
     },
     "responses": [
       {
@@ -359,7 +379,7 @@
     ],
     "expected": {
       "output": {
-        "key": "a/b ü",
+        "key": "a/b \u00fc",
         "value": "hello"
       },
       "requests": [
@@ -592,7 +612,7 @@
     "input": {
       "channelId": "c",
       "messageId": "m",
-      "emoji": "👍"
+      "emoji": "\ud83d\udc4d"
     },
     "responses": [
       {
@@ -623,7 +643,7 @@
     "input": {
       "channelId": "c",
       "messageId": "m",
-      "emoji": "👍",
+      "emoji": "\ud83d\udc4d",
       "userId": "u2"
     },
     "responses": [
@@ -662,7 +682,7 @@
     "input": {
       "channelId": "c",
       "messageId": "m",
-      "emoji": "👍"
+      "emoji": "\ud83d\udc4d"
     },
     "responses": [
       {
@@ -670,7 +690,7 @@
       }
     ],
     "expected": {
-      "error": "awaitReaction: no 👍 reaction yet on c/m",
+      "error": "awaitReaction: no \ud83d\udc4d reaction yet on c/m",
       "requests": [
         {
           "url": "https://discord.com/api/v10/channels/c/messages/m/reactions/%F0%9F%91%8D",
@@ -2520,7 +2540,12 @@
         }
       ],
       "sdkCalls": []
-    }
+    },
+    "pythonExpected": {
+      "output": [],
+      "requests": []
+    },
+    "pythonRequests": []
   },
   {
     "id": "jira.transition",
@@ -5304,7 +5329,7 @@
     "input": {
       "channelId": "c",
       "messageId": "m",
-      "emoji": "👍",
+      "emoji": "\ud83d\udc4d",
       "userId": "u2"
     },
     "responses": [
@@ -5317,7 +5342,7 @@
       }
     ],
     "expected": {
-      "error": "awaitReaction: no 👍 reaction yet on c/m from u2",
+      "error": "awaitReaction: no \ud83d\udc4d reaction yet on c/m from u2",
       "requests": [
         {
           "url": "https://discord.com/api/v10/channels/c/messages/m/reactions/%F0%9F%91%8D",
