@@ -1,5 +1,10 @@
 # Verification evidence
 
+Open work: [live-testing backlog](https://github.com/render-lab/render-tasks-python/issues/1) contains per-task checklists, missing
+accounts/credentials, test resources, and completion criteria. See also the
+[sister-repo backlog](https://github.com/render-lab/render-tasks/issues/26). Jira and Cloudflare live checks are deferred
+until test accounts are available; no account setup is required now.
+
 Do not infer live verification from unit tests or an in-process fake context.
 
 | Surface | Hermetic tests | Installed wheels | Local CLI | Real vendor / Render |
