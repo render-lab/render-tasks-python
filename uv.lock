@@ -9,6 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "render-lab-tasks-github",
+    "render-lab-tasks-slack",
     "render-tasks-python-workspace",
 ]
 
@@ -847,6 +848,21 @@ wheels = [
 name = "render-lab-tasks-github"
 version = "0.1.0"
 source = { editable = "packages/tasks-github" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+]
+
+[[package]]
+name = "render-lab-tasks-slack"
+version = "0.1.0"
+source = { editable = "packages/tasks-slack" }
 dependencies = [
     { name = "httpx" },
     { name = "render" },
