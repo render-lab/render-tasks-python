@@ -147,7 +147,8 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-browserbase",
@@ -239,7 +240,8 @@
           "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md",
           "pythonExport": "upload_files"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-cloudflare",
@@ -390,7 +392,8 @@
         "pythonExport": "render_lab_tasks_cloudinary.webhooks.cloudinary_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-contentful",
@@ -471,7 +474,8 @@
         "pythonExport": "render_lab_tasks_contentful.webhooks.contentful_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-core",
@@ -480,7 +484,7 @@
       "version": "0.1.1",
       "tasks": {},
       "releaseStatus": "unpublished",
-      "implementationStatus": "partial",
+      "implementationStatus": "complete",
       "implementedHelpers": [
         "HttpClient",
         "ApiError",
@@ -491,13 +495,16 @@
         "bounded_binary",
         "assert_byte_limit",
         "validate_byte_limit",
-        "GoogleAccessToken"
+        "GoogleAccessToken",
+        "await_retry",
+        "HttpRetryOptions",
+        "throw_if_not_ok",
+        "signature mechanisms"
       ],
-      "unportedHelpers": [
-        "awaitRetry",
-        "HttpRetryOptions"
-      ],
-      "publishedVersion": "0.1.0"
+      "unportedHelpers": [],
+      "publishedVersion": "0.1.0",
+      "supportingStatus": "implemented",
+      "contractTests": "passed"
     },
     {
       "sourceDistribution": "@render-lab/tasks-datadog",
@@ -583,7 +590,8 @@
         "pythonExport": "render_lab_tasks_datadog.webhooks.datadog_shared_secret_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-discord",
@@ -733,7 +741,8 @@
           "deviation": "docs/adr/0017-e2b-async-sdk-and-artifact-limits.md",
           "pythonExport": "write_files"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-elevenlabs",
@@ -831,7 +840,8 @@
         "pythonExport": "render_lab_tasks_elevenlabs.webhooks.elevenlabs_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-exa",
@@ -917,7 +927,8 @@
         "pythonExport": "render_lab_tasks_exa.webhooks.exa_websets_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-figma",
@@ -1062,7 +1073,8 @@
         "pythonExport": "render_lab_tasks_firecrawl.webhooks.firecrawl_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gcal",
@@ -1125,7 +1137,8 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gdrive",
@@ -1194,7 +1207,8 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-github",
@@ -1447,9 +1461,6 @@
       },
       "releaseStatus": "unpublished",
       "registeredTaskCoverage": "complete",
-      "unportedSupportingExports": [
-        "webhooks"
-      ],
       "webhookAdapter": {
         "status": "implemented",
         "pythonExport": "render_lab_tasks_gitlab.webhooks.gitlab_adapter",
@@ -1560,7 +1571,8 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-http",
@@ -1605,7 +1617,8 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-hubspot",
@@ -1920,7 +1933,8 @@
         "pythonExport": "render_lab_tasks_langsmith.webhooks.langsmith_engine_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-launchdarkly",
@@ -2006,7 +2020,8 @@
         "pythonExport": "render_lab_tasks_launchdarkly.webhooks.launchdarkly_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-linear",
@@ -2089,9 +2104,6 @@
       },
       "releaseStatus": "unpublished",
       "registeredTaskCoverage": "complete",
-      "unportedSupportingExports": [
-        "webhooks"
-      ],
       "webhookAdapter": {
         "status": "implemented",
         "pythonExport": "render_lab_tasks_linear.webhooks.linear_adapter",
@@ -2455,7 +2467,8 @@
           "liveVerification": "not-run",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-posthog",
@@ -2535,7 +2548,8 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render",
@@ -2648,7 +2662,8 @@
           "liveVerification": "not-run",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render-kv",
@@ -2710,7 +2725,8 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render-postgres",
@@ -2781,7 +2797,8 @@
           "liveVerification": "not-run",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-replicate",
@@ -2879,7 +2896,8 @@
         "pythonExport": "render_lab_tasks_replicate.webhooks.replicate_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-resend",
@@ -2948,7 +2966,8 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-salesforce",
@@ -3029,7 +3048,8 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-sanity",
@@ -3104,7 +3124,8 @@
         "pythonExport": "render_lab_tasks_sanity.webhooks.sanity_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-scrape",
@@ -3155,7 +3176,8 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-sentry",
@@ -3311,7 +3333,8 @@
         "pythonExport": "render_lab_tasks_shopify.webhooks.shopify_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-slack",
@@ -3452,7 +3475,8 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-strapi",
@@ -3515,7 +3539,8 @@
         "pythonExport": "render_lab_tasks_strapi.webhooks.strapi_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-stripe",
@@ -3763,7 +3788,8 @@
         "pythonExport": "render_lab_tasks_workos.webhooks.workos_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-zendesk",
@@ -3843,7 +3869,8 @@
         "pythonExport": "render_lab_tasks_zendesk.webhooks.zendesk_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/test-utils",

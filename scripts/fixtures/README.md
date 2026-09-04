@@ -54,3 +54,34 @@ Python differences; focused edge tests cover those without changing TS baselines
 Exa HTTP fixtures through the real SDK request builders (verified with 2.16.0),
 with network requests replaced. This catches defaults hidden below the structural
 SDK seam, including search content limits and answer model/stream defaults.
+
+## Complete port
+
+The committed batches contain **728 task scenarios**. Batch-four files cover all
+ten infrastructure/media/database packs; batch-five files cover Agent, Notion,
+Stripe, Twilio, and the expanded GitHub/Slack/LLM surfaces. Run each with:
+
+```sh
+node scripts/check_ts_contracts.cjs /path/to/render-tasks /path/to/typescript --check batch5-agent
+```
+
+For a `realSdk` fixture batch, pass the installed vendor module as the final
+argument. Verified modules: Pinecone 8.0.0, Replicate 1.4.0, Browserbase 2.15.0,
+Cloudinary 2.10.0, ElevenLabs 2.58.0, Twilio 6.0.2, Stripe 17.7.0, Notion 5.23.1,
+and Octokit REST 22.0.1 (`dist-src/index.js`). E2B uses an injected asynchronous
+SDK boundary. LLM and Agent use injected completions/decisions, preserving the
+actual task's prompts and orchestration. These modules are verification tools,
+not production Python dependencies.
+
+`webhooks.json` has **195 vectors across all 23 adapters**: valid and malformed
+signatures, body tampering, credential mismatch, clock shifts, key rotation,
+and event mapping. Reproduce with the same pinned checkout and compiler:
+
+```sh
+node scripts/check_ts_webhooks.cjs /path/to/render-tasks /path/to/typescript --check /path/to/twilio
+```
+
+The test module adds verification-time credential changes and a fresh-process
+check that importing every webhook subpath does not load Render. Static-secret
+schemes intentionally cannot detect body changes; some source HMAC schemes do
+not reject replay. Those inherited limits remain in the testing backlog.

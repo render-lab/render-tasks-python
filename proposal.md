@@ -1,6 +1,6 @@
 # A Python sister repository for Render Tasks
 
-Status: three published starter packs; three ten-pack batches complete; batch four has three of ten packs implemented (343 tasks total), 2026-09-04.
+Status: full pinned-source port implemented: 51 packages, 518 registered tasks, and 23 webhook adapters; expanded releases and live verification pending, 2026-09-04.
 
 ## Purpose and baseline
 
@@ -138,14 +138,19 @@ ADR remains the historical scope of that repository. Pending decisions include
 the ongoing parity cadence and how shared fixtures are distributed between
 repositories.
 
-The GitHub/Slack foundation, LLM classify/summarize, and issue-triage composition
-now pass local and hosted Render verification. CI is active on Python 3.12–3.14,
-and all three starter packs were published to PyPI at 0.1.0 on 2026-09-04.
-Fresh PyPI installs pass the 103-test suite, including composition tests. MIT
-licensing matches the TypeScript publishing plan. Next, build shared parity
-fixtures. Batch 1 now covers ten additional task packs (93 tasks); see
-[the batch plan](docs/porting-batches.md) and [verification](docs/verification-tracker.md).
-Production restart/replay needs separate verification.
+The original GitHub/Slack foundation, LLM classify/summarize, and issue-triage
+composition have recorded local and hosted verification. Three starter packs
+were published at 0.1.0; those releases remain narrower than this source checkout.
+
+The complete pinned inventory is now implemented: 47 task packs, four supporting
+packages, all 518 task names, and 23 vendor webhook adapters. Cross-language
+fixtures execute the actual TS implementations and request builders where
+available. See [the inventory](docs/package-inventory.md),
+[the batch plan](docs/porting-batches.md), and [verification](docs/verification-tracker.md).
+
+Next work is live verification with available accounts, durable restart/replay,
+and staged release preparation. Missing credentials and resources remain in the
+existing testing issues. No new publication is implied by implementation parity.
 
 ## References
 
@@ -154,9 +159,3 @@ Production restart/replay needs separate verification.
 - [Python package names](https://packaging.python.org/en/latest/discussions/distribution-package-vs-import-package/)
 - [Python import behavior](https://docs.python.org/3/reference/import.html)
 - [PyPI first-release Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
-
-
-Batch 3 implements another ten packs (119 tasks), bringing registered-task coverage
-to 316/518 and the workspace to 34 distributions. See the batch plan for remaining
-packs and ADR-0010 for cursor safety, LangSmith pagination, and REST translations.
-Batch 3 remains unpublished and has no live vendor verification.

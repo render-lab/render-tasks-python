@@ -3,9 +3,14 @@
 Namespaced durable tasks that Python Render Workflows can install and compose.
 The Python sister repository of [Render Tasks](https://github.com/render-lab/render-tasks).
 
-**Experimental.** Full package coverage is the destination; the first milestone
-now includes independently installable GitHub, Slack, and LLM starter packs.
-All three are available on PyPI at version 0.1.0 (Python 3.12+).
+**Experimental.** The source checkout now implements all **518 registered tasks**
+across **47 task packs and four supporting packages**, plus all **23 vendor webhook
+adapters** in the pinned TypeScript reference. See the [package inventory](docs/package-inventory.md).
+
+The published GitHub, Slack, and LLM **0.1.0** releases contain only the original
+starter subsets. Their expanded source versions are **0.1.1**, unreleased.
+Use the workspace instructions below for the complete port. The following
+command installs the previously published starter subsets only:
 
 ```sh
 pip install render-lab-tasks-github==0.1.0 render-lab-tasks-slack==0.1.0 render-lab-tasks-llm==0.1.0
@@ -14,7 +19,7 @@ pip install render-lab-tasks-github==0.1.0 render-lab-tasks-slack==0.1.0 render-
 See [proposal.md](proposal.md) for scope, [the ADRs](docs/adr/README.md) for
 design decisions, and [verification](docs/verification-tracker.md) for evidence.
 
-## Available now
+## Previously published starter surface
 
 | Distribution | Tasks | Documentation |
 | --- | --- | --- |
@@ -140,15 +145,23 @@ for current results.
 
 Licensed under [MIT](LICENSE), matching the TypeScript publishing plan.
 
-## Batch 4 progress (unpublished)
+## Full port in source (unpublished)
 
-Render Key Value, Render Postgres, and Snowflake add 27 tasks, bringing the current
-total to **343 of 518** across 36 task packs plus core and media-contract.
-The media contract adds shared HTTPS/data-URI and signed-PUT DTOs and validation.
-These are the first three of ten planned batch-four packs; Browserbase, Cloudinary,
-E2B, ElevenLabs, Pinecone, Render, and Replicate remain unported.
+All five planned batches are implemented, including the remaining GitHub, Slack,
+and LLM tasks. Core, media-contract, triggers, and test-utils are also available.
+[The batch log](docs/porting-batches.md) records the sequence; [parity.json](parity.json)
+is the task-by-task inventory.
 
-[Data health](examples/data_health/README.md) composes three read-only probes.
-Database retry, serialization, and live-test limitations are documented in each
-pack README and the testing backlog. Install these packages from the workspace;
-none of this batch has been published to PyPI or tested against real vendors.
+The trigger package provides bounded HTTP dispatch and cron entry points.
+Vendor `.webhooks` modules verify signatures without importing the task registry.
+Agent composes durable decisions and injected tool bindings using `ctx.run`.
+
+[Data health](examples/data_health/README.md), [meeting preparation](examples/meeting_prep/README.md),
+[release check](examples/release_check/README.md), and [issue triage](examples/issue_triage/README.md)
+provide composition examples. Follow their README instructions for configuration.
+
+Implementation and hermetic tests do not establish live vendor compatibility,
+permissions, delivery, or durable replay. Those checks remain in
+[Python issue #1](https://github.com/render-lab/render-tasks-python/issues/1) and
+[TS issue #26](https://github.com/render-lab/render-tasks/issues/26).
+No additional packages have been published as part of completing the port.

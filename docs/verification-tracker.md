@@ -369,3 +369,39 @@ or PyPI publication were performed for this checkpoint. Failure recovery, TLS,
 concurrent locks/migrations, pgvector permissions, Snowflake deduplication and
 result bounds remain in Python issue #1 and TS issue #26. Any future new Render-DX
 services must belong to taskpack-test/testing.
+
+## Full pinned-source port on 2026-09-04
+
+This supersedes the partial batch-four checkpoint above. All **518 registered
+tasks** are implemented across **47 task packs**, with **four supporting
+packages** and all **23 vendor webhook adapters**. The [package inventory](package-inventory.md)
+and parity.json describe the complete source checkout.
+
+- 1,366 hermetic tests pass; no network or vendor credentials are required.
+- All 728 task scenarios were re-executed against the actual pinned TS source.
+  Real SDK request builders are exercised where documented in the fixture README.
+- All 195 webhook vectors match the actual TS adapters; 219 Python webhook tests
+  also cover lazy credentials and fresh-process registration-free imports.
+- Strict typing passes for 862 source files; lint and formatting pass.
+- All 51 sdists/wheels build and install independently. Each wheel's webhook
+  subpath is imported before Render, and the combined installation registers
+  exactly 518 tasks without collisions.
+- Trigger tests verify streamed byte caps before signature checks, bearer auth,
+  JSON argument mapping, bounded waits, and SSE cleanup on every exit path.
+  Test-utils verifies recursive synchronous/asynchronous task execution.
+- Expanded GitHub, Slack, and LLM source versions are 0.1.1. Agent requires the
+  expanded LLM minimum; webhook consumers require core 0.1.1 and triggers 0.1.0.
+  Existing published 0.1.0 releases remain unchanged.
+
+Independent standards and spec reviews found and resolved uncertain GitHub
+creation recovery, Agent null defaults, missing embedding usage, nonfinite
+structured output, typed contracts, bounded media output, and standalone
+installation dependency floors. Final reviews reported no actionable findings.
+ADRs 0013–0021 record the non-obvious implementation choices and deviations.
+
+No additional live vendor operation, CLI run, deployment, or PyPI publication was
+performed to complete these ports. Live compatibility, permissions, webhook
+delivery/replay, media handoffs, and hosted durability remain unchecked in
+[Python issue #1](https://github.com/render-lab/render-tasks-python/issues/1) and
+[TS issue #26](https://github.com/render-lab/render-tasks/issues/26). The earlier
+recorded GitHub/OpenAI evidence remains limited to its original paths.

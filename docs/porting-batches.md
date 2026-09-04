@@ -9,19 +9,20 @@ The baseline stays at TypeScript commit
 | 1 | Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty, Sentry | Implemented; live vendor checks pending; core 0.1.0 published |
 | 2 | HTTP, scrape, Contentful, GCal, GDrive, Gmail, Resend, Salesforce, Sanity, Strapi | Implemented; 99 tasks; live checks pending; core 0.1.1 unreleased |
 | 3 | Braintrust, Datadog, Exa, Firecrawl, LangSmith, LaunchDarkly, PostHog, WorkOS, Zendesk, Shopify | Implemented; 119 tasks; live checks pending; unpublished |
-| 4 | Browserbase, Cloudinary, E2B, ElevenLabs, Pinecone, Render, Render KV, Render Postgres, Replicate, Snowflake | In progress: Render KV, Render Postgres, Snowflake implemented (27 tasks); seven packs remain |
-| 5 | Agent, Notion, Stripe, Twilio | Planned (four remaining new task packs) |
+| 4 | Browserbase, Cloudinary, E2B, ElevenLabs, Pinecone, Render, Render KV, Render Postgres, Replicate, Snowflake | Implemented; full ten-pack task surface; live checks pending; unpublished |
+| 5 | Agent, Notion, Stripe, Twilio | Implemented; Agent, Notion, Stripe, and Twilio complete; unpublished |
 
-GitHub, Slack, and LLM are already published starter subsets. Completing their
-remaining tasks is tracked separately; publishing them did not establish full
-package parity. Supporting core, media-contract, triggers, and test-utils are
-ported where consumers need them and do not count toward ten task packs.
+GitHub, Slack, and LLM starter subsets were published at 0.1.0. Their complete
+source versions are now 0.1.1, unreleased. All 518 task names in the pinned TS
+reference are implemented across 47 packs. Core, media-contract, triggers, and
+test-utils bring the inventory to 51 distributions. All 23 vendor webhook
+subpaths are ported. See [the inventory](package-inventory.md).
 
 Each batch ports the full registered task surface of its selected packs. Read
 both raw implementations and real adapters, preserve JSON field names and retry
 policies, and test every task claimed implemented. Record inherited limitations
-and intentional deviations. Batch 1 adds the HTTP and polling portion of core;
-other core capabilities stay explicitly unported until needed.
+and intentional deviations. Core now includes the HTTP, bounded-body, OAuth, polling, and explicit retry
+mechanisms needed for the complete port.
 
 For each batch: verify typed inputs/results, lazy credentials, injected adapters,
 network-free contract tests, combined registration, independent distributions,
