@@ -21,6 +21,7 @@ design decisions, and [verification](docs/verification-tracker.md) for evidence.
 | render-lab-tasks-github | github.listNewIssues, github.applyLabels | [GitHub pack](packages/tasks-github/README.md) |
 | render-lab-tasks-slack | slack.postMessage | [Slack pack](packages/tasks-slack/README.md) |
 | render-lab-tasks-llm | llm.classify, llm.summarize | [LLM pack](packages/tasks-llm/README.md) |
+| render-lab-tasks-core | HTTP/polling helpers; no registered tasks | [Core library](packages/tasks-core/README.md) |
 
 These are starter subsets, not complete ports of the TypeScript packs.
 [parity.json](parity.json) tracks all 51 baseline packages and 518 tasks.
@@ -29,13 +30,14 @@ These are starter subsets, not complete ports of the TypeScript packs.
 
 Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty,
 and Sentry now implement all 93 registered tasks from their pinned TS packs.
-A supporting core subset provides HTTP/polling mechanisms. These packages are
-not yet on PyPI; install from the workspace. GitHub, Slack, and LLM above remain
+The supporting HTTP/polling core subset is published at 0.1.0. The ten vendor
+packs are not yet on PyPI; install those from the workspace. GitHub, Slack, and LLM above remain
 published starter subsets. There are now 98 implemented tasks out of 518.
 
 See [the batch plan](docs/porting-batches.md), each package README for credentials
 and inherited limitations, and [incident response](examples/incident_response/README.md)
-for a four-pack composition. Live vendor verification remains separate.
+for a four-pack composition. [Live verification setup](docs/live-verification.md)
+tracks the required credentials and shared Render-DX test project.
 
 ## Develop
 

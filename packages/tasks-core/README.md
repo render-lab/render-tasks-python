@@ -1,5 +1,11 @@
 # render-lab-tasks-core
 
+Published as `render-lab-tasks-core==0.1.0` on PyPI. Python 3.12+.
+
+```sh
+pip install render-lab-tasks-core==0.1.0
+```
+
 Registration-free shared HTTP and polling mechanisms. This initial subset exposes
 `HttpClient`, `ApiError`, and `is_retryable` from `.http`, plus `poll_until` and
 `poll_gate` from `.poll`. No tasks, credentials, or vendor-specific DTOs.

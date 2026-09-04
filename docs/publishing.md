@@ -39,6 +39,7 @@ Set **Environment name** according to the package:
 | `render-lab-tasks-github` | `pypi` |
 | `render-lab-tasks-slack` | `pypi-slack` |
 | `render-lab-tasks-llm` | `pypi-llm` |
+| `render-lab-tasks-core` | `pypi-core` |
 
 PyPI pending publishers cannot share the same owner/repository/workflow/environment
 combination across different new projects. Separate environments distinguish the
@@ -106,7 +107,7 @@ must never be stored in repository files.
 
 ## Core dependency
 
-`render-lab-tasks-core` uses the same release workflow with the `pypi-core`
+`render-lab-tasks-core==0.1.0` was published on 2026-09-04. It uses the same release workflow with the `pypi-core`
 environment. Publish core before the batch-one vendor wheels that require it.
 Core is registration-free: it has no Render dependency or `.tasks` module.
 The ten new vendor packs are not release choices yet; their live validation is

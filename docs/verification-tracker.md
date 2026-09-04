@@ -265,3 +265,20 @@ Created Render-DX project `taskpack-test` (`prj-dadbu0qfngtc738ne7r0`) and envir
 `testing` (`evm-dadbu0qfngtc738ne7s0`). No new service deployed yet. Batch vendor
 credentials are missing locally; the read-check script reports them without
 revealing secrets. Jira and Cloudflare live verification remains pending.
+
+## Core 0.1.0 published (2026-09-04)
+
+Release [33875605154](https://github.com/render-lab/render-tasks-python/actions/runs/33875605154)
+succeeded at commit `2760593dc59955065939e29517a453c3a08d677a`. Python 3.12–3.14
+checks passed, and the exact core sdist/wheel passed isolated installation before
+upload through `pypi-core`. The first attempt, 33875350997, stopped before upload
+because the artifact checker imported Render for a core-only release; f79b745
+fixes that check without adding an SDK dependency to core.
+
+Published wheel SHA-256: `eb487ba2531d18fecd6cfd591d0a0ea6bc3c185c2d6e95227623416b017dd3ec`.
+Published sdist SHA-256: `c62367bf8ec123afd8340336dd01881334fb4a91eb660f911adf4db4318b03da`.
+
+A fresh, cache-free PyPI install in an isolated Python 3.12 environment passed
+all 17 core tests against the installed package. The Render SDK was absent.
+PyPI JSON metadata confirmed both published artifact hashes match the reviewed
+GitHub artifacts. The ten vendor packs remain unpublished and not live-verified.
