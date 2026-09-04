@@ -42,6 +42,11 @@ class Deps:
     render_kv: Port
 
 
+def redis_number(value: float) -> int | float:
+    """JS numbers stringify integral floats without a decimal suffix."""
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
 class Client:
     def __init__(self, redis: CommandPort) -> None:
         self.redis = redis
@@ -52,20 +57,22 @@ class Client:
     async def set(self, input: t.SetInput) -> t.SetResult:
         args: list[Any] = ["SET", input["key"], input["value"]]
         if input.get("ttlSeconds") is not None:
-            args.extend(["EX", input["ttlSeconds"]])
+            args.extend(["EX", redis_number(input["ttlSeconds"])])
         await self.redis.execute_command(*args)
         return {"ok": True}
 
     async def incr(self, input: t.IncrInput) -> t.IncrResult:
         return {
             "value": await self.redis.execute_command(
-                "INCRBY", input["key"], nullish(input.get("by"), 1)
+                "INCRBY", input["key"], redis_number(nullish(input.get("by"), 1))
             )
         }
 
     async def expire(self, input: t.ExpireInput) -> t.ExpireResult:
         return {
-            "applied": await self.redis.execute_command("EXPIRE", input["key"], input["ttlSeconds"])
+            "applied": await self.redis.execute_command(
+                "EXPIRE", input["key"], redis_number(input["ttlSeconds"])
+            )
             == 1
         }
 
@@ -78,7 +85,7 @@ class Client:
 
     async def lock(self, input: t.LockInput) -> t.LockResult:
         result = await self.redis.execute_command(
-            "SET", input["key"], input["token"], "EX", input["ttlSeconds"], "NX"
+            "SET", input["key"], input["token"], "EX", redis_number(input["ttlSeconds"]), "NX"
         )
         # redis-py maps OK to True, while ioredis returns the string.
         return {"acquired": result is True or result == "OK"}
@@ -94,7 +101,9 @@ class Client:
             raise ValueError("kv.listPush requires at least one value")
         length = await self.redis.execute_command("RPUSH", input["key"], *input["values"])
         if input.get("ttlSeconds") is not None:
-            await self.redis.execute_command("EXPIRE", input["key"], input["ttlSeconds"])
+            await self.redis.execute_command(
+                "EXPIRE", input["key"], redis_number(input["ttlSeconds"])
+            )
         return {"length": length}
 
     async def list_range(self, input: t.ListRangeInput) -> t.ListRangeResult:
@@ -102,8 +111,8 @@ class Client:
             "values": await self.redis.execute_command(
                 "LRANGE",
                 input["key"],
-                nullish(input.get("start"), 0),
-                nullish(input.get("stop"), -1),
+                redis_number(nullish(input.get("start"), 0)),
+                redis_number(nullish(input.get("stop"), -1)),
             )
         }
 

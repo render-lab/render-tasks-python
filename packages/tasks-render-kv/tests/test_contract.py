@@ -56,3 +56,44 @@ async def test_default_connection_is_lazy_and_no_retries(monkeypatch):
         pass
     assert created[0][1]["retry"].get_retries() == 0
     assert created[0][1]["retry_on_error"] == []
+
+
+@pytest.mark.parametrize(
+    "method,input,result,expected",
+    [
+        ("incr", {"key": "k", "by": 1.0}, 1, [b"INCRBY", b"k", b"1"]),
+        (
+            "set",
+            {"key": "k", "value": "v", "ttlSeconds": 30.0},
+            True,
+            [b"SET", b"k", b"v", b"EX", b"30"],
+        ),
+        ("expire", {"key": "k", "ttlSeconds": 30.0}, 1, [b"EXPIRE", b"k", b"30"]),
+        (
+            "lock",
+            {"key": "k", "token": "t", "ttlSeconds": 30.0},
+            True,
+            [b"SET", b"k", b"t", b"EX", b"30", b"NX"],
+        ),
+        (
+            "list_range",
+            {"key": "k", "start": 0.0, "stop": -1.0},
+            [],
+            [b"LRANGE", b"k", b"0", b"-1"],
+        ),
+    ],
+)
+async def test_actual_redis_encoding(method, input, result, expected):
+    from redis._parsers.encoders import Encoder
+
+    encoder = Encoder("utf-8", "strict", False)
+    commands = AsyncMock()
+    commands.execute_command.return_value = result
+    await getattr(Client(commands), method)(input)
+    assert [encoder.encode(v) for v in commands.execute_command.call_args.args] == expected
+
+
+def test_fractional_values_are_not_silently_truncated():
+    from render_lab_tasks_render_kv.client import redis_number
+
+    assert redis_number(1.5) == 1.5
