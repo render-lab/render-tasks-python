@@ -1,0 +1,969 @@
+[
+  {
+    "id": "browserbase.createContext",
+    "task": "browserbase.createContext",
+    "pythonExport": "create_context",
+    "input": {},
+    "responses": [
+      {
+        "json": {
+          "id": "c1"
+        }
+      }
+    ],
+    "realSdk": true,
+    "environment": {
+      "BROWSERBASE_API_KEY": "fixture",
+      "BROWSERBASE_PROJECT_ID": "project"
+    },
+    "expected": {
+      "output": {
+        "contextId": "c1"
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/contexts",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "x-bb-api-key": "fixture"
+          },
+          "body": {
+            "projectId": "project"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.deleteContext",
+    "task": "browserbase.deleteContext",
+    "pythonExport": "delete_context",
+    "input": {
+      "contextId": "c1"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "contextId": "c1",
+        "deleted": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/contexts/c1",
+          "method": "DELETE",
+          "headers": {
+            "accept": "*/*",
+            "content-type": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.createSession",
+    "task": "browserbase.createSession",
+    "pythonExport": "create_session",
+    "input": {
+      "idempotencyKey": " test ",
+      "contextId": "c1",
+      "blockAds": false,
+      "timeoutSeconds": 60,
+      "userMetadata": {
+        "custom": "value"
+      }
+    },
+    "responses": [
+      {
+        "json": []
+      },
+      {
+        "json": {
+          "id": "s1",
+          "projectId": "project",
+          "status": "RUNNING",
+          "region": "us-west-2",
+          "keepAlive": true,
+          "createdAt": "2026-09-04T00:00:00Z",
+          "updatedAt": "2026-09-04T00:00:00Z",
+          "startedAt": "2026-09-04T00:00:00Z",
+          "expiresAt": "2026-09-05T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "projectId": "project",
+        "status": "RUNNING",
+        "contextId": null,
+        "region": "us-west-2",
+        "keepAlive": true,
+        "createdAt": "2026-09-04T00:00:00Z",
+        "updatedAt": "2026-09-04T00:00:00Z",
+        "startedAt": "2026-09-04T00:00:00Z",
+        "expiresAt": "2026-09-05T00:00:00Z",
+        "created": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions?q=user_metadata%5B%27_render_tasks_idempotency_key%27%5D%3A%27test%27",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        },
+        {
+          "url": "https://api.browserbase.com/v1/sessions",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "x-bb-api-key": "fixture"
+          },
+          "body": {
+            "userMetadata": {
+              "custom": "value",
+              "_render_tasks_idempotency_key": "test"
+            },
+            "projectId": "project",
+            "timeout": 60,
+            "browserSettings": {
+              "blockAds": false,
+              "context": {
+                "id": "c1",
+                "persist": false
+              }
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.session-existing",
+    "task": "browserbase.createSession",
+    "pythonExport": "create_session",
+    "input": {
+      "idempotencyKey": "test"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": "s1",
+            "projectId": "project",
+            "status": "RUNNING",
+            "region": "us-west-2",
+            "keepAlive": true,
+            "createdAt": "2026-09-04T00:00:00Z",
+            "updatedAt": "2026-09-04T00:00:00Z",
+            "startedAt": "2026-09-04T00:00:00Z",
+            "expiresAt": "2026-09-05T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "projectId": "project",
+        "status": "RUNNING",
+        "contextId": null,
+        "region": "us-west-2",
+        "keepAlive": true,
+        "createdAt": "2026-09-04T00:00:00Z",
+        "updatedAt": "2026-09-04T00:00:00Z",
+        "startedAt": "2026-09-04T00:00:00Z",
+        "expiresAt": "2026-09-05T00:00:00Z",
+        "created": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions?q=user_metadata%5B%27_render_tasks_idempotency_key%27%5D%3A%27test%27",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.getSession",
+    "task": "browserbase.getSession",
+    "pythonExport": "get_session",
+    "input": {
+      "sessionId": "s1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "s1",
+          "projectId": "project",
+          "status": "RUNNING",
+          "region": "us-west-2",
+          "keepAlive": true,
+          "createdAt": "2026-09-04T00:00:00Z",
+          "updatedAt": "2026-09-04T00:00:00Z",
+          "startedAt": "2026-09-04T00:00:00Z",
+          "expiresAt": "2026-09-05T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "projectId": "project",
+        "status": "RUNNING",
+        "contextId": null,
+        "region": "us-west-2",
+        "keepAlive": true,
+        "createdAt": "2026-09-04T00:00:00Z",
+        "updatedAt": "2026-09-04T00:00:00Z",
+        "startedAt": "2026-09-04T00:00:00Z",
+        "expiresAt": "2026-09-05T00:00:00Z"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.closeSession",
+    "task": "browserbase.closeSession",
+    "pythonExport": "close_session",
+    "input": {
+      "sessionId": "s1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "s1",
+          "projectId": "project",
+          "status": "RUNNING",
+          "region": "us-west-2",
+          "keepAlive": true,
+          "createdAt": "2026-09-04T00:00:00Z",
+          "updatedAt": "2026-09-04T00:00:00Z",
+          "startedAt": "2026-09-04T00:00:00Z",
+          "expiresAt": "2026-09-05T00:00:00Z"
+        }
+      },
+      {
+        "json": {
+          "id": "s1",
+          "projectId": "project",
+          "status": "COMPLETED",
+          "region": "us-west-2",
+          "keepAlive": true,
+          "createdAt": "2026-09-04T00:00:00Z",
+          "updatedAt": "2026-09-04T00:00:00Z",
+          "startedAt": "2026-09-04T00:00:00Z",
+          "expiresAt": "2026-09-05T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "status": "COMPLETED",
+        "changed": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        },
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "x-bb-api-key": "fixture"
+          },
+          "body": {
+            "status": "REQUEST_RELEASE",
+            "projectId": "project"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.close-terminal",
+    "task": "browserbase.closeSession",
+    "pythonExport": "close_session",
+    "input": {
+      "sessionId": "s1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "s1",
+          "projectId": "project",
+          "status": "COMPLETED",
+          "region": "us-west-2",
+          "keepAlive": true,
+          "createdAt": "2026-09-04T00:00:00Z",
+          "updatedAt": "2026-09-04T00:00:00Z",
+          "startedAt": "2026-09-04T00:00:00Z",
+          "expiresAt": "2026-09-05T00:00:00Z"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "status": "COMPLETED",
+        "changed": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.runActions",
+    "task": "browserbase.runActions",
+    "pythonExport": "run_actions",
+    "input": {
+      "sessionId": "s1",
+      "actions": [
+        {
+          "type": "goto",
+          "url": "https://example.org"
+        },
+        {
+          "type": "fill",
+          "selector": "input",
+          "value": "hi"
+        },
+        {
+          "type": "click",
+          "selector": "button"
+        },
+        {
+          "type": "extractText",
+          "selector": "main",
+          "maxBytes": 3
+        }
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "wsUrl": "wss://fixture"
+        }
+      }
+    ],
+    "realSdk": true,
+    "browser": {
+      "text": "héllo",
+      "title": "Fixture",
+      "url": "https://example.org"
+    },
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "actions": [
+          {
+            "index": 0,
+            "type": "goto",
+            "url": "https://example.org",
+            "title": "Fixture",
+            "text": null
+          },
+          {
+            "index": 1,
+            "type": "fill",
+            "url": "https://example.org",
+            "title": "Fixture",
+            "text": null
+          },
+          {
+            "index": 2,
+            "type": "click",
+            "url": "https://example.org",
+            "title": "Fixture",
+            "text": null
+          },
+          {
+            "index": 3,
+            "type": "extractText",
+            "url": "https://example.org",
+            "title": "Fixture",
+            "text": {
+              "text": "hé",
+              "byteCount": 6,
+              "returnedBytes": 3,
+              "maxBytes": 3,
+              "truncated": true
+            }
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1/debug",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.captureScreenshot",
+    "task": "browserbase.captureScreenshot",
+    "pythonExport": "capture_screenshot",
+    "input": {
+      "sessionId": "s1"
+    },
+    "responses": [
+      {
+        "json": {
+          "wsUrl": "wss://fixture"
+        }
+      }
+    ],
+    "realSdk": true,
+    "browser": {
+      "base64": "aGVsbG8="
+    },
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "screenshot": {
+          "base64": "aGVsbG8=",
+          "contentType": "image/png",
+          "byteCount": 5,
+          "maxBytes": 524288,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1/debug",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.uploadFiles",
+    "task": "browserbase.uploadFiles",
+    "pythonExport": "upload_files",
+    "input": {
+      "sessionId": "s1",
+      "files": [
+        {
+          "name": "file.txt",
+          "contentType": "text/plain",
+          "base64": "aGVsbG8="
+        }
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "message": "ok"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "files": [
+          {
+            "name": "file.txt",
+            "contentType": "text/plain",
+            "byteCount": 5
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1/uploads",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          },
+          "body": [
+            {
+              "name": "file",
+              "filename": "file.txt",
+              "contentType": "text/plain",
+              "base64": "aGVsbG8="
+            }
+          ]
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.listDownloads",
+    "task": "browserbase.listDownloads",
+    "pythonExport": "list_downloads",
+    "input": {
+      "sessionId": "s1"
+    },
+    "responses": [
+      {
+        "base64": "UEsDBBQAAAAIAC2gJF2GphA2BwAAAAUAAAAIAAAAZmlsZS50eHTLSM3JyQcAUEsBAhQDFAAAAAgALaAkXYamEDYHAAAABQAAAAgAAAAAAAAAAAAAAIABAAAAAGZpbGUudHh0UEsFBgAAAAABAAEANgAAAC0AAAAAAA==",
+        "headers": {
+          "content-type": "application/zip"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "downloads": [
+          {
+            "downloadId": "eyJzZXNzaW9uSWQiOiJzMSIsIm5hbWUiOiJmaWxlLnR4dCJ9",
+            "sessionId": "s1",
+            "filename": "file.txt",
+            "contentType": "text/plain",
+            "byteCount": 5,
+            "checksum": "3610a686",
+            "createdAt": ""
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "available": 1,
+          "limit": 20,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1/downloads",
+          "method": "GET",
+          "headers": {
+            "accept": "application/zip",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.getDownload",
+    "task": "browserbase.getDownload",
+    "pythonExport": "get_download",
+    "input": {
+      "downloadId": "eyJzZXNzaW9uSWQiOiJzMSIsIm5hbWUiOiJmaWxlLnR4dCJ9"
+    },
+    "responses": [
+      {
+        "base64": "UEsDBBQAAAAIAC2gJF2GphA2BwAAAAUAAAAIAAAAZmlsZS50eHTLSM3JyQcAUEsBAhQDFAAAAAgALaAkXYamEDYHAAAABQAAAAgAAAAAAAAAAAAAAIABAAAAAGZpbGUudHh0UEsFBgAAAAABAAEANgAAAC0AAAAAAA==",
+        "headers": {
+          "content-type": "application/zip"
+        }
+      },
+      {
+        "base64": "UEsDBBQAAAAIAC2gJF2GphA2BwAAAAUAAAAIAAAAZmlsZS50eHTLSM3JyQcAUEsBAhQDFAAAAAgALaAkXYamEDYHAAAABQAAAAgAAAAAAAAAAAAAAIABAAAAAGZpbGUudHh0UEsFBgAAAAABAAEANgAAAC0AAAAAAA==",
+        "headers": {
+          "content-type": "application/zip"
+        }
+      }
+    ],
+    "realSdk": true,
+    "pythonResponses": [
+      {
+        "base64": "UEsDBBQAAAAIAC2gJF2GphA2BwAAAAUAAAAIAAAAZmlsZS50eHTLSM3JyQcAUEsBAhQDFAAAAAgALaAkXYamEDYHAAAABQAAAAgAAAAAAAAAAAAAAIABAAAAAGZpbGUudHh0UEsFBgAAAAABAAEANgAAAC0AAAAAAA==",
+        "headers": {
+          "content-type": "application/zip"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "downloadId": "eyJzZXNzaW9uSWQiOiJzMSIsIm5hbWUiOiJmaWxlLnR4dCJ9",
+        "sessionId": "s1",
+        "filename": "file.txt",
+        "contentType": "text/plain",
+        "byteCount": 5,
+        "checksum": "3610a686",
+        "createdAt": "",
+        "content": {
+          "base64": "aGVsbG8=",
+          "contentType": "text/plain",
+          "byteCount": 5,
+          "maxBytes": 1048576,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1/downloads",
+          "method": "GET",
+          "headers": {
+            "accept": "application/zip",
+            "x-bb-api-key": "fixture"
+          }
+        },
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1/downloads",
+          "method": "GET",
+          "headers": {
+            "accept": "application/zip",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    },
+    "pythonRequests": [
+      {
+        "url": "https://api.browserbase.com/v1/sessions/s1/downloads",
+        "method": "GET",
+        "headers": {
+          "accept": "application/zip",
+          "x-bb-api-key": "fixture"
+        }
+      }
+    ]
+  },
+  {
+    "id": "browserbase.getSessionLogs",
+    "task": "browserbase.getSessionLogs",
+    "pythonExport": "get_session_logs",
+    "input": {
+      "sessionId": "s1"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "method": "test",
+            "pageId": 1,
+            "request": {
+              "params": {
+                "hello": "world"
+              }
+            },
+            "response": {
+              "rawBody": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "logs": [
+          {
+            "method": "test",
+            "pageId": 1,
+            "timestamp": null,
+            "request": {
+              "text": "{\"hello\":\"world\"}",
+              "byteCount": 17,
+              "returnedBytes": 17,
+              "maxBytes": 262144,
+              "truncated": false
+            },
+            "response": {
+              "text": "ok",
+              "byteCount": 2,
+              "returnedBytes": 2,
+              "maxBytes": 262127,
+              "truncated": false
+            }
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "available": 1,
+          "limit": 100,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1/logs",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.getSessionReplay",
+    "task": "browserbase.getSessionReplay",
+    "pythonExport": "get_session_replay",
+    "input": {
+      "sessionId": "s1"
+    },
+    "responses": [
+      {
+        "json": {
+          "pages": [
+            {
+              "pageId": "page",
+              "startTimeMs": 0,
+              "url": "https://replay.example"
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "sessionId": "s1",
+        "pages": [
+          {
+            "pageId": "page",
+            "startedAt": "1970-01-01T00:00:00.000Z",
+            "endedAt": null,
+            "playlistUrl": "https://replay.example"
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "available": 1,
+          "limit": 20,
+          "truncated": false
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/sessions/s1/replays",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.empty-key",
+    "task": "browserbase.createSession",
+    "pythonExport": "create_session",
+    "input": {
+      "idempotencyKey": " "
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "createSession requires a non-empty idempotencyKey so a retry can find the existing session instead of starting a second paid one.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.empty-actions",
+    "task": "browserbase.runActions",
+    "pythonExport": "run_actions",
+    "input": {
+      "sessionId": "s1",
+      "actions": []
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "runActions accepts 1 to 50 actions, received 0.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.png-quality",
+    "task": "browserbase.captureScreenshot",
+    "pythonExport": "capture_screenshot",
+    "input": {
+      "sessionId": "s1",
+      "quality": 2
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "quality is only valid for jpeg screenshots.",
+      "retry": {
+        "maxRetries": 0,
+        "waitDurationMs": 0
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "browserbase.context-absent",
+    "task": "browserbase.deleteContext",
+    "pythonExport": "delete_context",
+    "input": {
+      "contextId": "gone"
+    },
+    "responses": [
+      {
+        "json": {},
+        "status": 404
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "contextId": "gone",
+        "deleted": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.browserbase.com/v1/contexts/gone",
+          "method": "DELETE",
+          "headers": {
+            "accept": "*/*",
+            "content-type": "application/json",
+            "x-bb-api-key": "fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]

@@ -15,3 +15,5 @@
 | [0011](0011-media-and-database-adapters.md) | Media validation and database adapters | Accepted |
 | [0012](0012-postgres-native-placeholders.md) | Native PostgreSQL placeholders and JSON results | Accepted |
 | [0013](0013-control-plane-and-model-rest-adapters.md) | Control-plane and model REST adapters | Accepted |
+
+- [ADR-0014: Browser sessions and bounded artifacts](0014-browser-session-adapters-and-bounds.md)

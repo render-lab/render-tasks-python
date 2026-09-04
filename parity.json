@@ -128,43 +128,79 @@
       "sourceDistribution": "@render-lab/tasks-browserbase",
       "pythonDistribution": "render-lab-tasks-browserbase",
       "pythonImport": "render_lab_tasks_browserbase",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "browserbase.captureScreenshot": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.closeSession": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.createContext": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.createSession": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.deleteContext": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.getDownload": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.getSession": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.getSessionLogs": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.getSessionReplay": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.listDownloads": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.runActions": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         },
         "browserbase.uploadFiles": {
-          "status": "not-started"
+          "status": "implemented",
+          "contractTests": "passed-with-documented-deviation",
+          "liveVerification": "not-run",
+          "deviation": "docs/adr/0014-browser-session-adapters-and-bounds.md"
         }
       }
     },

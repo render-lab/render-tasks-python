@@ -23,7 +23,13 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    if(init.body instanceof FormData) {
      body=[];for(const [name,value] of init.body.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name.replace(/^blob_\d+$/, "blob_0"),contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
    }
-   if(fixture.realSdk)delete headers['user-agent'];
+   if(fixture.realSdk)for(const key of Object.keys(headers))if(key==='user-agent'||key==='content-length'||key.startsWith('x-stainless-'))delete headers[key];
+   if(headers['content-type']?.startsWith('multipart/form-data') && !(init.body instanceof FormData)) {
+     const chunks=[];for await(const chunk of init.body)chunks.push(Buffer.from(chunk));
+     const form=await new Response(Buffer.concat(chunks),{headers:{'content-type':headers['content-type']}}).formData();
+     body=[];for(const [name,value] of form.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name,contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
+   }
+   if(headers['content-type']?.startsWith('multipart/form-data') || init.body instanceof FormData)delete headers['content-type'];
    calls.push({url,method:init.method||'GET',headers,...(body !== undefined ? {body} : {})});
    if(fixture.realSdk)return new Response(res.base64 ? Buffer.from(res.base64,'base64') : res.text ?? JSON.stringify(res.json),{status:res.status||200,headers:res.headers||{'content-type':'application/json'}});
    return {ok:(res.status||200)<300 && (res.status||200)>=200,status:res.status||200,url:res.url||url,headers:new Headers(res.headers||{}),text:async()=>res.text ?? JSON.stringify(res.json),json:async()=>{if('json' in res)return res.json;return JSON.parse(res.text);}};
@@ -50,6 +56,10 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
+    if(name==='@browserbasehq/sdk'){const real=require(path.resolve(vendorModule));return {...real,default:class{constructor(config){return new real.default({...config,fetch});}}};}
+    if(name==='playwright-core')return {chromium:{connectOverCDP:async()=>({contexts:()=>[{pages:()=>[{
+      goto:async()=>{},locator:()=>({click:async()=>{},fill:async()=>{},press:async()=>{},selectOption:async()=>{},waitFor:async()=>{},innerText:async()=>fixture.browser.text}),keyboard:{press:async()=>{}},screenshot:async()=>Buffer.from(fixture.browser.base64,'base64'),url:()=>fixture.browser.url,title:async()=>fixture.browser.title
+    }]}],close:async()=>{}})}};
     if(name==='replicate')return {default:require(path.resolve(vendorModule))};
     if(name==='@render-lab/media-contract')return load(path.join(source,'packages/media-contract/src/index.ts'));
     if(name==='@render-lab/tasks-core')return load(path.join(source,'packages/tasks-core/src/index.ts'));
