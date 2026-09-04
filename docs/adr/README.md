@@ -9,3 +9,4 @@
 | [0005](0005-sdk-singleton-list-results.md) | Normalize singleton SDK list results in examples | Accepted |
 | [0006](0006-shared-http-and-batch-contract-fixtures.md) | Shared HTTP and batch contract fixtures | Accepted |
 | [0007](0007-current-jira-search-and-worker-uploads.md) | Current Jira search and Cloudflare Worker uploads | Accepted |
+| [0008](0008-google-oauth-and-content-bounds.md) | Google OAuth and bounded content helpers | Accepted |

@@ -15,6 +15,13 @@ at call time, per-call headers override defaults, empty/malformed JSON maps to N
 like the TS reference, and every request makes one attempt. Polling checks once and
 throws so the durable task policy schedules the next attempt; it never sleeps.
 
-Remaining TS helpers (bounded media, Google OAuth, cadence construction, and the
-opt-in in-process retry exception) are not ported in this subset. Vendor packages
+Source version 0.1.1 (unreleased) additionally provides UTF-8 byte budgets from
+`.bounded` and lazy Google access-token refresh from `.google_auth`. The OAuth
+helper accepts either `GOOGLE_ACCESS_TOKEN` or `GOOGLE_CLIENT_ID`,
+`GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN`; it shares concurrent refreshes
+and caches tokens for the caller-owned client's lifetime with a 60-second margin.
+Default task dependencies live for one operation, so reuse an injected client
+when cross-call caching is useful. Failed OAuth responses never echo their body.
+
+Cadence construction and the opt-in in-process retry exception remain unported. Vendor packages
 own their explicit Render Retry values. No Render SDK dependency or registration.

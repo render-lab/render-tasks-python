@@ -85,7 +85,7 @@ class HttpClient:
         *,
         method: str = "GET",
         body: Any = _MISSING,
-        raw_body: str | None = None,
+        raw_body: str | bytes | None = None,
         headers: Mapping[str, str] | None = None,
         response_type: str = "json",
     ) -> Any:
