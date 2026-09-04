@@ -34,3 +34,6 @@ and otherwise uses capped exponential full jitter. Transport errors propagate.
 Sleep and randomness are injectable. All pack defaults remain single-attempt.
 `.signatures` provides pure byte comparisons, HMAC encoding, header parsing,
 and timestamp-window mechanisms for vendor-owned webhook adapters.
+
+`.http.throw_if_not_ok(response, label)` preserves HTTP status even when reading
+the error body fails. Cancellation is never swallowed.

@@ -96,3 +96,16 @@ async def test_retry_after_above_budget_propagates_without_sleep():
                 retry=HttpRetryOptions(max_retries=2, base_delay_ms=100, sleep=sleep),
             ).call("/a")
     assert len(calls) == 1
+
+
+async def test_http_error_survives_unreadable_response_body():
+    from render_lab_tasks_core.http import throw_if_not_ok
+
+    class BrokenBody(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            raise httpx.ReadError("broken stream")
+            yield b""  # pragma: no cover
+
+    with pytest.raises(ApiError, match="API failed: 503") as error:
+        await throw_if_not_ok(httpx.Response(503, stream=BrokenBody()), "API")
+    assert error.value.status == 503

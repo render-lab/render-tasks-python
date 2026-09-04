@@ -25,12 +25,12 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    }
    if(Buffer.isBuffer(body)||ArrayBuffer.isView(body))body=Buffer.from(body).toString('utf8');
    if(fixture.realSdk)for(const key of Object.keys(headers))if(key==='user-agent'||key==='x-stripe-client-user-agent'||key==='content-length'||key.startsWith('x-stainless-')||key.startsWith('x-fern-'))delete headers[key];
-   if(headers['content-type']?.startsWith('multipart/form-data') && !(init.body instanceof FormData)) {
+   if(fixture.realSdk && headers['content-type']?.startsWith('multipart/form-data') && !(init.body instanceof FormData)) {
      const chunks=[];if(Buffer.isBuffer(init.body))chunks.push(init.body);else for await(const chunk of init.body)chunks.push(Buffer.from(chunk));
      const form=await new Response(Buffer.concat(chunks),{headers:{'content-type':headers['content-type']}}).formData();
      body=[];for(const [name,value] of form.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name,contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
    }
-   if(headers['content-type']?.startsWith('multipart/form-data') || init.body instanceof FormData)delete headers['content-type'];
+   if((fixture.realSdk && headers['content-type']?.startsWith('multipart/form-data')) || init.body instanceof FormData)delete headers['content-type'];
    calls.push({url,method:init.method||'GET',headers,...(body !== undefined ? {body} : {})});
    if(fixture.realSdk)return new Response(res.base64 ? Buffer.from(res.base64,'base64') : res.text ?? JSON.stringify(res.json),{status:res.status||200,headers:res.headers||{'content-type':'application/json'}});
    return {ok:(res.status||200)<300 && (res.status||200)>=200,status:res.status||200,url:res.url||url,headers:new Headers(res.headers||{}),text:async()=>res.text ?? JSON.stringify(res.json),json:async()=>{if('json' in res)return res.json;return JSON.parse(res.text);}};

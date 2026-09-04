@@ -127,6 +127,18 @@ class HttpRetryOptions:
         return self.random() * ceiling
 
 
+async def throw_if_not_ok(response: httpx.Response, label: str) -> None:
+    """Report HTTP failure even when its response body cannot be read."""
+    if response.is_success:
+        return
+    try:
+        await response.aread()
+        detail = response.text
+    except Exception:
+        detail = ""
+    raise ApiError(response.status_code, f"{label} failed: {response.status_code} {detail}".strip())
+
+
 class HttpClient:
     def __init__(
         self,
@@ -175,11 +187,7 @@ class HttpClient:
             await response.aclose()
             await self.retry.sleep(delay)
             attempt += 1
-        if not response.is_success:
-            raise ApiError(
-                response.status_code,
-                f"{self.label} {path} failed: {response.status_code} {response.text}".strip(),
-            )
+        await throw_if_not_ok(response, f"{self.label} {path}")
         if response_type == "text":
             return response.text
         try:

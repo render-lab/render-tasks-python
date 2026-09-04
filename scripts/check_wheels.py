@@ -1,6 +1,7 @@
 """Build sdists/wheels and verify each pack outside the editable workspace."""
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -34,6 +35,7 @@ def main() -> None:
         for wheel in wheels:
             module = wheel.name.split("-", 1)[0]
             with zipfile.ZipFile(wheel) as archive:
+                has_webhooks = f"{module}/webhooks.py" in archive.namelist()
                 has_tasks = f"{module}/tasks.py" in archive.namelist()
                 if has_tasks:
                     modules.append(module)
@@ -66,6 +68,11 @@ def main() -> None:
             code = (
                 f"import {module}, sys; "
                 "assert 'render' not in sys.modules; "
+                + (
+                    f"import {module}.webhooks; assert 'render' not in sys.modules; "
+                    if has_webhooks
+                    else ""
+                )
                 + (f"from {module}.tasks import app; print(app); " if has_tasks else "")
                 + f"assert '.venv' not in {module}.__file__; "
                 "print('Verified import')"
@@ -80,8 +87,14 @@ def main() -> None:
         )
         apps = ", ".join(f"app{i}" for i in range(len(modules)))
         if modules:
+            inventory = json.loads((ROOT / "parity.json").read_text())["packages"]
+            count = sum(len(p["tasks"]) for p in inventory if p["pythonImport"] in modules)
             code = (
-                f"from render import Workflows\n{imports}\nprint(Workflows.from_workflows({apps}))"
+                f"from render import Workflows\n{imports}\n"
+                f"combined = Workflows.from_workflows({apps})\n"
+                f"assert len(combined._registry.get_task_names()) == {count}\n"
+                "print('Verified combined task registry', "
+                "len(combined._registry.get_task_names()))"
             )
             run(python, "-I", "-c", code, cwd=temp)
         else:
