@@ -174,3 +174,64 @@ async def test_skill_composition_and_cached_file():
         {"prompt": "hi", "skills": ["file:SKILL.md"], "system": "Caller"},
         deps=LlmDeps(chat=chat, skills=deps),
     ) == {"text": "ok", "model": "test"}
+
+
+@pytest.mark.parametrize("arguments", ['{"x":NaN}', '{"x":[Infinity]}', '{"x":1e999}'])
+async def test_structured_rejects_nonfinite_values(arguments):
+    import httpx
+    from render_lab_tasks_llm.structured import structured
+
+    def handle(request):
+        return httpx.Response(
+            200,
+            json={
+                "id": "c1",
+                "created": 0,
+                "object": "chat.completion",
+                "model": "test",
+                "choices": [
+                    {
+                        "index": 0,
+                        "finish_reason": "tool_calls",
+                        "message": {
+                            "role": "assistant",
+                            "tool_calls": [
+                                {
+                                    "id": "t1",
+                                    "type": "function",
+                                    "function": {"name": "emit", "arguments": arguments},
+                                }
+                            ],
+                        },
+                    }
+                ],
+            },
+        )
+
+    with pytest.raises(ValueError):
+        await structured(
+            {"model": "openai/test", "messages": [], "schema": {}},
+            env={"OPENAI_API_KEY": "fixture"},
+            transport=httpx.MockTransport(handle),
+        )
+
+
+async def test_embedding_without_usage():
+    import httpx
+    from render_lab_tasks_llm.embedding import embed_texts
+
+    result = await embed_texts(
+        {"model": "openai/test", "texts": ["a"]},
+        env={"OPENAI_API_KEY": "fixture"},
+        transport=httpx.MockTransport(
+            lambda _: httpx.Response(
+                200,
+                json={
+                    "data": [{"index": 0, "embedding": [1.0]}],
+                    "model": "test",
+                    "object": "list",
+                },
+            )
+        ),
+    )
+    assert result == {"embeddings": [[1.0]], "model": "test", "usage": {}}

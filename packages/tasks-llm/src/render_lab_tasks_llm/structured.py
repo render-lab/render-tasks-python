@@ -51,6 +51,7 @@ async def structured(
                     f'llm: model returned no tool_use block for "{name}" (stop_reason: '
                     f"{response.stop_reason})."
                 )
+            json.dumps(block.input, allow_nan=False)
             if not isinstance(block.input, dict):
                 raise ValueError("llm: tool input must be a JSON object")
             return {
@@ -99,7 +100,13 @@ async def structured(
                 f'llm: model returned no tool call for "{name}" (finish_reason: '
                 f"{choice.finish_reason if choice else 'undefined'})."
             )
-        data = json.loads(args)
+        data = json.loads(
+            args,
+            parse_constant=lambda value: (_ for _ in ()).throw(
+                ValueError(f"Invalid JSON number: {value}")
+            ),
+        )
+        json.dumps(data, allow_nan=False)
         if not isinstance(data, dict):
             raise ValueError("llm: tool input must be a JSON object")
         result: StructuredResult = {

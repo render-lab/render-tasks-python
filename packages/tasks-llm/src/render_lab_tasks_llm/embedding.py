@@ -42,7 +42,11 @@ async def embed_texts(
         return {
             "embeddings": [item.embedding for item in sorted(response.data, key=lambda d: d.index)],
             "model": resolved.model,
-            "usage": {"inputTokens": response.usage.prompt_tokens},
+            "usage": (
+                {"inputTokens": response.usage.prompt_tokens}
+                if response.usage is not None and response.usage.prompt_tokens is not None
+                else {}
+            ),
         }
 
 

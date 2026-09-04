@@ -1,8 +1,8 @@
 # render-lab-tasks-llm
 
-Provider-agnostic `llm.classify` and `llm.summarize` tasks for Render Workflows.
-This is a starter subset of the TypeScript pack. Other LLM tasks, including
-ledger opening/reporting and skill loading, have not yet been ported.
+Provider-agnostic LLM tasks for Render Workflows. This checkout implements all
+13 registered tasks. The published 0.1.0 starter release currently contains only
+classification and summarization; use the workspace checkout for the expanded surface.
 
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-llm/) with Python 3.12+:
 
