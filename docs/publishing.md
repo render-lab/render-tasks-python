@@ -7,6 +7,9 @@ No LICENSE file or package license declaration has been selected yet.
 
 ## Configure PyPI Trusted Publishing
 
+All three pending publishers below were registered and visually verified on
+2026-09-04 under R4ph_t. These instructions also document the setup for future packs.
+
 Create an individual PyPI account, verify its email, and enable two-factor
 authentication. Open [account publishing](https://pypi.org/manage/account/publishing/)
 and add three pending GitHub publishers, one for each project name:

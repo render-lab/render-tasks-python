@@ -140,9 +140,9 @@ are distributed between repositories.
 
 The GitHub/Slack foundation, LLM classify/summarize, and issue-triage composition
 now pass local and hosted Render verification. CI is active on Python 3.12–3.14,
-and a release rehearsal passes without publication. Next, configure the pending
-PyPI publishers, agree on licensing/public release, and build shared parity
-fixtures. Production restart/replay needs separate verification.
+and a release rehearsal passes without publication. The three pending PyPI
+publishers are configured. Next, agree on licensing/public release and build
+shared parity fixtures. Production restart/replay needs separate verification.
 
 ## References
 

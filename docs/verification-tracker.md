@@ -129,3 +129,19 @@ The release workflow now selects distinct environments: pypi for the GitHub pack
 pypi-slack for Slack, and pypi-llm for LLM. Each permits main and requires R4ph-t
 review. The first GitHub pending publisher can stay unchanged. Workflow syntax
 was validated with actionlint; no package was published to test this correction.
+
+## Pending PyPI publishers registered on 2026-09-04
+
+Verified the signed-in PyPI account R4ph_t's pending publisher table. The existing
+GitHub pack entry was preserved; Slack and LLM were added through the browser.
+All three target render-lab/render-tasks-python and publish.yml:
+
+| Project | Environment |
+| --- | --- |
+| render-lab-tasks-github | pypi |
+| render-lab-tasks-slack | pypi-slack |
+| render-lab-tasks-llm | pypi-llm |
+
+PyPI displayed each entry after submission. These are pending publishers only;
+no registry upload, project creation, or OIDC exchange has been performed.
+License selection and authorization for the first public release remain pending.
