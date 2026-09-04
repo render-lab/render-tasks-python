@@ -115,3 +115,13 @@ async def test_ts_contract(case):
             assert sorted(parse_qsl(actual_body)) == sorted(parse_qsl(wanted_body))
         else:
             assert actual_body == wanted_body
+
+
+def test_mixed_lists_and_unicode_boundaries():
+    from render_lab_tasks_notion.markdown import blocks_to_markdown, markdown_to_blocks
+
+    text = "- bullet\n1. first\n2. second\n  - nested\n  1. nested first"
+    assert blocks_to_markdown(markdown_to_blocks(text)) == text
+    rich = markdown_to_blocks("😀" * 2001)[0]["paragraph"]["rich_text"]
+    assert [len(item["text"]["content"]) for item in rich] == [2000, 1]
+    assert "".join(item["text"]["content"] for item in rich) == "😀" * 2001

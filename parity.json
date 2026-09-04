@@ -2079,7 +2079,8 @@
           "liveVerification": "not-run"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "deviation": "docs/adr/0018-python-unicode-text-boundaries.md"
     },
     {
       "sourceDistribution": "@render-lab/tasks-pagerduty",

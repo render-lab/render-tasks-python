@@ -16,3 +16,7 @@ Upserts preserve the TS title/property matching and duplicate cleanup behavior.
 Markdown supports headings, nested lists, to-dos, quotes, code, tables, inline
 styles and links. Append/create requests split at 100 blocks; rich text splits at
 2000 characters. Retrieval renders children only when supplied inline by the API.
+
+Rich-text chunks count Unicode code points, preserving whole characters. The TS
+implementation counts UTF-16 units and can split surrogate pairs; Python keeps
+valid Unicode throughout the JSON boundary (ADR-0018).

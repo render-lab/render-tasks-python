@@ -23,3 +23,5 @@
 - [ADR-0016: ElevenLabs media delivery](0016-elevenlabs-media-delivery.md)
 
 - [ADR-0017: E2B async SDK and artifact limits](0017-e2b-async-sdk-and-artifact-limits.md)
+
+- [0018: Preserve Unicode characters at text boundaries](0018-python-unicode-text-boundaries.md)

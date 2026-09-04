@@ -5,12 +5,12 @@ from __future__ import annotations
 from typing import Any, Literal, NotRequired, TypedDict
 
 
-class CreateCommentInputParentVariant2(TypedDict):
+class BlockCommentParent(TypedDict):
     type: Literal["block_id"]
     blockId: str
 
 
-class CreateCommentInputParentVariant1(TypedDict):
+class PageCommentParent(TypedDict):
     type: Literal["page_id"]
     pageId: str
 
@@ -142,7 +142,7 @@ class NotionRichTextInput(TypedDict):
 
 
 class CreateCommentInput(TypedDict):
-    parent: CreateCommentInputParentVariant1 | CreateCommentInputParentVariant2
+    parent: PageCommentParent | BlockCommentParent
     text: NotRequired[str]
     richText: NotRequired[list[NotionRichTextInput]]
 

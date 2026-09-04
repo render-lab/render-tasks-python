@@ -429,7 +429,8 @@ def blocks_to_markdown(blocks: list[Any]) -> str:
             if kind in ("heading_1", "heading_2", "heading_3"):
                 lines.append("#" * int(kind[-1]) + " " + text)
             elif kind in ("bulleted_list_item", "numbered_list_item", "to_do"):
-                numbered += 1
+                if kind == "numbered_list_item":
+                    numbered += 1
                 prefix = (
                     "- "
                     if kind == "bulleted_list_item"
