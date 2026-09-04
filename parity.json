@@ -1932,7 +1932,10 @@
       "version": "0.1.0",
       "tasks": {
         "llm.chat": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "chat_turn",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.classify": {
           "status": "implemented",
@@ -1943,34 +1946,63 @@
           "differences": [
             "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend.",
             "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
-          ]
+          ],
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.complete": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "complete",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.costReport": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cost_report",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.embed": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "embed",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.extract": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "extract",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.extractStrict": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "extract_strict",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.loadSkill": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "load_skill",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.moderate": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "moderate",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.openCostLedger": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "open_cost_ledger",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.rerank": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "rerank",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.summarize": {
           "status": "implemented",
@@ -1981,12 +2013,19 @@
           "differences": [
             "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend.",
             "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
-          ]
+          ],
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "llm.translate": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "translate",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete",
+      "deviation": "docs/adr/0019-complete-llm-provider-contract.md"
     },
     {
       "sourceDistribution": "@render-lab/tasks-notion",

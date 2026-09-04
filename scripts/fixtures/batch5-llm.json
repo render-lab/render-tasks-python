@@ -1,0 +1,758 @@
+[
+  {
+    "id": "llm.complete",
+    "task": "llm.complete",
+    "pythonExport": "complete",
+    "sourceFile": "complete.ts",
+    "implExport": "completeImpl",
+    "input": {
+      "prompt": "hello",
+      "model": "openai/fixture",
+      "system": "Be concise"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "chat",
+        "result": {
+          "text": "hello",
+          "model": "fixture",
+          "provider": "openai",
+          "stopReason": "length",
+          "usage": {
+            "inputTokens": 10,
+            "outputTokens": 3
+          }
+        }
+      }
+    ],
+    "environment": {},
+    "expected": {
+      "output": {
+        "text": "hello",
+        "model": "fixture",
+        "stopReason": "length",
+        "usage": {
+          "inputTokens": 10,
+          "outputTokens": 3
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "chat",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "system": "Be concise",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "hello"
+                }
+              ],
+              "maxTokens": 1024
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.chat",
+    "task": "llm.chat",
+    "pythonExport": "chat_turn",
+    "sourceFile": "chatTurn.ts",
+    "implExport": "chatTurnImpl",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        },
+        {
+          "role": "assistant",
+          "content": "hello"
+        }
+      ],
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "chat",
+        "result": {
+          "text": "hello",
+          "model": "fixture",
+          "provider": "openai",
+          "stopReason": "length",
+          "usage": {
+            "inputTokens": 10,
+            "outputTokens": 3
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "text": "hello",
+        "model": "fixture",
+        "stopReason": "length",
+        "usage": {
+          "inputTokens": 10,
+          "outputTokens": 3
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "chat",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "hi"
+                },
+                {
+                  "role": "assistant",
+                  "content": "hello"
+                }
+              ],
+              "maxTokens": 1024
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.extract",
+    "task": "llm.extract",
+    "pythonExport": "extract",
+    "sourceFile": "extract.ts",
+    "implExport": "extractImpl",
+    "input": {
+      "text": "Ada 42",
+      "schema": {
+        "name": "",
+        "age": 0
+      },
+      "instructions": "Do it",
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "chat",
+        "result": {
+          "text": "```json\n{\"name\":\"Ada\",\"age\":42}\n```",
+          "model": "fixture",
+          "provider": "openai",
+          "stopReason": "length",
+          "usage": {
+            "inputTokens": 10,
+            "outputTokens": 3
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "data": {
+          "name": "Ada",
+          "age": 42
+        },
+        "model": "fixture",
+        "usage": {
+          "inputTokens": 10,
+          "outputTokens": 3
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "chat",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "system": "You are a precise information extractor. Read the source text and return a single JSON object matching the requested shape, and nothing else. Do not add commentary, code fences, or fields outside the shape.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Do it\n\nSource text:\n\"\"\"\nAda 42\n\"\"\"\n\nExtract the fields described by this shape and return JSON matching it (same keys). Use null when a value isn't present.\n{\n  \"name\": \"\",\n  \"age\": 0\n}"
+                }
+              ],
+              "maxTokens": 1024
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.extract-invalid",
+    "task": "llm.extract",
+    "pythonExport": "extract",
+    "sourceFile": "extract.ts",
+    "implExport": "extractImpl",
+    "input": {
+      "text": "Ada",
+      "schema": {},
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "chat",
+        "result": {
+          "text": "broken",
+          "model": "fixture",
+          "provider": "openai",
+          "stopReason": "length",
+          "usage": {
+            "inputTokens": 10,
+            "outputTokens": 3
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "llm.extract: model did not return parseable JSON. Response: broken",
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "chat",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "system": "You are a precise information extractor. Read the source text and return a single JSON object matching the requested shape, and nothing else. Do not add commentary, code fences, or fields outside the shape.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Source text:\n\"\"\"\nAda\n\"\"\"\n\nExtract the fields described by this shape and return JSON matching it (same keys). Use null when a value isn't present.\n{}"
+                }
+              ],
+              "maxTokens": 1024
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.extractStrict",
+    "task": "llm.extractStrict",
+    "pythonExport": "extract_strict",
+    "sourceFile": "extractStrict.ts",
+    "implExport": "extractStrictImpl",
+    "input": {
+      "text": "Ada",
+      "schema": {
+        "type": "object"
+      },
+      "model": "openai/fixture",
+      "instructions": "exact"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "structured",
+        "result": {
+          "data": {
+            "name": "Ada"
+          },
+          "model": "fixture",
+          "provider": "openai",
+          "usage": {
+            "inputTokens": 10,
+            "outputTokens": 3
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "data": {
+          "name": "Ada"
+        },
+        "model": "fixture",
+        "usage": {
+          "inputTokens": 10,
+          "outputTokens": 3
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "structured",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "system": "You extract structured fields from text. Use only what the text states; never invent a value. Call the provided tool exactly once.\n\nexact",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Ada"
+                }
+              ],
+              "maxTokens": 1024,
+              "schema": {
+                "type": "object"
+              },
+              "toolName": "emit"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.translate",
+    "task": "llm.translate",
+    "pythonExport": "translate",
+    "sourceFile": "translate.ts",
+    "implExport": "translateImpl",
+    "input": {
+      "text": "Hi",
+      "targetLang": "fr",
+      "sourceLang": "en",
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "chat",
+        "result": {
+          "text": " Bonjour ",
+          "model": "fixture",
+          "provider": "openai",
+          "stopReason": "length",
+          "usage": {
+            "inputTokens": 10,
+            "outputTokens": 3
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "text": "Bonjour",
+        "targetLang": "fr",
+        "model": "fixture",
+        "usage": {
+          "inputTokens": 10,
+          "outputTokens": 3
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "chat",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "system": "You are a professional translator. Translate the text faithfully, preserving meaning, tone, and formatting. Output only the translation, with no preamble, notes, or quotation marks.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Translate the following text from en into fr:\n\"\"\"\nHi\n\"\"\""
+                }
+              ],
+              "maxTokens": 512
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.moderate",
+    "task": "llm.moderate",
+    "pythonExport": "moderate",
+    "sourceFile": "moderate.ts",
+    "implExport": "moderateImpl",
+    "input": {
+      "text": "text",
+      "categories": [
+        "spam",
+        "violence"
+      ],
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "chat",
+        "result": {
+          "text": "{\"categories\":[\"spam\",\"spam\",\"invented\",3],\"reasoning\":\"test\"}",
+          "model": "fixture",
+          "provider": "openai",
+          "stopReason": "length",
+          "usage": {
+            "inputTokens": 10,
+            "outputTokens": 3
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "flagged": true,
+        "categories": [
+          "spam"
+        ],
+        "reasoning": "test",
+        "model": "fixture",
+        "usage": {
+          "inputTokens": 10,
+          "outputTokens": 3
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "chat",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "system": "You are a content-safety classifier. Decide which of the provided policy categories the text violates, using only names from that set. Respond with a single JSON object and nothing else.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Text to review:\n\"\"\"\ntext\n\"\"\"\n\nPolicy categories:\n- spam\n- violence\n\nRespond as JSON: {\"categories\": string[], \"reasoning\": string}. List only the categories above that the text violates; use an empty array if none apply."
+                }
+              ],
+              "maxTokens": 512
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.rerank",
+    "task": "llm.rerank",
+    "pythonExport": "rerank",
+    "sourceFile": "rerank.ts",
+    "implExport": "rerankImpl",
+    "input": {
+      "query": "query",
+      "documents": [
+        "a",
+        "b",
+        "c"
+      ],
+      "topN": 2,
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "chat",
+        "result": {
+          "text": "{\"ranked\": [{\"index\": 2, \"score\": 2}, {\"index\": 2, \"score\": 0.5}, {\"index\": 9, \"score\": 1}, {\"index\": true, \"score\": 1}, {\"index\": 0, \"score\": -1}, {\"index\": 1, \"score\": \"bad\"}]}",
+          "model": "fixture",
+          "provider": "openai",
+          "stopReason": "length",
+          "usage": {
+            "inputTokens": 10,
+            "outputTokens": 3
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "ranked": [
+          {
+            "index": 2,
+            "score": 1
+          },
+          {
+            "index": 0,
+            "score": 0
+          }
+        ],
+        "model": "fixture",
+        "usage": {
+          "inputTokens": 10,
+          "outputTokens": 3
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "chat",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "system": "You are a relevance ranker. Given a query and a numbered list of documents, rank the documents from most to least relevant to the query. Respond with a single JSON object and nothing else.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Query:\n\"\"\"\nquery\n\"\"\"\n\nDocuments (referenced by their index):\n[0] a\n[1] b\n[2] c\n\nRank the documents by relevance to the query, most relevant first. Respond as JSON: {\"ranked\": [{\"index\": number, \"score\": number}]}. \"index\" is the document's number above; \"score\" is a relevance score in [0, 1]. Include every document exactly once."
+                }
+              ],
+              "maxTokens": 1024
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.embed",
+    "task": "llm.embed",
+    "pythonExport": "embed",
+    "sourceFile": "embed.ts",
+    "implExport": "embedImpl",
+    "input": {
+      "texts": [
+        "a",
+        "b"
+      ],
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "embed",
+        "result": {
+          "embeddings": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "model": "fixture",
+          "usage": {
+            "inputTokens": 4
+          }
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "embeddings": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "model": "fixture",
+        "usage": {
+          "inputTokens": 4
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "embed",
+          "args": [
+            {
+              "model": "openai/fixture",
+              "texts": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llm.embed-empty",
+    "task": "llm.embed",
+    "pythonExport": "embed",
+    "sourceFile": "embed.ts",
+    "implExport": "embedImpl",
+    "input": {
+      "texts": [],
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [],
+    "expected": {
+      "output": {
+        "embeddings": [],
+        "model": "openai/fixture"
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "llm.loadSkill",
+    "task": "llm.loadSkill",
+    "pythonExport": "load_skill",
+    "sourceFile": "skillCore.ts",
+    "implExport": "loadSkillImpl",
+    "input": {
+      "source": "https://skills.example/SKILL.md"
+    },
+    "responses": [
+      {
+        "text": "---\nname: demo\ndescription: Test skill\n---\nBody"
+      }
+    ],
+    "llm": true,
+    "sdk": [],
+    "expected": {
+      "output": {
+        "name": "demo",
+        "description": "Test skill",
+        "text": "---\nname: demo\ndescription: Test skill\n---\nBody",
+        "source": "https://skills.example/SKILL.md"
+      },
+      "requests": [
+        {
+          "url": "https://skills.example/SKILL.md",
+          "method": "GET",
+          "headers": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "llm.costReport",
+    "task": "llm.costReport",
+    "pythonExport": "cost_report",
+    "sourceFile": "costReport.ts",
+    "implExport": "costReportImpl",
+    "input": {
+      "ledger": "run",
+      "close": true
+    },
+    "responses": [],
+    "llm": true,
+    "sdk": [
+      {
+        "method": "listRange",
+        "result": [
+          "not json",
+          "{\"task\": \"llm.complete\", \"model\": \"openai/fixture\", \"inputTokens\": 2, \"outputTokens\": 3, \"estimatedCostUsd\": 0.1}",
+          "{\"task\": \"llm.complete\", \"model\": \"openai/fixture\", \"inputTokens\": 1}"
+        ]
+      },
+      {
+        "method": "del",
+        "result": 1
+      }
+    ],
+    "injectPort": "costLedger",
+    "expected": {
+      "output": {
+        "lines": [
+          {
+            "task": "llm.complete",
+            "model": "openai/fixture",
+            "calls": 2,
+            "inputTokens": 3,
+            "outputTokens": 3,
+            "estimatedCostUsd": 0.1
+          }
+        ],
+        "totals": {
+          "calls": 2,
+          "inputTokens": 3,
+          "outputTokens": 3,
+          "estimatedCostUsd": 0.1
+        }
+      },
+      "retry": {
+        "maxRetries": 5,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "listRange",
+          "args": [
+            "llm:cost:run"
+          ]
+        },
+        {
+          "method": "del",
+          "args": [
+            [
+              "llm:cost:run"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+]

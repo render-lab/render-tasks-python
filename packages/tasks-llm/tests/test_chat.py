@@ -97,6 +97,7 @@ async def test_routing_request_and_usage(model, env, host, wire_model, token_fie
         "text": "Hello",
         "model": wire_model,
         "provider": provider,
+        "stopReason": "end",
         "usage": {"inputTokens": 15, "outputTokens": 362},
     }
     assert len(requests) == 1
@@ -195,6 +196,7 @@ async def test_anthropic_stream_and_key_selection():
         "text": "Hello",
         "model": "test",
         "provider": "anthropic",
+        "stopReason": "end",
         "usage": {"inputTokens": 3, "outputTokens": 2},
     }
 

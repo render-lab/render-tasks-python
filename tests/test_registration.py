@@ -76,10 +76,12 @@ def test_parity_inventory_matches_registered_exports():
 
 
 def test_llm_registration_and_retry_contract():
-    assert set(llm_app._registry.get_task_names()) == {"llm.classify", "llm.summarize"}
+    assert len(llm_app._registry.get_task_names()) == 13
     for name in llm_app._registry.get_task_names():
         task = llm_app._registry.get_task(name)
-        assert list(inspect.signature(task.func).parameters) == ["ctx", "input"]
+        assert list(inspect.signature(task.func).parameters) == (
+            ["ctx"] if name == "llm.openCostLedger" else ["ctx", "input"]
+        )
         assert task.options.retry.max_retries == 5
         assert task.options.retry.wait_duration_ms == 2000
         assert task.options.retry.backoff_scaling == 2

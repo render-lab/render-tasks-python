@@ -57,6 +57,9 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const text=fs.readFileSync(filename,'utf8');
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
+    if(fixture.llm && name==='./chat.js')return {DEFAULT_MODEL:'anthropic/claude-opus-4-8',defaultDeps:{chat:proxy(['chat']),structured:proxy(['structured'])},structured:proxy(['structured'])};
+    if(fixture.llm && name==='./embedding.js')return {DEFAULT_EMBED_MODEL:'openai/text-embedding-3-small',defaultEmbedDeps:{embed:proxy(['embed'])}};
+
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
     if(name==='@notionhq/client'){const Real=require(path.resolve(vendorModule)).Client;return {Client:class{constructor(config){return new Real({...config,fetch});}}};}
     if(name==='stripe'){const Real=require(path.resolve(vendorModule));return {default:class{constructor(key,config){return new Real(key,{...config,httpClient:Real.createFetchHttpClient(fetch)});}}};}

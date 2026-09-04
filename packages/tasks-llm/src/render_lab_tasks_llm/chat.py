@@ -8,7 +8,15 @@ from typing import Literal
 import httpx
 
 from .cost_ledger import CostLedgerPort
-from .types import ChatRequest, ChatResult, LlmUsage
+from .skill_core import SkillDeps
+from .types import (
+    ChatRequest,
+    ChatResult,
+    LlmUsage,
+    StopReason,
+    StructuredRequest,
+    StructuredResult,
+)
 
 DEFAULT_MODEL = "anthropic/claude-opus-4-8"
 
@@ -88,6 +96,11 @@ async def chat(
                 "text": "".join(block.text for block in response.content if block.type == "text"),
                 "model": resolved.model,
                 "provider": "anthropic",
+                "stopReason": "length"
+                if response.stop_reason == "max_tokens"
+                else "refusal"
+                if response.stop_reason == "refusal"
+                else "end",
                 "usage": {
                     "inputTokens": response.usage.input_tokens,
                     "outputTokens": response.usage.output_tokens,
@@ -124,9 +137,19 @@ async def chat(
         # Consume raw chunks: the SDK's rich parsing helper throws on length or
         # filtering stops even without a response schema, unlike the TS adapter.
         parts: list[str] = []
+        stop: StopReason = "end"
         usage: LlmUsage = {}
         async with stream_response:
             async for chunk in stream_response:
+                if chunk.choices and chunk.choices[0].finish_reason:
+                    reason = chunk.choices[0].finish_reason
+                    stop = (
+                        "length"
+                        if reason == "length"
+                        else "refusal"
+                        if reason == "content_filter"
+                        else "end"
+                    )
                 if chunk.choices and chunk.choices[0].delta.content:
                     parts.append(chunk.choices[0].delta.content)
                 if chunk.usage is not None:
@@ -143,6 +166,7 @@ async def chat(
             "text": "".join(parts),
             "model": resolved.model,
             "provider": resolved.provider,
+            "stopReason": stop,
             "usage": usage,
         }
 
@@ -151,3 +175,5 @@ async def chat(
 class LlmDeps:
     chat: Callable[[ChatRequest], Awaitable[ChatResult]] = chat
     cost_ledger: CostLedgerPort | None = None
+    structured: Callable[[StructuredRequest], Awaitable[StructuredResult]] | None = None
+    skills: SkillDeps | None = None

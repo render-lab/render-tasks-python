@@ -71,3 +71,20 @@ before provider spend. Pricing failures without a ledger and append/cleanup
 failures after spend warn without failing the task, avoiding rebilling solely
 to repair observability. Inject `CostLedgerPort` to use another store. The
 default Redis adapter also disables client retries.
+
+## Complete task surface
+
+The pack also exports `chat_turn` (`llm.chat`), `complete`, `extract`,
+`extract_strict`, `translate`, `moderate`, `rerank`, `embed`, `load_skill`,
+`open_cost_ledger`, and `cost_report`, with their injectable raw implementations.
+`with_ledger(ctx, ledger)` binds the ledger while dispatching durable child runs.
+Chat/completion preserve `stopReason` so callers can detect truncated output.
+
+`LLM_EMBED_MODEL` overrides the embedding default. `SKILLS_PATH` changes installed
+skill search directories. Skills load text only from GitHub, URLs, vendored files,
+or installed names; they never execute scripts. `REDIS_URL` is required only for
+cost-ledger IO; `LLM_COST_LEDGER_TTL_SECONDS` controls record expiry.
+Structured output uses forced tools; OpenAI-compatible calls use a non-streaming
+request so Gemini tool calls survive its different finish-reason behavior.
+Google embeddings use Google credentials, fixing the TS adapter's accidental
+OpenAI-key selection (tracked as a deliberate difference in ADR-0019).
