@@ -3192,45 +3192,82 @@
       "sourceDistribution": "@render-lab/tasks-stripe",
       "pythonDistribution": "render-lab-tasks-stripe",
       "pythonImport": "render_lab_tasks_stripe",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "stripe.cancelSubscription": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "cancel_subscription",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.createCheckoutSession": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_checkout_session",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.createCustomer": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_customer",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.createInvoice": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_invoice",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.createPaymentIntent": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_payment_intent",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.dunningStep": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "dunning_step",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.getCustomer": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_customer",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.getFailedInvoice": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_failed_invoice",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.listSubscriptions": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_subscriptions",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.refund": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "refund",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.retryCharge": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "retry_charge",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "stripe.verifyWebhook": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "verify_webhook",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-twilio",

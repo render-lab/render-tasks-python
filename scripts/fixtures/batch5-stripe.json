@@ -1,0 +1,906 @@
+[
+  {
+    "id": "stripe.getFailedInvoice",
+    "task": "stripe.getFailedInvoice",
+    "pythonExport": "get_failed_invoice",
+    "input": {
+      "invoiceId": "in_1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "open",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      }
+    ],
+    "realSdk": true,
+    "environment": {
+      "STRIPE_API_KEY": "sk_test_fixture"
+    },
+    "expected": {
+      "output": {
+        "id": "in_1",
+        "customerId": "cus_1",
+        "amountDue": 1000,
+        "currency": "usd",
+        "status": "open",
+        "attemptCount": 2,
+        "hostedInvoiceUrl": "https://stripe.example/in"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/invoices/in_1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.retryCharge",
+    "task": "stripe.retryCharge",
+    "pythonExport": "retry_charge",
+    "input": {
+      "invoiceId": "in_1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "paid",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "invoiceId": "in_1",
+        "status": "paid",
+        "paid": true,
+        "attemptCount": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/invoices/in_1/pay",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": ""
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.dunningStep",
+    "task": "stripe.dunningStep",
+    "pythonExport": "dunning_step",
+    "input": {
+      "invoiceId": "in_1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "open",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      },
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "paid",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "invoiceId": "in_1",
+        "outcome": "recovered",
+        "attemptCount": 2,
+        "amountDue": 1000,
+        "currency": "usd",
+        "hostedInvoiceUrl": "https://stripe.example/in"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/invoices/in_1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          }
+        },
+        {
+          "url": "https://api.stripe.com/v1/invoices/in_1/pay",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": ""
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.dunning-retrying",
+    "task": "stripe.dunningStep",
+    "pythonExport": "dunning_step",
+    "input": {
+      "invoiceId": "in_1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "open",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      },
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "open",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "invoiceId": "in_1",
+        "outcome": "retrying",
+        "attemptCount": 2,
+        "amountDue": 1000,
+        "currency": "usd",
+        "hostedInvoiceUrl": "https://stripe.example/in"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/invoices/in_1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          }
+        },
+        {
+          "url": "https://api.stripe.com/v1/invoices/in_1/pay",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": ""
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.dunning-exhausted",
+    "task": "stripe.dunningStep",
+    "pythonExport": "dunning_step",
+    "input": {
+      "invoiceId": "in_1",
+      "maxAttempts": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "open",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      },
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "open",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "invoiceId": "in_1",
+        "outcome": "exhausted",
+        "attemptCount": 2,
+        "amountDue": 1000,
+        "currency": "usd",
+        "hostedInvoiceUrl": "https://stripe.example/in"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/invoices/in_1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          }
+        },
+        {
+          "url": "https://api.stripe.com/v1/invoices/in_1/pay",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": ""
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.refund",
+    "task": "stripe.refund",
+    "pythonExport": "refund",
+    "input": {
+      "chargeId": "ch_1",
+      "paymentIntentId": "pi_1",
+      "amount": 0,
+      "reason": "duplicate"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "re_1",
+          "status": null,
+          "amount": 0,
+          "currency": "usd"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "refundId": "re_1",
+        "status": "",
+        "amount": 0,
+        "currency": "usd"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/refunds",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": "charge=ch_1&payment_intent=pi_1&amount=0&reason=duplicate"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.getCustomer",
+    "task": "stripe.getCustomer",
+    "pythonExport": "get_customer",
+    "input": {
+      "customerId": "cus_1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "cus_1",
+          "email": "test@example.com",
+          "name": "Test",
+          "metadata": {
+            "tag": "one"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "cus_1",
+        "email": "test@example.com",
+        "name": "Test",
+        "metadata": {
+          "tag": "one"
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/customers/cus_1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.deleted-customer",
+    "task": "stripe.getCustomer",
+    "pythonExport": "get_customer",
+    "input": {
+      "customerId": "cus_1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "cus_1",
+          "deleted": true
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "cus_1",
+        "email": "",
+        "name": "",
+        "metadata": {}
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/customers/cus_1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.createCustomer",
+    "task": "stripe.createCustomer",
+    "pythonExport": "create_customer",
+    "input": {
+      "email": "test@example.com",
+      "name": "Test",
+      "metadata": {
+        "tag": "one"
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "cus_1",
+          "email": "test@example.com",
+          "name": "Test",
+          "metadata": {
+            "tag": "one"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "cus_1",
+        "email": "test@example.com",
+        "name": "Test",
+        "metadata": {
+          "tag": "one"
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/customers",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": "email=test%40example.com&name=Test&metadata[tag]=one"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.listSubscriptions",
+    "task": "stripe.listSubscriptions",
+    "pythonExport": "list_subscriptions",
+    "input": {
+      "customerId": "cus_1",
+      "status": "all"
+    },
+    "responses": [
+      {
+        "json": {
+          "data": [
+            {
+              "id": "sub_1",
+              "status": "active",
+              "customer": "cus_1",
+              "current_period_end": 1234,
+              "items": {
+                "data": [
+                  {
+                    "price": {
+                      "id": "price_1"
+                    },
+                    "quantity": 2
+                  },
+                  {
+                    "price": null,
+                    "quantity": null
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": [
+        {
+          "id": "sub_1",
+          "status": "active",
+          "customerId": "cus_1",
+          "currentPeriodEnd": 1234,
+          "items": [
+            {
+              "priceId": "price_1",
+              "quantity": 2
+            },
+            {
+              "priceId": "",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/subscriptions?customer=cus_1&status=all",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.cancelSubscription",
+    "task": "stripe.cancelSubscription",
+    "pythonExport": "cancel_subscription",
+    "input": {
+      "subscriptionId": "sub_1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "sub_1",
+          "status": "active",
+          "customer": "cus_1",
+          "current_period_end": 1234,
+          "items": {
+            "data": [
+              {
+                "price": {
+                  "id": "price_1"
+                },
+                "quantity": 2
+              },
+              {
+                "price": null,
+                "quantity": null
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "sub_1",
+        "status": "active",
+        "customerId": "cus_1",
+        "currentPeriodEnd": 1234,
+        "items": [
+          {
+            "priceId": "price_1",
+            "quantity": 2
+          },
+          {
+            "priceId": "",
+            "quantity": 1
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+          "method": "DELETE",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.cancel-at-period-end",
+    "task": "stripe.cancelSubscription",
+    "pythonExport": "cancel_subscription",
+    "input": {
+      "subscriptionId": "sub_1",
+      "atPeriodEnd": true
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "sub_1",
+          "status": "active",
+          "customer": "cus_1",
+          "current_period_end": 1234,
+          "items": {
+            "data": [
+              {
+                "price": {
+                  "id": "price_1"
+                },
+                "quantity": 2
+              },
+              {
+                "price": null,
+                "quantity": null
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "sub_1",
+        "status": "active",
+        "customerId": "cus_1",
+        "currentPeriodEnd": 1234,
+        "items": [
+          {
+            "priceId": "price_1",
+            "quantity": 2
+          },
+          {
+            "priceId": "",
+            "quantity": 1
+          }
+        ]
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": "cancel_at_period_end=true"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.createInvoice",
+    "task": "stripe.createInvoice",
+    "pythonExport": "create_invoice",
+    "input": {
+      "customerId": "cus_1",
+      "autoAdvance": false
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "in_1",
+          "customer": {
+            "id": "cus_1"
+          },
+          "amount_due": 1000,
+          "currency": "usd",
+          "status": "open",
+          "attempt_count": 2,
+          "hosted_invoice_url": "https://stripe.example/in"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "in_1",
+        "customerId": "cus_1",
+        "amountDue": 1000,
+        "currency": "usd",
+        "status": "open",
+        "attemptCount": 2,
+        "hostedInvoiceUrl": "https://stripe.example/in"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/invoices",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": "customer=cus_1&auto_advance=false"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.createPaymentIntent",
+    "task": "stripe.createPaymentIntent",
+    "pythonExport": "create_payment_intent",
+    "input": {
+      "amount": 1000,
+      "currency": "usd",
+      "customerId": "cus_1",
+      "metadata": {
+        "tag": "one"
+      }
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "pi_1",
+          "client_secret": null,
+          "status": "requires_payment_method",
+          "amount": 1000,
+          "currency": "usd"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "pi_1",
+        "clientSecret": "",
+        "status": "requires_payment_method",
+        "amount": 1000,
+        "currency": "usd"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/payment_intents",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": "amount=1000&currency=usd&customer=cus_1&metadata[tag]=one"
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "stripe.createCheckoutSession",
+    "task": "stripe.createCheckoutSession",
+    "pythonExport": "create_checkout_session",
+    "input": {
+      "lineItems": [
+        {
+          "priceId": "price_1",
+          "quantity": 2
+        }
+      ],
+      "successUrl": "https://ok.example",
+      "cancelUrl": "https://cancel.example"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "cs_1",
+          "url": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": "cs_1",
+        "url": ""
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 2000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.stripe.com/v1/checkout/sessions",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json",
+            "authorization": "Bearer sk_test_fixture",
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2025-02-24.acacia"
+          },
+          "body": "line_items[0][price]=price_1&line_items[0][quantity]=2&success_url=https%3A%2F%2Fok.example&cancel_url=https%3A%2F%2Fcancel.example&mode=payment"
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]
