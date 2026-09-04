@@ -22,3 +22,12 @@ Live verification requires a disposable voice/dubbing project and remains pendin
 The pinned TS SDK ignores `listVoices.search`; this port preserves that behavior.
 Destination validation happens before audio generation, and transport failures do
 not expose signed destination URLs. See ADR-0016.
+
+## Webhook adapter
+
+`render_lab_tasks_elevenlabs.webhooks.elevenlabs_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `ELEVENLABS_WEBHOOK_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.

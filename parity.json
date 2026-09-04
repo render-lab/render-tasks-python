@@ -384,6 +384,12 @@
           "deviation": "docs/adr/0015-cloudinary-async-transfer-and-signing.md",
           "pythonExport": "upload_large_asset"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_cloudinary.webhooks.cloudinary_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -459,7 +465,13 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_contentful.webhooks.contentful_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-core",
@@ -565,6 +577,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_datadog.webhooks.datadog_shared_secret_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -807,6 +825,12 @@
           "deviation": "docs/adr/0016-elevenlabs-media-delivery.md",
           "pythonExport": "transform_voice"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_elevenlabs.webhooks.elevenlabs_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -887,6 +911,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_exa.webhooks.exa_websets_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -1026,6 +1056,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_firecrawl.webhooks.firecrawl_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -1334,7 +1370,13 @@
           "liveVerification": "not-run"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_github.webhooks.github_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-gitlab",
@@ -1407,7 +1449,13 @@
       "registeredTaskCoverage": "complete",
       "unportedSupportingExports": [
         "webhooks"
-      ]
+      ],
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_gitlab.webhooks.gitlab_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-gmail",
@@ -1697,7 +1745,13 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_intercom.webhooks.intercom_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-jira",
@@ -1860,6 +1914,12 @@
           "liveVerification": "not-run",
           "deviation": "docs/adr/0010-batch-three-adapter-boundaries.md"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_langsmith.webhooks.langsmith_engine_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -1940,6 +2000,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_launchdarkly.webhooks.launchdarkly_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -2025,7 +2091,13 @@
       "registeredTaskCoverage": "complete",
       "unportedSupportingExports": [
         "webhooks"
-      ]
+      ],
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_linear.webhooks.linear_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-llm",
@@ -2285,7 +2357,13 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_pagerduty.webhooks.pagerduty_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-pinecone",
@@ -2795,6 +2873,12 @@
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md",
           "pythonExport": "upload_file"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_replicate.webhooks.replicate_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -3014,7 +3098,13 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_sanity.webhooks.sanity_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-scrape",
@@ -3129,7 +3219,13 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_sentry.webhooks.sentry_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-shopify",
@@ -3209,6 +3305,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_shopify.webhooks.shopify_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -3282,7 +3384,13 @@
           "liveVerification": "not-run"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_slack.webhooks.slack_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",
@@ -3401,7 +3509,13 @@
           "liveVerification": "not-run"
         }
       },
-      "releaseStatus": "unpublished"
+      "releaseStatus": "unpublished",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_strapi.webhooks.strapi_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-stripe",
@@ -3482,7 +3596,13 @@
           "liveVerification": "not-run"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_stripe.webhooks.stripe_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-twilio",
@@ -3551,7 +3671,13 @@
           "liveVerification": "not-run"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_twilio.webhooks.twilio_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-workos",
@@ -3631,6 +3757,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_workos.webhooks.workos_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {
@@ -3705,6 +3837,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         }
+      },
+      "webhookAdapter": {
+        "status": "implemented",
+        "pythonExport": "render_lab_tasks_zendesk.webhooks.zendesk_adapter",
+        "contractTests": "passed-ts-fixtures",
+        "liveVerification": "not-run"
       }
     },
     {

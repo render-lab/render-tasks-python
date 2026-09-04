@@ -20,3 +20,12 @@ stop when their configured source byte limit is exceeded (default 100 MiB).
 See ADR-0013 for deliberate retry and media validation differences from the TS SDK.
 No live Replicate verification has been performed; credentials and live checks are
 tracked in the repository testing backlog.
+
+## Webhook adapter
+
+`render_lab_tasks_replicate.webhooks.replicate_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `REPLICATE_WEBHOOK_SIGNING_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.

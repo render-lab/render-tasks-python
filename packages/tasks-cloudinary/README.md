@@ -22,3 +22,12 @@ the 1 MiB media contract cap. Chunked uploads return only the final response.
 Signing, multipart fields and Admin API requests are checked against the actual
 pinned TypeScript Cloudinary SDK. Live checks still need disposable Cloudinary assets.
 See ADR-0015 for the async REST adapter and transfer decisions.
+
+## Webhook adapter
+
+`render_lab_tasks_cloudinary.webhooks.cloudinary_adapter(on_event, ...)` returns a
+registration-free adapter for `render_lab_triggers`. The callback receives the
+verified event and returns `{"task": "namespace.task", "args": [event]}` or `None`.
+The signing credential `CLOUDINARY_API_SECRET` is read inside verification unless
+provided explicitly. Importing this module does not register tasks. Signature
+checks use the raw body; live delivery remains in the testing backlog.
