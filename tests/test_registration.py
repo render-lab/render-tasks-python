@@ -16,12 +16,11 @@ from examples.issue_digest.main import app
 
 def test_combined_registration_and_retry_contract():
     # SDK-specific inspection stays in tests, not in production task packages.
-    assert set(app._registry.get_task_names()) == {
-        "github.listNewIssues",
-        "github.applyLabels",
-        "slack.postMessage",
-        "example.issueDigest",
-    }
+    assert set(app._registry.get_task_names()) == (
+        set(github_app._registry.get_task_names())
+        | set(slack_app._registry.get_task_names())
+        | {"example.issueDigest"}
+    )
     for name, retries in [
         ("github.listNewIssues", 3),
         ("github.applyLabels", 3),

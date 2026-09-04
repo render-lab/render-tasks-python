@@ -3116,22 +3116,40 @@
       "version": "0.1.0",
       "tasks": {
         "slack.addReaction": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "add_reaction",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.awaitReaction": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_reaction",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.awaitReply": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "await_reply",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.getPermalink": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_permalink",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.listChannelHistory": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_channel_history",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.openThread": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "open_thread",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.postMessage": {
           "status": "implemented",
@@ -3139,18 +3157,30 @@
           "hermeticTests": true,
           "localCLI": true,
           "liveVerified": false,
-          "differences": []
+          "differences": [],
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.scheduleMessage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "schedule_message",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.updateMessage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_message",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "slack.uploadFile": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upload_file",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",

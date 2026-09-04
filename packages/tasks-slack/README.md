@@ -56,3 +56,13 @@ automatic retries. Render retries failures up to four times with a 1000 ms base
 delay and 2x backoff. Slack Web API `ok: false` responses raise even with HTTP 200.
 Slack posts are not exactly-once: a retry after an uncertain delivery can duplicate
 a message. Webhook exceptions omit the credential-bearing URL.
+
+## Full Web API surface
+
+`open_thread`, `update_message`, `await_reaction`, `await_reply`, `add_reaction`,
+`schedule_message`, `list_channel_history`, `get_permalink`, and `upload_file`
+are available from `.tasks` with raw `*_impl` exports. They require
+`SLACK_BOT_TOKEN` or an injected `SlackDeps.web`. Await operations make one read
+per durable attempt and throw while the requested reaction/reply is absent.
+The upload port preserves the pinned TS `files.upload` endpoint; its current
+vendor availability remains a live-verification backlog item in both repos.

@@ -4,10 +4,12 @@ import os
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
+from urllib.parse import urlencode
 
 import httpx
 
+from . import types as t
 from .types import ThreadRef, WebhookPayload, WebMessageInput
 
 
@@ -17,6 +19,18 @@ class SlackPort(Protocol):
 
 class SlackWebPort(Protocol):
     async def post_message(self, input: WebMessageInput) -> ThreadRef: ...
+
+    async def add_reaction(self, input: t.AddReactionInput) -> t.AddReactionResult: ...
+    async def await_reaction(self, input: t.AwaitReactionInput) -> t.ReactionResult: ...
+    async def await_reply(self, input: t.AwaitReplyInput) -> t.ReplyResult: ...
+    async def get_permalink(self, input: t.GetPermalinkInput) -> t.PermalinkResult: ...
+    async def list_channel_history(
+        self, input: t.ListChannelHistoryInput
+    ) -> list[t.ChannelMessage]: ...
+    async def open_thread(self, input: t.OpenThreadInput) -> t.ThreadRef: ...
+    async def schedule_message(self, input: t.ScheduleMessageInput) -> t.ScheduleMessageResult: ...
+    async def update_message(self, input: t.UpdateMessageInput) -> t.ThreadRef: ...
+    async def upload_file(self, input: t.UploadFileInput) -> t.UploadFileResult: ...
 
 
 @dataclass(frozen=True)
@@ -52,20 +66,131 @@ class SlackWebAPI:
         self.http = http
         self.env = os.environ if env is None else env
 
-    async def post_message(self, input: WebMessageInput) -> ThreadRef:
+    async def _call(self, method: str, body: dict[str, Any], *, form: bool = False) -> Any:
         token = self.env.get("SLACK_BOT_TOKEN")
         if not token:
             raise ValueError("SLACK_BOT_TOKEN is required for Slack Web API tasks")
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/x-www-form-urlencoded; charset=utf-8"
+            if form
+            else "application/json; charset=utf-8",
+        }
+        kwargs: dict[str, Any] = {"content": urlencode(body)} if form else {"json": body}
         response = await self.http.post(
-            "https://slack.com/api/chat.postMessage",
-            json=input,
-            headers={"Authorization": f"Bearer {token}"},
+            "https://slack.com/api/" + method, headers=headers, **kwargs
         )
-        response.raise_for_status()
+        if not response.is_success:
+            raise RuntimeError(f"Slack API {method}: HTTP {response.status_code} {response.text}")
         data = response.json()
         if not data.get("ok"):
-            raise RuntimeError(f"Slack API chat.postMessage error: {data.get('error', 'unknown')}")
-        return {"channel": data["channel"], "ts": data["ts"]}
+            raise RuntimeError(f"Slack API {method} error: {data.get('error', 'unknown')}")
+        return data
+
+    async def post_message(self, input: WebMessageInput) -> ThreadRef:
+        raw = await self._call("chat.postMessage", dict(input))
+        return {"channel": raw["channel"], "ts": raw["ts"]}
+
+    async def open_thread(self, input: t.OpenThreadInput) -> t.ThreadRef:
+        raw = await self._call("chat.postMessage", dict(input))
+        return {"channel": raw["channel"], "ts": raw["ts"]}
+
+    async def update_message(self, input: t.UpdateMessageInput) -> t.ThreadRef:
+        raw = await self._call("chat.update", dict(input))
+        return {"channel": raw["channel"], "ts": raw["ts"]}
+
+    async def await_reaction(self, input: t.AwaitReactionInput) -> t.ReactionResult:
+        raw = await self._call(
+            "reactions.get", {"channel": input["channel"], "timestamp": input["ts"], "full": True}
+        )
+        reactions = (raw.get("message") or {}).get("reactions") or []
+        match = next(
+            (r for r in reactions if not input.get("emoji") or r["name"] == input["emoji"]), None
+        )
+        if match is None:
+            emoji = input.get("emoji")
+            raise RuntimeError(
+                f"No {emoji + ' ' if emoji else ''}reaction yet on {input['channel']}/{input['ts']}"
+            )
+        return {
+            "channel": input["channel"],
+            "ts": input["ts"],
+            "emoji": match["name"],
+            "users": match.get("users") or [],
+        }
+
+    async def await_reply(self, input: t.AwaitReplyInput) -> t.ReplyResult:
+        raw = await self._call(
+            "conversations.replies", {"channel": input["channel"], "ts": input["threadTs"]}
+        )
+        reply = next(
+            (m for m in raw.get("messages") or [] if m.get("ts") != input["threadTs"]), None
+        )
+        if reply is None:
+            raise RuntimeError(f"No reply yet on thread {input['channel']}/{input['threadTs']}")
+        return {
+            "channel": input["channel"],
+            "threadTs": input["threadTs"],
+            "ts": reply.get("ts") or "",
+            "text": reply.get("text") or "",
+            "user": reply.get("user") or "",
+        }
+
+    async def add_reaction(self, input: t.AddReactionInput) -> t.AddReactionResult:
+        await self._call(
+            "reactions.add",
+            {"channel": input["channel"], "timestamp": input["ts"], "name": input["emoji"]},
+        )
+        return {"ok": True}
+
+    async def schedule_message(self, input: t.ScheduleMessageInput) -> t.ScheduleMessageResult:
+        raw = await self._call(
+            "chat.scheduleMessage",
+            {"channel": input["channel"], "text": input["text"], "post_at": input["postAt"]},
+        )
+        return {
+            "scheduledMessageId": raw["scheduled_message_id"],
+            "channel": raw["channel"],
+            "postAt": raw["post_at"],
+        }
+
+    async def list_channel_history(
+        self, input: t.ListChannelHistoryInput
+    ) -> list[t.ChannelMessage]:
+        raw = await self._call(
+            "conversations.history",
+            {
+                "channel": input["channel"],
+                **({"limit": input["limit"]} if input.get("limit") else {}),
+            },
+        )
+        return [
+            {"ts": m.get("ts") or "", "text": m.get("text") or "", "user": m.get("user") or ""}
+            for m in raw.get("messages") or []
+        ]
+
+    async def get_permalink(self, input: t.GetPermalinkInput) -> t.PermalinkResult:
+        raw = await self._call(
+            "chat.getPermalink", {"channel": input["channel"], "message_ts": input["ts"]}
+        )
+        return {"permalink": raw["permalink"]}
+
+    async def upload_file(self, input: t.UploadFileInput) -> t.UploadFileResult:
+        body = {
+            "channels": input["channel"],
+            "filename": input["filename"],
+            "content": input["content"],
+        }
+        if input.get("title"):
+            body["title"] = input["title"]
+        if input.get("threadTs"):
+            body["thread_ts"] = input["threadTs"]
+        raw = await self._call("files.upload", body, form=True)
+        file = raw.get("file") or {}
+        result: t.UploadFileResult = {"fileId": file.get("id", "")}
+        if "permalink" in file:
+            result["permalink"] = file["permalink"]
+        return result
 
 
 @asynccontextmanager
@@ -80,3 +205,11 @@ async def slack_dependencies(deps: SlackDeps | None) -> AsyncIterator[SlackDeps]
                 slack=SlackWebhook(http),
                 web=SlackWebAPI(http) if os.environ.get("SLACK_BOT_TOKEN") else None,
             )
+
+
+def require_web(deps: SlackDeps) -> SlackWebPort:
+    if deps.web is None:
+        raise ValueError(
+            "Slack Web API port is not configured. Set SLACK_BOT_TOKEN (or inject deps.web)."
+        )
+    return deps.web

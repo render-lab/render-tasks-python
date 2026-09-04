@@ -1,4 +1,4 @@
-from typing import NotRequired, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 type Json = str | int | float | bool | None | list[Json] | dict[str, Json]
 type SlackBlock = dict[str, Json]
@@ -39,3 +39,96 @@ class WebMessageInput(TypedDict):
 class ThreadRef(TypedDict):
     channel: str
     ts: str
+
+
+class OpenThreadInput(TypedDict):
+    channel: str
+    text: str
+
+
+class UpdateMessageInput(TypedDict):
+    channel: str
+    ts: str
+    text: str
+    blocks: NotRequired[list[SlackBlock]]
+
+
+class AwaitReactionInput(TypedDict):
+    channel: str
+    ts: str
+    emoji: NotRequired[str]
+
+
+class ReactionResult(TypedDict):
+    channel: str
+    ts: str
+    emoji: str
+    users: list[str]
+
+
+class UploadFileInput(TypedDict):
+    channel: str
+    filename: str
+    content: str
+    title: NotRequired[str]
+    threadTs: NotRequired[str]
+
+
+class UploadFileResult(TypedDict):
+    fileId: str
+    permalink: NotRequired[str]
+
+
+class AwaitReplyInput(TypedDict):
+    channel: str
+    threadTs: str
+
+
+class ReplyResult(TypedDict):
+    channel: str
+    threadTs: str
+    user: str
+    text: str
+    ts: str
+
+
+class AddReactionInput(TypedDict):
+    channel: str
+    ts: str
+    emoji: str
+
+
+class AddReactionResult(TypedDict):
+    ok: Literal[True]
+
+
+class ScheduleMessageInput(TypedDict):
+    channel: str
+    text: str
+    postAt: float
+
+
+class ScheduleMessageResult(TypedDict):
+    scheduledMessageId: str
+    channel: str
+    postAt: float
+
+
+class ListChannelHistoryInput(TypedDict):
+    channel: str
+    limit: NotRequired[float]
+
+
+class ChannelMessage(TypedDict):
+    ts: str
+    user: str
+    text: str
+
+
+class GetPermalinkInput(TypedDict):
+    channel: str
+    ts: str
+
+
+class PermalinkResult(TypedDict):
+    permalink: str
