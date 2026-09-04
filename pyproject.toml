@@ -1,0 +1,38 @@
+[project]
+name = "render-tasks-python-workspace"
+version = "0.0.0"
+requires-python = ">=3.12"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+  "pytest>=9,<10",
+  "pytest-asyncio>=1,<2",
+  "pytest-socket>=0.7,<1",
+  "ruff>=0.16,<0.17",
+  "mypy>=2.3,<3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "examples", "tests"]
+addopts = "--import-mode=importlib --disable-socket --allow-unix-socket -ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["packages", "examples", "scripts"]
+exclude = ["/tests/"]
