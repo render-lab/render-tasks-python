@@ -11,6 +11,7 @@ on:
           - render-lab-tasks-github
           - render-lab-tasks-slack
           - render-lab-tasks-llm
+          - render-lab-tasks-core
       version:
         description: Expected version in the selected package metadata
         required: true
@@ -87,7 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       # Pending PyPI publishers require a distinct identity for each new project.
-      name: ${{ inputs.package == 'render-lab-tasks-github' && 'pypi' || inputs.package == 'render-lab-tasks-slack' && 'pypi-slack' || 'pypi-llm' }}
+      name: ${{ inputs.package == 'render-lab-tasks-github' && 'pypi' || inputs.package == 'render-lab-tasks-slack' && 'pypi-slack' || inputs.package == 'render-lab-tasks-core' && 'pypi-core' || 'pypi-llm' }}
       url: https://pypi.org/p/${{ inputs.package }}
     permissions:
       id-token: write

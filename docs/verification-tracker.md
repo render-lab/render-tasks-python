@@ -245,3 +245,23 @@ GitHub CI also passed on Python 3.12, 3.13, and 3.14 for final code commit
 `57570f98359097290bc5603f8f11359862fe8e5b`:
 [run 33874016224](https://github.com/render-lab/render-tasks-python/actions/runs/33874016224).
 Each matrix job includes the full suite and independent-wheel checker.
+
+## Batch-one API corrections and release preparation (2026-09-04)
+
+ADR-0007 corrects Jira enhanced JQL search and Cloudflare ES module multipart
+uploads. The original 123 TS fixture expectations still pass against the pinned
+source; explicit Python overrides document intentional differences. The complete
+suite has 323 hermetic tests, including current request format, zero/invalid Jira
+limits, Unicode multipart content, and one-attempt upload failures. Ruff, format,
+strict typing, and all 14 independent wheel installs plus combined 98-task
+registration passed.
+
+Core's HTTP client completed one unauthenticated live GET to
+`https://api.github.com/repos/render-oss/sdk`, parsed JSON, and matched the expected
+repository name. This verifies a real HTTP read, not vendor task packs, retries,
+polling, or durable execution.
+
+Created Render-DX project `taskpack-test` (`prj-dadbu0qfngtc738ne7r0`) and environment
+`testing` (`evm-dadbu0qfngtc738ne7s0`). No new service deployed yet. Batch vendor
+credentials are missing locally; the read-check script reports them without
+revealing secrets. Jira and Cloudflare live verification remains pending.
