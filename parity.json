@@ -16,33 +16,58 @@
       "sourceDistribution": "@render-lab/tasks-agent",
       "pythonDistribution": "render-lab-tasks-agent",
       "pythonImport": "render_lab_tasks_agent",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "agent.compressHistory": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "compress_history",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "agent.loop": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "loop",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "agent.memory": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "memory",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "agent.plan": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "plan",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "agent.reflect": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "reflect",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "agent.route": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "route",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "agent.runTool": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "run_tool",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "agent.step": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "step",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-braintrust",
@@ -3686,8 +3711,10 @@
       "sourceDistribution": "@render-lab/test-utils",
       "pythonDistribution": "render-lab-test-utils",
       "pythonImport": "render_lab_test_utils",
-      "version": null,
-      "tasks": {}
+      "version": "0.1.0",
+      "tasks": {},
+      "supportingStatus": "implemented",
+      "contractTests": "passed"
     },
     {
       "sourceDistribution": "@render-lab/triggers",
