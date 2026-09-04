@@ -287,3 +287,36 @@ else:
         env={**os.environ, "E2B_CONNECTION_RETRIES": "3"},
         check=True,
     )
+
+
+async def test_list_files_maps_actual_sdk_enums():
+    from unittest.mock import AsyncMock
+
+    from e2b.sandbox.filesystem.filesystem import EntryInfo, FileType
+    from render_lab_tasks_e2b.client import Client
+
+    rows = [
+        EntryInfo(
+            name=kind.value,
+            type=kind,
+            path="/" + kind.value,
+            size=1,
+            mode=0,
+            permissions="",
+            owner="",
+            group="",
+            modified_time=datetime.now(),
+        )
+        for kind in (FileType.FILE, FileType.DIR)
+    ]
+    async with httpx.AsyncClient() as http:
+        client = Client(http, {"E2B_API_KEY": "fixture"})
+        client.sdk = SimpleNamespace(
+            connect=AsyncMock(
+                return_value=SimpleNamespace(
+                    files=SimpleNamespace(list=AsyncMock(return_value=rows))
+                )
+            )
+        )
+        result = await client.list_files({"sandboxId": "s1", "path": "/"})
+    assert [item["type"] for item in result["entries"]] == ["file", "directory"]

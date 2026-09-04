@@ -237,7 +237,7 @@ class GetServiceInput(TypedDict):
     serviceId: str
 
 
-class BaseProvisionServiceInput(TypedDict):
+class CommonProvisionServiceInput(TypedDict):
     name: str
     ownerId: NotRequired[str]
     region: NotRequired[str]
@@ -245,12 +245,15 @@ class BaseProvisionServiceInput(TypedDict):
     repo: NotRequired[str]
     branch: NotRequired[str]
     rootDir: NotRequired[str]
-    buildCommand: NotRequired[str]
     preDeployCommand: NotRequired[str]
     autoDeploy: NotRequired[bool]
     envVars: NotRequired[list[EnvironmentVariableInput]]
-    disk: NotRequired[DiskInput]
     environmentId: NotRequired[str]
+
+
+class BaseProvisionServiceInput(CommonProvisionServiceInput):
+    buildCommand: NotRequired[str]
+    disk: NotRequired[DiskInput]
 
 
 class DockerBuildInput(TypedDict):
@@ -259,13 +262,35 @@ class DockerBuildInput(TypedDict):
     dockerCommand: NotRequired[str]
 
 
-class ProvisionServiceInput(BaseProvisionServiceInput, DockerBuildInput):
-    type: RenderServiceType
+class WebServiceInput(BaseProvisionServiceInput, DockerBuildInput):
+    type: Literal["web_service"]
+    runtime: str
+    startCommand: str
+    healthCheckPath: NotRequired[str]
+
+
+class PrivateServiceInput(BaseProvisionServiceInput, DockerBuildInput):
+    type: Literal["private_service"]
     runtime: NotRequired[str]
     startCommand: NotRequired[str]
-    healthCheckPath: NotRequired[str]
     image: NotRequired[str]
-    publishPath: NotRequired[str]
+
+
+class BackgroundWorkerInput(BaseProvisionServiceInput, DockerBuildInput):
+    type: Literal["background_worker"]
+    runtime: str
+    startCommand: str
+
+
+class StaticSiteInput(CommonProvisionServiceInput):
+    type: Literal["static_site"]
+    buildCommand: str
+    publishPath: str
+
+
+type ProvisionServiceInput = (
+    WebServiceInput | PrivateServiceInput | BackgroundWorkerInput | StaticSiteInput
+)
 
 
 class EnsureServiceResult(TypedDict):

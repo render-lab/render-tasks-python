@@ -365,7 +365,9 @@ class Client:
             kind = (
                 "symlink"
                 if getattr(row, "symlink_target", None)
-                else {"file": "file", "dir": "directory"}.get(getattr(row, "type", ""), "other")
+                else {"file": "file", "dir": "directory"}.get(
+                    getattr(getattr(row, "type", ""), "value", getattr(row, "type", "")), "other"
+                )
             )
             entries.append(
                 {

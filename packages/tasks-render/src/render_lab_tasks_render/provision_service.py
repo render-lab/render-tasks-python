@@ -19,7 +19,12 @@ async def provision_service_impl(
             "render.provisionService requires a source: pass { repo } or supported { image }."
         )
     # ctx.run checkpoints the wrapped ensure task across durable redispatches.
-    ensured = await ctx.run(ensure_service, input)
+    if deps is None:
+        ensured = await ctx.run(ensure_service, input)
+    elif deps.ensure_service is not None:
+        ensured = await deps.ensure_service(input)
+    else:
+        ensured = await deps.render.ensure_service(input)
     if not ensured["deployId"]:
         raise ValueError(f'Service "{input["name"]}" still deploying (no deploy yet)')
     async with dependencies(deps) as resolved:

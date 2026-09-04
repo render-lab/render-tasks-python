@@ -164,7 +164,7 @@ class RunActionsInput(SessionIdInput):
 
 class ActionResultDTO(TypedDict):
     index: float
-    type: Any
+    type: Literal["goto", "click", "fill", "press", "select", "waitForSelector", "extractText"]
     url: str
     title: str
     text: BoundedText | None

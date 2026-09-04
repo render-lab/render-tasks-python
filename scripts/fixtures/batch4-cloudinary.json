@@ -1244,5 +1244,90 @@
       ],
       "sdkCalls": []
     }
+  },
+  {
+    "id": "cloudinary.search-default",
+    "task": "cloudinary.searchAssets",
+    "pythonExport": "search_assets",
+    "input": {
+      "expression": "tags=one"
+    },
+    "responses": [
+      {
+        "json": {
+          "resources": [
+            {
+              "asset_id": "a1",
+              "public_id": "test",
+              "version": 1,
+              "resource_type": "image",
+              "type": "upload",
+              "format": "png",
+              "bytes": 5,
+              "secure_url": "https://cdn.example/test.png",
+              "tags": [
+                "one"
+              ],
+              "context": {
+                "custom": {
+                  "ok": true,
+                  "ignored": {}
+                }
+              }
+            }
+          ],
+          "total_count": 1,
+          "next_cursor": "next"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "assets": [
+          {
+            "assetId": "a1",
+            "publicId": "test",
+            "version": 1,
+            "resourceType": "image",
+            "deliveryType": "upload",
+            "format": "png",
+            "contentType": "image/png",
+            "byteCount": 5,
+            "width": null,
+            "height": null,
+            "secureUrl": "https://cdn.example/test.png",
+            "tags": [
+              "one"
+            ],
+            "context": {
+              "ok": "true"
+            },
+            "createdAt": ""
+          }
+        ],
+        "nextCursor": "next",
+        "totalCount": 1
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.cloudinary.com/v1_1/cloud/resources%2Fsearch",
+          "method": "POST",
+          "headers": {
+            "authorization": "Basic a2V5OnNlY3JldA==",
+            "content-type": "application/json"
+          },
+          "body": {
+            "expression": "tags=one"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
   }
 ]

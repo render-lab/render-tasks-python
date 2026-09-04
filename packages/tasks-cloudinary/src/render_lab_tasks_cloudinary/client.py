@@ -293,7 +293,9 @@ class Client:
         return {"asset": await self._get(input)}
 
     async def search_assets(self, input: t.SearchAssetsInput) -> t.SearchAssetsResult:
-        body = {"expression": input["expression"], "max_results": input.get("maxResults", 30)}
+        body: dict[str, Any] = {"expression": input["expression"]}
+        if "maxResults" in input:
+            body["max_results"] = input["maxResults"]
         if "nextCursor" in input:
             body["next_cursor"] = input["nextCursor"]
         raw = await self.api.call("/resources/search", method="POST", body=body)

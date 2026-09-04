@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import re
-from collections.abc import AsyncIterator, Mapping
+from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any, Protocol, cast
@@ -127,6 +127,9 @@ class Port(Protocol):
 @dataclass(frozen=True)
 class Deps:
     render: Port
+    ensure_service: Callable[[t.ProvisionServiceInput], Awaitable[t.EnsureServiceResult]] | None = (
+        None
+    )
 
 
 class Client:
@@ -352,7 +355,7 @@ class Client:
             if (
                 input.get("runtime")
                 and service.get("runtime")
-                and service["runtime"] != input["runtime"]
+                and service["runtime"] != input.get("runtime")
             ):
                 problems.append(f"runtime is {service['runtime']}")
             if problems:
@@ -464,6 +467,9 @@ class Client:
         used = 0
         truncated = len(entries) > max_lines
         for entry in entries[:max_lines]:
+            if lines and used >= maximum:
+                truncated = True
+                break
             message = re.sub(
                 r"\x1B\[[0-?]*[ -/]*[@-~]",
                 "",

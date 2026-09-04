@@ -115,3 +115,77 @@ async def test_ts_contract(case):
         ):
             wanted_body = sorted(wanted_body, key=lambda p: p["name"])
         assert request_body(got) == wanted_body
+
+
+async def test_diagnostics_exact_fit_does_not_add_separator():
+    from render_lab_tasks_render.client import Client
+
+    async def handle(request):
+        if request.url.path.endswith("/logs"):
+            return httpx.Response(200, json={"logs": [{"message": "abc"}, {"message": "def"}]})
+        return httpx.Response(200, json={"id": "d1", "status": "live"})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
+        result = await Client(http, ENV).get_deploy_diagnostics(
+            {"serviceId": "s1", "deployId": "d1", "ownerId": "owner", "maxBytes": 3}
+        )
+    assert [line["message"] for line in result["logs"]] == ["abc"]
+    assert result["truncated"] is True
+
+
+async def test_provision_injected_creation_never_dispatches_production():
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from render_lab_tasks_render.client import Deps
+    from render_lab_tasks_render.provision_service import provision_service_impl
+
+    ensured = {"service": {"id": "s1"}, "deployId": "d1", "created": True}
+    ensure = AsyncMock(return_value=ensured)
+    port = SimpleNamespace(get_deploy=AsyncMock(return_value={"status": "live"}))
+    context = SimpleNamespace(
+        run=AsyncMock(side_effect=AssertionError("must use injected creation"))
+    )
+    result = await provision_service_impl(
+        context,
+        {
+            "type": "web_service",
+            "name": "app",
+            "repo": "repo",
+            "runtime": "python",
+            "startCommand": "run",
+        },
+        deps=Deps(render=port, ensure_service=ensure),
+    )
+    assert result["live"] is True
+    ensure.assert_awaited_once()
+    context.run.assert_not_called()
+
+
+async def test_provision_default_dispatches_checkpointed_ensure(monkeypatch):
+    from contextlib import asynccontextmanager
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    module = importlib.import_module("render_lab_tasks_render.provision_service")
+    from render_lab_tasks_render.client import Deps
+
+    ensured = {"service": {"id": "s1"}, "deployId": "d1", "created": True}
+    context = SimpleNamespace(run=AsyncMock(return_value=ensured))
+    port = SimpleNamespace(get_deploy=AsyncMock(return_value={"status": "live"}))
+
+    @asynccontextmanager
+    async def dependencies(deps):
+        assert deps is None
+        yield Deps(render=port)
+
+    monkeypatch.setattr(module, "dependencies", dependencies)
+    input = {
+        "type": "web_service",
+        "name": "app",
+        "repo": "repo",
+        "runtime": "python",
+        "startCommand": "run",
+    }
+    await module.provision_service_impl(context, input)
+    context.run.assert_awaited_once_with(module.ensure_service, input)

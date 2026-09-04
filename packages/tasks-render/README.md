@@ -29,3 +29,7 @@ checks are recorded in ADR-0013 and the shared testing backlog.
 No resources are created by importing the package. Live control-plane writes,
 project placement, quota handling, and durable checkpoint replay remain unverified.
 Any new Render-DX test services must belong to taskpack-test/testing.
+
+`Deps.ensure_service` can inject the provisioning creation collaborator. If omitted
+on custom dependencies, the injected port handles creation. Default wrapped calls
+continue to checkpoint `render.ensureService` through `ctx.run`.
