@@ -69,3 +69,17 @@ publication is required: Render builds the local distributions during deploy.
 
 Manual invocation is enough for this milestone. Cron/webhook trigger servers,
 production restart/replay verification, and completing the LLM catalog come later.
+
+## Verified hosted workflow
+
+`render-tasks-python-triage` in Render-DX runs this example in Oregon. Automatic
+deploys are off and its default issue limit is one. Start a manual dry run with:
+
+```sh
+render workflows tasks runs start render-tasks-python-triage/triage.runTriage \
+  --input='[{"repo":"microsoft/vscode","maxIssues":1,"model":"openai/gpt-4o-mini","dryRun":true}]'
+```
+
+This uses the configured OpenAI key and incurs provider usage. Slack credentials
+are unset, so the digest goes to logs. See the
+[verification tracker](../../docs/verification-tracker.md) for release and run IDs.

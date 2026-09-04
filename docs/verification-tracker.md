@@ -4,12 +4,12 @@ Do not infer live verification from unit tests or an in-process fake context.
 
 | Surface | Hermetic tests | Installed wheels | Local CLI | Real vendor / Render |
 | --- | --- | --- | --- | --- |
-| GitHub listNewIssues | Passed | Passed | Completed with real issues | Public GitHub read passed |
+| GitHub listNewIssues | Passed | Passed | Completed with real issues | Public GitHub read passed locally and on Render |
 | GitHub applyLabels | Passed | Passed | Empty-label no-op completed | Real writes not run |
-| Slack postMessage | Passed | Passed | Registered; console fallback child completed | Not run |
+| Slack postMessage | Passed | Passed | Registered; console fallback child completed | Hosted console fallback passed; Slack delivery not run |
 | Two-pack composition | Passed | Passed | Completed with separate child runs | Not run |
-| LLM classify/summarize | Passed | Passed | Completed as separate children | OpenAI gpt-4o-mini passed |
-| Issue triage | Passed | Passed | Dry run completed with one real issue | GitHub + OpenAI passed; hosted Render pending |
+| LLM classify/summarize | Passed | Passed | Completed as separate children | OpenAI gpt-4o-mini passed locally and on Render |
+| Issue triage | Passed | Passed | Dry run completed with one real issue | GitHub + OpenAI hosted dry run passed |
 
 ## Foundation verification on 2026-09-04
 
@@ -35,10 +35,9 @@ were unset. No real GitHub/Slack request or production Render run was performed.
   evidence. This proves local policy execution, not vendor recovery or replay.
 
 Local run IDs are ephemeral and stop resolving when the dev server exits.
-The tested commands are documented in the example README. Production restart
-replay, real API behavior, and PyPI installation remain unverified.
-
-No PyPI publication or production deployment has been performed.
+The tested commands are documented in the example README. These foundation
+runs did not exercise real APIs; later live evidence appears below. Production
+restart/replay and PyPI installation remain unverified. No packages are published.
 
 GitHub Actions is not enabled yet: the creating OAuth login could push source
 code but could not create workflow files. `ci/python-checks.yml` preserves the
@@ -70,3 +69,36 @@ ignored env file. No labels were applied and no Slack message was sent.
 OpenAI is live-verified. Anthropic, Google/Gemini, gateways, Redis ledger writes,
 and real Slack/GitHub writes have hermetic coverage only. The recorded cost
 values are estimates from pinned price data, not a billing reconciliation.
+
+## Hosted Render verification on 2026-09-04
+
+Deployed commit `69e326b4fb77cd92778e364b1e7fd60a7fc3c772` to
+`render-tasks-python-triage` in Render-DX, Oregon. Workflow ID:
+`wfl-dadau3oae00c739h99mg`. Release `wfv-dadau6ht0dsc73csipu0` reached ready
+and registered all six tasks. Render built and installed the three distributions
+from the repository with `pip install`; no PyPI publication was needed.
+
+The OpenAI key was configured with explicit authorization. GitHub and Slack
+credentials were not configured. Defaults are LLM_MODEL=openai/gpt-4o-mini,
+TRIAGE_REPO=microsoft/vscode, TRIAGE_MAX_ISSUES=1, and DRY_RUN=true.
+Automatic deploys are off; no schedule or webhook is configured.
+
+At 11:45:59 UTC, the same one-issue dry-run input used locally started parent
+`trn-08l4gdadautu7bikc73add3h0`. It completed at 11:46:12 UTC with:
+
+```json
+{"repo":"microsoft/vscode","issuesProcessed":1,"dryRun":true,"labelsApplied":0,"digestDelivered":false,"perIssue":[{"number":334469,"title":"Make Ctrl-P dirname/ focus dirname in Explorer","labels":["enhancement"]}]}
+```
+
+Each child completed in one attempt and reported that parent/root run:
+
+| Task | Run |
+| --- | --- |
+| github.listNewIssues | trn-08l4gdadautv0lvg42cf74qp0 |
+| llm.classify | trn-08l4gdadauuv0lvg42cf74qq0 |
+| llm.summarize | trn-08l4gdadauvv0lvg42cf74qqg |
+| slack.postMessage (console fallback) | trn-08l4gdadav0v0lvg42cf74qrg |
+
+The workflow's github.applyLabels run list was empty. This proves hosted package
+installation, registration, child dispatch, GitHub reads, and live OpenAI calls.
+It does not establish crash/restart replay or real Slack/GitHub write behavior.

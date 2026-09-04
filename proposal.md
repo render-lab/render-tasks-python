@@ -1,6 +1,6 @@
 # A Python sister repository for Render Tasks
 
-Status: three starter packs and issue-triage implemented, 2026-09-04.
+Status: three starter packs and issue-triage verified locally and on Render, 2026-09-04.
 
 ## Purpose and baseline
 
@@ -138,8 +138,10 @@ ADR remains the historical scope of that repository. Pending decisions include
 the ongoing parity cadence, the first PyPI release date, and how shared fixtures
 are distributed between repositories.
 
-After the two-pack milestone, prioritize LLM classify/summarize, test helpers/core
-as needed, issue-triage composition, and an explicitly authorized real Render run.
+The GitHub/Slack foundation, LLM classify/summarize, and issue-triage composition
+now pass local and hosted Render verification. Next, activate the prepared CI
+workflow with an authorized GitHub login, then prepare the first PyPI release
+and shared parity fixtures. Production restart/replay needs separate verification.
 
 ## References
 
