@@ -617,7 +617,7 @@
           "status": "implemented",
           "pythonExport": "apply_labels",
           "hermeticTests": true,
-          "localCLI": false,
+          "localCLI": true,
           "liveVerified": false,
           "differences": []
         },
@@ -667,7 +667,7 @@
           "status": "implemented",
           "pythonExport": "list_new_issues",
           "hermeticTests": true,
-          "localCLI": false,
+          "localCLI": true,
           "liveVerified": false,
           "differences": [
             "Rejects negative, boolean, or nonintegral limits explicitly."
@@ -1714,7 +1714,7 @@
           "status": "implemented",
           "pythonExport": "post_message",
           "hermeticTests": true,
-          "localCLI": false,
+          "localCLI": true,
           "liveVerified": false,
           "differences": []
         },
