@@ -61,6 +61,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
     if(fixture.llm && name==='./embedding.js')return {DEFAULT_EMBED_MODEL:'openai/text-embedding-3-small',defaultEmbedDeps:{embed:proxy(['embed'])}};
 
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
+    if(name==='@octokit/rest'){const Real=require(path.resolve(vendorModule)).Octokit;return {Octokit:class{constructor(config){return new Real({...config,request:{fetch},log:{debug(){},info(){},warn(){},error(){}}});}}};}
     if(name==='@notionhq/client'){const Real=require(path.resolve(vendorModule)).Client;return {Client:class{constructor(config){return new Real({...config,fetch});}}};}
     if(name==='stripe'){const Real=require(path.resolve(vendorModule));return {default:class{constructor(key,config){return new Real(key,{...config,httpClient:Real.createFetchHttpClient(fetch)});}}};}
     if(name==='twilio') {

@@ -1147,49 +1147,93 @@
           "hermeticTests": true,
           "localCLI": true,
           "liveVerified": false,
-          "differences": []
+          "differences": [],
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.commentOnIssue": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "comment_on_issue",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.commitFile": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "commit_file",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.commitFiles": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "commit_files",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.createBranch": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_branch",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.createIssue": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_issue",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.deleteBranch": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_branch",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.deleteRepository": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "delete_repository",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.dispatchWorkflow": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "dispatch_workflow",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.ensureOrganizationRepository": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "ensure_organization_repository",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.getBranch": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_branch",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.getFileContents": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_file_contents",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.getIssue": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_issue",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.getPR": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_pr",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.getRepository": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_repository",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.listNewIssues": {
           "status": "implemented",
@@ -1200,39 +1244,72 @@
           "differences": [
             "Rejects negative, boolean, or nonintegral limits explicitly.",
             "Render SDK 1.0.1 unwraps singleton child lists; example consumers normalize the result. Raw implementation returns the original list DTO. See ADR-0005."
-          ]
+          ],
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.listOrganizationRepositories": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_organization_repositories",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.listPRs": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_prs",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.listTree": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_tree",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.mergeWhenGreen": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "merge_when_green",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.openPR": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "open_pr",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.reviewPR": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "review_pr",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.searchCode": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search_code",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.searchRepositories": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search_repositories",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.updateIssue": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_issue",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "github.updateRepository": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_repository",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gitlab",

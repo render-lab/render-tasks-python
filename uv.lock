@@ -1780,12 +1780,14 @@ source = { editable = "packages/tasks-github" }
 dependencies = [
     { name = "httpx" },
     { name = "render" },
+    { name = "render-lab-tasks-core" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.28,<0.29" },
     { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
 ]
 
 [[package]]

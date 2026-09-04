@@ -1,0 +1,2021 @@
+[
+  {
+    "id": "github.openPR",
+    "task": "github.openPR",
+    "pythonExport": "open_pr",
+    "input": {
+      "repo": "org/repo",
+      "title": "Title",
+      "head": "feature",
+      "base": "main",
+      "body": "",
+      "draft": false
+    },
+    "responses": [
+      {
+        "json": {
+          "number": 1,
+          "title": "Title",
+          "html_url": "https://github.example/pr",
+          "state": "open",
+          "head": {
+            "ref": "feature",
+            "sha": "head"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "environment": {
+      "GITHUB_TOKEN": "fixture"
+    },
+    "expected": {
+      "output": {
+        "number": 1,
+        "title": "Title",
+        "url": "https://github.example/pr",
+        "state": "open",
+        "merged": false,
+        "mergedAt": null,
+        "author": null,
+        "head": "feature",
+        "base": "main"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/pulls",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "title": "Title",
+            "head": "feature",
+            "base": "main",
+            "body": "",
+            "draft": false
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.reviewPR",
+    "task": "github.reviewPR",
+    "pythonExport": "review_pr",
+    "input": {
+      "repo": "org/repo",
+      "number": 1,
+      "event": "COMMENT",
+      "body": "review",
+      "comments": [
+        {
+          "path": "x.py",
+          "line": 1,
+          "body": "note"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 2
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "number": 1,
+        "reviewId": 2,
+        "event": "COMMENT"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/pulls/1/reviews",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "event": "COMMENT",
+            "body": "review",
+            "comments": [
+              {
+                "path": "x.py",
+                "line": 1,
+                "body": "note"
+              }
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.mergeWhenGreen",
+    "task": "github.mergeWhenGreen",
+    "pythonExport": "merge_when_green",
+    "input": {
+      "repo": "org/repo",
+      "number": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "number": 1,
+          "title": "Title",
+          "html_url": "https://github.example/pr",
+          "state": "open",
+          "head": {
+            "ref": "feature",
+            "sha": "head"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": null
+        }
+      },
+      {
+        "json": {
+          "check_runs": [
+            {
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      },
+      {
+        "json": {
+          "state": "pending",
+          "total_count": 0
+        }
+      },
+      {
+        "json": {
+          "merged": true,
+          "sha": "new"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "number": 1,
+        "merged": true,
+        "state": "closed",
+        "sha": "new"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/pulls/1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/commits/head/check-runs?per_page=100",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/commits/head/status",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/pulls/1/merge",
+          "method": "PUT",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "merge_method": "merge"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.merge-pending",
+    "task": "github.mergeWhenGreen",
+    "pythonExport": "merge_when_green",
+    "input": {
+      "repo": "org/repo",
+      "number": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "number": 1,
+          "title": "Title",
+          "html_url": "https://github.example/pr",
+          "state": "open",
+          "head": {
+            "ref": "feature",
+            "sha": "head"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": null
+        }
+      },
+      {
+        "json": {
+          "check_runs": [
+            {
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      },
+      {
+        "json": {
+          "state": "success",
+          "total_count": 1
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "PR #1 checks pending",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/pulls/1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/commits/head/check-runs?per_page=100",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/commits/head/status",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.dispatchWorkflow",
+    "task": "github.dispatchWorkflow",
+    "pythonExport": "dispatch_workflow",
+    "input": {
+      "repo": "org/repo",
+      "workflowId": "test.yml",
+      "ref": "main",
+      "inputs": {
+        "run": "yes"
+      }
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "workflowId": "test.yml",
+        "ref": "main",
+        "dispatched": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/actions/workflows/test.yml/dispatches",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "ref": "main",
+            "inputs": {
+              "run": "yes"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.searchCode",
+    "task": "github.searchCode",
+    "pythonExport": "search_code",
+    "input": {
+      "query": "thing",
+      "limit": 2
+    },
+    "responses": [
+      {
+        "json": {
+          "items": [
+            {
+              "repository": {
+                "full_name": "org/repo"
+              },
+              "path": "x",
+              "html_url": "https://github.example/x"
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": [
+        {
+          "repo": "org/repo",
+          "path": "x",
+          "url": "https://github.example/x"
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/search/code?q=thing&per_page=2",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.searchRepositories",
+    "task": "github.searchRepositories",
+    "pythonExport": "search_repositories",
+    "input": {
+      "query": "repo"
+    },
+    "responses": [
+      {
+        "json": {
+          "items": [
+            {
+              "id": 1,
+              "name": "repo",
+              "full_name": "org/repo",
+              "html_url": "https://github.example/repo",
+              "default_branch": "main"
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": [
+        {
+          "id": 1,
+          "nodeId": "",
+          "owner": "org",
+          "name": "repo",
+          "fullName": "org/repo",
+          "htmlUrl": "https://github.example/repo",
+          "cloneUrl": "",
+          "sshUrl": "",
+          "defaultBranch": "main",
+          "visibility": "public",
+          "isTemplate": false,
+          "archived": false,
+          "disabled": false,
+          "createdAt": "",
+          "updatedAt": "",
+          "pushedAt": null,
+          "stars": 0,
+          "forks": 0,
+          "isFork": false,
+          "language": null,
+          "topics": [],
+          "openIssues": 0
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/search/repositories?q=repo&per_page=30&sort=stars",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.createIssue",
+    "task": "github.createIssue",
+    "pythonExport": "create_issue",
+    "input": {
+      "repo": "org/repo",
+      "title": "Title",
+      "body": "",
+      "labels": [],
+      "assignees": []
+    },
+    "responses": [
+      {
+        "json": {
+          "number": 1,
+          "title": "Title",
+          "body": null,
+          "html_url": "https://github.example/i",
+          "created_at": "2026-09-04",
+          "user": {
+            "login": "user"
+          },
+          "labels": [
+            "one",
+            {
+              "name": "two"
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "number": 1,
+        "title": "Title",
+        "body": "",
+        "url": "https://github.example/i",
+        "labels": [
+          "one",
+          "two"
+        ],
+        "createdAt": "2026-09-04",
+        "author": "user"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/issues",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "title": "Title",
+            "body": "",
+            "labels": [],
+            "assignees": []
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.getIssue",
+    "task": "github.getIssue",
+    "pythonExport": "get_issue",
+    "input": {
+      "repo": "org/repo",
+      "number": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "number": 1,
+          "title": "Title",
+          "body": null,
+          "html_url": "https://github.example/i",
+          "created_at": "2026-09-04",
+          "user": {
+            "login": "user"
+          },
+          "labels": [
+            "one",
+            {
+              "name": "two"
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "number": 1,
+        "title": "Title",
+        "body": "",
+        "url": "https://github.example/i",
+        "labels": [
+          "one",
+          "two"
+        ],
+        "createdAt": "2026-09-04",
+        "author": "user"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/issues/1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.commentOnIssue",
+    "task": "github.commentOnIssue",
+    "pythonExport": "comment_on_issue",
+    "input": {
+      "repo": "org/repo",
+      "number": 1,
+      "body": "hello"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 2,
+          "html_url": "https://github.example/comment"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "id": 2,
+        "url": "https://github.example/comment"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/issues/1/comments",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "body": "hello"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.updateIssue",
+    "task": "github.updateIssue",
+    "pythonExport": "update_issue",
+    "input": {
+      "repo": "org/repo",
+      "number": 1,
+      "state": "closed",
+      "assignees": []
+    },
+    "responses": [
+      {
+        "json": {
+          "number": 1,
+          "title": "Title",
+          "body": null,
+          "html_url": "https://github.example/i",
+          "created_at": "2026-09-04",
+          "user": {
+            "login": "user"
+          },
+          "labels": [
+            "one",
+            {
+              "name": "two"
+            }
+          ]
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "number": 1,
+        "title": "Title",
+        "body": "",
+        "url": "https://github.example/i",
+        "labels": [
+          "one",
+          "two"
+        ],
+        "createdAt": "2026-09-04",
+        "author": "user"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/issues/1",
+          "method": "PATCH",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "state": "closed",
+            "assignees": []
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.getPR",
+    "task": "github.getPR",
+    "pythonExport": "get_pr",
+    "input": {
+      "repo": "org/repo",
+      "number": 1
+    },
+    "responses": [
+      {
+        "json": {
+          "number": 1,
+          "title": "Title",
+          "html_url": "https://github.example/pr",
+          "state": "open",
+          "head": {
+            "ref": "feature",
+            "sha": "head"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": null
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "number": 1,
+        "title": "Title",
+        "url": "https://github.example/pr",
+        "state": "open",
+        "merged": false,
+        "mergeable": null,
+        "draft": false,
+        "head": "feature",
+        "base": "main",
+        "author": null,
+        "mergedAt": null,
+        "mergedBy": null,
+        "additions": 0,
+        "deletions": 0,
+        "comments": 0
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/pulls/1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.getFileContents",
+    "task": "github.getFileContents",
+    "pythonExport": "get_file_contents",
+    "input": {
+      "repo": "org/repo",
+      "path": "dir/x.py",
+      "ref": "main"
+    },
+    "responses": [
+      {
+        "json": {
+          "type": "file",
+          "path": "dir/x.py",
+          "content": "aGVsbG8=",
+          "sha": "blob",
+          "encoding": "base64"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "path": "dir/x.py",
+        "content": "hello",
+        "sha": "blob",
+        "encoding": "utf-8"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/contents/dir%2Fx.py?ref=main",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.directory-not-file",
+    "task": "github.getFileContents",
+    "pythonExport": "get_file_contents",
+    "input": {
+      "repo": "org/repo",
+      "path": "dir"
+    },
+    "responses": [
+      {
+        "json": []
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "\"dir\" is not a file (got \"directory\").",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/contents/dir",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.commitFile",
+    "task": "github.commitFile",
+    "pythonExport": "commit_file",
+    "input": {
+      "repo": "org/repo",
+      "path": "dir/x.py",
+      "content": "hello",
+      "message": "test",
+      "branch": "main"
+    },
+    "responses": [
+      {
+        "json": {
+          "sha": "old"
+        }
+      },
+      {
+        "json": {
+          "commit": {
+            "sha": "new"
+          },
+          "content": {
+            "sha": "blob"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "commitSha": "new",
+        "contentSha": "blob",
+        "path": "dir/x.py"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/contents/dir%2Fx.py?ref=main",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/contents/dir%2Fx.py",
+          "method": "PUT",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "message": "test",
+            "content": "aGVsbG8=",
+            "branch": "main",
+            "sha": "old"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.getRepository",
+    "task": "github.getRepository",
+    "pythonExport": "get_repository",
+    "input": {
+      "owner": "org",
+      "repo": "repo"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 1,
+          "name": "repo",
+          "full_name": "org/repo",
+          "html_url": "https://github.example/repo",
+          "default_branch": "main"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "repository": {
+          "id": 1,
+          "nodeId": "",
+          "owner": "org",
+          "name": "repo",
+          "fullName": "org/repo",
+          "htmlUrl": "https://github.example/repo",
+          "cloneUrl": "",
+          "sshUrl": "",
+          "defaultBranch": "main",
+          "visibility": "public",
+          "isTemplate": false,
+          "archived": false,
+          "disabled": false,
+          "createdAt": "",
+          "updatedAt": "",
+          "pushedAt": null,
+          "stars": 0,
+          "forks": 0,
+          "isFork": false,
+          "language": null,
+          "topics": [],
+          "openIssues": 0
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.updateRepository",
+    "task": "github.updateRepository",
+    "pythonExport": "update_repository",
+    "input": {
+      "owner": "org",
+      "repo": "repo",
+      "hasIssues": false,
+      "isTemplate": true,
+      "defaultBranch": "main",
+      "description": ""
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 1,
+          "name": "repo",
+          "full_name": "org/repo",
+          "html_url": "https://github.example/repo",
+          "default_branch": "main"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "repository": {
+          "id": 1,
+          "nodeId": "",
+          "owner": "org",
+          "name": "repo",
+          "fullName": "org/repo",
+          "htmlUrl": "https://github.example/repo",
+          "cloneUrl": "",
+          "sshUrl": "",
+          "defaultBranch": "main",
+          "visibility": "public",
+          "isTemplate": false,
+          "archived": false,
+          "disabled": false,
+          "createdAt": "",
+          "updatedAt": "",
+          "pushedAt": null,
+          "stars": 0,
+          "forks": 0,
+          "isFork": false,
+          "language": null,
+          "topics": [],
+          "openIssues": 0
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo",
+          "method": "PATCH",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "description": "",
+            "default_branch": "main",
+            "has_issues": false,
+            "is_template": true
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.ensureOrganizationRepository",
+    "task": "github.ensureOrganizationRepository",
+    "pythonExport": "ensure_organization_repository",
+    "input": {
+      "org": "org",
+      "name": "repo",
+      "visibility": "public"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 1,
+          "name": "repo",
+          "full_name": "org/repo",
+          "html_url": "https://github.example/repo",
+          "default_branch": "main"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "repository": {
+          "id": 1,
+          "nodeId": "",
+          "owner": "org",
+          "name": "repo",
+          "fullName": "org/repo",
+          "htmlUrl": "https://github.example/repo",
+          "cloneUrl": "",
+          "sshUrl": "",
+          "defaultBranch": "main",
+          "visibility": "public",
+          "isTemplate": false,
+          "archived": false,
+          "disabled": false,
+          "createdAt": "",
+          "updatedAt": "",
+          "pushedAt": null,
+          "stars": 0,
+          "forks": 0,
+          "isFork": false,
+          "language": null,
+          "topics": [],
+          "openIssues": 0
+        },
+        "created": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.ensure-create",
+    "task": "github.ensureOrganizationRepository",
+    "pythonExport": "ensure_organization_repository",
+    "input": {
+      "org": "org",
+      "name": "repo",
+      "autoInit": true
+    },
+    "responses": [
+      {
+        "json": {
+          "message": "missing"
+        },
+        "status": 404
+      },
+      {
+        "json": {
+          "id": 1,
+          "name": "repo",
+          "full_name": "org/repo",
+          "html_url": "https://github.example/repo",
+          "default_branch": "main"
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "repository": {
+          "id": 1,
+          "nodeId": "",
+          "owner": "org",
+          "name": "repo",
+          "fullName": "org/repo",
+          "htmlUrl": "https://github.example/repo",
+          "cloneUrl": "",
+          "sshUrl": "",
+          "defaultBranch": "main",
+          "visibility": "public",
+          "isTemplate": false,
+          "archived": false,
+          "disabled": false,
+          "createdAt": "",
+          "updatedAt": "",
+          "pushedAt": null,
+          "stars": 0,
+          "forks": 0,
+          "isFork": false,
+          "language": null,
+          "topics": [],
+          "openIssues": 0
+        },
+        "created": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/orgs/org/repos",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "name": "repo",
+            "auto_init": true
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.deleteRepository",
+    "task": "github.deleteRepository",
+    "pythonExport": "delete_repository",
+    "input": {
+      "owner": "org",
+      "repo": "repo"
+    },
+    "responses": [
+      {
+        "json": {
+          "message": "missing"
+        },
+        "status": 404
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "owner": "org",
+        "repo": "repo",
+        "deleted": true,
+        "alreadyMissing": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo",
+          "method": "DELETE",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.listOrganizationRepositories",
+    "task": "github.listOrganizationRepositories",
+    "pythonExport": "list_organization_repositories",
+    "input": {
+      "org": "org",
+      "pageSize": 1,
+      "limit": 1,
+      "namePrefix": "repo"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "id": 1,
+            "name": "repo",
+            "full_name": "org/repo",
+            "html_url": "https://github.example/repo",
+            "default_branch": "main"
+          }
+        ]
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "repositories": [
+          {
+            "id": 1,
+            "nodeId": "",
+            "owner": "org",
+            "name": "repo",
+            "fullName": "org/repo",
+            "htmlUrl": "https://github.example/repo",
+            "cloneUrl": "",
+            "sshUrl": "",
+            "defaultBranch": "main",
+            "visibility": "public",
+            "isTemplate": false,
+            "archived": false,
+            "disabled": false,
+            "createdAt": "",
+            "updatedAt": "",
+            "pushedAt": null,
+            "stars": 0,
+            "forks": 0,
+            "isFork": false,
+            "language": null,
+            "topics": [],
+            "openIssues": 0
+          }
+        ],
+        "nextPage": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/orgs/org/repos?type=all&per_page=1&page=1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.getBranch",
+    "task": "github.getBranch",
+    "pythonExport": "get_branch",
+    "input": {
+      "owner": "org",
+      "repo": "repo",
+      "branch": "feature/x"
+    },
+    "responses": [
+      {
+        "json": {
+          "name": "feature/x",
+          "commit": {
+            "sha": "head"
+          },
+          "protected": true
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "branch": {
+          "name": "feature/x",
+          "commitSha": "head",
+          "protected": true
+        }
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/branches/feature%2Fx",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.createBranch",
+    "task": "github.createBranch",
+    "pythonExport": "create_branch",
+    "input": {
+      "owner": "org",
+      "repo": "repo",
+      "branch": "new"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 1,
+          "name": "repo",
+          "full_name": "org/repo",
+          "html_url": "https://github.example/repo",
+          "default_branch": "main"
+        }
+      },
+      {
+        "json": {
+          "object": {
+            "sha": "head"
+          }
+        }
+      },
+      {
+        "json": {
+          "tree": {
+            "sha": "tree"
+          }
+        }
+      },
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "branch": "new",
+        "sha": "head",
+        "created": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/ref/heads%2Fmain",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/commits/head",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/refs",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "ref": "refs/heads/new",
+            "sha": "head"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.branch-race",
+    "task": "github.createBranch",
+    "pythonExport": "create_branch",
+    "input": {
+      "owner": "org",
+      "repo": "repo",
+      "branch": "new",
+      "from": "main"
+    },
+    "responses": [
+      {
+        "json": {
+          "object": {
+            "sha": "head"
+          }
+        }
+      },
+      {
+        "json": {
+          "tree": {
+            "sha": "tree"
+          }
+        }
+      },
+      {
+        "json": {
+          "message": "Reference already exists"
+        },
+        "status": 422
+      },
+      {
+        "json": {
+          "object": {
+            "sha": "existing"
+          }
+        }
+      },
+      {
+        "json": {
+          "tree": {
+            "sha": "tree"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "branch": "new",
+        "sha": "existing",
+        "created": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/git/ref/heads%2Fmain",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/commits/head",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/refs",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "ref": "refs/heads/new",
+            "sha": "head"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/ref/heads%2Fnew",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/commits/existing",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.deleteBranch",
+    "task": "github.deleteBranch",
+    "pythonExport": "delete_branch",
+    "input": {
+      "owner": "org",
+      "repo": "repo",
+      "branch": "feature/x"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "branch": "feature/x",
+        "deleted": true,
+        "alreadyMissing": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/git/refs/heads%2Ffeature%2Fx",
+          "method": "DELETE",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.listPRs",
+    "task": "github.listPRs",
+    "pythonExport": "list_prs",
+    "input": {
+      "repo": "org/repo",
+      "head": "feature",
+      "limit": 2
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "number": 1,
+            "title": "Title",
+            "html_url": "https://github.example/pr",
+            "state": "open",
+            "head": {
+              "ref": "feature",
+              "sha": "head"
+            },
+            "base": {
+              "ref": "main"
+            },
+            "user": null,
+            "merged_at": "2026-09-04"
+          }
+        ]
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": [
+        {
+          "number": 1,
+          "title": "Title",
+          "url": "https://github.example/pr",
+          "state": "open",
+          "merged": true,
+          "mergedAt": "2026-09-04",
+          "author": null,
+          "head": "feature",
+          "base": "main"
+        }
+      ],
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/pulls?state=open&head=org%3Afeature&per_page=2",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.listTree",
+    "task": "github.listTree",
+    "pythonExport": "list_tree",
+    "input": {
+      "repo": "org/repo"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": 1,
+          "name": "repo",
+          "full_name": "org/repo",
+          "html_url": "https://github.example/repo",
+          "default_branch": "main"
+        }
+      },
+      {
+        "json": {
+          "tree": [
+            {
+              "type": "blob",
+              "path": "x"
+            },
+            {
+              "type": "tree",
+              "path": "dir"
+            }
+          ],
+          "truncated": true
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "paths": [
+          "x"
+        ],
+        "truncated": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/trees/main?recursive=1",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.commitFiles",
+    "task": "github.commitFiles",
+    "pythonExport": "commit_files",
+    "input": {
+      "owner": "org",
+      "repo": "repo",
+      "branch": "main",
+      "expectedHeadSha": "head",
+      "message": "files",
+      "files": [
+        {
+          "path": "x",
+          "content": "hello"
+        },
+        {
+          "path": "bin",
+          "content": "aGk=",
+          "encoding": "base64",
+          "mode": "100755"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "object": {
+            "sha": "head"
+          }
+        }
+      },
+      {
+        "json": {
+          "tree": {
+            "sha": "tree"
+          }
+        }
+      },
+      {
+        "json": {
+          "sha": "b1"
+        }
+      },
+      {
+        "json": {
+          "sha": "b2"
+        }
+      },
+      {
+        "json": {
+          "sha": "t2"
+        }
+      },
+      {
+        "json": {
+          "sha": "c2"
+        }
+      },
+      {
+        "json": {}
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "output": {
+        "commitSha": "c2",
+        "treeSha": "t2",
+        "branch": "main",
+        "fileCount": 2
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/git/ref/heads%2Fmain",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/commits/head",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/blobs",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "content": "hello",
+            "encoding": "utf-8"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/blobs",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "content": "aGk=",
+            "encoding": "base64"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/trees",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "base_tree": "tree",
+            "tree": [
+              {
+                "path": "x",
+                "mode": "100644",
+                "type": "blob",
+                "sha": "b1"
+              },
+              {
+                "path": "bin",
+                "mode": "100755",
+                "type": "blob",
+                "sha": "b2"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/commits",
+          "method": "POST",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "message": "files",
+            "tree": "t2",
+            "parents": [
+              "head"
+            ]
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/refs/heads%2Fmain",
+          "method": "PATCH",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": {
+            "sha": "c2"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.empty-files",
+    "task": "github.commitFiles",
+    "pythonExport": "commit_files",
+    "input": {
+      "owner": "org",
+      "repo": "repo",
+      "branch": "main",
+      "message": "bad",
+      "files": []
+    },
+    "responses": [],
+    "realSdk": true,
+    "expected": {
+      "error": "github.commitFiles requires at least one file.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "github.stale-head",
+    "task": "github.commitFiles",
+    "pythonExport": "commit_files",
+    "input": {
+      "owner": "org",
+      "repo": "repo",
+      "branch": "main",
+      "expectedHeadSha": "wrong",
+      "message": "bad",
+      "files": [
+        {
+          "path": "x",
+          "content": "hi"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "json": {
+          "object": {
+            "sha": "head"
+          }
+        }
+      },
+      {
+        "json": {
+          "tree": {
+            "sha": "tree"
+          }
+        }
+      }
+    ],
+    "realSdk": true,
+    "expected": {
+      "error": "github.commitFiles expected head wrong, but branch main is at head.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.github.com/repos/org/repo/git/ref/heads%2Fmain",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/org/repo/git/commits/head",
+          "method": "GET",
+          "headers": {
+            "accept": "application/vnd.github.v3+json",
+            "authorization": "token fixture"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]

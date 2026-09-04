@@ -1,7 +1,8 @@
 # render-lab-tasks-github
 
-GitHub issue tasks for Render Workflows. Initial subset: `github.listNewIssues`
-and `github.applyLabels`. Other TypeScript GitHub tasks have not yet been ported.
+GitHub tasks for Render Workflows. This checkout implements all 26 registered
+tasks. The published 0.1.0 release contains the original issue-list/label subset;
+use the workspace checkout for the expanded surface.
 
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-github/) with Python 3.12+:
 
@@ -64,3 +65,18 @@ if isinstance(issues, dict):
 ```
 
 Both examples include this workaround. See [ADR-0005](../../docs/adr/0005-sdk-singleton-list-results.md).
+
+## Repository and PR operations
+
+The expanded pack covers repositories, organization inventory, branches, file
+reads/writes, atomic multi-file commits, PRs/reviews/merges, workflow dispatch,
+search, and issue comments/updates. Raw implementations accept `GitHubDeps`.
+`GITHUB_TOKEN` remains lazy; public reads can run unauthenticated. Search and
+writes require the appropriate token permissions.
+
+`commit_files` rejects empty/duplicate/traversing paths, limits decoded content
+to 3,500,000 bytes, and optionally checks the expected branch head. It creates
+blobs/tree/commit before updating the branch without forcing it. Branch creation
+and deletion handle already-existing/missing resources. `merge_when_green`
+performs one checks/status read per attempt before merging. No live repository
+writes or merges were used for this port.
