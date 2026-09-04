@@ -6,7 +6,7 @@ The baseline stays at TypeScript commit
 
 | Batch | Packs | Status |
 | --- | --- | --- |
-| 1 | Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty, Sentry | In progress |
+| 1 | Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty, Sentry | Implemented; verification recorded in the tracker |
 | 2 | HTTP, scrape, Contentful, GCal, GDrive, Gmail, Resend, Salesforce, Sanity, Strapi | Planned |
 | 3 | Braintrust, Datadog, Exa, Firecrawl, LangSmith, LaunchDarkly, PostHog, WorkOS, Zendesk, Shopify | Planned |
 | 4 | Browserbase, Cloudinary, E2B, ElevenLabs, Pinecone, Render, Render KV, Render Postgres, Replicate, Snowflake | Planned |

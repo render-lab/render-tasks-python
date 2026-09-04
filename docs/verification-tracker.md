@@ -189,3 +189,35 @@ the verification directory; package source trees were absent. Import paths
 resolved to site-packages and package roots remained registration-free.
 This verification used fake vendor boundaries; the earlier hosted live run
 remains the evidence for GitHub/OpenAI calls and durable task execution.
+
+
+## Batch 1 ports on 2026-09-04
+
+Implemented all 93 registered tasks across Cloudflare (7), Discord (8), Figma (8),
+GitLab (10), HubSpot (10), Intercom (10), Jira (10), Linear (12), PagerDuty (9),
+and Sentry (9). Including the five published starter tasks, 98/518 baseline tasks
+are implemented. These ten packs and the supporting core subset are unpublished.
+
+- Ruff, formatting, and strict mypy passed (192 source files).
+- All 303 hermetic tests passed, including 120 shared TS fixture cases covering
+  all 93 new tasks, lazy credentials, one-attempt failures, inert roots, complete
+  registration, retry policy values, and incident composition.
+- The fixture runner executed the pinned TypeScript source at
+  `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816` with fake HTTP/SDK boundaries.
+  Python results matched; REST calls matched requests, and SDK-backed adapters
+  matched recorded method arguments through reviewed HTTP/GraphQL translations.
+- All 14 sdists and wheels built. Each wheel installed independently outside the
+  workspace, using the built core wheel for dependent packs. Dependency checks,
+  MIT notices, typing metadata, and inert root imports passed. Installing them
+  together registered 98 tasks without collisions.
+- Render CLI 2.22.0 registered the incident example's 37 tasks on local port 8139.
+  `incidents.routeErrors` with `[{"sentryProject":"app","limit":0}]` completed in
+  one attempt as `trn-dadbn17e8m810q0t49jg`, returning
+  `{"dryRun":true,"issuesProcessed":0,"incidents":[]}`. The local server was stopped.
+  This verifies local SDK startup/dispatch only; the zero limit makes no child or
+  vendor calls. Four-pack child composition is covered by hermetic tests.
+
+No live calls or new deployments/publications were made for this batch. All ten
+vendors remain live-unverified. GitLab/Linear webhook subpaths and unneeded core
+helpers remain unported, as recorded in parity.json. Pack READMEs document inherited
+API limitations and the Jira attachment filename validation difference (ADR-0006).

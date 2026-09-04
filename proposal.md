@@ -1,6 +1,6 @@
 # A Python sister repository for Render Tasks
 
-Status: three starter packs and issue-triage verified locally and on Render, 2026-09-04.
+Status: three published starter packs; first ten-pack batch implemented and hermetically verified, 2026-09-04.
 
 ## Purpose and baseline
 
@@ -143,7 +143,9 @@ now pass local and hosted Render verification. CI is active on Python 3.12–3.1
 and all three starter packs were published to PyPI at 0.1.0 on 2026-09-04.
 Fresh PyPI installs pass the 103-test suite, including composition tests. MIT
 licensing matches the TypeScript publishing plan. Next, build shared parity
-fixtures. Production restart/replay needs separate verification.
+fixtures. Batch 1 now covers ten additional task packs (93 tasks); see
+[the batch plan](docs/porting-batches.md) and [verification](docs/verification-tracker.md).
+Production restart/replay needs separate verification.
 
 ## References
 
