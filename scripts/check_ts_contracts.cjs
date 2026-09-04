@@ -47,7 +47,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   function proxy(parts=[]) {
    return new Proxy(function(){},{get:(_,key)=>key==='then'?undefined:proxy([...parts,key]),apply:(_,self,args)=>{
     const item=sdk.shift(); const name=parts.join('.'); if(!item || item.method!==name)throw Error('Unexpected SDK call '+name+' expected '+item?.method);
-    sdkCalls.push({method:name,args});if(item.error){const error=new Error(item.error.message);Object.assign(error,item.error);throw error;}if(name==='connect' && fixture.task.startsWith('e2b.'))return Promise.resolve(proxy(['sandbox']));if(name==='patch')return proxy(['patch']);if(name.startsWith('list') && fixture.task.startsWith('langsmith.'))return (async function*(){yield* item.result;})();return Promise.resolve(hydrate(item.result));
+    sdkCalls.push({method:name,args:fixture.agentTools?JSON.parse(JSON.stringify(args)):args});if(item.error){const error=new Error(item.error.message);Object.assign(error,item.error);throw error;}if(name==='connect' && fixture.task.startsWith('e2b.'))return Promise.resolve(proxy(['sandbox']));if(name==='patch')return proxy(['patch']);if(name.startsWith('list') && fixture.task.startsWith('langsmith.'))return (async function*(){yield* item.result;})();return Promise.resolve(hydrate(item.result));
    }});
   }
   class FixedDate extends Date { constructor(...args){super(...(args.length?args:['2026-09-04T00:00:00.000Z']));} static now(){return 1788480000000;} }
@@ -57,6 +57,8 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const text=fs.readFileSync(filename,'utf8');
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
+    if(fixture.agent && name==='@render-lab/tasks-llm')return {DEFAULT_MODEL:'anthropic/claude-opus-4-8',extractJson:load(path.join(source,'packages/tasks-llm/src/json.ts')).extractJson,completeImpl:async(ctx,input)=>proxy(['complete'])(input)};
+
     if(fixture.llm && name==='./chat.js')return {DEFAULT_MODEL:'anthropic/claude-opus-4-8',defaultDeps:{chat:proxy(['chat']),structured:proxy(['structured'])},structured:proxy(['structured'])};
     if(fixture.llm && name==='./embedding.js')return {DEFAULT_EMBED_MODEL:'openai/text-embedding-3-small',defaultEmbedDeps:{embed:proxy(['embed'])}};
 
@@ -111,9 +113,10 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   }
   const [pack,operation]=fixture.task.split('.');
   const exports=load(path.join(source,`packages/tasks-${fixture.sourcePack || pack}/src/${fixture.sourceFile || operation+'.ts'}`));
+  const agentDeps=fixture.agentTools?{step:proxy(['step']),tools:Object.fromEntries(fixture.agentTools.map(spec=>[spec.name,{spec,run:async(ctx,args)=>proxy(['tool:'+spec.name])(args)}]))}:undefined;
   const ctx={run:async(fn,...args)=>fn(ctx,...args)};
   let expected;
-  try { expected={output:JSON.parse(JSON.stringify(await exports[fixture.implExport || operation+'Impl'](...(fixture.noInput?[ctx]:[ctx,fixture.input,...(fixture.injectPort?[{[fixture.injectPort]:proxy()}]:[])]))))}; }
+  try { expected={output:JSON.parse(JSON.stringify(await exports[fixture.implExport || operation+'Impl'](...(fixture.noInput?[ctx]:[ctx,fixture.input,...(agentDeps?[agentDeps]:fixture.injectPort?[{[fixture.injectPort]:proxy()}]:[])]))))}; }
   catch(error) { expected={error:error.message}; }
   if(responses.length || sdk.length)throw Error(fixture.id+': unconsumed responses '+JSON.stringify(expected));
   if(batch!=='batch1')expected.retry=policies[fixture.task];

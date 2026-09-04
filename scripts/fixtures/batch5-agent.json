@@ -1,0 +1,653 @@
+[
+  {
+    "id": "agent.plan",
+    "task": "agent.plan",
+    "pythonExport": "plan",
+    "input": {
+      "goal": "goal",
+      "context": "context",
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "agent": true,
+    "sdk": [
+      {
+        "method": "complete",
+        "result": {
+          "text": "{\"steps\":[\"first\",2,true]}",
+          "model": "fixture"
+        }
+      }
+    ],
+    "environment": {},
+    "expected": {
+      "output": {
+        "steps": [
+          "first",
+          "2",
+          "true"
+        ],
+        "model": "fixture"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "complete",
+          "args": [
+            {
+              "prompt": "Goal: goal\nContext:\ncontext\nProduce the plan as JSON now.",
+              "system": "You are a planning assistant. Break a goal into a short, ordered list of\nconcrete steps an agent could execute.\n\nRespond with ONLY a JSON object of the form {\"steps\":[\"first step\",\"second step\"]}.\nNo prose, no markdown fences. Keep it to at most 6 steps.",
+              "model": "openai/fixture"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.step",
+    "task": "agent.step",
+    "pythonExport": "step",
+    "input": {
+      "goal": "goal",
+      "history": [
+        {
+          "thought": "think",
+          "tool": "search",
+          "args": {
+            "q": "test"
+          },
+          "observation": "found"
+        }
+      ],
+      "tools": [
+        {
+          "name": "search",
+          "description": "Search",
+          "parameters": {}
+        }
+      ],
+      "system": "Be careful",
+      "model": "openai/fixture"
+    },
+    "responses": [],
+    "agent": true,
+    "sdk": [
+      {
+        "method": "complete",
+        "result": {
+          "text": "{\"type\":\"tool\",\"tool\":\"search\",\"args\":{\"q\":\"x\"}}",
+          "model": "fixture"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "type": "tool",
+        "tool": "search",
+        "args": {
+          "q": "x"
+        },
+        "model": "fixture"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "complete",
+          "args": [
+            {
+              "prompt": "Goal: goal\n\nSteps so far:\n1. thought: think tool: search({\"q\":\"test\"}) observation: found\n\nWhat is your next action? Respond with ONLY the JSON object.",
+              "system": "Be careful\nYou are a ReAct agent. You accomplish a goal by choosing one action at a time,\nobserving the result, and repeating until you can answer.\n\nAvailable tools:\n- search: Search (args JSON Schema: {})\n\nRespond with ONLY a single JSON object. No prose, no explanation, no markdown fences.\nTo call a tool: {\"type\":\"tool\",\"tool\":\"<name>\",\"args\":{ ... },\"thought\":\"<why>\"}\nTo finish: {\"type\":\"final\",\"answer\":\"<the answer>\",\"thought\":\"<why>\"}\nThe tool name MUST be one of the names listed above. Use type \"final\" once you have enough information.",
+              "model": "openai/fixture"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.step-invalid",
+    "task": "agent.step",
+    "pythonExport": "step",
+    "input": {
+      "goal": "goal",
+      "history": [],
+      "tools": []
+    },
+    "responses": [],
+    "agent": true,
+    "sdk": [
+      {
+        "method": "complete",
+        "result": {
+          "text": "bad",
+          "model": "fixture"
+        }
+      }
+    ],
+    "expected": {
+      "error": "agent.step: could not parse a valid AgentAction from model output: bad",
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "complete",
+          "args": [
+            {
+              "prompt": "Goal: goal\n\nSteps so far:\n(none yet)\n\nWhat is your next action? Respond with ONLY the JSON object.",
+              "system": "You are a ReAct agent. You accomplish a goal by choosing one action at a time,\nobserving the result, and repeating until you can answer.\n\nAvailable tools:\n(no tools available)\n\nRespond with ONLY a single JSON object. No prose, no explanation, no markdown fences.\nTo call a tool: {\"type\":\"tool\",\"tool\":\"<name>\",\"args\":{ ... },\"thought\":\"<why>\"}\nTo finish: {\"type\":\"final\",\"answer\":\"<the answer>\",\"thought\":\"<why>\"}\nThe tool name MUST be one of the names listed above. Use type \"final\" once you have enough information.",
+              "model": "anthropic/claude-opus-4-8"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.reflect",
+    "task": "agent.reflect",
+    "pythonExport": "reflect",
+    "input": {
+      "goal": "goal",
+      "history": [
+        {
+          "thought": "think",
+          "tool": "search",
+          "args": {
+            "q": "test"
+          },
+          "observation": "found"
+        }
+      ]
+    },
+    "responses": [],
+    "agent": true,
+    "sdk": [
+      {
+        "method": "complete",
+        "result": {
+          "text": "{\"done\":true,\"critique\":\"done\"}",
+          "model": "fixture"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "done": true,
+        "critique": "done",
+        "model": "fixture"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "complete",
+          "args": [
+            {
+              "prompt": "Goal: goal\n\nSteps so far:\n1. thought: think tool: search({\"q\":\"test\"}) observation: found\n\nIs the goal achieved? Respond with ONLY the JSON object.",
+              "system": "You are a critical reviewer of an agent's progress. Decide whether the goal\nhas been achieved and give a one-line critique of what to do next.\n\nRespond with ONLY a JSON object of the form {\"done\":true|false,\"critique\":\"...\"}.\nNo prose, no markdown fences.",
+              "model": "anthropic/claude-opus-4-8"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.compressHistory",
+    "task": "agent.compressHistory",
+    "pythonExport": "compress_history",
+    "input": {
+      "history": [
+        {
+          "thought": "think",
+          "tool": "search",
+          "args": {
+            "q": "test"
+          },
+          "observation": "found"
+        }
+      ],
+      "maxWords": 20
+    },
+    "responses": [],
+    "agent": true,
+    "sdk": [
+      {
+        "method": "complete",
+        "result": {
+          "text": " summary ",
+          "model": "fixture"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "summary": "summary"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "complete",
+          "args": [
+            {
+              "prompt": "History to summarize:\n1. thought: think tool: search({\"q\":\"test\"}) observation: found\n\nWrite the summary now.",
+              "system": "You compress an AI agent's scratchpad into a short summary so it fits in a\nlimited context window. Preserve the key facts, decisions, and open threads;\ndrop redundancy and verbatim tool output.\n\nRespond with ONLY the summary as plain prose, at most 20 words.\nNo preamble, no markdown fences, no bullet headers.",
+              "model": "anthropic/claude-opus-4-8"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.route",
+    "task": "agent.route",
+    "pythonExport": "route",
+    "input": {
+      "goal": "goal",
+      "routes": [
+        {
+          "name": "one",
+          "description": "First"
+        }
+      ]
+    },
+    "responses": [],
+    "agent": true,
+    "sdk": [
+      {
+        "method": "complete",
+        "result": {
+          "text": "{\"route\":\"missing\",\"reasoning\":\"test\"}",
+          "model": "fixture"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "route": "one",
+        "reasoning": "test (fell back to first route)"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "complete",
+          "args": [
+            {
+              "prompt": "Goal: goal\n\nWhich route? Respond with ONLY the JSON object.",
+              "system": "You are a router. Given a goal and a set of named routes, pick the single\nbest route to handle the goal.\n\nAvailable routes:\n- one: First\n\nRespond with ONLY a JSON object of the form {\"route\":\"<name>\",\"reasoning\":\"...\"}.\nThe route MUST be exactly one of the names listed above. No prose, no markdown fences.",
+              "model": "anthropic/claude-opus-4-8"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.compress-empty",
+    "task": "agent.compressHistory",
+    "pythonExport": "compress_history",
+    "input": {
+      "history": []
+    },
+    "responses": [],
+    "agent": true,
+    "sdk": [],
+    "expected": {
+      "output": {
+        "summary": ""
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "agent.memory-get",
+    "task": "agent.memory",
+    "pythonExport": "memory",
+    "input": {
+      "op": "get",
+      "key": "x"
+    },
+    "responses": [],
+    "agent": true,
+    "injectPort": "kv",
+    "sdk": [
+      {
+        "method": "get",
+        "result": "value"
+      }
+    ],
+    "expected": {
+      "output": {
+        "key": "x",
+        "value": "value"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "get",
+          "args": [
+            "x"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.memory-set",
+    "task": "agent.memory",
+    "pythonExport": "memory",
+    "input": {
+      "op": "set",
+      "key": "x",
+      "value": "new"
+    },
+    "responses": [],
+    "agent": true,
+    "injectPort": "kv",
+    "sdk": [
+      {
+        "method": "set",
+        "result": null
+      }
+    ],
+    "expected": {
+      "output": {
+        "key": "x",
+        "ok": true
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "set",
+          "args": [
+            "x",
+            "new"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.runTool",
+    "task": "agent.runTool",
+    "pythonExport": "run_tool",
+    "input": {
+      "tool": "search",
+      "args": {
+        "q": "x"
+      }
+    },
+    "responses": [],
+    "agent": true,
+    "agentTools": [
+      {
+        "name": "search",
+        "description": "Search",
+        "parameters": {}
+      }
+    ],
+    "sdk": [
+      {
+        "method": "tool:search",
+        "result": "found"
+      }
+    ],
+    "expected": {
+      "output": {
+        "tool": "search",
+        "output": "found"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "tool:search",
+          "args": [
+            {
+              "q": "x"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.loop",
+    "task": "agent.loop",
+    "pythonExport": "loop",
+    "input": {
+      "goal": "goal",
+      "ledger": "run"
+    },
+    "responses": [],
+    "agent": true,
+    "agentTools": [
+      {
+        "name": "search",
+        "description": "Search",
+        "parameters": {}
+      }
+    ],
+    "sdk": [
+      {
+        "method": "step",
+        "result": {
+          "type": "tool",
+          "tool": "missing",
+          "model": "fixture"
+        }
+      },
+      {
+        "method": "step",
+        "result": {
+          "type": "tool",
+          "tool": "search",
+          "args": {
+            "q": "x"
+          },
+          "model": "fixture"
+        }
+      },
+      {
+        "method": "tool:search",
+        "result": "found"
+      },
+      {
+        "method": "step",
+        "result": {
+          "type": "final",
+          "answer": "done",
+          "model": "fixture"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "answer": "done",
+        "steps": [
+          {
+            "tool": "missing",
+            "observation": "error: unknown tool \"missing\""
+          },
+          {
+            "tool": "search",
+            "args": {
+              "q": "x"
+            },
+            "observation": "found"
+          }
+        ],
+        "stepCount": 2,
+        "stoppedReason": "final"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": [
+        {
+          "method": "step",
+          "args": [
+            {
+              "goal": "goal",
+              "history": [],
+              "tools": [
+                {
+                  "name": "search",
+                  "description": "Search",
+                  "parameters": {}
+                }
+              ],
+              "ledger": "run"
+            }
+          ]
+        },
+        {
+          "method": "step",
+          "args": [
+            {
+              "goal": "goal",
+              "history": [
+                {
+                  "tool": "missing",
+                  "observation": "error: unknown tool \"missing\""
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search",
+                  "description": "Search",
+                  "parameters": {}
+                }
+              ],
+              "ledger": "run"
+            }
+          ]
+        },
+        {
+          "method": "tool:search",
+          "args": [
+            {
+              "q": "x"
+            }
+          ]
+        },
+        {
+          "method": "step",
+          "args": [
+            {
+              "goal": "goal",
+              "history": [
+                {
+                  "tool": "missing",
+                  "observation": "error: unknown tool \"missing\""
+                },
+                {
+                  "tool": "search",
+                  "args": {
+                    "q": "x"
+                  },
+                  "observation": "found"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search",
+                  "description": "Search",
+                  "parameters": {}
+                }
+              ],
+              "ledger": "run"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent.loop-zero",
+    "task": "agent.loop",
+    "pythonExport": "loop",
+    "input": {
+      "goal": "goal",
+      "maxSteps": 0
+    },
+    "responses": [],
+    "agent": true,
+    "agentTools": [
+      {
+        "name": "search",
+        "description": "Search",
+        "parameters": {}
+      }
+    ],
+    "sdk": [],
+    "expected": {
+      "output": {
+        "answer": "",
+        "steps": [],
+        "stepCount": 0,
+        "stoppedReason": "maxSteps"
+      },
+      "retry": {
+        "maxRetries": 2,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  }
+]
