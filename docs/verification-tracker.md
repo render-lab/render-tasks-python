@@ -120,3 +120,12 @@ It does not establish crash/restart replay or real Slack/GitHub write behavior.
 
 The runs emitted GitHub's Node 20 action deprecation annotation; the pinned
 checkout/setup actions ran successfully under the runner's Node 24 fallback.
+
+## Pending publisher correction
+
+PyPI rejected reusing the same pending publisher identity for a second new project.
+The earlier setup instructions incorrectly generalized existing-project behavior.
+The release workflow now selects distinct environments: pypi for the GitHub pack,
+pypi-slack for Slack, and pypi-llm for LLM. Each permits main and requires R4ph-t
+review. The first GitHub pending publisher can stay unchanged. Workflow syntax
+was validated with actionlint; no package was published to test this correction.

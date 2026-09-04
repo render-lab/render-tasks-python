@@ -86,7 +86,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name: pypi
+      # Pending PyPI publishers require a distinct identity for each new project.
+      name: ${{ inputs.package == 'render-lab-tasks-github' && 'pypi' || inputs.package == 'render-lab-tasks-slack' && 'pypi-slack' || 'pypi-llm' }}
       url: https://pypi.org/p/${{ inputs.package }}
     permissions:
       id-token: write

@@ -22,7 +22,21 @@ Use these same values for all three:
 | Owner | `render-lab` |
 | Repository name | `render-tasks-python` |
 | Workflow name | `publish.yml` |
-| Environment name | `pypi` |
+
+
+Set **Environment name** according to the package:
+
+| PyPI project name | Environment name |
+| --- | --- |
+| `render-lab-tasks-github` | `pypi` |
+| `render-lab-tasks-slack` | `pypi-slack` |
+| `render-lab-tasks-llm` | `pypi-llm` |
+
+PyPI pending publishers cannot share the same owner/repository/workflow/environment
+combination across different new projects. Separate environments distinguish the
+three publishers while retaining one release workflow. Keep an existing GitHub
+pack entry using `pypi`; no need to delete and recreate it. This restriction differs
+from attaching a publisher to multiple already-existing projects.
 
 The workflow field is just the filename, not `.github/workflows/publish.yml`.
 No API token or password is needed in GitHub. Pending publishers do not reserve
@@ -30,7 +44,7 @@ names; project creation happens on first upload. All three names were unregister
 when checked on 2026-09-04. See the official
 [pending publisher guide](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
 
-The GitHub `pypi` environment permits `main` and requires review by `R4ph-t`.
+The three GitHub release environments permit `main` and require review by `R4ph-t`.
 Admins can bypass environment rules using GitHub's explicit override. An authorized
 human should review the built artifacts before approving a publication.
 
@@ -70,7 +84,7 @@ once and publishes the same checked files in a separate OIDC-enabled job.
    only when the package is available. Version numbers do not imply TS parity.
 3. Dispatch the same workflow on `main` with the chosen package/version and
    `publish=true`. Review that run's commit and artifacts, then approve its
-   pending `pypi` environment deployment in GitHub.
+   pending package-specific environment deployment in GitHub.
 4. Verify installation from PyPI in a fresh environment and rerun the composition
    example using published packages. Record evidence in the verification tracker.
 
