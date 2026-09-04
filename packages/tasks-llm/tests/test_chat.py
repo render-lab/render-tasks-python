@@ -229,3 +229,8 @@ async def test_google_never_falls_back_to_openai_credentials():
 def test_invalid_model(model):
     with pytest.raises(ValueError):
         resolve_provider(model, {})
+
+
+def test_gateway_rejects_empty_model():
+    with pytest.raises(ValueError, match="empty"):
+        resolve_provider("", {"LLM_BASE_URL": "https://gateway.test/v1"})

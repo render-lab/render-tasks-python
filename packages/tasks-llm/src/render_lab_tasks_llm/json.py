@@ -3,6 +3,10 @@ import re
 from typing import Any
 
 
+def _reject_constant(value: str) -> Any:
+    raise ValueError(f"Invalid JSON constant: {value}")
+
+
 def extract_json(text: str) -> Any:
     """Match the TS best-effort parser; malformed output is not a task failure."""
     cleaned = re.sub(r"^```(?:json)?\s*", "", text.strip(), flags=re.IGNORECASE)
@@ -13,7 +17,7 @@ def extract_json(text: str) -> Any:
         candidates.append(cleaned[first : last + 1])
     for candidate in candidates:
         try:
-            return json.loads(candidate)
+            return json.loads(candidate, parse_constant=_reject_constant)
         except ValueError:
             pass
     return None

@@ -1087,7 +1087,8 @@
           "localCLI": false,
           "liveVerified": false,
           "differences": [
-            "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend."
+            "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend.",
+            "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
           ]
         },
         "llm.complete": {
@@ -1124,7 +1125,8 @@
           "localCLI": false,
           "liveVerified": false,
           "differences": [
-            "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend."
+            "Rejects negative, boolean, and nonintegral count inputs and empty provider model identifiers before spend.",
+            "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
           ]
         },
         "llm.translate": {

@@ -21,6 +21,8 @@ def deps_for(text, **extra):
         ('```json\n{"labels":["docs"]}\n```', ["docs"]),
         ('Here: {"labels":["bug"]} done.', ["bug"]),
         ("not json", []),
+        ('{"labels":["bug"],"confidence":NaN}', []),
+        ('{"labels":["bug"],"confidence":Infinity}', []),
         ("null", []),
         ("[]", []),
         ('{"labels":"bug"}', []),
@@ -182,3 +184,12 @@ async def test_default_redis_adapter_and_cleanup_failure(ctx, monkeypatch, caplo
     client.expire.assert_awaited_once_with("llm:cost:test", 90)
     client.aclose.assert_awaited_once()
     assert "cleanup failed" in caplog.text
+
+
+async def test_subsecond_ledger_ttl_fails_before_spend(ctx, monkeypatch):
+    monkeypatch.setenv("LLM_COST_LEDGER_TTL_SECONDS", "0.5")
+    deps = LlmDeps(chat=AsyncMock(), cost_ledger=AsyncMock())
+    with pytest.raises(ValueError, match="at least one second"):
+        await summarize_impl(ctx, {"text": "x", "ledger": "L1"}, deps=deps)
+    deps.chat.assert_not_awaited()
+    deps.cost_ledger.list_push.assert_not_awaited()

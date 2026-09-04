@@ -69,12 +69,12 @@ async def record_usage(
         get_pricing(env)
         try:
             seconds = float(env.get("LLM_COST_LEDGER_TTL_SECONDS") or ttl)
-            if not math.isfinite(seconds) or seconds <= 0:
+            if not math.isfinite(seconds) or seconds < 1:
                 raise ValueError
             ttl = math.floor(seconds)
         except ValueError:
             raise ValueError(
-                "LLM_COST_LEDGER_TTL_SECONDS must be a positive finite number"
+                "LLM_COST_LEDGER_TTL_SECONDS must be finite and at least one second"
             ) from None
     if not ledger or port is not None:
         yield UsageRecorder(task, model, ledger, port, env, ttl)

@@ -48,7 +48,7 @@ Credentials and configuration are read when a task runs, never during imports.
 | LLM_API_KEY | Preferred key for gateways and direct OpenAI; falls back to OPENAI_API_KEY |
 | REDIS_URL | Required only for a nonempty `ledger` without an injected cost-ledger port |
 | LLM_PRICING | JSON price overrides keyed by provider-prefixed model; values contain inputUsdPerMTok and optional outputUsdPerMTok |
-| LLM_COST_LEDGER_TTL_SECONDS | Positive TTL in seconds; default 172800, rounded down |
+| LLM_COST_LEDGER_TTL_SECONDS | TTL of at least one second; default 172800, rounded down |
 
 The default model and estimated pricing table are copied from the pinned TS
 snapshot, not a claim of current pricing or availability. Override `LLM_MODEL`

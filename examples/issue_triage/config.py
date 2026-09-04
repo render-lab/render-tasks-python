@@ -43,13 +43,14 @@ def _count(value: int | None, raw: str | None, default: int, name: str) -> int:
     if value is None and raw is not None:
         try:
             parsed = float(raw.strip() or "0")
+        except ValueError:
+            # Invalid env strings use the default, as in the TS example.
+            value = None
+        else:
             if math.isfinite(parsed):
                 if not parsed.is_integer():
                     raise ValueError(f"{name} must be an integer")
                 value = int(parsed)
-        except ValueError:
-            # Invalid env strings use the default, as in the TS example.
-            value = None
     return count_or_default(value, default, name)
 
 

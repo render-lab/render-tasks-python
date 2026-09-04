@@ -57,7 +57,7 @@ requested labels after successful writes, matching TypeScript.
 
 Python validates count inputs and boolean dryRun values before dispatching. Invalid
 numeric environment strings fall back to defaults; fractional environment counts
-also fall back rather than being implicitly truncated.
+are rejected before any task dispatch.
 
 ## Deploy on Render
 

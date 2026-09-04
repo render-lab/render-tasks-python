@@ -23,6 +23,8 @@ class ResolvedProvider:
 
 def resolve_provider(model: str, env: Mapping[str, str] | None = None) -> ResolvedProvider:
     env = os.environ if env is None else env
+    if not model:
+        raise ValueError("Model identifier must not be empty")
     if base := env.get("LLM_BASE_URL"):
         return ResolvedProvider("openai", model, ("LLM_API_KEY", "OPENAI_API_KEY"), base)
     prefix, slash, rest = model.partition("/")

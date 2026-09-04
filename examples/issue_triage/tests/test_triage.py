@@ -177,3 +177,9 @@ def test_registration_includes_all_children():
         "slack.postMessage",
         "triage.runTriage",
     }
+
+
+@pytest.mark.parametrize("variable", ["TRIAGE_MAX_ISSUES", "TRIAGE_MAX_LABELS"])
+def test_fractional_env_counts_are_rejected(variable):
+    with pytest.raises(ValueError, match="integer"):
+        load_config({"repo": "o/r"}, {variable: "0.5"})
