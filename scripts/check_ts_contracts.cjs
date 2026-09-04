@@ -58,6 +58,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
+    if(name==='@notionhq/client'){const Real=require(path.resolve(vendorModule)).Client;return {Client:class{constructor(config){return new Real({...config,fetch});}}};}
     if(name==='stripe'){const Real=require(path.resolve(vendorModule));return {default:class{constructor(key,config){return new Real(key,{...config,httpClient:Real.createFetchHttpClient(fetch)});}}};}
     if(name==='twilio') {
       const real=require(path.resolve(vendorModule));

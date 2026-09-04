@@ -35,6 +35,7 @@ members = [
     "render-lab-tasks-launchdarkly",
     "render-lab-tasks-linear",
     "render-lab-tasks-llm",
+    "render-lab-tasks-notion",
     "render-lab-tasks-pagerduty",
     "render-lab-tasks-pinecone",
     "render-lab-tasks-posthog",
@@ -1959,6 +1960,23 @@ requires-dist = [
     { name = "openai", specifier = ">=2.54,<3" },
     { name = "redis", specifier = ">=6.4,<7" },
     { name = "render", specifier = "==1.0.1" },
+]
+
+[[package]]
+name = "render-lab-tasks-notion"
+version = "0.1.0"
+source = { editable = "packages/tasks-notion" }
+dependencies = [
+    { name = "httpx" },
+    { name = "render" },
+    { name = "render-lab-tasks-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28,<0.29" },
+    { name = "render", specifier = "==1.0.1" },
+    { name = "render-lab-tasks-core", editable = "packages/tasks-core" },
 ]
 
 [[package]]

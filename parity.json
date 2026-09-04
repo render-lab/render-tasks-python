@@ -1992,51 +1992,94 @@
       "sourceDistribution": "@render-lab/tasks-notion",
       "pythonDistribution": "render-lab-tasks-notion",
       "pythonImport": "render_lab_tasks_notion",
-      "version": null,
+      "version": "0.1.0",
       "tasks": {
         "notion.appendBlock": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "append_block",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.archivePage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "archive_page",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.createComment": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_comment",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.createDatabase": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "create_database",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.getPage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "get_page",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.listComments": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_comments",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.listUsers": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "list_users",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.pageToMarkdown": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "page_to_markdown",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.queryDatabase": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "query_database",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.queryDataSource": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "query_data_source",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.search": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "search",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.updateProperties": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "update_properties",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.upsertByProperty": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upsert_by_property",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         },
         "notion.upsertPage": {
-          "status": "not-started"
+          "status": "implemented",
+          "pythonExport": "upsert_page",
+          "contractTests": "passed-ts-fixtures",
+          "liveVerification": "not-run"
         }
-      }
+      },
+      "registeredTaskCoverage": "complete"
     },
     {
       "sourceDistribution": "@render-lab/tasks-pagerduty",
