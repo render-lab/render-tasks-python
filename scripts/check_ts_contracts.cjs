@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const cp = require('node:child_process');
-const [source, compiler, mode, batch = "batch1"] = process.argv.slice(2);
+const [source, compiler, mode, batch = "batch1", vendorModule] = process.argv.slice(2);
 const ts = require(path.resolve(compiler));
 const pinned = JSON.parse(fs.readFileSync(path.join(__dirname, '../parity.json'))).sourceCommit;
 if (cp.execFileSync('git', ['rev-parse', 'HEAD'], {cwd:source, encoding:'utf8'}).trim() !== pinned) throw Error('TS checkout does not match parity.json');
@@ -23,7 +23,9 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    if(init.body instanceof FormData) {
      body=[];for(const [name,value] of init.body.entries())body.push(typeof value==='string'?{name,value}:{name,filename:value.name,contentType:value.type,base64:Buffer.from(await value.arrayBuffer()).toString('base64')});
    }
+   if(fixture.realSdk)delete headers['user-agent'];
    calls.push({url,method:init.method||'GET',headers,...(body !== undefined ? {body} : {})});
+   if(fixture.realSdk)return new Response(res.text ?? JSON.stringify(res.json),{status:res.status||200,headers:res.headers||{'content-type':'application/json'}});
    return {ok:(res.status||200)<300 && (res.status||200)>=200,status:res.status||200,url:res.url||url,headers:new Headers(res.headers||{}),text:async()=>res.text ?? JSON.stringify(res.json),json:async()=>{if('json' in res)return res.json;return JSON.parse(res.text);}};
   }
   function hydrate(value) {
@@ -49,6 +51,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    function requireLocal(name) {
     if(name==='@renderinc/sdk/workflows')return {task:(options,fn)=>{policies[options.name]=options.retry||{maxRetries:0,waitDurationMs:0};return fn;}};
     if(name==='@render-lab/tasks-core')return load(path.join(source,'packages/tasks-core/src/index.ts'));
+    if(name==='@pinecone-database/pinecone') {if(!vendorModule)throw Error('Pass installed Pinecone SDK path as final argument');const Real=require(path.resolve(vendorModule)).Pinecone;return {Pinecone:class{constructor(config){return new Real({...config,fetchApi:fetch});}}};}
     if(name==='pg')return {Pool:class{constructor(){return proxy();}}};
     if(name==='ioredis')return {Redis:class{constructor(){return proxy();}}};
     if(name==='exa-js')return {Exa:class{constructor(){return proxy();}}};
@@ -65,8 +68,9 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   }
   const [pack,operation]=fixture.task.split('.');
   const exports=load(path.join(source,`packages/tasks-${fixture.sourcePack || pack}/src/${fixture.sourceFile || operation+'.ts'}`));
+  const ctx={run:async(fn,...args)=>fn(ctx,...args)};
   let expected;
-  try { expected={output:JSON.parse(JSON.stringify(await exports[fixture.implExport || operation+'Impl'](...(fixture.noInput?[{}]:[{},fixture.input,...(fixture.injectPort?[{[fixture.injectPort]:proxy()}]:[])]))))}; }
+  try { expected={output:JSON.parse(JSON.stringify(await exports[fixture.implExport || operation+'Impl'](...(fixture.noInput?[ctx]:[ctx,fixture.input,...(fixture.injectPort?[{[fixture.injectPort]:proxy()}]:[])]))))}; }
   catch(error) { expected={error:error.message}; }
   if(responses.length || sdk.length)throw Error(fixture.id+': unconsumed responses '+JSON.stringify(expected));
   if(batch!=='batch1')expected.retry=policies[fixture.task];

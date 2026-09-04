@@ -1,0 +1,1363 @@
+[
+  {
+    "id": "render.getService",
+    "task": "render.getService",
+    "pythonExport": "get_service",
+    "input": {
+      "serviceId": "srv1"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "srv1",
+          "name": "app",
+          "type": "web_service",
+          "repo": "https://git.invalid/repo",
+          "serviceDetails": {
+            "env": "python",
+            "startCommand": "uv run app.py"
+          }
+        }
+      }
+    ],
+    "environment": {
+      "RENDER_API_KEY": "fixture",
+      "RENDER_OWNER_ID": "owner"
+    },
+    "expected": {
+      "output": {
+        "id": "srv1",
+        "name": "app",
+        "type": "web_service",
+        "runtime": "python",
+        "region": null,
+        "plan": null,
+        "repositoryUrl": "https://git.invalid/repo",
+        "branch": null,
+        "createdAt": "",
+        "updatedAt": "",
+        "suspended": false,
+        "url": null,
+        "dashboardUrl": null
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.triggerDeploy",
+    "task": "render.triggerDeploy",
+    "pythonExport": "trigger_deploy",
+    "input": {
+      "serviceId": "srv1",
+      "clearCache": true,
+      "commitId": "sha"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "dep",
+          "status": "created"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "serviceId": "srv1",
+        "deployId": "dep",
+        "status": "created"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "clearCache": "clear",
+            "commitId": "sha"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.awaitDeploy",
+    "task": "render.awaitDeploy",
+    "pythonExport": "await_deploy",
+    "input": {
+      "serviceId": "srv1",
+      "deployId": "dep"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "dep",
+          "status": "live"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "serviceId": "srv1",
+        "deployId": "dep",
+        "status": "live",
+        "live": true
+      },
+      "retry": {
+        "maxRetries": 120,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys/dep",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.await-pending",
+    "task": "render.awaitDeploy",
+    "pythonExport": "await_deploy",
+    "input": {
+      "serviceId": "srv1",
+      "deployId": "dep"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "dep",
+          "status": "build_in_progress"
+        }
+      }
+    ],
+    "expected": {
+      "error": "Deploy dep still in progress (created)",
+      "retry": {
+        "maxRetries": 120,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys/dep",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.await-failed",
+    "task": "render.awaitDeploy",
+    "pythonExport": "await_deploy",
+    "input": {
+      "serviceId": "srv1",
+      "deployId": "dep"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "dep",
+          "status": "build_failed"
+        }
+      }
+    ],
+    "expected": {
+      "error": "Deploy dep failed (created)",
+      "retry": {
+        "maxRetries": 120,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys/dep",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.scaleService",
+    "task": "render.scaleService",
+    "pythonExport": "scale_service",
+    "input": {
+      "serviceId": "srv1",
+      "numInstances": 2,
+      "plan": "standard"
+    },
+    "responses": [
+      {
+        "json": {}
+      },
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "serviceId": "srv1",
+        "numInstances": 2,
+        "plan": "standard"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1/scale",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "numInstances": 2
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "serviceDetails": {
+              "plan": "standard"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.scale-missing",
+    "task": "render.scaleService",
+    "pythonExport": "scale_service",
+    "input": {
+      "serviceId": "srv1"
+    },
+    "responses": [],
+    "expected": {
+      "error": "render.scaleService requires at least one of { numInstances, plan }.",
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.suspendService",
+    "task": "render.suspendService",
+    "pythonExport": "suspend_service",
+    "input": {
+      "serviceId": "srv1"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "serviceId": "srv1",
+        "suspended": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1/suspend",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.resumeService",
+    "task": "render.resumeService",
+    "pythonExport": "resume_service",
+    "input": {
+      "serviceId": "srv1"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "serviceId": "srv1",
+        "suspended": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1/resume",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.provisionPostgres",
+    "task": "render.provisionPostgres",
+    "pythonExport": "provision_postgres",
+    "input": {
+      "name": "db",
+      "environmentId": "env1"
+    },
+    "responses": [
+      {
+        "json": []
+      },
+      {
+        "json": {
+          "id": "pg1",
+          "name": "db",
+          "status": "available"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "pg1",
+        "name": "db",
+        "status": "available",
+        "plan": null,
+        "region": null
+      },
+      "retry": {
+        "maxRetries": 80,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/postgres?name=db&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/postgres",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "name": "db",
+            "ownerId": "owner",
+            "version": "18",
+            "environmentId": "env1"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.postgres-pending",
+    "task": "render.provisionPostgres",
+    "pythonExport": "provision_postgres",
+    "input": {
+      "name": "db"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "postgres": {
+              "id": "pg1",
+              "name": "db",
+              "status": "creating"
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "error": "Postgres \"db\" still provisioning (undefined)",
+      "retry": {
+        "maxRetries": 80,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/postgres?name=db&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.provisionKeyValue",
+    "task": "render.provisionKeyValue",
+    "pythonExport": "provision_key_value",
+    "input": {
+      "name": "kv"
+    },
+    "responses": [
+      {
+        "json": []
+      },
+      {
+        "json": {
+          "id": "kv1",
+          "name": "kv",
+          "status": "available"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "id": "kv1",
+        "name": "kv",
+        "status": "available",
+        "plan": null,
+        "region": null
+      },
+      "retry": {
+        "maxRetries": 80,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/key-value?name=kv&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/key-value",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "name": "kv",
+            "ownerId": "owner"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.createPrivateService",
+    "task": "render.createPrivateService",
+    "pythonExport": "create_private_service",
+    "input": {
+      "name": "worker",
+      "image": "image:latest"
+    },
+    "responses": [
+      {
+        "json": []
+      },
+      {
+        "json": {
+          "service": {
+            "id": "srv1",
+            "name": "app",
+            "type": "private_service",
+            "repo": "https://git.invalid/repo",
+            "serviceDetails": {
+              "env": "python",
+              "startCommand": "uv run app.py"
+            }
+          },
+          "deployId": "dep"
+        }
+      },
+      {
+        "json": {
+          "id": "dep",
+          "status": "live"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "serviceId": "srv1",
+        "name": "worker",
+        "status": "live",
+        "live": true,
+        "url": null
+      },
+      "retry": {
+        "maxRetries": 80,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services?name=worker&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "type": "private_service",
+            "name": "worker",
+            "ownerId": "owner",
+            "image": {
+              "ownerId": "owner",
+              "imagePath": "image:latest"
+            },
+            "serviceDetails": {
+              "env": "image"
+            }
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys/dep",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.private-source",
+    "task": "render.createPrivateService",
+    "pythonExport": "create_private_service",
+    "input": {
+      "name": "worker"
+    },
+    "responses": [],
+    "expected": {
+      "error": "render.createPrivateService requires a source: pass { repo } (+ optional branch) or { image }.",
+      "retry": {
+        "maxRetries": 80,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.createProject",
+    "task": "render.createProject",
+    "pythonExport": "create_project",
+    "input": {
+      "name": "tests",
+      "environmentName": "testing"
+    },
+    "responses": [
+      {
+        "json": []
+      },
+      {
+        "json": {
+          "id": "prj",
+          "name": "tests",
+          "environmentIds": [
+            "env1"
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "project": {
+          "id": "prj",
+          "name": "tests"
+        },
+        "environmentId": "env1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/projects?name=tests&limit=20&ownerId=owner",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/projects",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "name": "tests",
+            "ownerId": "owner",
+            "environments": [
+              {
+                "name": "testing"
+              }
+            ]
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.project-existing",
+    "task": "render.createProject",
+    "pythonExport": "create_project",
+    "input": {
+      "name": "tests"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "project": {
+              "id": "prj",
+              "name": "tests",
+              "environments": [
+                {
+                  "id": "env1"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": {
+        "project": {
+          "id": "prj",
+          "name": "tests"
+        },
+        "environmentId": "env1"
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/projects?name=tests&limit=20&ownerId=owner",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.deleteProject",
+    "task": "render.deleteProject",
+    "pythonExport": "delete_project",
+    "input": {
+      "projectId": "prj"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "projectId": "prj",
+        "deleted": true,
+        "alreadyMissing": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/projects/prj",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.deleteResource",
+    "task": "render.deleteResource",
+    "pythonExport": "delete_resource",
+    "input": {
+      "kind": "disk",
+      "id": "disk1"
+    },
+    "responses": [
+      {
+        "json": {}
+      }
+    ],
+    "expected": {
+      "output": {
+        "kind": "disk",
+        "id": "disk1",
+        "deleted": true,
+        "alreadyMissing": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/disks/disk1",
+          "method": "DELETE",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.ensureService",
+    "task": "render.ensureService",
+    "pythonExport": "ensure_service",
+    "input": {
+      "name": "app",
+      "type": "web_service",
+      "runtime": "python",
+      "startCommand": "uv run app.py",
+      "repo": "https://git.invalid/repo"
+    },
+    "responses": [
+      {
+        "json": []
+      },
+      {
+        "json": {
+          "service": {
+            "id": "srv1",
+            "name": "app",
+            "type": "web_service",
+            "repo": "https://git.invalid/repo",
+            "serviceDetails": {
+              "env": "python",
+              "startCommand": "uv run app.py"
+            }
+          },
+          "deployId": "dep"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "service": {
+          "id": "srv1",
+          "name": "app",
+          "type": "web_service",
+          "runtime": "python",
+          "region": null,
+          "plan": null,
+          "repositoryUrl": "https://git.invalid/repo",
+          "branch": null,
+          "createdAt": "",
+          "updatedAt": "",
+          "suspended": false,
+          "url": null,
+          "dashboardUrl": null
+        },
+        "deployId": "dep",
+        "created": true
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services?name=app&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "type": "web_service",
+            "name": "app",
+            "ownerId": "owner",
+            "repo": "https://git.invalid/repo",
+            "serviceDetails": {
+              "env": "python",
+              "startCommand": "uv run app.py"
+            }
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.ensure-matches",
+    "task": "render.ensureService",
+    "pythonExport": "ensure_service",
+    "input": {
+      "name": "app",
+      "type": "web_service",
+      "runtime": "python",
+      "startCommand": "uv run app.py",
+      "repo": "https://git.invalid/repo"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "service": {
+              "id": "srv1",
+              "name": "app",
+              "type": "web_service",
+              "repo": "https://git.invalid/repo",
+              "serviceDetails": {
+                "env": "python",
+                "startCommand": "uv run app.py"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "json": [
+          {
+            "deploy": {
+              "id": "dep"
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "output": {
+        "service": {
+          "id": "srv1",
+          "name": "app",
+          "type": "web_service",
+          "runtime": "python",
+          "region": null,
+          "plan": null,
+          "repositoryUrl": "https://git.invalid/repo",
+          "branch": null,
+          "createdAt": "",
+          "updatedAt": "",
+          "suspended": false,
+          "url": null,
+          "dashboardUrl": null
+        },
+        "deployId": "dep",
+        "created": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services?name=app&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys?limit=1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.ensure-reconcile",
+    "task": "render.ensureService",
+    "pythonExport": "ensure_service",
+    "input": {
+      "name": "app",
+      "type": "web_service",
+      "runtime": "python",
+      "startCommand": "fixed",
+      "repo": "https://git.invalid/repo"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "service": {
+              "id": "srv1",
+              "name": "app",
+              "type": "web_service",
+              "repo": "https://git.invalid/repo",
+              "serviceDetails": {
+                "env": "python",
+                "startCommand": "uv run app.py"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "json": {}
+      },
+      {
+        "json": {
+          "id": "dep2"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "service": {
+          "id": "srv1",
+          "name": "app",
+          "type": "web_service",
+          "runtime": "python",
+          "region": null,
+          "plan": null,
+          "repositoryUrl": "https://git.invalid/repo",
+          "branch": null,
+          "createdAt": "",
+          "updatedAt": "",
+          "suspended": false,
+          "url": null,
+          "dashboardUrl": null
+        },
+        "deployId": "dep2",
+        "created": false
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services?name=app&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1",
+          "method": "PATCH",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {
+            "serviceDetails": {
+              "env": "python",
+              "startCommand": "fixed"
+            }
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys",
+          "method": "POST",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          },
+          "body": {}
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.provisionService",
+    "task": "render.provisionService",
+    "pythonExport": "provision_service",
+    "input": {
+      "name": "app",
+      "type": "web_service",
+      "runtime": "python",
+      "startCommand": "uv run app.py",
+      "repo": "https://git.invalid/repo"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "service": {
+              "id": "srv1",
+              "name": "app",
+              "type": "web_service",
+              "repo": "https://git.invalid/repo",
+              "serviceDetails": {
+                "env": "python",
+                "startCommand": "uv run app.py"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "json": [
+          {
+            "deploy": {
+              "id": "dep"
+            }
+          }
+        ]
+      },
+      {
+        "json": {
+          "status": "live"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "service": {
+          "id": "srv1",
+          "name": "app",
+          "type": "web_service",
+          "runtime": "python",
+          "region": null,
+          "plan": null,
+          "repositoryUrl": "https://git.invalid/repo",
+          "branch": null,
+          "createdAt": "",
+          "updatedAt": "",
+          "suspended": false,
+          "url": null,
+          "dashboardUrl": null
+        },
+        "created": false,
+        "deployId": "dep",
+        "status": "live",
+        "live": true
+      },
+      "retry": {
+        "maxRetries": 80,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services?name=app&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys?limit=1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys/dep",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.provision-terminal",
+    "task": "render.provisionService",
+    "pythonExport": "provision_service",
+    "input": {
+      "name": "app",
+      "type": "web_service",
+      "runtime": "python",
+      "startCommand": "uv run app.py",
+      "repo": "https://git.invalid/repo"
+    },
+    "responses": [
+      {
+        "json": [
+          {
+            "service": {
+              "id": "srv1",
+              "name": "app",
+              "type": "web_service",
+              "repo": "https://git.invalid/repo",
+              "serviceDetails": {
+                "env": "python",
+                "startCommand": "uv run app.py"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "json": [
+          {
+            "deploy": {
+              "id": "dep"
+            }
+          }
+        ]
+      },
+      {
+        "json": {
+          "status": "build_failed"
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "service": {
+          "id": "srv1",
+          "name": "app",
+          "type": "web_service",
+          "runtime": "python",
+          "region": null,
+          "plan": null,
+          "repositoryUrl": "https://git.invalid/repo",
+          "branch": null,
+          "createdAt": "",
+          "updatedAt": "",
+          "suspended": false,
+          "url": null,
+          "dashboardUrl": null
+        },
+        "created": false,
+        "deployId": "dep",
+        "status": "build_failed",
+        "live": false
+      },
+      "retry": {
+        "maxRetries": 80,
+        "waitDurationMs": 15000,
+        "backoffScaling": 1
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services?name=app&limit=20",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys?limit=1",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys/dep",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  },
+  {
+    "id": "render.getDeployDiagnostics",
+    "task": "render.getDeployDiagnostics",
+    "pythonExport": "get_deploy_diagnostics",
+    "input": {
+      "serviceId": "srv1",
+      "deployId": "dep",
+      "ownerId": "owner"
+    },
+    "responses": [
+      {
+        "json": {
+          "id": "dep",
+          "status": "build_failed",
+          "createdAt": "2026-09-04T00:00:00Z"
+        }
+      },
+      {
+        "json": {
+          "logs": [
+            {
+              "message": "\u001b[31mfailed\u001b[0m",
+              "level": "error"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "output": {
+        "deploy": {
+          "id": "dep",
+          "serviceId": "srv1",
+          "status": "build_failed",
+          "commitId": null,
+          "createdAt": "2026-09-04T00:00:00Z",
+          "updatedAt": "",
+          "finishedAt": null
+        },
+        "logs": [
+          {
+            "timestamp": "",
+            "resourceId": "",
+            "level": "error",
+            "type": "",
+            "message": "failed"
+          }
+        ],
+        "failureReason": null,
+        "truncated": false,
+        "nextStartTime": null
+      },
+      "retry": {
+        "maxRetries": 3,
+        "waitDurationMs": 1000,
+        "backoffScaling": 2
+      },
+      "requests": [
+        {
+          "url": "https://api.render.com/v1/services/srv1/deploys/dep",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "url": "https://api.render.com/v1/logs?ownerId=owner&resource=srv1&startTime=2026-09-04T00%3A00%3A00Z&limit=200",
+          "method": "GET",
+          "headers": {
+            "authorization": "Bearer fixture",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "sdkCalls": []
+    }
+  }
+]
