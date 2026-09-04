@@ -1,0 +1,52 @@
+# render-lab-tasks-github
+
+GitHub issue tasks for Render Workflows. Initial subset: `github.listNewIssues`
+and `github.applyLabels`. Other TypeScript GitHub tasks have not yet been ported.
+
+This distribution is not yet on PyPI. From this repository:
+
+```sh
+uv pip install ./packages/tasks-github
+```
+
+```python
+from render import TaskContext, Workflows
+from render_lab_tasks_github.tasks import app as github_app, list_new_issues
+
+app = Workflows.from_workflows(github_app)
+
+
+@app.task(name="example.readIssues")
+async def read_issues(ctx: TaskContext):
+    return await ctx.run(list_new_issues, {"repo": "render-oss/sdk", "limit": 5})
+```
+
+Call `app.start()` from the workflow entry point. Raw `list_new_issues_impl` and
+`apply_labels_impl` are also exported from `.tasks`; inject `GitHubDeps` with a
+`GitHubPort` fake to test or wrap under your own task name. Do not call a wrapped
+task directly. Use `await ctx.run(task, input)`.
+
+## Contract
+
+`list_new_issues` takes `repo` (`owner/name`), optional `sinceISO`, and optional
+nonnegative integer `limit` (default 50). Returns plain issue dictionaries with
+`number`, `title`, `body`, `url`, `labels`, `createdAt`, and nullable `author`.
+Lists open issues newest-created first, skips pull requests, and follows pages
+until the requested issue count or the end. `sinceISO` filters by GitHub's
+updated-since behavior, matching the TS adapter. Zero limit performs no request.
+
+`apply_labels` takes `repo`, `issueNumber`, and `labels`. Returns `issueNumber`
+and the requested `labels`. An empty label list makes no HTTP request. This task
+writes when called; dry-run decisions belong to the workflow caller.
+
+## Environment
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| GITHUB_TOKEN | For writes/private repos; optional for public reads | GitHub token with permissions for the requested repository/operation |
+
+Credentials are read during calls, never at import. GitHub responses determine
+permission failures. HTTPX uses a 30-second timeout and no automatic retries.
+Render retries failed tasks up to three times with a 1000 ms base delay and 2x
+backoff. Pagination may make multiple requests within an attempt; writes may be
+retried and callers must account for vendor idempotency.
