@@ -1,24 +1,20 @@
-name: Prepare or publish a Python package
+name: Prepare or publish Python packages
 
 on:
   workflow_dispatch:
     inputs:
       package:
-        description: Package to release
+        description: Distribution name, comma-separated names, or all
         required: true
-        type: choice
-        options:
-          - render-lab-tasks-github
-          - render-lab-tasks-slack
-          - render-lab-tasks-llm
-          - render-lab-tasks-core
+        default: all
+        type: string
       version:
-        description: Expected version in the selected package metadata
-        required: true
-        default: '0.1.0'
+        description: Optional expected version (single-package releases only)
+        required: false
+        default: ''
         type: string
       publish:
-        description: Publish publicly to PyPI after environment approval
+        description: Publish the checked artifacts to PyPI after environment approval
         required: true
         default: false
         type: boolean
@@ -27,7 +23,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pypi-${{ inputs.package }}
+  group: pypi-release
   cancel-in-progress: false
 
 jobs:
@@ -54,27 +50,25 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     env:
-      PACKAGE: ${{ inputs.package }}
+      RELEASE_PACKAGES: ${{ inputs.package }}
       EXPECTED_VERSION: ${{ inputs.version }}
+    outputs:
+      tier0: ${{ steps.plan.outputs.tier0 }}
+      tier1: ${{ steps.plan.outputs.tier1 }}
+      tier2: ${{ steps.plan.outputs.tier2 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
           python-version: '3.12'
-      - name: Check selected package and version
-        run: |
-          python - <<'PY'
-          import os
-          import tomllib
-          from pathlib import Path
-          projects = [tomllib.loads(p.read_text())["project"] for p in Path("packages").glob("*/pyproject.toml")]
-          selected = [p for p in projects if p["name"] == os.environ["PACKAGE"]]
-          assert len(selected) == 1, "Unknown package"
-          assert selected[0]["version"] == os.environ["EXPECTED_VERSION"], "Version mismatch"
-          PY
-      - run: uv build --package "$PACKAGE" --out-dir dist
-      - name: Verify the exact release artifacts
+      - name: Validate selection and dependency order
+        id: plan
+        run: python scripts/release.py plan
+      - run: uv build --all-packages --out-dir dist
+      - name: Verify the exact release artifacts together and independently
         run: python scripts/check_wheels.py --dist-dir dist
+      - name: Record selected artifacts and SHA-256 hashes
+        run: python scripts/release.py manifest
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: python-distributions
@@ -82,19 +76,92 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  publish:
-    if: inputs.publish && github.ref == 'refs/heads/main'
-    needs: build
+  publish-0:
+    if: ${{ !cancelled() && inputs.publish && github.ref == 'refs/heads/main' && needs.build.result == 'success' && needs.build.outputs.tier0 != '[]' }}
+    needs: [build]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.build.outputs.tier0) }}
     environment:
-      # Pending PyPI publishers require a distinct identity for each new project.
-      name: ${{ inputs.package == 'render-lab-tasks-github' && 'pypi' || inputs.package == 'render-lab-tasks-slack' && 'pypi-slack' || inputs.package == 'render-lab-tasks-core' && 'pypi-core' || 'pypi-llm' }}
-      url: https://pypi.org/p/${{ inputs.package }}
+      name: ${{ matrix.environment }}
+      url: https://pypi.org/p/${{ matrix.name }}
     permissions:
+      contents: read
       id-token: write
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: python-distributions
-          path: dist/
+          path: checked-dist/
+      - name: Select and hash-check only this package's artifacts
+        env:
+          RELEASE_PACKAGES: ${{ matrix.name }}
+          EXPECTED_VERSION: ${{ matrix.version }}
+        run: python scripts/release.py stage --dist checked-dist --destination publish-dist
       - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          packages-dir: publish-dist/
+
+  publish-1:
+    if: ${{ !cancelled() && inputs.publish && github.ref == 'refs/heads/main' && needs.build.result == 'success' && needs.build.outputs.tier1 != '[]' && (needs.publish-0.result == 'success' || needs.publish-0.result == 'skipped') }}
+    needs: [build, publish-0]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.build.outputs.tier1) }}
+    environment:
+      name: ${{ matrix.environment }}
+      url: https://pypi.org/p/${{ matrix.name }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: python-distributions
+          path: checked-dist/
+      - name: Select and hash-check only this package's artifacts
+        env:
+          RELEASE_PACKAGES: ${{ matrix.name }}
+          EXPECTED_VERSION: ${{ matrix.version }}
+        run: python scripts/release.py stage --dist checked-dist --destination publish-dist
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          packages-dir: publish-dist/
+
+  publish-2:
+    if: ${{ !cancelled() && inputs.publish && github.ref == 'refs/heads/main' && needs.build.result == 'success' && needs.build.outputs.tier2 != '[]' && (needs.publish-0.result == 'success' || needs.publish-0.result == 'skipped') && (needs.publish-1.result == 'success' || needs.publish-1.result == 'skipped') }}
+    needs: [build, publish-0, publish-1]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.build.outputs.tier2) }}
+    environment:
+      name: ${{ matrix.environment }}
+      url: https://pypi.org/p/${{ matrix.name }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: python-distributions
+          path: checked-dist/
+      - name: Select and hash-check only this package's artifacts
+        env:
+          RELEASE_PACKAGES: ${{ matrix.name }}
+          EXPECTED_VERSION: ${{ matrix.version }}
+        run: python scripts/release.py stage --dist checked-dist --destination publish-dist
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          packages-dir: publish-dist/

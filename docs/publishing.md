@@ -1,114 +1,88 @@
 # Packaging and releases
 
-GitHub, Slack, and LLM starter packs were published to PyPI at 0.1.0 on
-2026-09-04 with explicit release authorization. The repository remains internal.
-See the [verification tracker](verification-tracker.md) for release runs and
-checks against the published packages.
-The license is MIT, with copyright held by Render Lab as specified in the
-TypeScript publishing plan. The root LICENSE is mirrored into each package
-so independently built sdists and wheels carry the full notice. Keep these
-copies synchronized when updating the notice.
+The source inventory contains 51 distributions. GitHub, Slack, LLM, and core
+0.1.0 were previously published; see the [verification tracker](verification-tracker.md)
+for their evidence. The complete catalog release was authorized on 2026-09-07.
+This guide describes the release process, not a claim that an upload succeeded.
 
-## Configure PyPI Trusted Publishing
+MIT metadata and a complete LICENSE are included in every wheel and sdist.
+Package versions and dependencies come from their pyproject.toml files.
 
-All three publishers below were registered under R4ph_t on 2026-09-04 and
-successfully used for the initial uploads. These instructions also document
-pending publisher setup for future packs.
+## Trusted publisher configuration
 
-Create an individual PyPI account, verify its email, and enable two-factor
-authentication. Open [account publishing](https://pypi.org/manage/account/publishing/)
-and add three pending GitHub publishers, one for each project name:
+The release identity is GitHub owner `render-lab`, repository
+`render-tasks-python`, workflow **`publish.yml`**. Each PyPI project uses a unique
+GitHub environment. Existing identities are preserved:
 
-- `render-lab-tasks-github`
-- `render-lab-tasks-slack`
-- `render-lab-tasks-llm`
-
-Use these same values for all three:
-
-| PyPI field | Value |
+| Project | Environment |
 | --- | --- |
-| Owner | `render-lab` |
-| Repository name | `render-tasks-python` |
-| Workflow name | `publish.yml` |
+| render-lab-tasks-github | pypi |
+| render-lab-tasks-slack | pypi-slack |
+| render-lab-tasks-llm | pypi-llm |
+| render-lab-tasks-core | pypi-core |
 
+The [new-publisher plan](release-publishers.md) lists the remaining 47 bindings.
+New environments match the existing rules: deployments from main, reviewed by
+R4ph-t. No long-lived PyPI token is stored in GitHub or this repository.
 
-Set **Environment name** according to the package:
+For a new project, register its pending publisher under
+[PyPI account publishing](https://pypi.org/manage/account/publishing/).
+A pending publisher does not reserve the name; first upload creates the project
+and converts it to an active publisher. See the
+[official guide](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
 
-| PyPI project name | Environment name |
-| --- | --- |
-| `render-lab-tasks-github` | `pypi` |
-| `render-lab-tasks-slack` | `pypi-slack` |
-| `render-lab-tasks-llm` | `pypi-llm` |
-| `render-lab-tasks-core` | `pypi-core` |
+## Prepare or publish
 
-PyPI pending publishers cannot share the same owner/repository/workflow/environment
-combination across different new projects. Separate environments distinguish the
-three publishers while retaining one release workflow. Keep an existing GitHub
-pack entry using `pypi`; no need to delete and recreate it. This restriction differs
-from attaching a publisher to multiple already-existing projects.
-
-The workflow field is just the filename, not `.github/workflows/publish.yml`.
-No API token or password is needed in GitHub. Pending publishers do not reserve
-names; project creation happens on first upload. All three names were unregistered
-when checked on 2026-09-04. See the official
-[pending publisher guide](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
-
-The three GitHub release environments permit `main` and require review by `R4ph-t`.
-Admins can bypass environment rules using GitHub's explicit override. An authorized
-human should review the built artifacts before approving a publication.
-
-## Rehearse a release
-
-Use [Prepare or publish a Python package](https://github.com/render-lab/render-tasks-python/actions/workflows/publish.yml).
-Select `main`, one package, and its expected metadata version. Leave `publish`
-unchecked (the default). This runs the full test suite on Python 3.12–3.14, then
-builds the selected sdist and wheel. The wheel is installed and checked in a
-clean environment, and those exact artifacts are retained for 14 days.
-The publish job is skipped during rehearsal.
-
-CLI equivalent:
+Use [Prepare or publish Python packages](https://github.com/render-lab/render-tasks-python/actions/workflows/publish.yml).
+Select main and pass `all`, one distribution name, or comma-separated names.
+An optional expected version is supported for a single-package release.
 
 ```sh
+# Rehearse the complete catalog without uploading.
 gh workflow run publish.yml --repo render-lab/render-tasks-python --ref main \
-  -f package=render-lab-tasks-github -f version=0.1.0 -f publish=false
+  -f package=all -f publish=false
+
+# Publish after authorization; existing environment rules still apply.
+gh workflow run publish.yml --repo render-lab/render-tasks-python --ref main \
+  -f package=all -f publish=true
 ```
 
-Local artifact validation:
+The workflow checks Python 3.12–3.14, then builds all sdists/wheels once and tests
+independent installation, inert roots, webhook imports, typing metadata, and
+combined registration. The selected artifact hashes and commit are recorded in
+`release-manifest.json`. Artifacts are retained for 14 days.
+
+Publishing uses three dependency tiers computed from workspace requirements.
+Each package job selects exactly its checked wheel and sdist, verifies their
+hashes, and publishes via OIDC. A failed prerequisite tier stops downstream
+publication. Workflow cancellation prevents new publish jobs from starting.
 
 ```sh
+# Inspect package/version/environment/tier assignments.
+uv run python scripts/release.py plan
+
+# Build and verify local release candidates.
 uv build --all-packages --out-dir dist
 uv run python scripts/check_wheels.py --dist-dir dist
 ```
 
-Without `--dist-dir`, the checker builds fresh artifacts in a temporary directory.
-It verifies independent installs, dependency resolution, inert roots, typing
-metadata, task exports, and combined registration. The release workflow builds
-once and publishes the same checked files in a separate OIDC-enabled job.
+Review a pending deployment against the run's commit and checked artifacts, then
+approve it through the existing environment review mechanism. Do not weaken the
+rules to avoid an approval. The user's explicit release authorization determines
+whether publication is authorized; preparation alone does not authorize upload.
 
-## Publish an authorized release
+## Verify and recover
 
-1. Confirm the public release and package ownership. MIT metadata and license
-   files are included; the three publishers are already configured.
-2. Choose each package's version and release scope. Update install instructions
-   only when the package is available. Version numbers do not imply TS parity.
-3. Dispatch the same workflow on `main` with the chosen package/version and
-   `publish=true`. Review that run's commit and artifacts, then approve its
-   pending package-specific environment deployment in GitHub.
-4. Verify installation from PyPI in a fresh environment and rerun the composition
-   example using published packages. Record evidence in the verification tracker.
+After publishing, compare each PyPI version's artifact SHA-256 values with the
+checked manifest. Install exact versions from PyPI in a fresh environment without
+workspace paths or local wheel links; run imports, composition, and the hermetic
+tests against those installed packages. Record the release run and evidence.
 
-Each invocation handles one distribution, so releases can progress independently.
-A failed upload is not automatically skipped: inspect PyPI before retrying, since
-an upload can partially succeed and released filenames cannot be reused.
+Do not use `skip-existing` to conceal a partial upload. After a failure, inspect
+which files exist on PyPI. Rerun failed jobs only when the same checked files can
+be uploaded safely, or select only uncompleted distributions in a new release.
+Published files cannot be overwritten. Never delete a published project as a
+release retry strategy.
 
-[Trusted Publishing documentation](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
-describes the short-lived credentials supplied by GitHub OIDC. Registry tokens
-must never be stored in repository files.
-
-## Core dependency
-
-`render-lab-tasks-core==0.1.0` was published on 2026-09-04. It uses the same release workflow with the `pypi-core`
-environment. Publish core before the batch-one vendor wheels that require it.
-Core is registration-free: it has no Render dependency or `.tasks` module.
-The ten new vendor packs are not release choices yet; their live validation is
-tracked separately in docs/live-verification.md.
+Publication does not establish live vendor permissions, API compatibility, or
+hosted durability. Keep those checks in the existing testing backlog.
