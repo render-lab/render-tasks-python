@@ -1,9 +1,9 @@
-"""Behavioral fixtures executed independently against the pinned TypeScript source."""
+"""Shared Slack behavior contract, also executed by the TypeScript CI suite."""
 
 import base64
+import hashlib
 import importlib
 import json
-from datetime import UTC, datetime
 from email.parser import BytesParser
 from email.policy import default
 from pathlib import Path
@@ -12,10 +12,7 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 import httpx
 import pytest
 
-FIXTURES = json.loads(
-    (Path(__file__).parents[1] / "scripts/fixtures/batch5-slack.json").read_text()
-)
-ENV = FIXTURES[0]["environment"]
+FIXTURES = json.loads((Path(__file__).parents[1] / "contracts/slack.json").read_text())
 
 
 def normalized_url(value):
@@ -57,11 +54,11 @@ def request_body(request):
 
 
 @pytest.mark.parametrize("case", FIXTURES, ids=lambda c: c["id"])
-async def test_ts_contract(case):
+async def test_shared_contract(case):
     pack = case["task"].split(".")[0]
     module = importlib.import_module(f"render_lab_tasks_{pack}.client")
     tasks = importlib.import_module(f"render_lab_tasks_{pack}.tasks")
-    responses = list(case.get("pythonResponses", case["responses"]))
+    responses = list(case["responses"])
     calls = []
 
     async def handle(request):
@@ -76,24 +73,34 @@ async def test_ts_contract(case):
         return response
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
-        client = module.SlackWebAPI(http, {**ENV, **case.get("environment", {})})
-        if pack in ("langsmith", "zendesk"):
-            client.now = lambda: datetime(2026, 9, 4, tzinfo=UTC)
-        deps = module.SlackDeps(slack=module.SlackWebhook(http, {}), web=client)
+        env = case["environment"]
+        client = module.SlackWebAPI(http, env)
+        deps = module.SlackDeps(
+            slack=module.SlackWebhook(http, env),
+            web=client if env.get("SLACK_BOT_TOKEN") else None,
+        )
         raw = getattr(tasks, case["pythonExport"] + "_impl")
-        expected = case.get("pythonExpected", case["expected"])
+        expected = case["expected"]
         args = [None] if case.get("noInput") else [None, case["input"]]
-        if "error" in expected:
+        if "error" in expected or "errorContains" in expected:
             with pytest.raises((RuntimeError, ValueError)) as error:
                 await raw(*args, deps=deps)
-            assert str(error.value) == expected["error"]
+            if "errorContains" in expected:
+                assert all(part in str(error.value) for part in expected["errorContains"])
+            else:
+                assert str(error.value) == expected["error"]
         else:
             result = await raw(*args, deps=deps)
             assert result == expected["output"]
             json.dumps(result, allow_nan=False)
     assert not responses
-    # SDK-backed tasks have separately specified HTTP translation fixtures.
-    expected_requests = case.get("pythonRequests", case["expected"]["requests"])
+    retry = tasks.app._registry.get_task(case["task"]).options.retry
+    assert {
+        "maxRetries": retry.max_retries,
+        "waitDurationMs": retry.wait_duration_ms,
+        "backoffScaling": retry.backoff_scaling,
+    } == expected["retry"]
+    expected_requests = expected["requests"]
     assert len(calls) == len(expected_requests)
     for got, want in zip(calls, expected_requests, strict=True):
         assert got.method == want["method"]
@@ -115,3 +122,16 @@ async def test_ts_contract(case):
             assert sorted(parse_qsl(actual_body)) == sorted(parse_qsl(wanted_body))
         else:
             assert actual_body == wanted_body
+
+
+def test_shared_fixture_revision_and_task_coverage():
+    from render_lab_tasks_slack.tasks import app
+
+    root = Path(__file__).parents[1]
+    parity = json.loads((root / "parity.json").read_text())
+    slack = next(
+        p for p in parity["packages"] if p["pythonDistribution"] == "render-lab-tasks-slack"
+    )
+    contract = slack["sharedContract"]
+    assert hashlib.sha256((root / contract["path"]).read_bytes()).hexdigest() == contract["sha256"]
+    assert {case["task"] for case in FIXTURES} == set(app._registry.get_task_names())

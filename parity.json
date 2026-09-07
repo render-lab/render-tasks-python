@@ -3415,7 +3415,12 @@
         "pythonExport": "render_lab_tasks_slack.webhooks.slack_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "sharedContract": {
+        "path": "contracts/slack.json",
+        "sha256": "42770eb7b016494b9957f85451ffcd21a0c4c92480f294e8a116c40bf2bf074b"
+      },
+      "typescriptCommit": "7b7d7dfe22635bc92a802ea2f9058b68c002c60b"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",
