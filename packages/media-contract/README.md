@@ -16,3 +16,9 @@ and signed destination URLs are credentials; do not log them.
 
 Python rejects malformed base64 rather than silently discarding invalid bytes.
 Validators have hermetic tests; this supporting package makes no network calls.
+
+## Installation
+
+```sh
+pip install render-lab-media-contract==0.1.0
+```

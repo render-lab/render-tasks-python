@@ -22,3 +22,9 @@ TypeScript; partial failure may leave a list without the requested TTL.
 
 Hermetic tests verify command arguments and failure behavior. Live connection,
 failover, contention, and expiry checks remain in the repository testing backlog.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-render-kv==0.1.0
+```

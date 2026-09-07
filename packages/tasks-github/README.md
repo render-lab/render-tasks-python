@@ -1,13 +1,13 @@
 # render-lab-tasks-github
 
-GitHub tasks for Render Workflows. This checkout implements all 26 registered
-tasks. The published 0.1.0 release contains the original issue-list/label subset;
-use the workspace checkout for the expanded surface.
+GitHub tasks for Render Workflows. Version 0.1.1 implements all 26 registered
+tasks and the registration-free webhook adapter. Version 0.1.0 contained only
+the original issue-list/label subset.
 
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-github/) with Python 3.12+:
 
 ```sh
-pip install render-lab-tasks-github==0.1.0
+pip install render-lab-tasks-github==0.1.1
 ```
 
 ```python

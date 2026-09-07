@@ -33,3 +33,9 @@ strings, and binary values become Node-compatible Buffer-shaped JSON. Unknown
 custom driver objects and non-finite floats fail instead of escaping the task.
 These mappings intentionally define Python serialization where raw node-postgres
 objects were ambiguous. Live Postgres/pgvector/TLS checks remain in the backlog.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-render-postgres==0.1.0
+```

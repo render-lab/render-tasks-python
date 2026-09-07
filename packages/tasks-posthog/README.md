@@ -2,8 +2,7 @@
 
 Unreleased Python port: **12 registered tasks** from
 [render-lab/render-tasks](https://github.com/render-lab/render-tasks/tree/45f9c2d44bd28e01ae9813e0d2ff56ee6c533816/packages/tasks-posthog).
-Python 3.12+, Render SDK 1.0.1. Version 0.1.0 is source-only; this pack is not
-published on PyPI. Requires the unreleased core 0.1.1.
+Python 3.12+, Render SDK 1.0.1. Requires core 0.1.1 or later.
 
 From the repository root:
 
@@ -66,3 +65,9 @@ imply all supporting exports are ported.
 Pending scopes, test resources, replay, and hosted checks are in the
 [live-testing backlog](https://github.com/render-lab/render-tasks-python/issues/1)
 and [verification tracker](../../docs/verification-tracker.md).
+
+## Installation
+
+```sh
+pip install render-lab-tasks-posthog==0.1.0
+```

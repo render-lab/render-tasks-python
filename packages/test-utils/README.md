@@ -16,3 +16,9 @@ ctx = local_ctx()  # Execute task.func(ctx, ...) recursively in this process.
 TypeScript's partial-object override with Python's structural TaskContext protocol.
 `local_ctx` supports synchronous and asynchronous task bodies and keyword inputs.
 It checks wiring and results; it does not prove durable dispatch, retries, or timeouts.
+
+## Installation
+
+```sh
+pip install render-lab-test-utils==0.1.0
+```

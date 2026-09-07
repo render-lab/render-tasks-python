@@ -20,3 +20,9 @@ styles and links. Append/create requests split at 100 blocks; rich text splits a
 Rich-text chunks count Unicode code points, preserving whole characters. The TS
 implementation counts UTF-16 units and can split surrogate pairs; Python keeps
 valid Unicode throughout the JSON boundary (ADR-0018).
+
+## Installation
+
+```sh
+pip install render-lab-tasks-notion==0.1.0
+```

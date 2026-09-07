@@ -1,12 +1,12 @@
 # render-lab-tasks-hubspot
 
 Python port of all 10 registered tasks in the pinned TypeScript pack at
-`45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Unpublished; Python 3.12+.
+`45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 
 From the repository, install this pack and its supporting core together:
 
 ```sh
-uv pip install ./packages/tasks-core ./packages/tasks-hubspot
+pip install render-lab-tasks-hubspot==0.1.0
 ```
 
 Import task definitions from `render_lab_tasks_hubspot.tasks`. Combine its `app` with

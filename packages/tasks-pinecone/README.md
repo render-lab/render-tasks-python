@@ -24,3 +24,9 @@ The hermetic fixtures run through the actual TS SDK with an injected fetch and
 compare wire requests and DTO results. No live indexes, imports, or vector writes
 have been performed. Account/region availability, namespace schema enforcement,
 imports, bounds, and conflict recovery remain in the live-testing backlog.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-pinecone==0.1.0
+```

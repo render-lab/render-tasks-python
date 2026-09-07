@@ -53,3 +53,9 @@ streams on completion, timeout, and cancellation, without adding retries.
 
 Imports never read credentials or register tasks. Tests inject dispatchers and
 SDK event streams; live cross-service dispatch remains in the testing backlog.
+
+## Installation
+
+```sh
+pip install render-lab-triggers==0.1.0
+```

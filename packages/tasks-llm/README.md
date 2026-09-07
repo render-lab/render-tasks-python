@@ -1,13 +1,12 @@
 # render-lab-tasks-llm
 
-Provider-agnostic LLM tasks for Render Workflows. This checkout implements all
-13 registered tasks. The published 0.1.0 starter release currently contains only
-classification and summarization; use the workspace checkout for the expanded surface.
+Provider-agnostic LLM tasks for Render Workflows. Version 0.1.1 implements all
+13 registered tasks. Version 0.1.0 contained only classification and summarization.
 
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-llm/) with Python 3.12+:
 
 ```sh
-pip install render-lab-tasks-llm==0.1.0
+pip install render-lab-tasks-llm==0.1.1
 ```
 
 Import `app`, `classify`, `classify_impl`, `summarize`, and `summarize_impl` from

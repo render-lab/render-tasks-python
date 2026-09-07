@@ -1,14 +1,13 @@
 # render-lab-tasks-slack
 
-Slack messaging for Render Workflows. Source version 0.1.1 implements all ten
-registered tasks. The published 0.1.0 starter contains only `slack.postMessage`;
-install from the workspace for the expanded surface.
-The other TypeScript Slack tasks and inbound webhook adapter are not yet ported.
+Slack messaging for Render Workflows. Version 0.1.1 implements all ten
+registered tasks and the registration-free webhook adapter. Version 0.1.0
+contained only `slack.postMessage`.
 
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-slack/) with Python 3.12+:
 
 ```sh
-pip install render-lab-tasks-slack==0.1.0
+pip install render-lab-tasks-slack==0.1.1
 ```
 
 ```python

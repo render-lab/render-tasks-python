@@ -25,3 +25,9 @@ and the complete code result is capped at 4 MB. See ADR-0017 for stricter bounds
 Source fixtures compare all twelve tasks and SDK arguments independently with TS.
 Additional tests cover file growth and SDK retry configuration. Live sandbox tests
 remain pending an E2B account and disposable sandbox resources.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-e2b==0.1.0
+```

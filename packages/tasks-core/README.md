@@ -1,12 +1,12 @@
 # render-lab-tasks-core
 
-Published as `render-lab-tasks-core==0.1.0` on PyPI. Python 3.12+.
+Shared mechanisms for Python 3.12+. Version 0.1.1 extends the original 0.1.0 HTTP/polling subset.
 
 ```sh
-pip install render-lab-tasks-core==0.1.0
+pip install render-lab-tasks-core==0.1.1
 ```
 
-Registration-free shared HTTP and polling mechanisms. This initial subset exposes
+Registration-free shared HTTP and polling mechanisms. The HTTP/polling surface exposes
 `HttpClient`, `ApiError`, and `is_retryable` from `.http`, plus `poll_until` and
 `poll_gate` from `.poll`. No tasks, credentials, or vendor-specific DTOs.
 
@@ -15,7 +15,7 @@ at call time, per-call headers override defaults, empty/malformed JSON maps to N
 like the TS reference, and every request makes one attempt by default. Polling checks once and
 throws so the durable task policy schedules the next attempt; it never sleeps.
 
-Source version 0.1.1 (unreleased) additionally provides UTF-8 byte budgets from
+Version 0.1.1 additionally provides UTF-8 byte budgets from
 `.bounded` and lazy Google access-token refresh from `.google_auth`. The OAuth
 helper accepts either `GOOGLE_ACCESS_TOKEN` or `GOOGLE_CLIENT_ID`,
 `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN`; it shares concurrent refreshes

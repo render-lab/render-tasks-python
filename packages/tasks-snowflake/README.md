@@ -28,3 +28,9 @@ The source query/submit paths do not enforce a byte cap; callers should bound SQ
 results, and this inherited gap is tracked for both repos. query accepts caller SQL
 and does not parse or enforce read-only statements. Cancellation treats 404/422 as
 converged, matching the source. Live SQL API checks remain unverified.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-snowflake==0.1.0
+```

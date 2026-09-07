@@ -33,3 +33,9 @@ Any new Render-DX test services must belong to taskpack-test/testing.
 `Deps.ensure_service` can inject the provisioning creation collaborator. If omitted
 on custom dependencies, the injected port handles creation. Default wrapped calls
 continue to checkpoint `render.ensureService` through `ctx.run`.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-render==0.1.0
+```

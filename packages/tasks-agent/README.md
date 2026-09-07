@@ -17,3 +17,9 @@ Render tasks via `ctx.run` and return a string observation.
 `memory_impl` requires an injected `MemoryDeps(kv=...)`; there is no implicit
 in-memory fallback or default KV account. Re-register a wrapper under your own
 namespace to supply the store. No live agent/provider run verified this port.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-agent==0.1.0
+```

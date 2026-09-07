@@ -28,3 +28,9 @@ verified event and returns `{"task": "namespace.task", "args": [event]}` or `Non
 The signing credential `TWILIO_AUTH_TOKEN` is read inside verification unless
 provided explicitly. Importing this module does not register tasks. Signature
 checks use the raw body; live delivery remains in the testing backlog.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-twilio==0.1.0
+```

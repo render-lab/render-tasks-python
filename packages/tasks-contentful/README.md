@@ -1,12 +1,12 @@
 # render-lab-tasks-contentful
 
 Python port of all 11 registered tasks in the pinned TypeScript pack at
-`45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Unpublished; Python 3.12+.
+`45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 
-Install from the repository with its supporting core:
+Install this distribution and its dependencies:
 
 ```sh
-uv pip install ./packages/tasks-core ./packages/tasks-contentful
+pip install render-lab-tasks-contentful==0.1.0
 ```
 
 Import definitions from `render_lab_tasks_contentful.tasks`; combine `app` objects
@@ -36,7 +36,7 @@ module exports typed `Port`, `Deps`, and `Client` classes. Inject a fake port, o
 pass a caller-owned `httpx.AsyncClient` to `Client`. Default dependencies close
 their client after one operation. Credentials resolve at first use. Transport
 retries are disabled; `retry.py` owns durable policies. DTO types are in `.types`.
-This source version needs core >=0.1.1, which is also unreleased.
+Requires core >=0.1.1.
 
 ## Environment
 

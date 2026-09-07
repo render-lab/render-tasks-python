@@ -22,3 +22,9 @@ a 100 MiB transfer cap, and file content is read only up to its requested bound.
 Python applies the declared action timeout and keeps the total log text within its
 budget; these correct omissions in the pinned TS implementation. See ADR-0014.
 Live verification is pending credentials and a disposable Browserbase project.
+
+## Installation
+
+```sh
+pip install render-lab-tasks-browserbase==0.1.0
+```
