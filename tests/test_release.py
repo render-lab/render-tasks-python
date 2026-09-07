@@ -51,3 +51,69 @@ def test_staging_rejects_tampering_and_selects_only_checked_package(tmp_path):
     (source / names[0]).unlink()
     with pytest.raises(ValueError, match="exactly one"):
         artifact_files(package, source)
+
+
+def test_subset_requires_every_omitted_prerequisite_to_be_published():
+    from scripts.release import verify_prerequisites
+
+    packages = inventory()
+    agent = select(packages, "render-lab-tasks-agent")
+    with pytest.raises(ValueError, match="Unpublished prerequisite"):
+        verify_prerequisites(agent, packages, lambda name, version: False)
+    checked = []
+    verify_prerequisites(
+        agent, packages, lambda name, version: checked.append((name, version)) or True
+    )
+    assert sorted(checked) == [
+        ("render-lab-tasks-core", "0.1.1"),
+        ("render-lab-tasks-llm", "0.1.1"),
+    ]
+    verify_prerequisites(packages, packages, lambda name, version: False)
+
+
+def test_cycles_and_unsupported_dependency_depth_fail_closed(tmp_path):
+    def project(name, deps):
+        folder = tmp_path / "packages" / name
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "pyproject.toml").write_text(
+            '[project]\nname = "'
+            + name
+            + '"\nversion = "0.1.0"\ndependencies = '
+            + json.dumps(deps)
+        )
+
+    project("a", ["b>=0.1"])
+    project("b", ["a>=0.1"])
+    with pytest.raises(ValueError, match="Circular"):
+        inventory(tmp_path)
+    project("b", ["c>=0.1"])
+    project("c", ["d>=0.1"])
+    project("d", [])
+    with pytest.raises(ValueError, match="another dependency tier"):
+        inventory(tmp_path)
+
+
+def test_manifest_cannot_authorize_an_unselected_package(tmp_path):
+    package = select(inventory(), "render-lab-tasks-core")[0]
+    (tmp_path / "release-manifest.json").write_text(json.dumps({"packages": [], "sha256": {}}))
+    with pytest.raises(ValueError, match="not in the checked"):
+        stage(package, tmp_path, tmp_path / "publish")
+
+
+def test_partial_upload_recovery_checks_registry_hashes_before_omitting_files(tmp_path):
+    package = select(inventory(), "render-lab-tasks-core")[0]
+    names = ["render_lab_tasks_core-0.1.1-py3-none-any.whl", "render_lab_tasks_core-0.1.1.tar.gz"]
+    digest = hashlib.sha256(b"checked").hexdigest()
+    for name in names:
+        (tmp_path / name).write_bytes(b"checked")
+    (tmp_path / "release-manifest.json").write_text(
+        json.dumps({"packages": [package], "sha256": {name: digest for name in names}})
+    )
+    destination = tmp_path / "partial"
+    assert stage(package, tmp_path, destination, {names[0]: digest}) == 1
+    assert [p.name for p in destination.iterdir()] == [names[1]]
+    assert stage(package, tmp_path, tmp_path / "complete", {name: digest for name in names}) == 0
+    with pytest.raises(ValueError, match="differs from the checked"):
+        stage(package, tmp_path, tmp_path / "conflict", {names[0]: "wrong"})
+    with pytest.raises(ValueError, match="unexpected artifacts"):
+        stage(package, tmp_path, tmp_path / "extra", {"unknown.whl": digest})

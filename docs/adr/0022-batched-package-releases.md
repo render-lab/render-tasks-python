@@ -26,6 +26,7 @@ Canceling the workflow prevents additional publish jobs from starting.
 ## Consequences
 
 One authorized release can cover the catalog without duplicating test work.
-Retries never silently skip existing files; inspect registry state after partial
-uploads and rerun only the uncompleted packages. Publication remains separate
+Subset releases require omitted prerequisites to exist on PyPI at their planned
+versions. Recovery compares existing PyPI file hashes to the checked manifest and
+only uploads missing files. Conflicting or unexpected files stop publication. Publication remains separate
 from live vendor verification and does not mark E2E evidence complete.

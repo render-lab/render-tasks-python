@@ -64,6 +64,9 @@ jobs:
       - name: Validate selection and dependency order
         id: plan
         run: python scripts/release.py plan
+      - name: Require omitted prerequisites on PyPI before publication
+        if: inputs.publish
+        run: python scripts/release.py prerequisites
       - run: uv build --all-packages --out-dir dist
       - name: Verify the exact release artifacts together and independently
         run: python scripts/check_wheels.py --dist-dir dist
@@ -97,12 +100,14 @@ jobs:
         with:
           name: python-distributions
           path: checked-dist/
-      - name: Select and hash-check only this package's artifacts
+      - name: Select and hash-check only missing artifacts for this package
+        id: stage
         env:
           RELEASE_PACKAGES: ${{ matrix.name }}
           EXPECTED_VERSION: ${{ matrix.version }}
-        run: python scripts/release.py stage --dist checked-dist --destination publish-dist
-      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        run: python scripts/release.py stage --dist checked-dist --destination publish-dist --resume
+      - if: steps.stage.outputs.has_artifacts == 'true'
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
           packages-dir: publish-dist/
 
@@ -127,12 +132,14 @@ jobs:
         with:
           name: python-distributions
           path: checked-dist/
-      - name: Select and hash-check only this package's artifacts
+      - name: Select and hash-check only missing artifacts for this package
+        id: stage
         env:
           RELEASE_PACKAGES: ${{ matrix.name }}
           EXPECTED_VERSION: ${{ matrix.version }}
-        run: python scripts/release.py stage --dist checked-dist --destination publish-dist
-      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        run: python scripts/release.py stage --dist checked-dist --destination publish-dist --resume
+      - if: steps.stage.outputs.has_artifacts == 'true'
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
           packages-dir: publish-dist/
 
@@ -157,11 +164,13 @@ jobs:
         with:
           name: python-distributions
           path: checked-dist/
-      - name: Select and hash-check only this package's artifacts
+      - name: Select and hash-check only missing artifacts for this package
+        id: stage
         env:
           RELEASE_PACKAGES: ${{ matrix.name }}
           EXPECTED_VERSION: ${{ matrix.version }}
-        run: python scripts/release.py stage --dist checked-dist --destination publish-dist
-      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        run: python scripts/release.py stage --dist checked-dist --destination publish-dist --resume
+      - if: steps.stage.outputs.has_artifacts == 'true'
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
           packages-dir: publish-dist/

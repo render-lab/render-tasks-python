@@ -52,6 +52,8 @@ independent installation, inert roots, webhook imports, typing metadata, and
 combined registration. The selected artifact hashes and commit are recorded in
 `release-manifest.json`. Artifacts are retained for 14 days.
 
+Before publishing a subset, the workflow checks that every omitted workspace
+prerequisite has its planned version (wheel and sdist) available on PyPI.
 Publishing uses three dependency tiers computed from workspace requirements.
 Each package job selects exactly its checked wheel and sdist, verifies their
 hashes, and publishes via OIDC. A failed prerequisite tier stops downstream
@@ -78,11 +80,13 @@ checked manifest. Install exact versions from PyPI in a fresh environment withou
 workspace paths or local wheel links; run imports, composition, and the hermetic
 tests against those installed packages. Record the release run and evidence.
 
-Do not use `skip-existing` to conceal a partial upload. After a failure, inspect
-which files exist on PyPI. Rerun failed jobs only when the same checked files can
-be uploaded safely, or select only uncompleted distributions in a new release.
-Published files cannot be overwritten. Never delete a published project as a
-release retry strategy.
+The staging step compares existing PyPI artifact hashes to the retained manifest.
+Matching files are omitted from the upload; missing files are published. An
+already complete matching release skips uploading. A conflicting hash or an
+unexpected artifact stops the job. This does not use blind `skip-existing`.
+After a failure, rerun the failed jobs against their retained, checked artifacts.
+A new run must reproduce the same hashes for any already published version.
+Published files cannot be overwritten. Never delete a project as a retry strategy.
 
 Publication does not establish live vendor permissions, API compatibility, or
 hosted durability. Keep those checks in the existing testing backlog.
