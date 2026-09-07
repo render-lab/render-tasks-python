@@ -405,3 +405,26 @@ delivery/replay, media handoffs, and hosted durability remain unchecked in
 [Python issue #1](https://github.com/render-lab/render-tasks-python/issues/1) and
 [TS issue #26](https://github.com/render-lab/render-tasks/issues/26). The earlier
 recorded GitHub/OpenAI evidence remains limited to its original paths.
+
+
+## Core and complete LLM 0.1.1 published (2026-09-07)
+
+[Release run 34106216926](https://github.com/render-lab/render-tasks-python/actions/runs/34106216926)
+published core and LLM 0.1.1 from `a9ceb42f0f6c577e8b0f775f2342d4ce531e7696`.
+Both used their existing PyPI trusted publishers and normal required environment
+review. The workflow passed lint, formatting, type checking, and **1,372 tests**
+on Python 3.12, 3.13, and 3.14. It verified all 51 built wheels independently and
+all 518 tasks together before publishing the selected two distributions.
+
+The four public wheel/sdist SHA-256 values match the exact checked artifacts;
+[the release manifest](releases/core-llm-0.1.1.json) records their hashes and source
+commit. A clean, cache-free PyPI installation outside the checkout passed **112
+core/LLM tests**, including executed TypeScript LLM fixtures, with vendor network
+access disabled. Dependency checks passed and all 13 LLM tasks registered.
+
+The other 49 planned releases remain pending. GitHub and Slack already have
+publishers but depend on the unpublished triggers package; the other 47 require
+[new publisher/environment bindings](release-publishers.md). Automatic approval
+review requested explicit authorization for those new publishing delegations;
+none of the 47 bindings has been added. Existing live-verification gaps remain
+unchanged: package installation and hermetic tests do not prove vendor behavior.

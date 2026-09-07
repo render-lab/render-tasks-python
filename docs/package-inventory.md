@@ -3,6 +3,9 @@
 All 51 source packages are represented: 47 task packs, four supporting packages,
 518 registered tasks, and 23 registration-free webhook adapters. This describes
 the source checkout; most distributions are not published or live-verified.
+Core and LLM 0.1.1 are published and match the source versions below. GitHub and
+Slack remain on their starter 0.1.0 releases; the other 47 distributions await
+[publisher configuration](release-publishers.md).
 
 Pinned TS source: `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. See [parity.json](../parity.json)
 for task-level status and [verification](verification-tracker.md) for evidence.

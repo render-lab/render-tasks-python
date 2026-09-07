@@ -7,37 +7,39 @@ The Python sister repository of [Render Tasks](https://github.com/render-lab/ren
 across **47 task packs and four supporting packages**, plus all **23 vendor webhook
 adapters** in the pinned TypeScript reference. See the [package inventory](docs/package-inventory.md).
 
-The published GitHub, Slack, and LLM **0.1.0** releases contain only the original
-starter subsets. Their expanded source versions are **0.1.1**, unreleased.
-Use the workspace instructions below for the complete port. The following
-command installs the previously published starter subsets only:
+Core and the complete 13-task LLM pack are published at **0.1.1**:
 
 ```sh
-pip install render-lab-tasks-github==0.1.0 render-lab-tasks-slack==0.1.0 render-lab-tasks-llm==0.1.0
+pip install render-lab-tasks-core==0.1.1 render-lab-tasks-llm==0.1.1
 ```
+
+GitHub and Slack remain published at **0.1.0**, containing their original starter
+subsets. Their expanded 0.1.1 releases and the other 47 distributions await
+[new publisher configuration](docs/release-publishers.md). Use the workspace
+instructions below for those packs.
 
 See [proposal.md](proposal.md) for scope, [the ADRs](docs/adr/README.md) for
 design decisions, and [verification](docs/verification-tracker.md) for evidence.
 
-## Previously published starter surface
+## Published packages
 
 | Distribution | Tasks | Documentation |
 | --- | --- | --- |
 | render-lab-tasks-github | github.listNewIssues, github.applyLabels | [GitHub pack](packages/tasks-github/README.md) |
 | render-lab-tasks-slack | slack.postMessage | [Slack pack](packages/tasks-slack/README.md) |
-| render-lab-tasks-llm | llm.classify, llm.summarize | [LLM pack](packages/tasks-llm/README.md) |
-| render-lab-tasks-core | HTTP/polling helpers; no registered tasks | [Core library](packages/tasks-core/README.md) |
+| render-lab-tasks-llm | All 13 LLM tasks (0.1.1) | [LLM pack](packages/tasks-llm/README.md) |
+| render-lab-tasks-core | Complete shared mechanism library (0.1.1); no registered tasks | [Core library](packages/tasks-core/README.md) |
 
-These are starter subsets, not complete ports of the TypeScript packs.
+GitHub and Slack are still starter subsets. Core and LLM match their complete
+implemented source surfaces.
 [parity.json](parity.json) tracks all 51 baseline packages and 518 tasks.
 
 ## Batch 1 ports (unpublished)
 
 Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty,
 and Sentry now implement all 93 registered tasks from their pinned TS packs.
-The supporting HTTP/polling core subset is published at 0.1.0. The ten vendor
-packs are not yet on PyPI; install those from the workspace. GitHub, Slack, and LLM above remain
-published starter subsets. Batch 1 brought the total to 98 implemented tasks.
+The supporting core library is published at 0.1.1. The ten vendor
+packs are not yet on PyPI; install those from the workspace. Batch 1 brought the total to 98 implemented tasks.
 
 See [the batch plan](docs/porting-batches.md), each package README for credentials
 and inherited limitations, and [incident response](examples/incident_response/README.md)
@@ -48,8 +50,7 @@ tracks the required credentials and shared Render-DX test project.
 
 HTTP, scrape, Contentful, Google Calendar, Google Drive, Gmail, Resend, Salesforce,
 Sanity, and Strapi add 99 tasks, bringing the batch-2 total to **197 of 518** across 23 task
-packages plus core. Core 0.1.1 adds OAuth and byte budgets and is unreleased; 0.1.0
-remains the published core version. Install this batch from the workspace.
+packages plus core. Core 0.1.1 adds OAuth and byte budgets and is published. Install this batch from the workspace.
 
 [Meeting preparation](examples/meeting_prep/README.md) composes Calendar, Drive,
 and Gmail with a dry-run default. All new vendor calls and hosted execution remain

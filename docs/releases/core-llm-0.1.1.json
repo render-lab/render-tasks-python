@@ -1,0 +1,28 @@
+{
+  "commit": "a9ceb42f0f6c577e8b0f775f2342d4ce531e7696",
+  "packages": [
+    {
+      "name": "render-lab-tasks-core",
+      "version": "0.1.1",
+      "environment": "pypi-core",
+      "tier": 0,
+      "dependencies": []
+    },
+    {
+      "name": "render-lab-tasks-llm",
+      "version": "0.1.1",
+      "environment": "pypi-llm",
+      "tier": 0,
+      "dependencies": []
+    }
+  ],
+  "sha256": {
+    "render_lab_tasks_core-0.1.1-py3-none-any.whl": "c42545f18e068a961ef0079b57ed518fbbd374cd99516ed7a3ca9a8e8275c1e4",
+    "render_lab_tasks_core-0.1.1.tar.gz": "418df8c6d9a682b7788446189b1ee6a43fac25e7c5447b58344778118b155e9b",
+    "render_lab_tasks_llm-0.1.1-py3-none-any.whl": "2001ee4381e211c55fd729d22d933ca1d71838134b1c081566cbfbb8fbc98e38",
+    "render_lab_tasks_llm-0.1.1.tar.gz": "c23632b8652f816aad86f7ee60e94457e3f38d5a4058ba95ee3091ea000e20af"
+  },
+  "run": "https://github.com/render-lab/render-tasks-python/actions/runs/34106216926",
+  "verifiedOnPyPI": "2026-09-07",
+  "isolatedPyPITestsPassed": 112
+}

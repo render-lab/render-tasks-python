@@ -483,7 +483,7 @@
       "pythonImport": "render_lab_tasks_core",
       "version": "0.1.1",
       "tasks": {},
-      "releaseStatus": "unpublished",
+      "releaseStatus": "published",
       "implementationStatus": "complete",
       "implementedHelpers": [
         "HttpClient",
@@ -502,7 +502,7 @@
         "signature mechanisms"
       ],
       "unportedHelpers": [],
-      "publishedVersion": "0.1.0",
+      "publishedVersion": "0.1.1",
       "supportingStatus": "implemented",
       "contractTests": "passed"
     },
@@ -2211,7 +2211,9 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "deviation": "docs/adr/0019-complete-llm-provider-contract.md"
+      "deviation": "docs/adr/0019-complete-llm-provider-contract.md",
+      "publishedVersion": "0.1.1",
+      "releaseStatus": "published"
     },
     {
       "sourceDistribution": "@render-lab/tasks-notion",
