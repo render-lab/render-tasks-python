@@ -24,3 +24,12 @@ proposal.md, docs/adr/, and parity.json before expanding the task surface.
 
 Do not create placeholder distributions for unported packs. Do not publish
 packages or send live vendor writes merely to run tests.
+
+## Cross-language changes
+
+Use the PR checklist and [sync guide](docs/cross-language-sync.md) when changing
+shared behavior. Link the sister-repo implementation or remaining porting work.
+Keep shared fixtures byte-identical and run their tests in both languages.
+Record a package's checked TypeScript revision in its `parity.json` entry as
+`typescriptCommit`; do not advance the global historical baseline for one pack.
+Update `sharedContract` hashes only after reviewing the expected behavior.
