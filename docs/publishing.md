@@ -1,9 +1,9 @@
 # Packaging and releases
 
-The source inventory contains 51 distributions. GitHub, Slack, LLM, and core
-0.1.0 were previously published; see the [verification tracker](verification-tracker.md)
-for their evidence. The complete catalog release was authorized on 2026-09-07.
-This guide describes the release process, not a claim that an upload succeeded.
+The source inventory contains 51 distributions. All 47 newly ported distributions
+were published at 0.1.0 on 2026-09-09. Core and LLM were already available at 0.1.1;
+GitHub and Slack's complete ports are now published at 0.1.1 too. See the
+[verification tracker](verification-tracker.md) for release and installation evidence.
 
 MIT metadata and a complete LICENSE are included in every wheel and sdist.
 Package versions and dependencies come from their pyproject.toml files.
@@ -21,7 +21,7 @@ GitHub environment. Existing identities are preserved:
 | render-lab-tasks-llm | pypi-llm |
 | render-lab-tasks-core | pypi-core |
 
-The [new-publisher plan](release-publishers.md) lists the remaining 47 bindings.
+The [new-publisher plan](release-publishers.md) lists the 47 additional active bindings.
 New environments match the existing rules: deployments from main, reviewed by
 R4ph-t. No long-lived PyPI token is stored in GitHub or this repository.
 
@@ -30,6 +30,12 @@ For a new project, register its pending publisher under
 A pending publisher does not reserve the name; first upload creates the project
 and converts it to an active publisher. See the
 [official guide](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
+
+PyPI may limit the number of pending publishers per account. During this catalog
+release the limit was three. Register up to the available limit, publish those
+packages through their protected environments, and continue after their publishers
+become active. Do not remove existing publishers or weaken environment rules to
+work around the limit.
 
 ## Prepare or publish
 
