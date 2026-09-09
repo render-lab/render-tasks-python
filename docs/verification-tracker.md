@@ -428,3 +428,30 @@ publishers but depend on the unpublished triggers package; the other 47 require
 review requested explicit authorization for those new publishing delegations;
 none of the 47 bindings has been added. Existing live-verification gaps remain
 unchanged: package installation and hermetic tests do not prove vendor behavior.
+
+
+## Complete PyPI catalog published (2026-09-09)
+
+[Run 34339889986](https://github.com/render-lab/render-tasks-python/actions/runs/34339889986)
+published all 47 new distributions at 0.1.0. GitHub and Slack's original 0.1.0
+wheels contained only two and one tasks respectively;
+[run 34341629553](https://github.com/render-lab/render-tasks-python/actions/runs/34341629553)
+published their complete ports at 0.1.1. Both releases used source commit
+`b601664587ba5882dd7c8efabfc8908151008df6`, passed the Python 3.12–3.14 checks,
+and independently verified all built wheels and combined registration before upload.
+
+All 51 planned distribution versions now exist on PyPI with an unyanked wheel
+and sdist. All 98 files uploaded in these two runs match their checked artifact
+hashes. The [catalog manifest](releases/catalog-0.1.0.json),
+[GitHub/Slack manifest](releases/github-slack-0.1.1.json), and
+[PyPI verification record](releases/pypi-catalog-2026-09-09.json) retain the evidence.
+Core and LLM remain at their already published 0.1.1 versions.
+
+A clean Python 3.12 environment installed all 51 exact versions directly from
+PyPI with the cache disabled and no workspace or local-wheel links. Dependency
+checks passed, root imports remained registration-free, and the combined apps
+registered all 518 tasks. PyPI lists 51 active publishers and no pending publishers.
+All 47 additional GitHub environments retain main-only deployments and R4ph-t review.
+
+These checks establish publication and installation. They do not add live vendor,
+webhook, or hosted durability evidence; the existing live-testing backlog remains open.
