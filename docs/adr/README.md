@@ -30,3 +30,4 @@
 | [0020](0020-python-trigger-runtime.md) | Registration-free Python trigger runtime | Accepted |
 | [0021](0021-opt-in-core-response-retries.md) | Explicit core response retries | Accepted |
 | [0022](0022-batched-package-releases.md) | Build once and publish in dependency order | Accepted |
+| [0023](0023-shared-contracts-and-package-baselines.md) | Shared contracts and per-package compatibility baselines | Accepted |
