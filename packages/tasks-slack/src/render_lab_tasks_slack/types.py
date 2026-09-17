@@ -14,9 +14,7 @@ class PostMessageInput(TypedDict):
     attachments: NotRequired[list[SlackAttachment]]
     channel: NotRequired[str]
     username: NotRequired[str]
-    # Set false to suppress Slack's preview cards for links in the message.
     unfurlLinks: NotRequired[bool]
-    # Set false to suppress Slack's inline images and video for media links.
     unfurlMedia: NotRequired[bool]
 
 

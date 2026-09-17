@@ -15,14 +15,13 @@ from .types import ThreadRef, WebhookPayload, WebMessageInput
 _UNFURL_WIRE_KEYS = {"unfurlLinks": "unfurl_links", "unfurlMedia": "unfurl_media"}
 
 
-def _wire_body(source: Mapping[str, Any], *, drop: tuple[str, ...] = ()) -> dict[str, Any]:
+def _wire_body(source: Mapping[str, Any]) -> dict[str, Any]:
     """Snake-case the unfurl flags for the wire and omit each one when unset.
 
     Presence decides, not truthiness, because False is the value that suppresses
     previews.
     """
-    skip = set(_UNFURL_WIRE_KEYS) | set(drop)
-    body = {key: value for key, value in source.items() if key not in skip}
+    body = {key: value for key, value in source.items() if key not in _UNFURL_WIRE_KEYS}
     for key, wire in _UNFURL_WIRE_KEYS.items():
         if key in source:
             body[wire] = source[key]
@@ -66,7 +65,7 @@ class SlackWebhook:
             channel = f" {payload['channel']}" if payload.get("channel") else ""
             print(f"[slack{channel}] {payload['text']}")
             return False
-        body = _wire_body(payload, drop=("channel",))
+        body = _wire_body({key: value for key, value in payload.items() if key != "channel"})
         try:
             response = await self.http.post(url, json=body)
         except httpx.HTTPError:
