@@ -17,6 +17,10 @@ async def post_message_impl(
             web_input: WebMessageInput = {"channel": input["channel"], "text": input["text"]}
             if blocks is not None:
                 web_input["blocks"] = blocks
+            if "unfurlLinks" in input:
+                web_input["unfurlLinks"] = input["unfurlLinks"]
+            if "unfurlMedia" in input:
+                web_input["unfurlMedia"] = input["unfurlMedia"]
             ref = await resolved.web.post_message(web_input)
             return {"delivered": True, "channel": ref["channel"], "ts": ref["ts"]}
         payload: WebhookPayload = {"text": input["text"]}
@@ -28,6 +32,10 @@ async def post_message_impl(
             payload["username"] = input["username"]
         if "channel" in input:
             payload["channel"] = input["channel"]
+        if "unfurlLinks" in input:
+            payload["unfurlLinks"] = input["unfurlLinks"]
+        if "unfurlMedia" in input:
+            payload["unfurlMedia"] = input["unfurlMedia"]
         delivered = await resolved.slack.post(payload)
         result: PostMessageResult = {"delivered": delivered}
         if "channel" in input:

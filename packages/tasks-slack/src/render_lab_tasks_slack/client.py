@@ -12,6 +12,22 @@ import httpx
 from . import types as t
 from .types import ThreadRef, WebhookPayload, WebMessageInput
 
+_UNFURL_WIRE_KEYS = {"unfurlLinks": "unfurl_links", "unfurlMedia": "unfurl_media"}
+
+
+def _wire_body(source: Mapping[str, Any], *, drop: tuple[str, ...] = ()) -> dict[str, Any]:
+    """Snake-case the unfurl flags for the wire and omit each one when unset.
+
+    Presence decides, not truthiness, because False is the value that suppresses
+    previews.
+    """
+    skip = set(_UNFURL_WIRE_KEYS) | set(drop)
+    body = {key: value for key, value in source.items() if key not in skip}
+    for key, wire in _UNFURL_WIRE_KEYS.items():
+        if key in source:
+            body[wire] = source[key]
+    return body
+
 
 class SlackPort(Protocol):
     async def post(self, payload: WebhookPayload) -> bool: ...
@@ -50,7 +66,7 @@ class SlackWebhook:
             channel = f" {payload['channel']}" if payload.get("channel") else ""
             print(f"[slack{channel}] {payload['text']}")
             return False
-        body = {key: value for key, value in payload.items() if key != "channel"}
+        body = _wire_body(payload, drop=("channel",))
         try:
             response = await self.http.post(url, json=body)
         except httpx.HTTPError:
@@ -88,7 +104,7 @@ class SlackWebAPI:
         return data
 
     async def post_message(self, input: WebMessageInput) -> ThreadRef:
-        raw = await self._call("chat.postMessage", dict(input))
+        raw = await self._call("chat.postMessage", _wire_body(input))
         return {"channel": raw["channel"], "ts": raw["ts"]}
 
     async def open_thread(self, input: t.OpenThreadInput) -> t.ThreadRef:

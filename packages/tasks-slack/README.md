@@ -1,13 +1,14 @@
 # render-lab-tasks-slack
 
-Slack messaging for Render Workflows. Version 0.1.1 implements all ten
+Slack messaging for Render Workflows. Version 0.2.0 adds the `unfurlLinks` and
+`unfurlMedia` flags on `slack.postMessage`. Version 0.1.1 implements all ten
 registered tasks and the registration-free webhook adapter. Version 0.1.0
 contained only `slack.postMessage`.
 
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-slack/) with Python 3.12+:
 
 ```sh
-pip install render-lab-tasks-slack==0.1.1
+pip install render-lab-tasks-slack==0.2.0
 ```
 
 ```python
@@ -29,9 +30,15 @@ your own task name. Inject `SlackDeps` with fake `SlackPort`/`SlackWebPort` obje
 ## Contract
 
 Input requires `text` and supports `title`, `context`, `markdown`, `blocks`,
-`attachments`, `channel`, and `username`. Explicit `blocks` (including an empty
-list) override generated blocks. Titles, context, and markdown generate Block Kit;
-double-star markdown bold becomes Slack single-star bold.
+`attachments`, `channel`, `username`, `unfurlLinks`, and `unfurlMedia`. Explicit
+`blocks` (including an empty list) override generated blocks. Titles, context, and
+markdown generate Block Kit; double-star markdown bold becomes Slack single-star
+bold.
+
+Set `unfurlLinks: false` to suppress Slack's preview cards for links, and
+`unfurlMedia: false` to suppress inline images and video. Both are unset by
+default, which leaves Slack's own unfurling in place. Both routes send them, as
+`unfurl_links` and `unfurl_media`.
 
 Delivery matches the TypeScript task:
 

@@ -169,3 +169,53 @@ async def test_web_api_missing_token_fails_lazily():
         web = SlackWebAPI(http, {})
         with pytest.raises(ValueError, match="SLACK_BOT_TOKEN"):
             await web.post_message({"text": "Hello", "channel": "C1"})
+
+
+@pytest.mark.parametrize(
+    ("flags", "expected"),
+    [
+        (
+            {"unfurlLinks": False, "unfurlMedia": False},
+            {"unfurl_links": False, "unfurl_media": False},
+        ),
+        ({"unfurlLinks": True}, {"unfurl_links": True}),
+        ({}, {}),
+    ],
+)
+async def test_webhook_sends_unfurl_flags_only_when_set(ctx, flags, expected):
+    bodies = []
+
+    def handler(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, text="ok")
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+        webhook = SlackWebhook(http, {"SLACK_WEBHOOK_URL": "https://hooks.slack.com/services/x"})
+        await post_message_impl(ctx, {"text": "Hello", **flags}, deps=SlackDeps(webhook))
+    assert bodies == [{"text": "Hello", **expected}]
+
+
+@pytest.mark.parametrize(
+    ("flags", "expected"),
+    [
+        (
+            {"unfurlLinks": False, "unfurlMedia": False},
+            {"unfurl_links": False, "unfurl_media": False},
+        ),
+        ({"unfurlMedia": True}, {"unfurl_media": True}),
+        ({}, {}),
+    ],
+)
+async def test_bot_route_sends_unfurl_flags_only_when_set(ctx, flags, expected):
+    bodies = []
+
+    def handler(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={"ok": True, "channel": "C1", "ts": "123.456"})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+        web = SlackWebAPI(http, {"SLACK_BOT_TOKEN": "test-bot"})
+        await post_message_impl(
+            ctx, {"text": "Hello", "channel": "C1", **flags}, deps=SlackDeps(AsyncMock(), web)
+        )
+    assert bodies == [{"text": "Hello", "channel": "C1", **expected}]
