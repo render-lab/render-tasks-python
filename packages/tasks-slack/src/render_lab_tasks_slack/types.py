@@ -14,6 +14,8 @@ class PostMessageInput(TypedDict):
     attachments: NotRequired[list[SlackAttachment]]
     channel: NotRequired[str]
     username: NotRequired[str]
+    unfurlLinks: NotRequired[bool]
+    unfurlMedia: NotRequired[bool]
 
 
 class PostMessageResult(TypedDict):
@@ -28,12 +30,16 @@ class WebhookPayload(TypedDict):
     attachments: NotRequired[list[SlackAttachment]]
     username: NotRequired[str]
     channel: NotRequired[str]
+    unfurlLinks: NotRequired[bool]
+    unfurlMedia: NotRequired[bool]
 
 
 class WebMessageInput(TypedDict):
     channel: str
     text: str
     blocks: NotRequired[list[SlackBlock]]
+    unfurlLinks: NotRequired[bool]
+    unfurlMedia: NotRequired[bool]
 
 
 class ThreadRef(TypedDict):
