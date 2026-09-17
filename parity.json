@@ -2219,7 +2219,7 @@
       "sourceDistribution": "@render-lab/tasks-notion",
       "pythonDistribution": "render-lab-tasks-notion",
       "pythonImport": "render_lab_tasks_notion",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "tasks": {
         "notion.appendBlock": {
           "status": "implemented",

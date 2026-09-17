@@ -17,6 +17,10 @@ Markdown supports headings, nested lists, to-dos, quotes, code, tables, inline
 styles and links. Append/create requests split at 100 blocks; rich text splits at
 2000 characters. Retrieval renders children only when supplied inline by the API.
 
+A relation column reads as a list of related page ids. Notion sends only ids in
+the property payload, so a caller that needs the related row's fields queries the
+related data source and joins on the id (render-lab/render-tasks ADR-0030).
+
 Rich-text chunks count Unicode code points, preserving whole characters. The TS
 implementation counts UTF-16 units and can split surrogate pairs; Python keeps
 valid Unicode throughout the JSON boundary (ADR-0018).
@@ -24,5 +28,5 @@ valid Unicode throughout the JSON boundary (ADR-0018).
 ## Installation
 
 ```sh
-pip install render-lab-tasks-notion==0.1.0
+pip install render-lab-tasks-notion==0.2.0
 ```
