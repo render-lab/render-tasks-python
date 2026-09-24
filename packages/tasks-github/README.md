@@ -46,9 +46,26 @@ writes when called; dry-run decisions belong to the workflow caller.
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | GITHUB_TOKEN | For writes/private repos; optional for public reads | GitHub token with permissions for the requested repository/operation |
+| GITHUB_APP_ID | For GitHub App auth | The app ID from the app settings page |
+| GITHUB_APP_PRIVATE_KEY | For GitHub App auth | The app PEM private key. Real newlines and `\n` escapes both work. PKCS#1 and PKCS#8 keys work. |
+| GITHUB_APP_INSTALLATION_ID | For GitHub App auth | The installation to act as. It is the last segment of the installation URL. |
+
+The client selects auth when an operation first needs headers:
+
+1. If one or more `GITHUB_APP_*` variables are set, the client uses GitHub App
+   auth. If one of the three is missing, the operation fails and names the
+   missing variables.
+2. If `GITHUB_TOKEN` is set, the client uses it.
+3. If neither is set, the client sends requests without auth.
+
+With GitHub App auth, the client gets an installation token and keeps it until
+60 seconds before it expires. Each client gets its own token.
 
 Credentials are read during calls, never at import. GitHub responses determine
-permission failures. HTTPX uses a 30-second timeout and no automatic retries.
+permission failures. HTTPX uses a 30-second timeout and no automatic retries,
+with one exception: GitHub can reject a new installation token for a few
+seconds. If a request gets a 401 in the 5 seconds after the client gets a new
+token, the client tries again after 1 second, then 2 seconds, then 3 seconds.
 Render retries failed tasks up to three times with a 1000 ms base delay and 2x
 backoff. Pagination may make multiple requests within an attempt; writes may be
 retried and callers must account for vendor idempotency.
@@ -71,8 +88,8 @@ Both examples include this workaround. See [ADR-0005](../../docs/adr/0005-sdk-si
 The expanded pack covers repositories, organization inventory, branches, file
 reads/writes, atomic multi-file commits, PRs/reviews/merges, workflow dispatch,
 search, and issue comments/updates. Raw implementations accept `GitHubDeps`.
-`GITHUB_TOKEN` remains lazy; public reads can run unauthenticated. Search and
-writes require the appropriate token permissions.
+Credentials remain lazy; public reads can run unauthenticated. Search and
+writes require `GITHUB_TOKEN` or GitHub App auth with the necessary permissions.
 
 `commit_files` rejects empty/duplicate/traversing paths, limits decoded content
 to 3,500,000 bytes, and optionally checks the expected branch head. It creates

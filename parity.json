@@ -1214,7 +1214,7 @@
       "sourceDistribution": "@render-lab/tasks-github",
       "pythonDistribution": "render-lab-tasks-github",
       "pythonImport": "render_lab_tasks_github",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "tasks": {
         "github.applyLabels": {
           "status": "implemented",
