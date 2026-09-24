@@ -49,8 +49,9 @@ def iso(timestamp):
 class FakeGitHub:
     """Mints numbered installation tokens and records every request."""
 
-    def __init__(self, clock, *, api_statuses=(), exchange_status=201):
+    def __init__(self, clock, *, api_statuses=(), exchange_status=201, exchange_seconds=0):
         self.clock = clock
+        self.exchange_seconds = exchange_seconds
         self.api_statuses = list(api_statuses)
         self.exchange_status = exchange_status
         self.exchanges = []
@@ -60,6 +61,7 @@ class FakeGitHub:
         if request.url.path == "/app/installations/456/access_tokens":
             self.exchanges.append(request)
             await asyncio.sleep(0)
+            self.clock.now += self.exchange_seconds
             if self.exchange_status >= 400:
                 return httpx.Response(self.exchange_status, json={"message": "Bad credentials"})
             return httpx.Response(
@@ -246,3 +248,34 @@ async def test_failed_exchange_raises_api_error_with_status():
     assert "Bad credentials" in str(error.value)
     assert fake.api_requests == []
     assert clock.sleeps == []
+
+
+async def test_retry_window_starts_after_exchange_response():
+    clock = Clock()
+    fake = FakeGitHub(clock, api_statuses=[401, 401, 401], exchange_seconds=3)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(fake.handler)) as http:
+        github = client(http, app_env(), clock)
+        await get_repository(github)
+    assert clock.sleeps == [1, 2, 3]
+
+
+async def test_unauthorized_at_five_seconds_is_not_retried():
+    clock = Clock()
+    fake = FakeGitHub(clock)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(fake.handler)) as http:
+        github = client(http, app_env(), clock)
+        await get_repository(github)
+        clock.now += 5
+        fake.api_statuses = [401]
+        with pytest.raises(ApiError):
+            await get_repository(github)
+    assert clock.sleeps == []
+
+
+async def test_search_reports_failed_exchange():
+    clock = Clock()
+    fake = FakeGitHub(clock, exchange_status=401)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(fake.handler)) as http:
+        github = client(http, app_env(), clock)
+        with pytest.raises(ApiError, match="Bad credentials"):
+            await github.search_code({"query": "x"})

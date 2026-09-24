@@ -16,7 +16,7 @@ import httpx
 from render_lab_tasks_core.http import ApiError, HttpClient, enc, js_string, nullish, pick, query
 
 from . import types as t
-from .app_auth import InstallationAuth, app_config_from_env
+from .app_auth import InstallationAuth, TokenExchangeError, app_config_from_env
 from .types import IssueDTO
 
 
@@ -362,6 +362,8 @@ class GitHubClient:
                 )
             )
             return list(raw["items"][: int(limit)])
+        except TokenExchangeError:
+            raise
         except ApiError as error:
             if error.status == 401 or "requires authentication" in str(error).lower():
                 raise ValueError(

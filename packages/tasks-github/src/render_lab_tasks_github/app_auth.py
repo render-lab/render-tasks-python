@@ -15,6 +15,10 @@ APP_VARIABLES = ("GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY", "GITHUB_APP_INSTALLA
 NEW_TOKEN_WINDOW_SECONDS = 5
 
 
+class TokenExchangeError(ApiError):
+    """GitHub rejected the request for an installation token."""
+
+
 @dataclass(frozen=True)
 class AppConfig:
     app_id: str
@@ -74,15 +78,19 @@ class InstallationAuth:
                     "Authorization": f"Bearer {signed}",
                 },
             )
-            await throw_if_not_ok(response, f"GitHub API {path}")
+            try:
+                await throw_if_not_ok(response, f"GitHub API {path}")
+            except ApiError as error:
+                raise TokenExchangeError(error.status, str(error)) from None
             raw = response.json()
             self._token = str(raw["token"])
             self._expires_at = datetime.fromisoformat(raw["expires_at"]).timestamp()
-            self._minted_at = now
+            # Start the new-token window after the response, as @octokit/auth-app does.
+            self._minted_at = self.clock()
             return self._token
 
     async def retry_new_token[T](self, send: Callable[[], Awaitable[T]]) -> T:
-        """Retry a 401 after 1, 2, 3... seconds until the token is 5 seconds old."""
+        """Retry a 401 after 1, 2, 3... seconds while the token is less than 5 seconds old."""
         retries = 0
         while True:
             try:
@@ -92,7 +100,7 @@ class InstallationAuth:
                 if (
                     status != 401
                     or self._minted_at is None
-                    or self.clock() - self._minted_at > NEW_TOKEN_WINDOW_SECONDS
+                    or self.clock() - self._minted_at >= NEW_TOKEN_WINDOW_SECONDS
                 ):
                     raise
                 retries += 1
