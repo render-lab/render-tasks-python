@@ -1,11 +1,14 @@
 """The injected GitHub interface and its async REST adapter."""
 
+import asyncio
 import base64
 import os
 import re
-from collections.abc import AsyncIterator, Mapping
+import time
+from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from functools import partial
 from typing import Any, Protocol
 from urllib.parse import quote
 
@@ -13,6 +16,7 @@ import httpx
 from render_lab_tasks_core.http import ApiError, HttpClient, enc, js_string, nullish, pick, query
 
 from . import types as t
+from .app_auth import InstallationAuth, app_config_from_env
 from .types import IssueDTO
 
 
@@ -171,24 +175,69 @@ def compatible(existing: t.RepositoryDTO, input: t.EnsureOrganizationRepositoryI
         )
 
 
+class _RetryingHttpClient(HttpClient):
+    """Retry each call through the client's new-token 401 policy."""
+
+    def __init__(self, github: "GitHubClient", *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.github = github
+
+    async def call(self, path: str, **kwargs: Any) -> Any:
+        call = super().call
+        return await self.github._retry(lambda: call(path, **kwargs))
+
+
 class GitHubClient:
     """Caller owns the injected HTTP client; construction reads no credentials."""
 
-    def __init__(self, http: httpx.AsyncClient, env: Mapping[str, str] | None = None) -> None:
+    def __init__(
+        self,
+        http: httpx.AsyncClient,
+        env: Mapping[str, str] | None = None,
+        *,
+        clock: Callable[[], float] = time.time,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+    ) -> None:
         self.http = http
         self.env = os.environ if env is None else env
-        self.api = HttpClient(
+        self.clock, self.sleep = clock, sleep
+        self._app_auth: InstallationAuth | None = None
+        self.api = _RetryingHttpClient(
+            self,
             http,
             "https://api.github.com",
-            auth=lambda: {**self._headers(), "Content-Type": "application/json; charset=utf-8"},
+            auth=self._api_headers,
             label="GitHub API",
         )
 
-    def _headers(self) -> dict[str, str]:
+    def _app(self) -> InstallationAuth | None:
+        if self._app_auth is None and (app := app_config_from_env(self.env)):
+            self._app_auth = InstallationAuth(self.http, app, clock=self.clock, sleep=self.sleep)
+        return self._app_auth
+
+    async def _token(self) -> str | None:
+        """Prefer GitHub App auth, then GITHUB_TOKEN, then no auth."""
+        if app := self._app():
+            return await app.token()
+        return self.env.get("GITHUB_TOKEN") or None
+
+    async def _headers(self) -> dict[str, str]:
         headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
-        if token := self.env.get("GITHUB_TOKEN"):
+        if token := await self._token():
             headers["Authorization"] = f"Bearer {token}"
         return headers
+
+    async def _api_headers(self) -> dict[str, str]:
+        return {**await self._headers(), "Content-Type": "application/json; charset=utf-8"}
+
+    async def _retry[T](self, send: Callable[[], Awaitable[T]]) -> T:
+        app = self._app()
+        return await (app.retry_new_token(send) if app else send())
+
+    async def _send(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
+        response = await self.http.request(method, url, headers=await self._headers(), **kwargs)
+        response.raise_for_status()
+        return response
 
     def _issues_url(self, owner: str, repo: str) -> str:
         return f"https://api.github.com/repos/{quote(owner, safe='')}/{quote(repo, safe='')}/issues"
@@ -208,10 +257,8 @@ class GitHubClient:
             }
             if since_iso:
                 params["since"] = since_iso
-            response = await self.http.get(
-                self._issues_url(owner, repo), params=params, headers=self._headers()
-            )
-            response.raise_for_status()
+            url = self._issues_url(owner, repo)
+            response = await self._retry(partial(self._send, "GET", url, params=params))
             for raw in response.json():
                 if raw.get("pull_request") is not None:
                     continue
@@ -228,12 +275,8 @@ class GitHubClient:
     async def add_labels(self, owner: str, repo: str, issue_number: int, labels: list[str]) -> None:
         if not labels:
             return
-        response = await self.http.post(
-            f"{self._issues_url(owner, repo)}/{issue_number}/labels",
-            json={"labels": labels},
-            headers=self._headers(),
-        )
-        response.raise_for_status()
+        url = f"{self._issues_url(owner, repo)}/{issue_number}/labels"
+        await self._retry(partial(self._send, "POST", url, json={"labels": labels}))
 
     async def open_pr(self, input: t.OpenPRInput) -> t.PullRequestDTO:
         raw = await self.api.call(
@@ -322,8 +365,8 @@ class GitHubClient:
         except ApiError as error:
             if error.status == 401 or "requires authentication" in str(error).lower():
                 raise ValueError(
-                    "GitHub search requires GITHUB_TOKEN (code and repository "
-                    "search are authenticated endpoints)"
+                    "GitHub search requires GITHUB_TOKEN or GitHub App auth (code and "
+                    "repository search are authenticated endpoints)"
                 ) from None
             raise
 
