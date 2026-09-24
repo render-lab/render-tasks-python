@@ -10,9 +10,12 @@ import httpx
 import jwt
 from render_lab_tasks_core.http import ApiError, enc, throw_if_not_ok
 
+API_URL = "https://api.github.com"
+API_HEADERS = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
 APP_VARIABLES = ("GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY", "GITHUB_APP_INSTALLATION_ID")
 # Match @octokit/auth-app: GitHub can reject a new token until it replicates.
 NEW_TOKEN_WINDOW_SECONDS = 5
+REFRESH_BEFORE_EXPIRY_SECONDS = 60
 
 
 class TokenExchangeError(ApiError):
@@ -59,7 +62,7 @@ class InstallationAuth:
     async def token(self) -> str:
         async with self._lock:
             now = self.clock()
-            if self._token is not None and self._expires_at - now > 60:
+            if self._token is not None and self._expires_at - now > REFRESH_BEFORE_EXPIRY_SECONDS:
                 return self._token
             # GitHub rejects a JWT that lasts more than 10 minutes. The earlier
             # iat allows for clock drift.
@@ -71,12 +74,7 @@ class InstallationAuth:
             # Send through self.http: the HttpClient auth hook calls token().
             path = "/app/installations/" + enc(self.app.installation_id) + "/access_tokens"
             response = await self.http.post(
-                "https://api.github.com" + path,
-                headers={
-                    "Accept": "application/vnd.github+json",
-                    "X-GitHub-Api-Version": "2022-11-28",
-                    "Authorization": f"Bearer {signed}",
-                },
+                API_URL + path, headers={**API_HEADERS, "Authorization": f"Bearer {signed}"}
             )
             try:
                 await throw_if_not_ok(response, f"GitHub API {path}")

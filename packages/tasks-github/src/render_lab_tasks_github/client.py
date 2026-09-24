@@ -16,7 +16,13 @@ import httpx
 from render_lab_tasks_core.http import ApiError, HttpClient, enc, js_string, nullish, pick, query
 
 from . import types as t
-from .app_auth import InstallationAuth, TokenExchangeError, app_config_from_env
+from .app_auth import (
+    API_HEADERS,
+    API_URL,
+    InstallationAuth,
+    TokenExchangeError,
+    app_config_from_env,
+)
 from .types import IssueDTO
 
 
@@ -175,16 +181,19 @@ def compatible(existing: t.RepositoryDTO, input: t.EnsureOrganizationRepositoryI
         )
 
 
-class _RetryingHttpClient(HttpClient):
-    """Retry each call through the client's new-token 401 policy."""
+type Retry = Callable[[Callable[[], Awaitable[Any]]], Awaitable[Any]]
 
-    def __init__(self, github: "GitHubClient", *args: Any, **kwargs: Any) -> None:
+
+class _RetryingHttpClient(HttpClient):
+    """Send each call through a retry policy."""
+
+    def __init__(self, *args: Any, retry_policy: Retry, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self.github = github
+        self.retry_policy = retry_policy
 
     async def call(self, path: str, **kwargs: Any) -> Any:
         call = super().call
-        return await self.github._retry(lambda: call(path, **kwargs))
+        return await self.retry_policy(lambda: call(path, **kwargs))
 
 
 class GitHubClient:
@@ -203,11 +212,7 @@ class GitHubClient:
         self.clock, self.sleep = clock, sleep
         self._app_auth: InstallationAuth | None = None
         self.api = _RetryingHttpClient(
-            self,
-            http,
-            "https://api.github.com",
-            auth=self._api_headers,
-            label="GitHub API",
+            http, API_URL, auth=self._api_headers, label="GitHub API", retry_policy=self._retry
         )
 
     def _app(self) -> InstallationAuth | None:
@@ -222,7 +227,7 @@ class GitHubClient:
         return self.env.get("GITHUB_TOKEN") or None
 
     async def _headers(self) -> dict[str, str]:
-        headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+        headers = dict(API_HEADERS)
         if token := await self._token():
             headers["Authorization"] = f"Bearer {token}"
         return headers
@@ -240,7 +245,7 @@ class GitHubClient:
         return response
 
     def _issues_url(self, owner: str, repo: str) -> str:
-        return f"https://api.github.com/repos/{quote(owner, safe='')}/{quote(repo, safe='')}/issues"
+        return f"{API_URL}/repos/{quote(owner, safe='')}/{quote(repo, safe='')}/issues"
 
     async def list_issues(
         self, owner: str, repo: str, since_iso: str | None, limit: int

@@ -1,4 +1,5 @@
 import asyncio
+from datetime import UTC, datetime
 
 import httpx
 import jwt
@@ -41,8 +42,6 @@ class Clock:
 
 
 def iso(timestamp):
-    from datetime import UTC, datetime
-
     return datetime.fromtimestamp(timestamp, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -73,10 +72,10 @@ class FakeGitHub:
             )
         self.api_requests.append(request)
         status = self.api_statuses.pop(0) if self.api_statuses else 200
-        return httpx.Response(status, json={"message": "fixture"} if status >= 400 else _repo())
+        return httpx.Response(status, json={"message": "fixture"} if status >= 400 else repo())
 
 
-def _repo():
+def repo():
     return {"id": 1, "name": "r", "full_name": "o/r", "html_url": "https://github.com/o/r"}
 
 
