@@ -36,6 +36,27 @@ them. Likewise, any Jira writes must target a designated test project. Record
 individual successful operations and resource/run IDs in verification-tracker.md;
 do not mark a whole package verified after one read.
 
+## GitHub App auth
+
+`scripts/verify_github_app_live.py` checks GitHub App auth in `tasks-github`.
+It uses the same rules as the batch script. It makes no requests without
+`--run`, it makes no writes without `--write`, and it prints only statuses and
+counts. It ignores `GITHUB_TOKEN`, so a pass proves that the app credentials
+were used.
+
+```sh
+uv run --env-file .env.local python scripts/verify_github_app_live.py --run
+uv run --env-file .env.local python scripts/verify_github_app_live.py --run --write
+```
+
+Set `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_APP_INSTALLATION_ID`, and
+`TASKPACK_GITHUB_REPO` (`owner/name`). The repository must be private, because
+a public repository returns data without auth. `--write` also needs
+`TASKPACK_GITHUB_ISSUE`, and it adds the `taskpack-test` label to that issue.
+Give the app Metadata read, Contents read, and Issues read and write access, and
+install it only on the test repository. After a write, confirm that the issue
+events show the app's `[bot]` login as the actor.
+
 ## Render-DX grouping
 
 All new hosted task-pack test services belong to the same project:

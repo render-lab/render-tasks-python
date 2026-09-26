@@ -11,6 +11,7 @@ Do not infer live verification from unit tests or an in-process fake context.
 | --- | --- | --- | --- | --- |
 | GitHub listNewIssues | Passed | Passed | Completed with real issues | Public GitHub read passed locally and on Render |
 | GitHub applyLabels | Passed | Passed | Empty-label no-op completed | Real writes not run |
+| GitHub App auth | Passed | Not run | Not run | Local client checks passed against a real app; hosted run not done |
 | Slack postMessage | Passed | Passed | Registered; console fallback child completed | Hosted console fallback passed; Slack delivery not run |
 | Two-pack composition | Passed | Passed | Completed with separate child runs | Not run |
 | LLM classify/summarize | Passed | Passed | Completed as separate children | OpenAI gpt-4o-mini passed locally and on Render |
@@ -428,3 +429,23 @@ publishers but depend on the unpublished triggers package; the other 47 require
 review requested explicit authorization for those new publishing delegations;
 none of the 47 bindings has been added. Existing live-verification gaps remain
 unchanged: package installation and hermetic tests do not prove vendor behavior.
+
+## GitHub App auth live check on 2026-09-26
+
+`scripts/verify_github_app_live.py --run --write` passed from branch
+`github-app-auth` against a real GitHub App installed on one private test
+repository. The script removed `GITHUB_TOKEN`, so every request used the app.
+The private key was stored on one line with `\n` escapes.
+
+- `get_repository`, `list_issues`, and `search_code` passed with one token
+  exchange for all three calls. Each API request used an installation token.
+- A wrong installation ID raised `TokenExchangeError` with status 404 and sent
+  no API request.
+- Only `GITHUB_APP_ID` set raised `ValueError` before any request.
+- `add_labels` added `taskpack-test` to issue 1. The issue events API shows the
+  `labeled` event with actor type `Bot` and the app's `[bot]` login.
+
+These checks called the client directly, not the wrapped tasks, and did not use
+durable execution. A 401 during GitHub's token replication delay and a refresh
+before expiry cannot be produced on demand, so only hermetic tests cover them.
+The hosted Render check has not been run, so `liveVerified` stays false.
