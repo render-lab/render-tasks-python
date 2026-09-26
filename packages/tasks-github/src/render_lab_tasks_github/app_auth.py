@@ -11,7 +11,10 @@ import jwt
 from render_lab_tasks_core.http import ApiError, enc, throw_if_not_ok
 
 API_URL = "https://api.github.com"
-API_HEADERS = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+API_HEADERS: Mapping[str, str] = {
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+}
 APP_VARIABLES = ("GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY", "GITHUB_APP_INSTALLATION_ID")
 # Match @octokit/auth-app: GitHub can reject a new token until it replicates.
 NEW_TOKEN_WINDOW_SECONDS = 5

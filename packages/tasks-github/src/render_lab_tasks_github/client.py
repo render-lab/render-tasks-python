@@ -181,13 +181,13 @@ def compatible(existing: t.RepositoryDTO, input: t.EnsureOrganizationRepositoryI
         )
 
 
-type Retry = Callable[[Callable[[], Awaitable[Any]]], Awaitable[Any]]
+type RetryPolicy = Callable[[Callable[[], Awaitable[Any]]], Awaitable[Any]]
 
 
 class _RetryingHttpClient(HttpClient):
     """Send each call through a retry policy."""
 
-    def __init__(self, *args: Any, retry_policy: Retry, **kwargs: Any) -> None:
+    def __init__(self, *args: Any, retry_policy: RetryPolicy, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.retry_policy = retry_policy
 
