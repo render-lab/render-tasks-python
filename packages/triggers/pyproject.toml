@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-dependencies = ["render>=1.0.1,<2", "uvicorn>=0.35,<1"]
+dependencies = ["render>=1.0.1,<2", "uvicorn>=0.54.0,<1"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/render_lab_triggers"]
