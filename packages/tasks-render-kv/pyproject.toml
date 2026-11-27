@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "render-lab-tasks-render-kv"
-version = "0.1.0"
+version = "0.1.1"
 description = "render-kv tasks for Render Workflows"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-dependencies = ["render==1.0.1", "redis>=6.4,<7", "render-lab-tasks-core>=0.1.1,<0.2"]
+dependencies = ["render>=1.0.1,<2", "redis>=6.4,<7", "render-lab-tasks-core>=0.1.1,<0.2"]
 
 [project.urls]
 Repository = "https://github.com/render-lab/render-tasks-python"

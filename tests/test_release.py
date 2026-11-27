@@ -64,9 +64,10 @@ def test_subset_requires_every_omitted_prerequisite_to_be_published():
     verify_prerequisites(
         agent, packages, lambda name, version: checked.append((name, version)) or True
     )
+    versions = {p["name"]: p["version"] for p in packages}
     assert sorted(checked) == [
-        ("render-lab-tasks-core", "0.1.1"),
-        ("render-lab-tasks-llm", "0.1.1"),
+        ("render-lab-tasks-core", versions["render-lab-tasks-core"]),
+        ("render-lab-tasks-llm", versions["render-lab-tasks-llm"]),
     ]
     verify_prerequisites(packages, packages, lambda name, version: False)
 

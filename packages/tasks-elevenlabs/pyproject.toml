@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "render-lab-tasks-elevenlabs"
-version = "0.1.0"
+version = "0.1.1"
 description = "elevenlabs tasks for Render Workflows"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-dependencies = ["render-lab-triggers>=0.1.0,<0.2", "render-lab-media-contract>=0.1.0,<0.2","render==1.0.1", "httpx>=0.28,<0.29", "render-lab-tasks-core>=0.1.1,<0.2"]
+dependencies = ["render-lab-triggers>=0.1.0,<0.2", "render-lab-media-contract>=0.1.0,<0.2","render>=1.0.1,<2", "httpx>=0.28,<0.29", "render-lab-tasks-core>=0.1.1,<0.2"]
 
 [project.urls]
 Repository = "https://github.com/render-lab/render-tasks-python"

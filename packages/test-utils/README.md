@@ -1,6 +1,6 @@
 # render-lab-test-utils
 
-Registration-free test contexts for `render==1.0.1`. No credentials or network.
+Registration-free test contexts for `render` 1.x (1.0.1 and later). No credentials or network.
 
 ```python
 from render_lab_test_utils import fake_ctx, local_ctx

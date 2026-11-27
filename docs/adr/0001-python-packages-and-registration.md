@@ -1,6 +1,7 @@
 # ADR-0001: Independently installable packs with explicit registration
 
-Status: Accepted. Date: 2026-09-04.
+Status: Accepted. Date: 2026-09-04. The exact `render==1.0.1` pin is superseded by
+[ADR-0024](0024-render-sdk-1x-range.md).
 
 ## Context
 

@@ -12,7 +12,7 @@ proposal.md, docs/adr/, and parity.json before expanding the task surface.
 - Own vendor retry policies in retry.py. Default task clients have no HTTP/vendor retry loops.
   Core exposes explicit caller-configured bounded response retries (ADR-0021);
   task packs must not enable these by default.
-- SDK dependency is currently render==1.0.1. Do not vendor or wrap its registry.
+- SDK dependency is `render>=1.0.1,<2`, tested at both ends (ADR-0024). Do not vendor or wrap its registry.
 - Vendor-first package boundaries; core and media contracts stay registration-free.
 - Hermetic tests use injected interfaces or MockTransport; no secrets or network.
 - Update package READMEs, example .env.example, parity.json, and verification
