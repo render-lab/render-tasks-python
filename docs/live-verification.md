@@ -36,13 +36,10 @@ them. Likewise, any Jira writes must target a designated test project. Record
 individual successful operations and resource/run IDs in verification-tracker.md;
 do not mark a whole package verified after one read.
 
-## Render-DX grouping
+## Hosted test grouping
 
-All new hosted task-pack test services belong to the same project:
-
-- Workspace: Render-DX (`tea-d4nln5a4d50c739mbaog`).
-- Project: [taskpack-test](https://dashboard.render.com/project/prj-dadbu0qfngtc738ne7r0).
-- Environment: `testing` (`evm-dadbu0qfngtc738ne7s0`).
+All new hosted task-pack test services belong to one dedicated Render project
+(`taskpack-test`) and its `testing` environment, kept apart from anything else.
 
 Assign the environment at creation where supported. The Workflows CLI does not
 expose an environment flag; use Render's add-resources-to-environment API after

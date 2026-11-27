@@ -72,7 +72,7 @@ production restart/replay verification, and completing the LLM catalog come late
 
 ## Verified hosted workflow
 
-`render-tasks-python-triage` in Render-DX runs this example in Oregon. Automatic
+`render-tasks-python-triage` in a Render test workspace runs this example in Oregon. Automatic
 deploys are off and its default issue limit is one. Start a manual dry run with:
 
 ```sh
