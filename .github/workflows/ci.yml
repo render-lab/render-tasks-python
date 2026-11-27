@@ -27,3 +27,18 @@ jobs:
       - name: Hermetic tests, including the shared Slack contract
         run: uv run pytest
       - run: uv run python scripts/check_wheels.py
+
+  sdk-floor:
+    # The packs claim render>=1.0.1,<2 (ADR-0024). The main job tests the newest
+    # 1.x from the lock file; this one proves the floor still works.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --all-packages --locked
+      - run: uv pip install "render==1.0.1"
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync pytest

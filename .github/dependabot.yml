@@ -1,0 +1,25 @@
+# Weekly, grouped updates so a week of bumps lands as a few PRs, not dozens.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # The lock tests the newest render 1.x; the sdk-floor CI job keeps 1.0.1
+      # honest (ADR-0024).
+      render-sdk:
+        patterns: ["render"]
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: render
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

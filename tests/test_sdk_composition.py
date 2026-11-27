@@ -4,7 +4,13 @@ import base64
 import json
 
 import pytest
-from render.workflows._callback_models import RunSubtaskResponse
+
+# A private SDK model; it moved in render 1.11. Keep both so the test runs at the
+# floor and the latest of the supported range.
+try:
+    from render.workflows._models.subtask import RunSubtaskResponse
+except ImportError:  # render < 1.11
+    from render.workflows._callback_models import RunSubtaskResponse  # type: ignore[no-redef]
 from render.workflows.client import CallbackRequest, Status, TaskResultResponse, UDSClient
 from render.workflows.context import WorkflowTaskContext
 

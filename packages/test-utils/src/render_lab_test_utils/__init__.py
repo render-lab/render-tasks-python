@@ -3,15 +3,35 @@
 from __future__ import annotations
 
 import inspect
-from typing import TYPE_CHECKING, cast
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
     from render import TaskContext
     from render.workflows.task import TaskDefinition
 
 
+def _no_run_metadata() -> Any:
+    """Run metadata for a context with no real run: every ID is absent.
+
+    render 1.11 added ``TaskContext.metadata``; older 1.x releases have no such
+    type, so fall back to an object with the same attributes.
+    """
+    try:
+        from render.workflows.context import (  # type: ignore[attr-defined,unused-ignore]
+            TaskRunMetadata,
+        )
+    except ImportError:  # render < 1.11
+        return SimpleNamespace(task_run_id=None, root_task_run_id=None, parent_task_run_id=None)
+    return TaskRunMetadata()
+
+
 class LocalContext:
     """Execute raw task functions recursively, without durability or retries."""
+
+    @property
+    def metadata(self) -> Any:
+        return _no_run_metadata()
 
     async def run[**P, R](self, task: TaskDefinition[P, R], *args: P.args, **kwargs: P.kwargs) -> R:
         if not callable(getattr(task, "func", None)):
@@ -24,6 +44,10 @@ class LocalContext:
 
 class FakeContext:
     """Fail any unstubbed chained dispatch."""
+
+    @property
+    def metadata(self) -> Any:
+        return _no_run_metadata()
 
     async def run[**P, R](self, task: TaskDefinition[P, R], *args: P.args, **kwargs: P.kwargs) -> R:
         raise RuntimeError(

@@ -18,5 +18,5 @@ compose if creating drafts. To save a draft, set dryRun=false and supply `to`.
 
 Hermetic tests exercise child dispatch and the SDK singleton-list normalization.
 Real Google accounts, local CLI, hosted execution, and draft creation have not been
-verified. Future Render-DX hosting belongs to the shared taskpack-test/testing
+verified. Future hosted testing belongs to the shared taskpack-test/testing
 project in docs/live-verification.md.

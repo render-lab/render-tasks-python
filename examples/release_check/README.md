@@ -24,4 +24,4 @@ flag state can change after these reads.
 
 Hermetic dispatch tests only. Local CLI, vendor permissions, and hosted execution
 remain in [the live backlog](https://github.com/render-lab/render-tasks-python/issues/1).
-New Render-DX deployments belong to `taskpack-test` / `testing`.
+New hosted test deployments belong to `taskpack-test` / `testing`.

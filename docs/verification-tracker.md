@@ -28,13 +28,13 @@ were unset. No real GitHub/Slack request or production Render run was performed.
 - Local CLI registered `github.listNewIssues`, `github.applyLabels`,
   `slack.postMessage`, and `example.issueDigest` on port 8137.
 - `example.issueDigest` with `[{"repo":"render-oss/sdk","limit":0}]` completed
-  as `trn-dad9uhne8m84ttrpuj1g`, returning
+  as `trn-…`, returning
   `{"repo":"render-oss/sdk","issuesProcessed":0,"digestDelivered":false}`.
-- Its GitHub child `trn-dad9uhne8m84ttrpuj20` and Slack child
-  `trn-dad9uhve8m84ttrpuj2g` both completed and reported the digest run as parent.
+- Its GitHub child `trn-…` and Slack child
+  `trn-…` both completed and reported the digest run as parent.
 - `github.applyLabels` with an empty label list completed as
-  `trn-dad9ujne8m84ttrpuj3g`, returning `{"issueNumber":1,"labels":[]}`.
-- A controlled `limit:-1` failure (`trn-dad9ujne8m84ttrpuj30`) produced four
+  `trn-…`, returning `{"issueNumber":1,"labels":[]}`.
+- A controlled `limit:-1` failure (`trn-…`) produced four
   failed attempts, with approximately 1, 2, and 4-second retry waits. The CLI's
   top-level `retries` value remained zero; the attempt records provide the
   evidence. This proves local policy execution, not vendor recovery or replay.
@@ -60,11 +60,11 @@ The dev server registered all six tasks on port 8138. The final live input was
 GitHub and Slack credentials were unset; the OpenAI key was loaded from an
 ignored env file. No labels were applied and no Slack message was sent.
 
-- Parent `trn-dadactne8m8251cbupp0` completed with issuesProcessed=1,
+- Parent `trn-…` completed with issuesProcessed=1,
   labelsApplied=0, dryRun=true, digestDelivered=false.
-- Classify child `trn-dadacu7e8m8251cbupq0` returned bug for issue #334461,
+- Classify child `trn-…` returned bug for issue #334461,
   with 905 input tokens and 38 output tokens.
-- Summarize child `trn-dadacvfe8m8251cbupqg` returned a digest with 79 input
+- Summarize child `trn-…` returned a digest with 79 input
   tokens and 85 output tokens. Both LLM children completed in one attempt.
 - Initial empty repository reads exercised the no-issue path. The first nonempty
   run exposed SDK singleton-list unwrapping before any LLM request. ADR-0005
@@ -78,8 +78,7 @@ values are estimates from pinned price data, not a billing reconciliation.
 ## Hosted Render verification on 2026-09-04
 
 Deployed commit `69e326b4fb77cd92778e364b1e7fd60a7fc3c772` to
-`render-tasks-python-triage` in Render-DX, Oregon. Workflow ID:
-`wfl-dadau3oae00c739h99mg`. Release `wfv-dadau6ht0dsc73csipu0` reached ready
+`render-tasks-python-triage` in a Render test workspace, Oregon. The release reached ready
 and registered all six tasks. Render built and installed the three distributions
 from the repository with `pip install`; no PyPI publication was needed.
 
@@ -89,7 +88,7 @@ TRIAGE_REPO=microsoft/vscode, TRIAGE_MAX_ISSUES=1, and DRY_RUN=true.
 Automatic deploys are off; no schedule or webhook is configured.
 
 At 11:45:59 UTC, the same one-issue dry-run input used locally started parent
-`trn-08l4gdadautu7bikc73add3h0`. It completed at 11:46:12 UTC with:
+`trn-…`. It completed at 11:46:12 UTC with:
 
 ```json
 {"repo":"microsoft/vscode","issuesProcessed":1,"dryRun":true,"labelsApplied":0,"digestDelivered":false,"perIssue":[{"number":334469,"title":"Make Ctrl-P dirname/ focus dirname in Explorer","labels":["enhancement"]}]}
@@ -99,10 +98,10 @@ Each child completed in one attempt and reported that parent/root run:
 
 | Task | Run |
 | --- | --- |
-| github.listNewIssues | trn-08l4gdadautv0lvg42cf74qp0 |
-| llm.classify | trn-08l4gdadauuv0lvg42cf74qq0 |
-| llm.summarize | trn-08l4gdadauvv0lvg42cf74qqg |
-| slack.postMessage (console fallback) | trn-08l4gdadav0v0lvg42cf74qrg |
+| github.listNewIssues | trn-… |
+| llm.classify | trn-… |
+| llm.summarize | trn-… |
+| slack.postMessage (console fallback) | trn-… |
 
 The workflow's github.applyLabels run list was empty. This proves hosted package
 installation, registration, child dispatch, GitHub reads, and live OpenAI calls.
@@ -217,7 +216,7 @@ are implemented. These ten packs and the supporting core subset are unpublished.
   together registered 98 tasks without collisions.
 - Render CLI 2.22.0 registered the incident example's 37 tasks on local port 8139.
   `incidents.routeErrors` with `[{"sentryProject":"app","limit":0}]` completed in
-  one attempt as `trn-dadbn17e8m810q0t49jg`, returning
+  one attempt as `trn-…`, returning
   `{"dryRun":true,"issuesProcessed":0,"incidents":[]}`. The local server was stopped.
   This verifies local SDK startup/dispatch only; the zero limit makes no child or
   vendor calls. Four-pack child composition is covered by hermetic tests.
@@ -266,8 +265,7 @@ Core's HTTP client completed one unauthenticated live GET to
 repository name. This verifies a real HTTP read, not vendor task packs, retries,
 polling, or durable execution.
 
-Created Render-DX project `taskpack-test` (`prj-dadbu0qfngtc738ne7r0`) and environment
-`testing` (`evm-dadbu0qfngtc738ne7s0`). No new service deployed yet. Batch vendor
+Created the test project `taskpack-test` and environment `testing`. No new service deployed yet. Batch vendor
 credentials are missing locally; the read-check script reports them without
 revealing secrets. Jira and Cloudflare live verification remains pending.
 
@@ -309,7 +307,7 @@ No real vendor request, local CLI run, deployment, or PyPI publication was made
 for this batch. These checks do not establish Google scopes, live token refresh,
 mail delivery, CMS revisions, bulk-job lifecycle, or hosted durability. Those
 remain unchecked in issue #1 and the TS companion issue #26. All future new
-Render-DX test services belong to taskpack-test/testing.
+test services belong to taskpack-test/testing.
 
 The final standards/spec review identified and fixed OAuth cancellation ownership,
 non-finite JSON parsing, numeric equality in HTTP poll predicates, and normalized
@@ -333,7 +331,7 @@ packs and one core distribution. Batch-three packages and core 0.1.1 are unrelea
 No real vendor request, CLI run, deployment, or publication was performed for this
 batch. Shopify API compatibility/replay, LangSmith route aliases/review pagination,
 Firecrawl page slicing, permissions, and terminal errors under durable retry remain
-in the linked backlogs. Future new Render-DX services belong to taskpack-test/testing.
+in the linked backlogs. Future new test services belong to taskpack-test/testing.
 
 Final standards/spec review corrected the proposal's coverage count and Exa's
 implicit search-content and answer request defaults. A no-network check now
@@ -367,7 +365,7 @@ window. All were corrected; targeted re-review found no remaining blocking defec
 No real Redis, Postgres, Snowflake, or media-service calls, CLI runs, deployments,
 or PyPI publication were performed for this checkpoint. Failure recovery, TLS,
 concurrent locks/migrations, pgvector permissions, Snowflake deduplication and
-result bounds remain in Python issue #1 and TS issue #26. Any future new Render-DX
+result bounds remain in Python issue #1 and TS issue #26. Any future new test
 services must belong to taskpack-test/testing.
 
 ## Full pinned-source port on 2026-09-04

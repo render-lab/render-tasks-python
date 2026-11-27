@@ -1,7 +1,7 @@
 # render-lab-tasks-replicate
 
 Python port of the twelve Replicate prediction, training, file, and model tasks.
-Install with `pip install render-lab-tasks-replicate render==1.0.1` once released.
+Install with `pip install render-lab-tasks-replicate` (it brings `render>=1.0.1,<2`).
 Import wrapped tasks and raw injectable implementations from `render_lab_tasks_replicate.tasks`.
 The package root is registration-free. Task names and JSON fields match TypeScript.
 

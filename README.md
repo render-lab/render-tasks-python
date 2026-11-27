@@ -44,7 +44,7 @@ packs are not yet on PyPI; install those from the workspace. Batch 1 brought the
 See [the batch plan](docs/porting-batches.md), each package README for credentials
 and inherited limitations, and [incident response](examples/incident_response/README.md)
 for a four-pack composition. [Live verification setup](docs/live-verification.md)
-tracks the required credentials and shared Render-DX test project.
+tracks the required credentials and shared Render test project.
 
 ## Batch 2 ports (unpublished)
 
