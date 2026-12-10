@@ -3,7 +3,7 @@ from render_lab_tasks_core.http import nullish
 
 from ._app import app
 from .client import AgentDeps, agent_deps
-from .retry import AGENT_RETRY
+from .retry import LOOP_RETRY
 from .types import AgentStepRecord, LoopInput, LoopResult, StepInput
 
 
@@ -59,6 +59,6 @@ async def loop_impl(
     }
 
 
-@app.task(name="agent.loop", retry=AGENT_RETRY)
+@app.task(name="agent.loop", retry=LOOP_RETRY)
 async def loop(ctx: TaskContext, input: LoopInput) -> LoopResult:
     return await loop_impl(ctx, input)

@@ -1,5 +1,6 @@
 from ._app import app
 from .await_deploy import await_deploy, await_deploy_impl
+from .await_initial_deploy_id import await_initial_deploy_id, await_initial_deploy_id_impl
 from .create_private_service import create_private_service, create_private_service_impl
 from .create_project import create_project, create_project_impl
 from .delete_project import delete_project, delete_project_impl
@@ -19,6 +20,8 @@ __all__ = [
     "app",
     "await_deploy",
     "await_deploy_impl",
+    "await_initial_deploy_id",
+    "await_initial_deploy_id_impl",
     "create_private_service",
     "create_private_service_impl",
     "create_project",

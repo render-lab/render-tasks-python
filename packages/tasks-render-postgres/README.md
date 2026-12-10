@@ -37,5 +37,5 @@ objects were ambiguous. Live Postgres/pgvector/TLS checks remain in the backlog.
 ## Installation
 
 ```sh
-pip install render-lab-tasks-render-postgres==0.1.0
+pip install render-lab-tasks-render-postgres
 ```

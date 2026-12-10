@@ -28,5 +28,5 @@ imports, bounds, and conflict recovery remain in the live-testing backlog.
 ## Installation
 
 ```sh
-pip install render-lab-tasks-pinecone==0.1.0
+pip install render-lab-tasks-pinecone
 ```

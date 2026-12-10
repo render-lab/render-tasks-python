@@ -7,7 +7,7 @@ the original issue-list/label subset.
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-github/) with Python 3.12+:
 
 ```sh
-pip install render-lab-tasks-github==0.1.1
+pip install render-lab-tasks-github
 ```
 
 ```python

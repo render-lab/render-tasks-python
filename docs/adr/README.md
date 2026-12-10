@@ -32,3 +32,4 @@
 | [0022](0022-batched-package-releases.md) | Build once and publish in dependency order | Accepted |
 | [0023](0023-shared-contracts-and-package-baselines.md) | Shared contracts and per-package compatibility baselines | Accepted |
 | [0024](0024-render-sdk-1x-range.md) | Support every render 1.x from 1.0.1, tested at both ends | Accepted |
+| [0025](0025-orchestrator-retries.md) | Retry individual operations in task orchestrators | Accepted |

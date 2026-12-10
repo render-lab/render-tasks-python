@@ -1,6 +1,6 @@
 # render-lab-tasks-render
 
-Fifteen Render control-plane tasks for services, deploys, Postgres, Key Value,
+Sixteen Render control-plane tasks for services, deploys, Postgres, Key Value,
 projects, and diagnostics. Import `render_lab_tasks_render.tasks` to register;
 every operation also exports injectable async `*_impl(ctx, input, *, deps=...)`.
 
@@ -9,12 +9,11 @@ use `RENDER_OWNER_ID`. Pass explicit ownerId for name-based lookup scoping and
 `environmentId` for project placement. Names are not a concurrency-safe unique
 key: simultaneous creators or matches beyond the first 20 results need care.
 
-`render.provisionService` uses ctx.run on the wrapped `render.ensureService`
-child. The checkpointed ensure phase does not repeat on every deploy poll.
-Terminal deploy failure returns live=false; pending states throw to drive the
-durable retry. Inject a context runner plus the read port for composition tests.
-Other awaiters retain source error-message/retry behavior, including source
-messages built before status reads (created/undefined in progress messages).
+`render.provisionService` invokes `render.ensureService` once. When creation
+returns no deploy ID, `render.awaitInitialDeployId` reads that service's deploys
+once per attempt, retrying every 15 seconds for up to 20 minutes. The parent
+passes the returned ID to `render.awaitDeploy`, which polls only that deploy.
+A terminal deploy failure returns `live: false` so the caller can decide how to recover.
 
 Service reconciliation checks managed serviceDetails fields. Environment-only,
 repository, or branch drift does not trigger reconciliation, matching TS. Docker
@@ -32,10 +31,10 @@ Any new hosted test services must belong to taskpack-test/testing.
 
 `Deps.ensure_service` can inject the provisioning creation collaborator. If omitted
 on custom dependencies, the injected port handles creation. Default wrapped calls
-continue to checkpoint `render.ensureService` through `ctx.run`.
+dispatch `render.ensureService` through `ctx.run`.
 
 ## Installation
 
 ```sh
-pip install render-lab-tasks-render==0.1.0
+pip install render-lab-tasks-render
 ```

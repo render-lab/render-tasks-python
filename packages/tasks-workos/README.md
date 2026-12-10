@@ -75,5 +75,5 @@ checks use the raw body; live delivery remains in the testing backlog.
 ## Installation
 
 ```sh
-pip install render-lab-tasks-workos==0.1.0
+pip install render-lab-tasks-workos
 ```

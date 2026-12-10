@@ -26,5 +26,5 @@ failover, contention, and expiry checks remain in the repository testing backlog
 ## Installation
 
 ```sh
-pip install render-lab-tasks-render-kv==0.1.0
+pip install render-lab-tasks-render-kv
 ```

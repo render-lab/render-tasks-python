@@ -6,7 +6,7 @@ Python port of all 9 registered tasks in the pinned TypeScript pack at
 Install this distribution and its dependencies:
 
 ```sh
-pip install render-lab-tasks-gcal==0.1.0
+pip install render-lab-tasks-gcal
 ```
 
 Import definitions from `render_lab_tasks_gcal.tasks`; combine `app` objects

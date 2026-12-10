@@ -29,5 +29,5 @@ remain pending an E2B account and disposable sandbox resources.
 ## Installation
 
 ```sh
-pip install render-lab-tasks-e2b==0.1.0
+pip install render-lab-tasks-e2b
 ```

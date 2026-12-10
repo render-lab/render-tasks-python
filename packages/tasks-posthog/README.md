@@ -69,5 +69,5 @@ and [verification tracker](../../docs/verification-tracker.md).
 ## Installation
 
 ```sh
-pip install render-lab-tasks-posthog==0.1.0
+pip install render-lab-tasks-posthog
 ```

@@ -6,7 +6,7 @@ Python port of all 10 registered tasks in the pinned TypeScript pack at
 Install this distribution and its dependencies:
 
 ```sh
-pip install render-lab-tasks-sanity==0.1.0
+pip install render-lab-tasks-sanity
 ```
 
 Import definitions from `render_lab_tasks_sanity.tasks`; combine `app` objects

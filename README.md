@@ -3,69 +3,18 @@
 Namespaced durable tasks that Python Render Workflows can install and compose.
 The Python sister repository of [Render Tasks](https://github.com/render-lab/render-tasks).
 
-**Experimental.** The source checkout now implements all **518 registered tasks**
+**Experimental.** The source checkout now implements all **520 registered tasks**
 across **47 task packs and four supporting packages**, plus all **23 vendor webhook
 adapters** in the pinned TypeScript reference. See the [package inventory](docs/package-inventory.md).
 
-Core and the complete 13-task LLM pack are published at **0.1.1**:
-
+All 51 distributions are available on PyPI. Install the packs your workflow uses and the current application SDK:
 ```sh
-pip install render-lab-tasks-core==0.1.1 render-lab-tasks-llm==0.1.1
+pip install 'render>=1.14,<2' render-lab-tasks-github render-lab-tasks-slack
 ```
 
-GitHub and Slack remain published at **0.1.0**, containing their original starter
-subsets. Their expanded 0.1.1 releases and the other 47 distributions await
-[new publisher configuration](docs/release-publishers.md). Use the workspace
-instructions below for those packs.
+[Package inventory](docs/package-inventory.md) · [Task-by-task parity](parity.json)
 
-See [proposal.md](proposal.md) for scope, [the ADRs](docs/adr/README.md) for
-design decisions, and [verification](docs/verification-tracker.md) for evidence.
-
-## Published packages
-
-| Distribution | Tasks | Documentation |
-| --- | --- | --- |
-| render-lab-tasks-github | github.listNewIssues, github.applyLabels | [GitHub pack](packages/tasks-github/README.md) |
-| render-lab-tasks-slack | slack.postMessage | [Slack pack](packages/tasks-slack/README.md) |
-| render-lab-tasks-llm | All 13 LLM tasks (0.1.1) | [LLM pack](packages/tasks-llm/README.md) |
-| render-lab-tasks-core | Complete shared mechanism library (0.1.1); no registered tasks | [Core library](packages/tasks-core/README.md) |
-
-GitHub and Slack are still starter subsets. Core and LLM match their complete
-implemented source surfaces.
-[parity.json](parity.json) tracks all 51 baseline packages and 518 tasks.
-
-## Batch 1 ports (unpublished)
-
-Cloudflare, Discord, Figma, GitLab, HubSpot, Intercom, Jira, Linear, PagerDuty,
-and Sentry now implement all 93 registered tasks from their pinned TS packs.
-The supporting core library is published at 0.1.1. The ten vendor
-packs are not yet on PyPI; install those from the workspace. Batch 1 brought the total to 98 implemented tasks.
-
-See [the batch plan](docs/porting-batches.md), each package README for credentials
-and inherited limitations, and [incident response](examples/incident_response/README.md)
-for a four-pack composition. [Live verification setup](docs/live-verification.md)
-tracks the required credentials and shared Render test project.
-
-## Batch 2 ports (unpublished)
-
-HTTP, scrape, Contentful, Google Calendar, Google Drive, Gmail, Resend, Salesforce,
-Sanity, and Strapi add 99 tasks, bringing the batch-2 total to **197 of 518** across 23 task
-packages plus core. Core 0.1.1 adds OAuth and byte budgets and is published. Install this batch from the workspace.
-
-[Meeting preparation](examples/meeting_prep/README.md) composes Calendar, Drive,
-and Gmail with a dry-run default. All new vendor calls and hosted execution remain
-in the [live-testing backlog](https://github.com/render-lab/render-tasks-python/issues/1).
-
-## Batch 3 ports (unpublished)
-
-Braintrust, Datadog, Exa, Firecrawl, LangSmith, LaunchDarkly, PostHog, WorkOS,
-Zendesk, and Shopify add 119 tasks. Batch three brought the repository to **316 of 518**
-registered tasks across 33 task packs plus core. These ten packs require core
-0.1.1 and are installed from the workspace pending release verification.
-
-[Release check](examples/release_check/README.md) composes two evaluation gates
-and a flag-state read. Contract tests cover all new tasks; live credentials,
-permissions, API compatibility, and hosted durability remain in the backlog.
+The [Slack approval flow](examples/approval_flow/README.md) shows how to resume an approval after a durable sleep. It requires SDK 1.14 or later.
 
 ## Develop
 
@@ -146,7 +95,7 @@ for current results.
 
 Licensed under [MIT](LICENSE), matching the TypeScript publishing plan.
 
-## Full port in source (unpublished)
+## Task coverage
 
 All five planned batches are implemented, including the remaining GitHub, Slack,
 and LLM tasks. Core, media-contract, triggers, and test-utils are also available.
@@ -165,4 +114,3 @@ Implementation and hermetic tests do not establish live vendor compatibility,
 permissions, delivery, or durable replay. Those checks remain in
 [Python issue #1](https://github.com/render-lab/render-tasks-python/issues/1) and
 [TS issue #26](https://github.com/render-lab/render-tasks/issues/26).
-No additional packages have been published as part of completing the port.

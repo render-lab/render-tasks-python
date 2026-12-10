@@ -1,12 +1,14 @@
-"""Checkpoint the ensure phase and poll only the resulting deploy."""
+"""Reconcile once and give the read-only child the resulting deploy ID."""
 
 from render import TaskContext
 
 from ._app import app
-from .client import DEPLOY_FAILED, Deps, dependencies
+from .await_deploy import await_deploy
+from .await_initial_deploy_id import await_initial_deploy_id, await_initial_deploy_id_impl
+from .client import Deps
 from .ensure_service import ensure_service
-from .retry import PROVISION_RETRY
-from .types import ProvisionServiceInput, ProvisionServiceResult
+from .retry import ORCHESTRATOR_RETRY
+from .types import AwaitDeployInput, GetServiceInput, ProvisionServiceInput, ProvisionServiceResult
 
 
 async def provision_service_impl(
@@ -18,25 +20,39 @@ async def provision_service_impl(
         raise ValueError(
             "render.provisionService requires a source: pass { repo } or supported { image }."
         )
-    # ctx.run checkpoints the wrapped ensure task across durable redispatches.
     if deps is None:
         ensured = await ctx.run(ensure_service, input)
     elif deps.ensure_service is not None:
         ensured = await deps.ensure_service(input)
     else:
         ensured = await deps.render.ensure_service(input)
-    if not ensured["deployId"]:
-        raise ValueError(f'Service "{input["name"]}" still deploying (no deploy yet)')
-    async with dependencies(deps) as resolved:
-        status = (await resolved.render.get_deploy(ensured["service"]["id"], ensured["deployId"]))[
-            "status"
-        ]
-    if status != "live" and status not in DEPLOY_FAILED:
-        raise ValueError(f'Service "{input["name"]}" still deploying ({status})')
-    return {**ensured, "status": status, "live": status == "live"}
+    deploy_id = ensured["deployId"]
+    if not deploy_id:
+        service: GetServiceInput = {"serviceId": ensured["service"]["id"]}
+        deploy_id = (
+            await ctx.run(await_initial_deploy_id, service)
+            if deps is None
+            else await await_initial_deploy_id_impl(ctx, service, deps=deps)
+        )
+    query: AwaitDeployInput = {
+        "serviceId": ensured["service"]["id"],
+        "deployId": deploy_id,
+        "returnOnFailure": True,
+    }
+    observed = (
+        await ctx.run(await_deploy, query)
+        if deps is None
+        else await deps.render.await_deploy(query)
+    )
+    return {
+        **ensured,
+        "deployId": deploy_id,
+        "status": observed["status"],
+        "live": observed["live"],
+    }
 
 
-@app.task(name="render.provisionService", retry=PROVISION_RETRY)
+@app.task(name="render.provisionService", retry=ORCHESTRATOR_RETRY)
 async def provision_service(
     ctx: TaskContext, input: ProvisionServiceInput
 ) -> ProvisionServiceResult:

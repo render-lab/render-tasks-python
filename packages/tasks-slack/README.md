@@ -7,7 +7,7 @@ contained only `slack.postMessage`.
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-slack/) with Python 3.12+:
 
 ```sh
-pip install render-lab-tasks-slack==0.1.1
+pip install render-lab-tasks-slack
 ```
 
 ```python

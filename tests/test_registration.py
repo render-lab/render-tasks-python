@@ -71,7 +71,7 @@ def test_parity_inventory_matches_registered_exports():
                 implemented[name] = task
     assert set(implemented) == set(Workflows.from_workflows(*apps)._registry.get_task_names())
     assert len(manifest["packages"]) == 51
-    assert sum(len(pack["tasks"]) for pack in manifest["packages"]) == 518
+    assert sum(len(pack["tasks"]) for pack in manifest["packages"]) == 520
 
 
 def test_llm_registration_and_retry_contract():
@@ -84,3 +84,12 @@ def test_llm_registration_and_retry_contract():
         assert task.options.retry.max_retries == 5
         assert task.options.retry.wait_duration_ms == 2000
         assert task.options.retry.backoff_scaling == 2
+
+
+def test_side_effecting_parents_have_no_automatic_retries():
+    from render_lab_tasks_agent.tasks import app as agent
+    from render_lab_tasks_render.tasks import app as control
+
+    assert agent._registry.get_task("agent.loop").options.retry.max_retries == 0
+    assert control._registry.get_task("render.provisionService").options.retry.max_retries == 0
+    assert control._registry.get_task("render.awaitDeploy").options.retry.max_retries > 0

@@ -6,7 +6,7 @@ Provider-agnostic LLM tasks for Render Workflows. Version 0.1.1 implements all
 Install from [PyPI](https://pypi.org/project/render-lab-tasks-llm/) with Python 3.12+:
 
 ```sh
-pip install render-lab-tasks-llm==0.1.1
+pip install render-lab-tasks-llm
 ```
 
 Import `app`, `classify`, `classify_impl`, `summarize`, and `summarize_impl` from

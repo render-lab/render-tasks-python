@@ -116,6 +116,7 @@ class Port(Protocol):
     async def create_comment(self, input: t.CreateCommentInput) -> t.CommentDTO: ...
     async def create_database(self, input: t.CreateDatabaseInput) -> t.CreateDatabaseResult: ...
     async def get_page(self, input: t.GetPageInput) -> t.PageDTO: ...
+    async def list_blocks(self, input: t.ListBlocksInput) -> t.ListBlocksResult: ...
     async def list_comments(self, input: t.ListCommentsInput) -> t.ListCommentsResult: ...
     async def list_users(self, input: t.ListUsersInput) -> list[t.UserDTO]: ...
     async def page_to_markdown(self, input: t.PageToMarkdownInput) -> t.PageToMarkdownResult: ...
@@ -400,6 +401,29 @@ class Client:
                 "/comments", method="POST", body={"parent": payload, "rich_text": rich}
             )
         )
+
+    async def list_blocks(self, input: t.ListBlocksInput) -> t.ListBlocksResult:
+        limit = nullish(input.get("limit"), 200)
+        if type(limit) is not int or limit < 1:
+            raise ValueError("notion.listBlocks limit must be a positive integer.")
+        rows, more, cursor = await self._collect(
+            "/blocks/" + enc(input["pageId"]) + "/children",
+            {},
+            limit,
+            cursor=input.get("startCursor"),
+        )
+        blocks: list[t.BlockDTO] = []
+        for row in rows:
+            kind = row.get("type") or ""
+            blocks.append(
+                {
+                    "id": row.get("id") or "",
+                    "type": kind,
+                    "text": rich_text_to_plain((row.get(kind) or {}).get("rich_text") or []),
+                    "hasChildren": bool(row.get("has_children")),
+                }
+            )
+        return {"blocks": blocks, "hasMore": more, "nextCursor": cursor}
 
     async def list_comments(self, input: t.ListCommentsInput) -> t.ListCommentsResult:
         size, limit = window("listComments", input.get("pageSize"), nullish(input.get("limit"), 50))

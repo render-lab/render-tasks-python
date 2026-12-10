@@ -6,7 +6,7 @@ Python port of all 8 registered tasks in the pinned TypeScript pack at
 Install this distribution and its dependencies:
 
 ```sh
-pip install render-lab-tasks-strapi==0.1.0
+pip install render-lab-tasks-strapi
 ```
 
 Import definitions from `render_lab_tasks_strapi.tasks`; combine `app` objects

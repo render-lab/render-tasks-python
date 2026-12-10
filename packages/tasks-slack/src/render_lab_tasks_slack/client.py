@@ -100,6 +100,15 @@ class SlackWebAPI:
         return {"channel": raw["channel"], "ts": raw["ts"]}
 
     async def await_reaction(self, input: t.AwaitReactionInput) -> t.ReactionResult:
+        reaction = await self.get_reaction(input)
+        if reaction is None:
+            emoji = input.get("emoji")
+            raise RuntimeError(
+                f"No {emoji + ' ' if emoji else ''}reaction yet on {input['channel']}/{input['ts']}"
+            )
+        return reaction
+
+    async def get_reaction(self, input: t.AwaitReactionInput) -> t.ReactionResult | None:
         raw = await self._call(
             "reactions.get", {"channel": input["channel"], "timestamp": input["ts"], "full": True}
         )
@@ -108,10 +117,7 @@ class SlackWebAPI:
             (r for r in reactions if not input.get("emoji") or r["name"] == input["emoji"]), None
         )
         if match is None:
-            emoji = input.get("emoji")
-            raise RuntimeError(
-                f"No {emoji + ' ' if emoji else ''}reaction yet on {input['channel']}/{input['ts']}"
-            )
+            return None
         return {
             "channel": input["channel"],
             "ts": input["ts"],

@@ -1,5 +1,6 @@
 import hashlib
 import json
+from pathlib import Path
 
 import pytest
 
@@ -118,3 +119,18 @@ def test_partial_upload_recovery_checks_registry_hashes_before_omitting_files(tm
         stage(package, tmp_path, tmp_path / "conflict", {names[0]: "wrong"})
     with pytest.raises(ValueError, match="unexpected artifacts"):
         stage(package, tmp_path, tmp_path / "extra", {"unknown.whl": digest})
+
+
+def test_readme_install_pins_match_package_versions():
+    import re
+
+    for package in inventory():
+        readme = (
+            Path(__file__).resolve().parents[1]
+            / "packages"
+            / package["name"].removeprefix("render-lab-")
+            / "README.md"
+        )
+        text = readme.read_text()
+        pins = re.findall(r"pip install " + re.escape(package["name"]) + r"==([\w.]+)", text)
+        assert all(version == package["version"] for version in pins), readme

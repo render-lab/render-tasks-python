@@ -160,6 +160,9 @@
         }
       }
     ],
+    "pythonExpected": {
+      "error": "Deploy dep still in progress (build_in_progress)"
+    },
     "expected": {
       "error": "Deploy dep still in progress (created)",
       "retry": {
@@ -196,6 +199,9 @@
         }
       }
     ],
+    "pythonExpected": {
+      "error": "Deploy dep failed (build_failed)"
+    },
     "expected": {
       "error": "Deploy dep failed (created)",
       "retry": {

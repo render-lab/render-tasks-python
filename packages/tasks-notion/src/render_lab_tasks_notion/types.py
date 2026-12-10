@@ -191,3 +191,22 @@ class UpsertByPropertyResult(PageDTO):
     created: bool
     matched: float
     deduped: bool
+
+
+class ListBlocksInput(TypedDict):
+    pageId: str
+    limit: NotRequired[int]
+    startCursor: NotRequired[str]
+
+
+class BlockDTO(TypedDict):
+    id: str
+    type: str
+    text: str
+    hasChildren: bool
+
+
+class ListBlocksResult(TypedDict):
+    blocks: list[BlockDTO]
+    hasMore: bool
+    nextCursor: str | None

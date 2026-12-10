@@ -2251,6 +2251,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         },
+        "notion.listBlocks": {
+          "status": "implemented",
+          "pythonExport": "list_blocks",
+          "contractTests": "tested-with-mock-transport",
+          "liveVerification": "not-run"
+        },
         "notion.listComments": {
           "status": "implemented",
           "pythonExport": "list_comments",
@@ -2565,6 +2571,12 @@
           "contractTests": "passed-with-documented-deviation",
           "liveVerification": "not-run",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
+        },
+        "render.awaitInitialDeployId": {
+          "status": "implemented",
+          "pythonExport": "await_initial_deploy_id",
+          "contractTests": "tested-with-mock-transport",
+          "liveVerification": "not-run"
         },
         "render.createPrivateService": {
           "status": "implemented",
@@ -3420,7 +3432,7 @@
         "path": "contracts/slack.json",
         "sha256": "42770eb7b016494b9957f85451ffcd21a0c4c92480f294e8a116c40bf2bf074b"
       },
-      "typescriptCommit": "7b7d7dfe22635bc92a802ea2f9058b68c002c60b"
+      "typescriptCommit": "5fa5045a72e5ddc2a4a52dd4ab289ef522112862"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",

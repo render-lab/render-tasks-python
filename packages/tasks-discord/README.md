@@ -6,7 +6,7 @@ Python port of all 8 registered tasks in the pinned TypeScript pack at
 From the repository, install this pack and its supporting core together:
 
 ```sh
-pip install render-lab-tasks-discord==0.1.0
+pip install render-lab-tasks-discord
 ```
 
 Import task definitions from `render_lab_tasks_discord.tasks`. Combine its `app` with

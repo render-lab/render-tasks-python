@@ -3,7 +3,7 @@
 Shared mechanisms for Python 3.12+. Version 0.1.1 extends the original 0.1.0 HTTP/polling subset.
 
 ```sh
-pip install render-lab-tasks-core==0.1.1
+pip install render-lab-tasks-core
 ```
 
 Registration-free shared HTTP and polling mechanisms. The HTTP/polling surface exposes
