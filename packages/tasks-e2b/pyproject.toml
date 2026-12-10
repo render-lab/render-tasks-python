@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "render-lab-tasks-e2b"
-version = "0.1.1"
+version = "0.1.2"
 description = "e2b tasks for Render Workflows"
 readme = "README.md"
 license = "MIT"

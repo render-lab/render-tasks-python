@@ -19,7 +19,8 @@ def test_complete_release_order_and_existing_publisher_identities():
     assert by_name["render-lab-tasks-llm"]["tier"] < by_name["render-lab-tasks-agent"]["tier"]
     assert by_name["render-lab-tasks-github"]["environment"] == "pypi"
     assert len({p["environment"] for p in packages}) == 51
-    assert select(packages, "render-lab-tasks-core", "0.1.1") == [by_name["render-lab-tasks-core"]]
+    core = by_name["render-lab-tasks-core"]
+    assert select(packages, core["name"], core["version"]) == [core]
     with pytest.raises(ValueError):
         select(packages, "../../unknown")
     with pytest.raises(ValueError):
@@ -32,7 +33,8 @@ def test_staging_rejects_tampering_and_selects_only_checked_package(tmp_path):
     package = select(inventory(), "render-lab-tasks-core")[0]
     source = tmp_path / "checked"
     source.mkdir()
-    names = ["render_lab_tasks_core-0.1.1-py3-none-any.whl", "render_lab_tasks_core-0.1.1.tar.gz"]
+    stem = f"render_lab_tasks_core-{package['version']}"
+    names = [f"{stem}-py3-none-any.whl", f"{stem}.tar.gz"]
     for name in names:
         (source / name).write_bytes(b"checked")
     (source / "other.whl").write_bytes(b"unrelated")
@@ -104,7 +106,8 @@ def test_manifest_cannot_authorize_an_unselected_package(tmp_path):
 
 def test_partial_upload_recovery_checks_registry_hashes_before_omitting_files(tmp_path):
     package = select(inventory(), "render-lab-tasks-core")[0]
-    names = ["render_lab_tasks_core-0.1.1-py3-none-any.whl", "render_lab_tasks_core-0.1.1.tar.gz"]
+    stem = f"render_lab_tasks_core-{package['version']}"
+    names = [f"{stem}-py3-none-any.whl", f"{stem}.tar.gz"]
     digest = hashlib.sha256(b"checked").hexdigest()
     for name in names:
         (tmp_path / name).write_bytes(b"checked")

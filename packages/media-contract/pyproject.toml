@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "render-lab-media-contract"
-version = "0.1.0"
+version = "0.1.1"
 description = "Registration-free bounded media handoff contracts"
 readme = "README.md"
 license = "MIT"
