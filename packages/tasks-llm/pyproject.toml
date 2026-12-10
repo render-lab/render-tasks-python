@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "render-lab-tasks-llm"
-version = "0.1.2"
+version = "0.1.3"
 description = "Provider-agnostic LLM tasks, embeddings, skills, and cost reporting for Render Workflows"
 readme = "README.md"
 license = "MIT"

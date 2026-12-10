@@ -1556,7 +1556,7 @@ wheels = [
 
 [[package]]
 name = "render-lab-media-contract"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "packages/media-contract" }
 dependencies = [
     { name = "render-lab-tasks-core" },
@@ -1567,7 +1567,7 @@ requires-dist = [{ name = "render-lab-tasks-core", editable = "packages/tasks-co
 
 [[package]]
 name = "render-lab-tasks-agent"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-agent" }
 dependencies = [
     { name = "httpx" },
@@ -1586,7 +1586,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-braintrust"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-braintrust" }
 dependencies = [
     { name = "httpx" },
@@ -1603,7 +1603,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-browserbase"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-browserbase" }
 dependencies = [
     { name = "httpx" },
@@ -1622,7 +1622,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-cloudflare"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-cloudflare" }
 dependencies = [
     { name = "httpx" },
@@ -1639,7 +1639,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-cloudinary"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-cloudinary" }
 dependencies = [
     { name = "httpx" },
@@ -1660,7 +1660,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-contentful"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-contentful" }
 dependencies = [
     { name = "httpx" },
@@ -1679,7 +1679,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-core"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-core" }
 dependencies = [
     { name = "httpx" },
@@ -1690,7 +1690,7 @@ requires-dist = [{ name = "httpx", specifier = ">=0.28,<0.29" }]
 
 [[package]]
 name = "render-lab-tasks-datadog"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-datadog" }
 dependencies = [
     { name = "httpx" },
@@ -1709,7 +1709,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-discord"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-discord" }
 dependencies = [
     { name = "httpx" },
@@ -1726,7 +1726,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-e2b"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-e2b" }
 dependencies = [
     { name = "e2b" },
@@ -1747,7 +1747,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-elevenlabs"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-elevenlabs" }
 dependencies = [
     { name = "httpx" },
@@ -1768,7 +1768,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-exa"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-exa" }
 dependencies = [
     { name = "httpx" },
@@ -1787,7 +1787,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-figma"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-figma" }
 dependencies = [
     { name = "httpx" },
@@ -1804,7 +1804,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-firecrawl"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-firecrawl" }
 dependencies = [
     { name = "httpx" },
@@ -1823,7 +1823,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-gcal"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-gcal" }
 dependencies = [
     { name = "httpx" },
@@ -1840,7 +1840,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-gdrive"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-gdrive" }
 dependencies = [
     { name = "httpx" },
@@ -1857,7 +1857,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-github"
-version = "0.1.2"
+version = "0.1.3"
 source = { editable = "packages/tasks-github" }
 dependencies = [
     { name = "httpx" },
@@ -1876,7 +1876,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-gitlab"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-gitlab" }
 dependencies = [
     { name = "httpx" },
@@ -1895,7 +1895,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-gmail"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-gmail" }
 dependencies = [
     { name = "httpx" },
@@ -1912,7 +1912,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-http"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-http" }
 dependencies = [
     { name = "httpx" },
@@ -1929,7 +1929,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-hubspot"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-hubspot" }
 dependencies = [
     { name = "httpx" },
@@ -1946,7 +1946,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-intercom"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-intercom" }
 dependencies = [
     { name = "httpx" },
@@ -1965,7 +1965,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-jira"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-jira" }
 dependencies = [
     { name = "httpx" },
@@ -1982,7 +1982,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-langsmith"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-langsmith" }
 dependencies = [
     { name = "httpx" },
@@ -2001,7 +2001,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-launchdarkly"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-launchdarkly" }
 dependencies = [
     { name = "httpx" },
@@ -2020,7 +2020,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-linear"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-linear" }
 dependencies = [
     { name = "httpx" },
@@ -2039,7 +2039,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-llm"
-version = "0.1.2"
+version = "0.1.3"
 source = { editable = "packages/tasks-llm" }
 dependencies = [
     { name = "anthropic" },
@@ -2060,7 +2060,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-notion"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-notion" }
 dependencies = [
     { name = "httpx" },
@@ -2077,7 +2077,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-pagerduty"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-pagerduty" }
 dependencies = [
     { name = "httpx" },
@@ -2096,7 +2096,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-pinecone"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-pinecone" }
 dependencies = [
     { name = "httpx" },
@@ -2113,7 +2113,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-posthog"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-posthog" }
 dependencies = [
     { name = "httpx" },
@@ -2130,7 +2130,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-render"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-render" }
 dependencies = [
     { name = "httpx" },
@@ -2147,7 +2147,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-render-kv"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-render-kv" }
 dependencies = [
     { name = "redis" },
@@ -2164,7 +2164,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-render-postgres"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-render-postgres" }
 dependencies = [
     { name = "psycopg", extra = ["binary"] },
@@ -2202,7 +2202,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-resend"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-resend" }
 dependencies = [
     { name = "httpx" },
@@ -2219,7 +2219,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-salesforce"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-salesforce" }
 dependencies = [
     { name = "httpx" },
@@ -2236,7 +2236,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-sanity"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-sanity" }
 dependencies = [
     { name = "httpx" },
@@ -2255,7 +2255,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-scrape"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-scrape" }
 dependencies = [
     { name = "httpx" },
@@ -2272,7 +2272,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-sentry"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-sentry" }
 dependencies = [
     { name = "httpx" },
@@ -2291,7 +2291,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-shopify"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-shopify" }
 dependencies = [
     { name = "httpx" },
@@ -2310,7 +2310,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-slack"
-version = "0.1.2"
+version = "0.1.3"
 source = { editable = "packages/tasks-slack" }
 dependencies = [
     { name = "httpx" },
@@ -2329,7 +2329,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-snowflake"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-snowflake" }
 dependencies = [
     { name = "httpx" },
@@ -2346,7 +2346,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-strapi"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-strapi" }
 dependencies = [
     { name = "httpx" },
@@ -2365,7 +2365,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-stripe"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-stripe" }
 dependencies = [
     { name = "httpx" },
@@ -2384,7 +2384,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-twilio"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-twilio" }
 dependencies = [
     { name = "httpx" },
@@ -2403,7 +2403,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-workos"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-workos" }
 dependencies = [
     { name = "httpx" },
@@ -2422,7 +2422,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-tasks-zendesk"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/tasks-zendesk" }
 dependencies = [
     { name = "httpx" },
@@ -2441,7 +2441,7 @@ requires-dist = [
 
 [[package]]
 name = "render-lab-test-utils"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/test-utils" }
 dependencies = [
     { name = "render" },
@@ -2452,7 +2452,7 @@ requires-dist = [{ name = "render", specifier = ">=1.0.1,<2" }]
 
 [[package]]
 name = "render-lab-triggers"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/triggers" }
 dependencies = [
     { name = "render" },
