@@ -161,7 +161,7 @@
       }
     ],
     "expected": {
-      "error": "Deploy dep still in progress (created)",
+      "error": "Deploy dep still in progress (build_in_progress)",
       "retry": {
         "maxRetries": 120,
         "waitDurationMs": 15000,
@@ -197,7 +197,7 @@
       }
     ],
     "expected": {
-      "error": "Deploy dep failed (created)",
+      "error": "Deploy dep failed (build_failed)",
       "retry": {
         "maxRetries": 120,
         "waitDurationMs": 15000,

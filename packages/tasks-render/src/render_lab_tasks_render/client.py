@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
@@ -103,6 +104,7 @@ def service_details(input: Mapping[str, Any]) -> dict[str, Any]:
 
 
 class Port(Protocol):
+    async def wait_for_initial_deploy_id(self, service_id: str) -> str | None: ...
     async def get_deploy(self, service_id: str, deploy_id: str) -> t.DeployDTO: ...
     async def await_deploy(self, input: t.AwaitDeployInput) -> t.AwaitDeployResult: ...
     async def create_private_service(
@@ -169,6 +171,15 @@ class Client:
             else None
         )
 
+    async def wait_for_initial_deploy_id(self, service_id: str) -> str | None:
+        for attempt in range(81):
+            if attempt:
+                await asyncio.sleep(15)
+            deploy_id = await self._latest(service_id)
+            if deploy_id:
+                return deploy_id
+        return None
+
     async def _latest(self, service: str) -> str | None:
         items = await self.api.call(f"/services/{enc(service)}/deploys?limit=1")
         return (
@@ -212,14 +223,21 @@ class Client:
 
     async def await_deploy(self, input: t.AwaitDeployInput) -> t.AwaitDeployResult:
         status = (await self.get_deploy(input["serviceId"], input["deployId"]))["status"]
-        gate(
-            status,
-            "live",
-            DEPLOY_FAILED,
-            f"Deploy {input['deployId']} still in progress (created)",
-            f"Deploy {input['deployId']} failed (created)",
-        )
-        return {**input, "status": status, "live": True}
+        live = status == "live"
+        if not (input.get("returnOnFailure") and status in DEPLOY_FAILED):
+            gate(
+                status,
+                "live",
+                DEPLOY_FAILED,
+                f"Deploy {input['deployId']} still in progress ({status})",
+                f"Deploy {input['deployId']} failed ({status})",
+            )
+        return {
+            "serviceId": input["serviceId"],
+            "deployId": input["deployId"],
+            "status": status,
+            "live": live,
+        }
 
     async def scale_service(self, input: t.ScaleServiceInput) -> t.ScaleServiceResult:
         if "numInstances" not in input and "plan" not in input:
@@ -388,7 +406,7 @@ class Client:
             "serviceDetails": desired,
         }
         if "autoDeploy" in input:
-            body["autoDeploy"] = "yes" if input["autoDeploy"] else "no"
+            body["autoDeployTrigger"] = "commit" if input["autoDeploy"] else "off"
         created = await self.api.call("/services", method="POST", body=body)
         return {
             "service": service_dto(created.get("service", created)),

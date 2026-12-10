@@ -153,6 +153,7 @@ class TriggerDeployResult(TypedDict):
 
 
 class AwaitDeployInput(TypedDict):
+    returnOnFailure: NotRequired[bool]
     serviceId: str
     deployId: str
 

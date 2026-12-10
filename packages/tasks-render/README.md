@@ -37,5 +37,5 @@ continue to checkpoint `render.ensureService` through `ctx.run`.
 ## Installation
 
 ```sh
-pip install render-lab-tasks-render==0.1.0
+pip install render-lab-tasks-render
 ```

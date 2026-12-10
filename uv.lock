@@ -1541,7 +1541,7 @@ wheels = [
 
 [[package]]
 name = "render"
-version = "1.11.0"
+version = "1.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -1549,9 +1549,9 @@ dependencies = [
     { name = "httpx2" },
     { name = "python-dateutil" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/41/10c73fb215b88730e700dce6d5af88f1c44a2936e3e73cb975f8be8ef346/render-1.11.0.tar.gz", hash = "sha256:b254893a168a7159f6022e20e689123a72615463ce21861519f73e411fb67a0f", size = 606612, upload-time = "2026-11-24T23:20:15.305Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/77/d9/b05fec98066b79f4ab0cfdf2c14c8de1df2d2ac1a40dedec3f2ad045d4d6/render-1.14.0.tar.gz", hash = "sha256:bb84696a55880c84e8db2b2588b6834bc81f52791ad32112f29ae072e8192c6f", size = 645526, upload-time = "2026-12-09T03:28:07.473Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c1/25/f541b7bddfd57f4127ed130566b30b2f4ca64d8fe3d55671a18268661296/render-1.11.0-py3-none-any.whl", hash = "sha256:2d2995aaa60e54d86724a106df145b04436ffae13760ab4ca4482801e8f90cab", size = 1164172, upload-time = "2026-11-24T23:20:13.897Z" },
+    { url = "https://files.pythonhosted.org/packages/75/b2/096f357533db741d86162d61531bb0a49d59d4e82965bccbce686e824ca8/render-1.14.0-py3-none-any.whl", hash = "sha256:4635fbaa2e165045f27d7f2c16ee62a8d4b1f31481b5bd6e006cab6dcfa56eaf", size = 1212685, upload-time = "2026-12-09T03:28:05.577Z" },
 ]
 
 [[package]]

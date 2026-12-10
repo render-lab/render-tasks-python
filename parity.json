@@ -2251,6 +2251,12 @@
           "contractTests": "passed-ts-fixtures",
           "liveVerification": "not-run"
         },
+        "notion.listBlocks": {
+          "status": "implemented",
+          "pythonExport": "list_blocks",
+          "contractTests": "tested-with-mock-transport",
+          "liveVerification": "not-run"
+        },
         "notion.listComments": {
           "status": "implemented",
           "pythonExport": "list_comments",

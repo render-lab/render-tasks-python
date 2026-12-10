@@ -6,7 +6,7 @@ Python port of all 12 registered tasks in the pinned TypeScript pack at
 From the repository, install this pack and its supporting core together:
 
 ```sh
-pip install render-lab-tasks-linear==0.1.0
+pip install render-lab-tasks-linear
 ```
 
 Import task definitions from `render_lab_tasks_linear.tasks`. Combine its `app` with

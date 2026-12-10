@@ -4,6 +4,7 @@ from .archive_page import archive_page, archive_page_impl
 from .create_comment import create_comment, create_comment_impl
 from .create_database import create_database, create_database_impl
 from .get_page import get_page, get_page_impl
+from .list_blocks import list_blocks, list_blocks_impl
 from .list_comments import list_comments, list_comments_impl
 from .list_users import list_users, list_users_impl
 from .page_to_markdown import page_to_markdown, page_to_markdown_impl
@@ -26,6 +27,8 @@ __all__ = [
     "create_database_impl",
     "get_page",
     "get_page_impl",
+    "list_blocks",
+    "list_blocks_impl",
     "list_comments",
     "list_comments_impl",
     "list_users",

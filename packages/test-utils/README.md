@@ -20,5 +20,5 @@ It checks wiring and results; it does not prove durable dispatch, retries, or ti
 ## Installation
 
 ```sh
-pip install render-lab-test-utils==0.1.0
+pip install render-lab-test-utils
 ```

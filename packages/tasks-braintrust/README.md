@@ -67,5 +67,5 @@ and [verification tracker](../../docs/verification-tracker.md).
 ## Installation
 
 ```sh
-pip install render-lab-tasks-braintrust==0.1.0
+pip install render-lab-tasks-braintrust
 ```

@@ -32,5 +32,5 @@ converged, matching the source. Live SQL API checks remain unverified.
 ## Installation
 
 ```sh
-pip install render-lab-tasks-snowflake==0.1.0
+pip install render-lab-tasks-snowflake
 ```

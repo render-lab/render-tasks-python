@@ -21,5 +21,5 @@ namespace to supply the store. No live agent/provider run verified this port.
 ## Installation
 
 ```sh
-pip install render-lab-tasks-agent==0.1.0
+pip install render-lab-tasks-agent
 ```

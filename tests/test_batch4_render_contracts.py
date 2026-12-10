@@ -142,7 +142,7 @@ async def test_provision_injected_creation_never_dispatches_production():
 
     ensured = {"service": {"id": "s1"}, "deployId": "d1", "created": True}
     ensure = AsyncMock(return_value=ensured)
-    port = SimpleNamespace(get_deploy=AsyncMock(return_value={"status": "live"}))
+    port = SimpleNamespace(await_deploy=AsyncMock(return_value={"status": "live", "live": True}))
     context = SimpleNamespace(
         run=AsyncMock(side_effect=AssertionError("must use injected creation"))
     )
@@ -162,24 +162,16 @@ async def test_provision_injected_creation_never_dispatches_production():
     context.run.assert_not_called()
 
 
-async def test_provision_default_dispatches_checkpointed_ensure(monkeypatch):
-    from contextlib import asynccontextmanager
+async def test_provision_dispatches_ensure_and_read_only_wait():
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
 
     module = importlib.import_module("render_lab_tasks_render.provision_service")
-    from render_lab_tasks_render.client import Deps
 
     ensured = {"service": {"id": "s1"}, "deployId": "d1", "created": True}
-    context = SimpleNamespace(run=AsyncMock(return_value=ensured))
-    port = SimpleNamespace(get_deploy=AsyncMock(return_value={"status": "live"}))
-
-    @asynccontextmanager
-    async def dependencies(deps):
-        assert deps is None
-        yield Deps(render=port)
-
-    monkeypatch.setattr(module, "dependencies", dependencies)
+    context = SimpleNamespace(
+        run=AsyncMock(side_effect=[ensured, {"status": "live", "live": True}])
+    )
     input = {
         "type": "web_service",
         "name": "app",
@@ -188,4 +180,9 @@ async def test_provision_default_dispatches_checkpointed_ensure(monkeypatch):
         "startCommand": "run",
     }
     await module.provision_service_impl(context, input)
-    context.run.assert_awaited_once_with(module.ensure_service, input)
+    assert context.run.await_args_list[0].args == (module.ensure_service, input)
+    assert context.run.await_args_list[1].args == (
+        module.await_deploy,
+        {"serviceId": "s1", "deployId": "d1", "returnOnFailure": True},
+    )
+    assert context.run.await_count == 2

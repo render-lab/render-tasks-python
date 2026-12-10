@@ -20,5 +20,5 @@ Validators have hermetic tests; this supporting package makes no network calls.
 ## Installation
 
 ```sh
-pip install render-lab-media-contract==0.1.0
+pip install render-lab-media-contract
 ```

@@ -6,7 +6,7 @@ Python port of all 8 registered tasks in the pinned TypeScript pack at
 From the repository, install this pack and its supporting core together:
 
 ```sh
-pip install render-lab-tasks-figma==0.1.0
+pip install render-lab-tasks-figma
 ```
 
 Import task definitions from `render_lab_tasks_figma.tasks`. Combine its `app` with

@@ -4,6 +4,8 @@ Install `render-lab-tasks-notion` and import the tasks and `app` from
 `render_lab_tasks_notion.tasks`. Raw `*_impl` functions take injectable
 `Deps(notion=...)`. The package root and Markdown helpers are registration-free.
 
+`notion.listBlocks` returns top-level block IDs, plain text, child flags and a continuation cursor. Pass `pageId`, an optional positive `limit` (default 200), and an optional `startCursor`.
+
 ## Environment
 
 `NOTION_TOKEN` is read lazily. The adapter pins Notion API `2025-09-03` and performs
@@ -24,5 +26,5 @@ valid Unicode throughout the JSON boundary (ADR-0018).
 ## Installation
 
 ```sh
-pip install render-lab-tasks-notion==0.1.0
+pip install render-lab-tasks-notion
 ```

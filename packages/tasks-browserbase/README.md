@@ -26,5 +26,5 @@ Live verification is pending credentials and a disposable Browserbase project.
 ## Installation
 
 ```sh
-pip install render-lab-tasks-browserbase==0.1.0
+pip install render-lab-tasks-browserbase
 ```

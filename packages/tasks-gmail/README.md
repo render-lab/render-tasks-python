@@ -6,7 +6,7 @@ Python port of all 16 registered tasks in the pinned TypeScript pack at
 Install this distribution and its dependencies:
 
 ```sh
-pip install render-lab-tasks-gmail==0.1.0
+pip install render-lab-tasks-gmail
 ```
 
 Import definitions from `render_lab_tasks_gmail.tasks`; combine `app` objects
