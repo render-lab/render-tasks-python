@@ -160,8 +160,11 @@
         }
       }
     ],
+    "pythonExpected": {
+      "error": "Deploy dep still in progress (build_in_progress)"
+    },
     "expected": {
-      "error": "Deploy dep still in progress (build_in_progress)",
+      "error": "Deploy dep still in progress (created)",
       "retry": {
         "maxRetries": 120,
         "waitDurationMs": 15000,
@@ -196,8 +199,11 @@
         }
       }
     ],
+    "pythonExpected": {
+      "error": "Deploy dep failed (build_failed)"
+    },
     "expected": {
-      "error": "Deploy dep failed (build_failed)",
+      "error": "Deploy dep failed (created)",
       "retry": {
         "maxRetries": 120,
         "waitDurationMs": 15000,

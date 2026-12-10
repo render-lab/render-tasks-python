@@ -4,10 +4,11 @@ from render import TaskContext
 
 from ._app import app
 from .await_deploy import await_deploy
-from .client import Deps, dependencies
+from .await_initial_deploy_id import await_initial_deploy_id, await_initial_deploy_id_impl
+from .client import Deps
 from .ensure_service import ensure_service
 from .retry import ORCHESTRATOR_RETRY
-from .types import AwaitDeployInput, ProvisionServiceInput, ProvisionServiceResult
+from .types import AwaitDeployInput, GetServiceInput, ProvisionServiceInput, ProvisionServiceResult
 
 
 async def provision_service_impl(
@@ -27,10 +28,12 @@ async def provision_service_impl(
         ensured = await deps.render.ensure_service(input)
     deploy_id = ensured["deployId"]
     if not deploy_id:
-        async with dependencies(deps) as resolved:
-            deploy_id = await resolved.render.wait_for_initial_deploy_id(ensured["service"]["id"])
-    if not deploy_id:
-        raise ValueError(f'Service "{input["name"]}" still deploying (no deploy yet)')
+        service: GetServiceInput = {"serviceId": ensured["service"]["id"]}
+        deploy_id = (
+            await ctx.run(await_initial_deploy_id, service)
+            if deps is None
+            else await await_initial_deploy_id_impl(ctx, service, deps=deps)
+        )
     query: AwaitDeployInput = {
         "serviceId": ensured["service"]["id"],
         "deployId": deploy_id,

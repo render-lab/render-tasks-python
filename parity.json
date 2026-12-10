@@ -2572,6 +2572,12 @@
           "liveVerification": "not-run",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
+        "render.awaitInitialDeployId": {
+          "status": "implemented",
+          "pythonExport": "await_initial_deploy_id",
+          "contractTests": "tested-with-mock-transport",
+          "liveVerification": "not-run"
+        },
         "render.createPrivateService": {
           "status": "implemented",
           "pythonExport": "create_private_service",

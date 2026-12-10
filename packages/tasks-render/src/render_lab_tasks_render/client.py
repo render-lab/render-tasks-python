@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import os
 import re
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
@@ -104,7 +103,7 @@ def service_details(input: Mapping[str, Any]) -> dict[str, Any]:
 
 
 class Port(Protocol):
-    async def wait_for_initial_deploy_id(self, service_id: str) -> str | None: ...
+    async def get_latest_deploy_id(self, service_id: str) -> str | None: ...
     async def get_deploy(self, service_id: str, deploy_id: str) -> t.DeployDTO: ...
     async def await_deploy(self, input: t.AwaitDeployInput) -> t.AwaitDeployResult: ...
     async def create_private_service(
@@ -171,17 +170,8 @@ class Client:
             else None
         )
 
-    async def wait_for_initial_deploy_id(self, service_id: str) -> str | None:
-        for attempt in range(81):
-            if attempt:
-                await asyncio.sleep(15)
-            deploy_id = await self._latest(service_id)
-            if deploy_id:
-                return deploy_id
-        return None
-
-    async def _latest(self, service: str) -> str | None:
-        items = await self.api.call(f"/services/{enc(service)}/deploys?limit=1")
+    async def get_latest_deploy_id(self, service_id: str) -> str | None:
+        items = await self.api.call(f"/services/{enc(service_id)}/deploys?limit=1")
         return (
             items[0].get("deploy", items[0]).get("id")
             if isinstance(items, list) and items
@@ -326,7 +316,7 @@ class Client:
         existing = await self._find("/services", "service", input)
         if existing is not None:
             service = service_dto(existing)
-            deploy_id = await self._latest(service["id"])
+            deploy_id = await self.get_latest_deploy_id(service["id"])
         else:
             details: dict[str, Any] = pick(input, "plan")
             if input.get("image"):
@@ -397,7 +387,7 @@ class Client:
                 )
                 deploy_id = nullish(deploy.get("id"), (deploy.get("deploy") or {}).get("id"))
             else:
-                deploy_id = await self._latest(service["id"])
+                deploy_id = await self.get_latest_deploy_id(service["id"])
             return {"service": service, "deployId": deploy_id, "created": False}
         body = {
             **pick(input, "type", "name", "rootDir", "region", "envVars", "environmentId"),

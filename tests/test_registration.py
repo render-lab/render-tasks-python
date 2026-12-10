@@ -71,7 +71,7 @@ def test_parity_inventory_matches_registered_exports():
                 implemented[name] = task
     assert set(implemented) == set(Workflows.from_workflows(*apps)._registry.get_task_names())
     assert len(manifest["packages"]) == 51
-    assert sum(len(pack["tasks"]) for pack in manifest["packages"]) == 519
+    assert sum(len(pack["tasks"]) for pack in manifest["packages"]) == 520
 
 
 def test_llm_registration_and_retry_contract():

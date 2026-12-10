@@ -144,7 +144,7 @@ async def test_provision_injected_creation_never_dispatches_production(initial_i
     ensured = {"service": {"id": "s1"}, "deployId": initial_id, "created": True}
     ensure = AsyncMock(return_value=ensured)
     port = SimpleNamespace(
-        wait_for_initial_deploy_id=AsyncMock(return_value="d1"),
+        get_latest_deploy_id=AsyncMock(return_value="d1"),
         await_deploy=AsyncMock(return_value={"status": "live", "live": True}),
     )
     context = SimpleNamespace(
@@ -164,23 +164,25 @@ async def test_provision_injected_creation_never_dispatches_production(initial_i
     assert result["live"] is True
     assert result["deployId"] == "d1"
     if initial_id is None:
-        port.wait_for_initial_deploy_id.assert_awaited_once_with("s1")
+        port.get_latest_deploy_id.assert_awaited_once_with("s1")
     else:
-        port.wait_for_initial_deploy_id.assert_not_awaited()
+        port.get_latest_deploy_id.assert_not_awaited()
     ensure.assert_awaited_once()
     context.run.assert_not_called()
 
 
-async def test_provision_dispatches_ensure_and_read_only_wait():
+@pytest.mark.parametrize("initial_id", ["d1", None])
+async def test_provision_dispatches_ensure_and_read_only_wait(initial_id):
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
 
     module = importlib.import_module("render_lab_tasks_render.provision_service")
 
-    ensured = {"service": {"id": "s1"}, "deployId": "d1", "created": True}
-    context = SimpleNamespace(
-        run=AsyncMock(side_effect=[ensured, {"status": "live", "live": True}])
+    ensured = {"service": {"id": "s1"}, "deployId": initial_id, "created": True}
+    results = (
+        [ensured] + (["d1"] if initial_id is None else []) + [{"status": "live", "live": True}]
     )
+    context = SimpleNamespace(run=AsyncMock(side_effect=results))
     input = {
         "type": "web_service",
         "name": "app",
@@ -190,8 +192,50 @@ async def test_provision_dispatches_ensure_and_read_only_wait():
     }
     await module.provision_service_impl(context, input)
     assert context.run.await_args_list[0].args == (module.ensure_service, input)
-    assert context.run.await_args_list[1].args == (
+    if initial_id is None:
+        assert context.run.await_args_list[1].args == (
+            module.await_initial_deploy_id,
+            {"serviceId": "s1"},
+        )
+    assert context.run.await_args_list[-1].args == (
         module.await_deploy,
         {"serviceId": "s1", "deployId": "d1", "returnOnFailure": True},
     )
-    assert context.run.await_count == 2
+    assert context.run.await_count == (3 if initial_id is None else 2)
+
+
+async def test_initial_id_reads_once_per_attempt_until_available():
+    from render_lab_tasks_core.http import ApiError
+    from render_lab_tasks_render.await_initial_deploy_id import await_initial_deploy_id_impl
+    from render_lab_tasks_render.client import Client, Deps
+
+    replies = iter(
+        [
+            httpx.Response(200, json=[]),
+            httpx.Response(503, json={"message": "unavailable"}),
+            httpx.Response(200, json=[{"deploy": {"id": "d2"}}]),
+        ]
+    )
+    calls = []
+
+    async def handle(request):
+        calls.append(request)
+        assert request.method == "GET"
+        assert request.url.path == "/v1/services/s1/deploys"
+        assert request.url.params["limit"] == "1"
+        return next(replies)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
+        deps = Deps(render=Client(http, {"RENDER_API_KEY": "test"}))
+
+        async def lookup():
+            return await await_initial_deploy_id_impl(None, {"serviceId": "s1"}, deps=deps)
+
+        with pytest.raises(ValueError, match="no deploy yet"):
+            await lookup()
+        assert len(calls) == 1
+        with pytest.raises(ApiError, match="503"):
+            await lookup()
+        assert len(calls) == 2
+        assert await lookup() == "d2"
+        assert len(calls) == 3

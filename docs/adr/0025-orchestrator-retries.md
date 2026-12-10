@@ -12,6 +12,8 @@ Disable automatic parent retries in the agent loop and service provisioning. A t
 
 Use a separately named flow for orchestration that must resume completed actions. Preserve existing task slugs for callers using task dispatch. Side effects inside a retried child still require vendor idempotency or reconciliation.
 
+When creation returns no deploy ID, a read-only child retries a service-specific lookup until an ID is available. The status child then polls only that ID.
+
 ## Consequences
 
 The agent task can stop after a partially completed run. Callers must inspect its child runs before restarting it. A failed provisioning parent can also be started explicitly after inspection. The read-only deploy child uses its existing 30-minute polling window.
