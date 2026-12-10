@@ -14,6 +14,8 @@ pip install 'render>=1.14,<2' render-lab-tasks-github render-lab-tasks-slack
 
 [Package inventory](docs/package-inventory.md) · [Task-by-task parity](parity.json)
 
+The [Slack approval flow](examples/approval_flow/README.md) shows how to resume an approval after a durable sleep. It requires SDK 1.14 or later.
+
 ## Develop
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). For local task runs,

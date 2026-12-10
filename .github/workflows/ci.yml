@@ -40,5 +40,6 @@ jobs:
           enable-cache: true
       - run: uv sync --all-packages --locked
       - run: uv pip install "render==1.0.1"
-      - run: uv run --no-sync mypy
+      # The standalone approval flow uses the 1.14 application API. All packs still support 1.0.1.
+      - run: uv run --no-sync mypy --exclude "^examples/approval_flow/"
       - run: uv run --no-sync pytest
