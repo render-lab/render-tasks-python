@@ -1,14 +1,14 @@
 # New package publisher configuration
 
-Requested release: all Python packages, 2026-09-07.
+Requested release: all Python packages, 2026-09-07. Publisher setup approved and completed on 2026-09-09.
 
 Each row grants PyPI publishing authority only to GitHub owner `render-lab`,
 repository `render-tasks-python`, workflow file `publish.yml`, using the exact
-GitHub environment in that row. The GitHub environments will restrict deployments
+GitHub environment in that row. The GitHub environments restrict deployments
 to `main` and require review by `R4ph-t`, matching the four existing environments.
 No PyPI API token is created and existing publisher permissions are unchanged.
 
-Status: awaiting approval of the 47 new publisher/environment bindings.
+Status: all 47 bindings are active. [Release run 34339889986](https://github.com/render-lab/render-tasks-python/actions/runs/34339889986) published all 47 distributions at version 0.1.0.
 
 | PyPI project | GitHub environment |
 | --- | --- |
@@ -59,3 +59,8 @@ Status: awaiting approval of the 47 new publisher/environment bindings.
 | `render-lab-tasks-cloudinary` | `pypi-cloudinary` |
 | `render-lab-tasks-elevenlabs` | `pypi-elevenlabs` |
 | `render-lab-tasks-replicate` | `pypi-replicate` |
+
+PyPI limited this account to three pending publishers at once. First publication
+converted each pending publisher to an active one, freeing a slot for the next
+package. The release proceeded in groups of up to three without weakening the
+main-only branch restriction or required environment review.

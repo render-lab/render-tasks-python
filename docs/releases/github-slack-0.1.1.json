@@ -1,0 +1,31 @@
+{
+  "commit": "b601664587ba5882dd7c8efabfc8908151008df6",
+  "packages": [
+    {
+      "name": "render-lab-tasks-github",
+      "version": "0.1.1",
+      "environment": "pypi",
+      "tier": 1,
+      "dependencies": [
+        "render-lab-triggers",
+        "render-lab-tasks-core"
+      ]
+    },
+    {
+      "name": "render-lab-tasks-slack",
+      "version": "0.1.1",
+      "environment": "pypi-slack",
+      "tier": 1,
+      "dependencies": [
+        "render-lab-tasks-core",
+        "render-lab-triggers"
+      ]
+    }
+  ],
+  "sha256": {
+    "render_lab_tasks_github-0.1.1-py3-none-any.whl": "cb82dc8b67c8dfa7b691f5552fb5c430a40e8fa00a6b0e01b81c1965c67c2dce",
+    "render_lab_tasks_github-0.1.1.tar.gz": "7e422607df825e597ab1790afd11c117806d64a7ad0ca6357ceb517e6f524c7b",
+    "render_lab_tasks_slack-0.1.1-py3-none-any.whl": "7648c4522702c1491182c5ec38087404724f5b02147626ac15760c5ea1cb2154",
+    "render_lab_tasks_slack-0.1.1.tar.gz": "58a9151ebf57e7196ea655cde3df885208d756ba07ebff12f77189c56585efcf"
+  }
+}
