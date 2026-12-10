@@ -16,6 +16,12 @@ Do not infer live verification from unit tests or an in-process fake context.
 | LLM classify/summarize | Passed | Passed | Completed as separate children | OpenAI gpt-4o-mini passed locally and on Render |
 | Issue triage | Passed | Passed | Dry run completed with one real issue | GitHub + OpenAI hosted dry run passed |
 
+## Hosted approval flow on December 10, 2026
+
+Render run `frn-08t4gdcdcah6ensj000eh0l00` completed with one `slack.openThread` child, two reaction reads, one ten-second sleep and one `slack.postMessage` child. Submitting the same idempotency key returned the original run ID. Slack responses came from a fixture. The local Render runner also completed the same flow.
+
+In task run `trn-08t4gdcdcah72qerg00ablljg`, the parent intentionally failed after its child finished. Its two attempts returned distinct child run IDs.
+
 ## Foundation verification on 2026-09-04
 
 Python 3.12.12, render SDK 1.0.1, Render CLI 2.22.0. All vendor credentials

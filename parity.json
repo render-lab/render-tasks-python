@@ -3426,7 +3426,7 @@
         "path": "contracts/slack.json",
         "sha256": "42770eb7b016494b9957f85451ffcd21a0c4c92480f294e8a116c40bf2bf074b"
       },
-      "typescriptCommit": "7b7d7dfe22635bc92a802ea2f9058b68c002c60b"
+      "typescriptCommit": "5fa5045a72e5ddc2a4a52dd4ab289ef522112862"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",

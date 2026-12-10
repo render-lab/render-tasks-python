@@ -133,16 +133,20 @@ async def test_diagnostics_exact_fit_does_not_add_separator():
     assert result["truncated"] is True
 
 
-async def test_provision_injected_creation_never_dispatches_production():
+@pytest.mark.parametrize("initial_id", ["d1", None])
+async def test_provision_injected_creation_never_dispatches_production(initial_id):
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
 
     from render_lab_tasks_render.client import Deps
     from render_lab_tasks_render.provision_service import provision_service_impl
 
-    ensured = {"service": {"id": "s1"}, "deployId": "d1", "created": True}
+    ensured = {"service": {"id": "s1"}, "deployId": initial_id, "created": True}
     ensure = AsyncMock(return_value=ensured)
-    port = SimpleNamespace(await_deploy=AsyncMock(return_value={"status": "live", "live": True}))
+    port = SimpleNamespace(
+        wait_for_initial_deploy_id=AsyncMock(return_value="d1"),
+        await_deploy=AsyncMock(return_value={"status": "live", "live": True}),
+    )
     context = SimpleNamespace(
         run=AsyncMock(side_effect=AssertionError("must use injected creation"))
     )
@@ -158,6 +162,11 @@ async def test_provision_injected_creation_never_dispatches_production():
         deps=Deps(render=port, ensure_service=ensure),
     )
     assert result["live"] is True
+    assert result["deployId"] == "d1"
+    if initial_id is None:
+        port.wait_for_initial_deploy_id.assert_awaited_once_with("s1")
+    else:
+        port.wait_for_initial_deploy_id.assert_not_awaited()
     ensure.assert_awaited_once()
     context.run.assert_not_called()
 

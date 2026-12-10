@@ -193,3 +193,16 @@ async def test_sdk_dispatch_wait_cleanup(mode):
             assert result["results"] == [{"ok": True}]
     assert service.calls == [("workflow/demo.run", [3])]
     assert service.closed
+
+
+@pytest.mark.parametrize("status", ["completed", "succeeded"])
+@pytest.mark.parametrize("items", [[], ["one"], ["one", "two"]])
+async def test_raw_dispatch_preserves_list_result_envelope(status, items):
+    class ListService(Service):
+        async def task_run_events(self, ids):
+            yield SimpleNamespace(id=ids[0], status=status, results=[items])
+
+    service = ListService("success")
+    dispatcher = render_dispatcher(slug="workflow", client=SimpleNamespace(workflows=service))
+    result = await dispatcher.run("items.list", [], 10000)
+    assert result["results"] == [items]
