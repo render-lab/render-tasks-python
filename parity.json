@@ -1323,7 +1323,7 @@
             "Render SDK 1.0.1 unwraps singleton child lists; example consumers normalize the result. Raw implementation returns the original list DTO. See ADR-0005."
           ],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.listOrganizationRepositories": {
           "status": "implemented",
@@ -2136,7 +2136,7 @@
             "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
           ],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.complete": {
           "status": "implemented",
@@ -2203,7 +2203,7 @@
             "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
           ],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.translate": {
           "status": "implemented",
@@ -3915,5 +3915,36 @@
       "contractTests": "passed",
       "deviation": "docs/adr/0020-python-trigger-runtime.md"
     }
-  ]
+  ],
+  "verification": {
+    "schemaVersion": 1,
+    "checks": [
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-09-04",
+        "tasks": [
+          "github.listNewIssues"
+        ],
+        "evidence": "Issue triage read one public issue from GitHub on Render in dry-run mode."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-09-04",
+        "tasks": [
+          "llm.classify",
+          "llm.summarize"
+        ],
+        "evidence": "Issue triage classified and summarized a public issue with OpenAI gpt-4o-mini on Render."
+      },
+      {
+        "kind": "hosted-fixture",
+        "recordedAt": "2026-12-10",
+        "tasks": [
+          "slack.openThread",
+          "slack.postMessage"
+        ],
+        "evidence": "The approval flow opened a thread and acknowledged approval on Render using simulated Slack responses."
+      }
+    ]
+  }
 }

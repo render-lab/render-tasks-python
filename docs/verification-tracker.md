@@ -16,6 +16,30 @@ Do not infer live verification from unit tests or an in-process fake context.
 | LLM classify/summarize | Passed | Passed | Completed as separate children | OpenAI gpt-4o-mini passed locally and on Render |
 | Issue triage | Passed | Passed | Dry run completed with one real issue | GitHub + OpenAI hosted dry run passed |
 
+## Recording verification
+
+Record successful checks in **[parity.json](../parity.json) → `verification`** under `checks`. Use the exact registered
+task names, the UTC date the evidence was recorded (`YYYY-MM-DD`), and a short
+public description of the scenario and observed result. Keep run references and
+test conditions in this tracker. Never include request bodies or credentials.
+
+- `live` means the operation succeeded against the real service.
+- `hosted-live` also confirms execution on a deployed Render workflow.
+- `hosted-fixture` documents orchestration with simulated responses. It adds
+  no live coverage. Record only task calls, excluding inline flow steps.
+
+Group tasks only when the same evidence covers all of them. A console fallback,
+empty write, failed run, or package installation cannot establish live coverage.
+Counts include each task once per language. Dates describe historical evidence,
+without certifying later releases. Remove obsolete names when a task retires
+and keep the historical narrative here.
+
+
+Set each task’s `liveVerification` to its strongest result (`hosted-live`,
+`live`, or `not-run` for no real service evidence). Run
+`uv run pytest tests/test_verification.py tests/test_registration.py`.
+After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
 ## Hosted approval flow on December 10, 2026
 
 Render run `frn-08t4gdcdcah6ensj000eh0l00` completed with one `slack.openThread` child, two reaction reads, one ten-second sleep and one `slack.postMessage` child. Submitting the same idempotency key returned the original run ID. Slack responses came from a fixture. The local Render runner also completed the same flow.
