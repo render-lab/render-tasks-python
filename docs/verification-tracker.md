@@ -20,7 +20,7 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Render control plane (6 operations) | Passed | Passed | Real services | Passed on Render via authenticated relay |
 | Exa search, getContents, answer | Passed | Passed | Direct API | Passed on Render directly |
 | Notion and Gmail (8 operations) | Passed | Passed | Seven operations via connector | Passed on Render via connectors. Direct authentication pending |
-| Wave 5 production usage and vector readback (31 operations) | Passed | Passed | — | Passed on Render. See the [run log](#production-usage-checks-on-december-14-2026). |
+| Wave 5 production usage and vector readback (33 operations) | Passed | Passed | — | Passed on Render. See the [run log](#production-usage-checks-on-december-14-2026). |
 
 ## Recording verification
 
@@ -48,10 +48,14 @@ After commit, refresh the TypeScript website with `sync:python` at that SHA.
 
 ## Production usage checks on December 14, 2026
 
-Wave 5 ran 31 operations on Render Workflows from `3482dac`. Completed
-production runs identified 30 of these operations. We added `postgres.searchVectors`
-to check the stored rows before and after deletion. Production runs informed
-selection only. The table lists the dedicated verification runs.
+Wave 5 ran 33 operations on Render Workflows. We selected 32 from completed
+production runs and added `postgres.searchVectors` to check the stored rows
+before and after deletion. The table lists the dedicated verification runs.
+
+We ran the first 31 operations from `3482dac`. We then ran `notion.appendBlock`
+and `notion.pageToMarkdown` from `1939d1f`. The Markdown readback returned
+one block matching the paragraph we appended to a private scratch page.
+The relay mapped the connector’s text to a paragraph. Block IDs remain unverified.
 
 OpenAI, Key Value and Postgres used direct connections. A temporary Render
 sandbox relayed GitHub and Sanity requests with credentials held locally.
@@ -90,6 +94,8 @@ removed the test branches and cleaned up the scratch data.
 | `notion.queryDataSource` | 0.1.2 | Connector | `trn-08t4gdcft4qngf9hg00as8n5g` |
 | `notion.createComment` | 0.1.2 | Connector | `trn-08t4gdcft54dfd7bs73aabvc0` |
 | `notion.listComments` | 0.1.2 | Connector | `trn-08t4gdcft57ngf9hg00as8n70` |
+| `notion.appendBlock` | 0.1.2 | Connector | `trn-08t4gdcftjkcr2ptg00dn9qug` |
+| `notion.pageToMarkdown` | 0.1.2 | Connector | `trn-08t4gdcftjn6ensj000af89m0` |
 | `gmail.listLabels` | 0.1.2 | Connector | `trn-08t4gdcft4hcr2ptg00dn9qn0` |
 | `sanity.createDocument` | 0.1.2 | Relay | `trn-08t4gdcft2qvgf9hg00as8n30` |
 | `sanity.getDocument` | 0.1.2 | Relay | `trn-08t4gdcft2ss8raq000dpuvvg` |
