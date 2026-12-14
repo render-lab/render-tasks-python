@@ -20,6 +20,7 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Render control plane (6 operations) | Passed | Passed | Real services | Passed on Render via authenticated relay |
 | Exa search, getContents, answer | Passed | Passed | Direct API | Passed on Render directly |
 | Notion and Gmail (8 operations) | Passed | Passed | Seven operations via connector | Passed on Render via connectors. Direct authentication pending |
+| Wave 5 production usage and vector readback (31 operations) | Passed | Passed | — | Passed on Render. See the [run log](#production-usage-checks-on-december-14-2026). |
 
 ## Recording verification
 
@@ -44,6 +45,55 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Production usage checks on December 14, 2026
+
+Wave 5 ran 31 operations on Render Workflows from `3482dac`. Completed
+production runs identified 30 of these operations. We added `postgres.searchVectors`
+to check the stored rows before and after deletion. Production runs informed
+selection only. The table lists the dedicated verification runs.
+
+OpenAI, Key Value and Postgres used direct connections. A temporary Render
+sandbox relayed GitHub and Sanity requests with credentials held locally.
+The Sanity checks used unpublished drafts and the raw query perspective.
+The Notion and Gmail checks used authenticated connectors. They do not
+establish direct OAuth, integration permissions or complete directory and
+mailbox enumeration. We closed the temporary issues and draft pull requests,
+removed the test branches and cleaned up the scratch data.
+
+| Operation | Pack version | Transport | Successful task runs |
+| --- | --- | --- | --- |
+| `llm.openCostLedger` | 0.1.3 | Direct API | `trn-08t4gdcft20lfd7bs73aabv70` |
+| `llm.extract` | 0.1.3 | Direct API | `trn-08t4gdcft21cr2ptg00dn9qk0` |
+| `llm.embed` | 0.1.3 | Direct API | `trn-08t4gdcft22tfd7bs73aabv7g` |
+| `llm.costReport` | 0.1.3 | Direct API | `trn-08t4gdcft24dfd7bs73aabv80`, `trn-08t4gdcft256ensj000af89b0` |
+| `postgres.setupVectorStore` | 0.1.2 | Direct SQL | `trn-08t4gdcft13vgf9hg00as8n0g`, `trn-08t4gdcft14vgf9hg00as8n10` |
+| `postgres.upsertVectors` | 0.1.2 | Direct SQL | `trn-08t4gdcft15k8raq000dpuvsg` |
+| `postgres.execute` | 0.1.2 | Direct SQL | `trn-08t4gdcft16eensj000af8990`, `trn-08t4gdcft1bla58i000bsgl1g` |
+| `postgres.searchVectors` | 0.1.2 | Direct SQL | `trn-08t4gdcft177gf9hg00as8n1g`, `trn-08t4gdcft17vgf9hg00as8n20`, `trn-08t4gdcft1asr2ptg00dn9qi0` |
+| `postgres.deleteVectors` | 0.1.2 | Direct SQL | `trn-08t4gdcft195a58i000bsgl10`, `trn-08t4gdcft1a4r2ptg00dn9qhg` |
+| `github.getRepository` | 0.1.3 | Relay | `trn-08t4gdcft43kr2ptg00dn9qlg` |
+| `github.searchRepositories` | 0.1.3 | Relay | `trn-08t4gdcft44uensj000af89eg` |
+| `github.searchCode` | 0.1.3 | Relay | `trn-08t4gdcft46dfd7bs73aabva0` |
+| `github.createBranch` | 0.1.3 | Relay | `trn-08t4gdcft47lfd7bs73aabvag` |
+| `github.commitFile` | 0.1.3 | Relay | `trn-08t4gdcft4sk8raq000dpv01g` |
+| `github.commitFiles` | 0.1.3 | Relay | `trn-08t4gdcft4u4r2ptg00dn9qp0` |
+| `github.getFileContents` | 0.1.3 | Relay | `trn-08t4gdcft51sr2ptg00dn9qpg` |
+| `github.listTree` | 0.1.3 | Relay | `trn-08t4gdcft52s8raq000dpv020` |
+| `github.openPR` | 0.1.3 | Relay | `trn-08t4gdcft54cr2ptg00dn9qq0` |
+| `github.listPRs` | 0.1.3 | Relay | `trn-08t4gdcft55lfd7bs73aabvcg` |
+| `github.reviewPR` | 0.1.3 | Relay | `trn-08t4gdcft577gf9hg00as8n6g` |
+| `github.updateIssue` | 0.1.3 | Relay | `trn-08t4gdcft33mensj000af89c0` |
+| `notion.listUsers` | 0.1.2 | Connector | `trn-08t4gdcft4hcr2ptg00dn9qmg` |
+| `notion.queryDatabase` | 0.1.2 | Connector | `trn-08t4gdcft4jeensj000af89fg` |
+| `notion.updateProperties` | 0.1.2 | Connector | `trn-08t4gdcft4o4r2ptg00dn9qog` |
+| `notion.queryDataSource` | 0.1.2 | Connector | `trn-08t4gdcft4qngf9hg00as8n5g` |
+| `notion.createComment` | 0.1.2 | Connector | `trn-08t4gdcft54dfd7bs73aabvc0` |
+| `notion.listComments` | 0.1.2 | Connector | `trn-08t4gdcft57ngf9hg00as8n70` |
+| `gmail.listLabels` | 0.1.2 | Connector | `trn-08t4gdcft4hcr2ptg00dn9qn0` |
+| `sanity.createDocument` | 0.1.2 | Relay | `trn-08t4gdcft2qvgf9hg00as8n30` |
+| `sanity.getDocument` | 0.1.2 | Relay | `trn-08t4gdcft2ss8raq000dpuvvg` |
+| `sanity.query` | 0.1.2 | Relay | `trn-08t4gdcft2u5a58i000bsgl60` |
 
 ## Hosted checks on December 14, 2026
 
