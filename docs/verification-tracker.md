@@ -23,6 +23,7 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Wave 5 production usage and vector readback (33 operations) | Passed | Passed | — | Passed on Render. See the [run log](#production-usage-checks-on-december-14-2026). |
 | Wave 6 (15 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-6-on-december-14-2026). |
 | Wave 7 (20 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-7-on-december-14-2026). |
+| Wave 8 (17 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-8-on-december-14-2026). |
 
 ## Recording verification
 
@@ -47,6 +48,41 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Wave 8 on December 14, 2026
+
+We ran 17 operations on Render Workflows from `71b474a`.
+We used the connected accounts through an authenticated relay. The runners
+received only the test data and no account credentials. Gmail recipients were
+restricted to the same mailbox. We checked scheduled Slack delivery and the
+two uploaded files, then removed the test content and stopped the runners.
+
+Slack results refer to the source revision above, which replaces the retired
+upload endpoint. The connector supplied the permalink from the parent post.
+These checks exclude direct bot authentication, Gmail OAuth setup and
+a direct call to Slack's permalink endpoint. We excluded two TypeScript
+channel-history runs because the relay paired text with the wrong timestamp.
+The listed rerun matched the edited message and its timestamp.
+
+| Operation | Pack version | Connection | Successful task runs |
+| --- | --- | --- | --- |
+| `slack.updateMessage` | 0.1.3 | Connector | `trn-08t4gdcfvsb5fd7bs73aac0kg` |
+| `slack.listChannelHistory` | 0.1.3 | Connector | `trn-08t4gdcfvshc8raq000dpv20g` |
+| `slack.awaitReply` | 0.1.3 | Connector | `trn-08t4gdcfvsg5fd7bs73aac0lg` |
+| `slack.getPermalink` | 0.1.3 | Connector | `trn-08t4gdcfvselfd7bs73aac0l0` |
+| `slack.scheduleMessage` | 0.1.3 | Connector | `trn-08t4gdcfvs4lfd7bs73aac0k0` |
+| `slack.uploadFile` | 0.1.3 | Connector | `trn-08t4gdcfvsita58i000bsgmm0` |
+| `gmail.send` | 0.1.2 | Connector | `trn-08t4gdcfvt16ensj000af8aj0` |
+| `gmail.getMessage` | 0.1.2 | Connector | `trn-08t4gdcfvt4s8raq000dpv210` |
+| `gmail.draft` | 0.1.2 | Connector | `trn-08t4gdcfvsvla58i000bsgmng` |
+| `gmail.reply` | 0.1.2 | Connector | `trn-08t4gdcfvtcvgf9hg00as8ocg` |
+| `gmail.getThread` | 0.1.2 | Connector | `trn-08t4gdcfvthdfd7bs73aac0mg` |
+| `gmail.awaitReply` | 0.1.2 | Connector | `trn-08t4gdcfvtimensj000af8ak0` |
+| `gmail.forward` | 0.1.2 | Connector | `trn-08t4gdcfvtpvgf9hg00as8oeg` |
+| `gmail.createLabel` | 0.1.2 | Connector | `trn-08t4gdcfvsqta58i000bsgmn0` |
+| `gmail.label` | 0.1.2 | Connector | `trn-08t4gdcfvt7la58i000bsgmp0` |
+| `gmail.archive` | 0.1.2 | Connector | `trn-08t4gdcfvtts8raq000dpv220` |
+| `gmail.trash` | 0.1.2 | Connector | `trn-08t4gdcfvu1sr2ptg00dn9s2g` |
 
 ## Wave 7 on December 14, 2026
 
