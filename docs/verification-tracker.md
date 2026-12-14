@@ -22,6 +22,7 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Notion and Gmail (8 operations) | Passed | Passed | Seven operations via connector | Passed on Render via connectors. Direct authentication pending |
 | Wave 5 production usage and vector readback (33 operations) | Passed | Passed | — | Passed on Render. See the [run log](#production-usage-checks-on-december-14-2026). |
 | Wave 6 (15 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-6-on-december-14-2026). |
+| Wave 7 (20 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-7-on-december-14-2026). |
 
 ## Recording verification
 
@@ -46,6 +47,42 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Wave 7 on December 14, 2026
+
+We ran 20 operations on Render Workflows from `08fe955`.
+A temporary authenticated relay limited writes to disposable resources.
+Credentials stayed outside the deployed workflows. The read checks also
+covered two public repositories, the merged Wave 6 pull request and a live
+playground deployment. Only the test resources received writes.
+
+We dispatched a check on an isolated branch and confirmed its success on
+the exact head before merging it. The relay pinned the merge to that commit.
+Each runner used a private service and a Postgres database in the playground. We removed the test resources afterward.
+These checks do not cover direct authentication or a failed merge check.
+
+| Operation | Pack version | Connection | Successful task runs |
+| --- | --- | --- | --- |
+| `github.listOrganizationRepositories` | 0.1.3 | Relay | `trn-08t4gdcfva2da58i000bsgm9g` |
+| `github.getBranch` | 0.1.3 | Relay | `trn-08t4gdcfva3ngf9hg00as8nug`, `trn-08t4gdcfvcc7gf9hg00as8o40` |
+| `github.getPR` | 0.1.3 | Relay | `trn-08t4gdcfva56ensj000af8a7g`, `trn-08t4gdcfvce4r2ptg00dn9rng` |
+| `github.ensureOrganizationRepository` | 0.1.3 | Relay | `trn-08t4gdcfvbrs8raq000dpv1kg`, `trn-08t4gdcfvc0kr2ptg00dn9rm0` |
+| `github.updateRepository` | 0.1.3 | Relay | `trn-08t4gdcfvc4uensj000af8a80` |
+| `github.createIssue` | 0.1.3 | Relay | `trn-08t4gdcfvc6kr2ptg00dn9rmg` |
+| `github.commentOnIssue` | 0.1.3 | Relay | `trn-08t4gdcfvc86ensj000af8a90` |
+| `github.dispatchWorkflow` | 0.1.3 | Relay | `trn-08t4gdcfvcffgf9hg00as8o50` |
+| `github.mergeWhenGreen` | 0.1.3 | Relay | `trn-08t4gdcfvcl4r2ptg00dn9ro0` |
+| `github.deleteBranch` | 0.1.3 | Relay | `trn-08t4gdcfvcteensj000af8aa0` |
+| `github.deleteRepository` | 0.1.3 | Relay | `trn-08t4gdcfvd4eensj000af8acg` |
+| `render.createPrivateService` | 0.1.3 | Relay | `trn-08t4gdcfvbic8raq000dpv1k0` |
+| `render.ensureService` | 0.1.3 | Relay | `trn-08t4gdcfvca48raq000dpv1m0` |
+| `render.awaitInitialDeployId` | 0.1.3 | Relay | `trn-08t4gdcfvb6s8raq000dpv1j0`, `trn-08t4gdcfvc9c8raq000dpv1lg` |
+| `render.triggerDeploy` | 0.1.3 | Relay | `trn-08t4gdcfvcblfd7bs73aac0ag` |
+| `render.awaitDeploy` | 0.1.3 | Relay | `trn-08t4gdcfvb7s8raq000dpv1jg`, `trn-08t4gdcfvccta58i000bsgmc0` |
+| `render.scaleService` | 0.1.3 | Relay | `trn-08t4gdcfvcis8raq000dpv1o0`, `trn-08t4gdcfvckda58i000bsgmcg` |
+| `render.suspendService` | 0.1.3 | Relay | `trn-08t4gdcfvcn4r2ptg00dn9rog` |
+| `render.resumeService` | 0.1.3 | Relay | `trn-08t4gdcfvcolfd7bs73aac0cg` |
+| `render.provisionPostgres` | 0.1.3 | Relay | `trn-08t4gdcfvbicr2ptg00dn9rlg`, `trn-08t4gdcfvc4vgf9hg00as8o20` |
 
 ## Wave 6 on December 14, 2026
 
