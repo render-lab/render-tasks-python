@@ -1580,7 +1580,7 @@
       "sourceDistribution": "@render-lab/tasks-http",
       "pythonDistribution": "render-lab-tasks-http",
       "pythonImport": "render_lab_tasks_http",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "http.download": {
           "status": "implemented",
@@ -2567,7 +2567,7 @@
       "sourceDistribution": "@render-lab/tasks-render",
       "pythonDistribution": "render-lab-tasks-render",
       "pythonImport": "render_lab_tasks_render",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "render.awaitDeploy": {
           "status": "implemented",
@@ -3991,7 +3991,7 @@
           "http.request",
           "http.paginate"
         ],
-        "evidence": "Source d3f875d (unreleased fix). A query containing a space reached the endpoint intact. Two linked pages returned three items in order."
+        "evidence": "Source d3f875d (tested from source). A query containing a space reached the endpoint intact. Two linked pages returned three items in order."
       },
       {
         "kind": "hosted-live",
@@ -3999,7 +3999,7 @@
         "tasks": [
           "http.download"
         ],
-        "evidence": "Source d3f875d (unreleased fix). The four downloaded bytes matched the source, including two bytes invalid in UTF-8."
+        "evidence": "Source d3f875d (tested from source). The four downloaded bytes matched the source, including two bytes invalid in UTF-8."
       },
       {
         "kind": "hosted-live",
@@ -4007,7 +4007,7 @@
         "tasks": [
           "http.poll"
         ],
-        "evidence": "Source d3f875d (unreleased fix). A 202 response triggered a retry. The next attempt matched the ready flag and HTTP 200."
+        "evidence": "Source d3f875d (tested from source). A 202 response triggered a retry. The next attempt matched the ready flag and HTTP 200."
       },
       {
         "kind": "hosted-live",
@@ -4048,7 +4048,7 @@
           "render.getService",
           "render.getDeployDiagnostics"
         ],
-        "evidence": "Source d3f875d (unreleased fix). Repeating native Node provisioning reused the project, service and live deploy. Diagnostics returned that deploy and ten log lines."
+        "evidence": "Source d3f875d (tested from source). Repeating native Node provisioning reused the project, service and live deploy. Diagnostics returned that deploy and ten log lines."
       },
       {
         "kind": "live",
@@ -4057,7 +4057,7 @@
           "render.deleteResource",
           "render.deleteProject"
         ],
-        "evidence": "Source d3f875d (unreleased fix). Render rejected deletion of a nonempty project. After service removal, project deletion succeeded. Both repeat deletes reported the resource already missing."
+        "evidence": "Source d3f875d (tested from source). Render rejected deletion of a nonempty project. After service removal, project deletion succeeded. Both repeat deletes reported the resource already missing."
       }
     ]
   }
