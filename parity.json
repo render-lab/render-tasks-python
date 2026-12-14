@@ -1480,25 +1480,25 @@
           "status": "implemented",
           "pythonExport": "archive",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.awaitReply": {
           "status": "implemented",
           "pythonExport": "await_reply",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.createLabel": {
           "status": "implemented",
           "pythonExport": "create_label",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.draft": {
           "status": "implemented",
           "pythonExport": "draft",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.draftReply": {
           "status": "implemented",
@@ -1510,7 +1510,7 @@
           "status": "implemented",
           "pythonExport": "forward",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.getFullThread": {
           "status": "implemented",
@@ -1522,19 +1522,19 @@
           "status": "implemented",
           "pythonExport": "get_message",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.getThread": {
           "status": "implemented",
           "pythonExport": "get_thread",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.label": {
           "status": "implemented",
           "pythonExport": "label",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.labelThread": {
           "status": "implemented",
@@ -1552,7 +1552,7 @@
           "status": "implemented",
           "pythonExport": "reply",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.search": {
           "status": "implemented",
@@ -1564,13 +1564,13 @@
           "status": "implemented",
           "pythonExport": "send",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.trash": {
           "status": "implemented",
           "pythonExport": "trash",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         }
       },
       "releaseStatus": "unpublished",
@@ -3378,19 +3378,19 @@
           "status": "implemented",
           "pythonExport": "await_reply",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "slack.getPermalink": {
           "status": "implemented",
           "pythonExport": "get_permalink",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "slack.listChannelHistory": {
           "status": "implemented",
           "pythonExport": "list_channel_history",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "slack.openThread": {
           "status": "implemented",
@@ -3412,19 +3412,19 @@
           "status": "implemented",
           "pythonExport": "schedule_message",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "slack.updateMessage": {
           "status": "implemented",
           "pythonExport": "update_message",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "slack.uploadFile": {
           "status": "implemented",
           "pythonExport": "upload_file",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         }
       },
       "registeredTaskCoverage": "complete",
@@ -3436,9 +3436,9 @@
       },
       "sharedContract": {
         "path": "contracts/slack.json",
-        "sha256": "42770eb7b016494b9957f85451ffcd21a0c4c92480f294e8a116c40bf2bf074b"
+        "sha256": "1c67a7f23205692ae7fed977e4cb2338920b34eb7f166f2b716c5cfee60b1f50"
       },
-      "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
+      "typescriptCommit": "89d4460a6bb871afde5d22bb72ee1b0193e9c151"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",
@@ -4481,6 +4481,93 @@
           "render.provisionPostgres"
         ],
         "evidence": "0.1.3 on Render · Relay. The database reached available status. Repeating the operation returned the same database ID."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "slack.updateMessage",
+          "slack.listChannelHistory"
+        ],
+        "evidence": "0.1.3 source 71b474a on Render · Connector. Both runners found the edited text under the original timestamp in channel history."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "slack.awaitReply",
+          "slack.getPermalink"
+        ],
+        "evidence": "0.1.3 source 71b474a on Render · Connector. Each runner matched the reply and parent timestamps. The connector supplied the parent link when the test message was posted."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "slack.scheduleMessage"
+        ],
+        "evidence": "0.1.3 source 71b474a on Render · Connector. Each scheduled message returned an ID. We checked delivery in channel history."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "slack.uploadFile"
+        ],
+        "evidence": "0.1.3 source 71b474a on Render · Connector. Each runner sent UTF-8 bytes directly to a signed Slack URL. The connector requested the URL and finalized the upload in the test thread. We read back the exact 24 bytes in each thread."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.send",
+          "gmail.getMessage"
+        ],
+        "evidence": "0.1.2 source 71b474a on Render · Connector. Each runner sent a message to the connected mailbox and read back its subject and body by ID."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.draft"
+        ],
+        "evidence": "0.1.2 source 71b474a on Render · Connector. Each test draft had a draft ID and stayed unsent."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.reply",
+          "gmail.getThread",
+          "gmail.awaitReply"
+        ],
+        "evidence": "0.1.2 source 71b474a on Render · Connector. Each reply appeared in its original thread. A search for the unique reply text returned the same message ID."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.forward"
+        ],
+        "evidence": "0.1.2 source 71b474a on Render · Connector. The forwarded message arrived in the same mailbox with the note and original text."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.createLabel",
+          "gmail.label"
+        ],
+        "evidence": "0.1.2 source 71b474a on Render · Connector. We created a temporary label and found its ID on the test message after applying it."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.archive",
+          "gmail.trash"
+        ],
+        "evidence": "0.1.2 source 71b474a on Render · Connector. The test message lost its inbox label after archiving and gained the trash label after removal."
       }
     ]
   }
