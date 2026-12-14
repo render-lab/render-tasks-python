@@ -21,6 +21,7 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Exa search, getContents, answer | Passed | Passed | Direct API | Passed on Render directly |
 | Notion and Gmail (8 operations) | Passed | Passed | Seven operations via connector | Passed on Render via connectors. Direct authentication pending |
 | Wave 5 production usage and vector readback (33 operations) | Passed | Passed | — | Passed on Render. See the [run log](#production-usage-checks-on-december-14-2026). |
+| Wave 6 (15 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-6-on-december-14-2026). |
 
 ## Recording verification
 
@@ -45,6 +46,38 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Wave 6 on December 14, 2026
+
+We ran 15 operations on Render Workflows from `e710661`.
+A temporary sandbox served a GraphQL schema, a signed test payload and a
+skill file. The webhook task checked the payload locally within its hosted run.
+The model calls used OpenAI `gpt-4o-mini` with synthetic inputs.
+
+The Notion connector created a private database and searched within a scratch
+page. It confirmed the matching child page went to Trash. These checks do
+not establish direct integration permissions or workspace-wide search.
+An authenticated relay forwarded provisioning calls to Render. The Key Value
+tasks used the new instance directly over the private network. We removed
+the scratch data, credentials, instances, workflows and sandbox afterward.
+
+| Operation | Pack version | Connection | Successful task runs |
+| --- | --- | --- | --- |
+| `http.graphql` | 0.1.3 | Direct | `trn-08t4gdcfug14r2ptg00dn9r80`, `trn-08t4gdcfug2lfd7bs73aabvlg`, `trn-08t4gdcfug3mensj000af89t0` |
+| `http.webhookVerify` | 0.1.3 | Signed payload | `trn-08t4gdcfug4vgf9hg00as8ni0`, `trn-08t4gdcfug5lfd7bs73aabvmg` |
+| `llm.loadSkill` | 0.1.3 | Direct | `trn-08t4gdcfug148raq000dpv0kg` |
+| `llm.chat` | 0.1.3 | Direct | `trn-08t4gdcfug2lfd7bs73aabvl0` |
+| `llm.moderate` | 0.1.3 | Direct | `trn-08t4gdcfug44r2ptg00dn9r8g`, `trn-08t4gdcfug5dfd7bs73aabvm0` |
+| `llm.rerank` | 0.1.3 | Direct | `trn-08t4gdcfug6s8raq000dpv0l0` |
+| `llm.translate` | 0.1.3 | Direct | `trn-08t4gdcfug8fgf9hg00as8nig` |
+| `notion.createDatabase` | 0.1.2 | Connector | `trn-08t4gdcfuguc8raq000dpv150` |
+| `notion.search` | 0.1.2 | Connector | `trn-08t4gdcfuh67gf9hg00as8njg` |
+| `notion.archivePage` | 0.1.2 | Connector | `trn-08t4gdcfuh7mensj000af89ug` |
+| `render.provisionKeyValue` | 0.1.3 | Relay | `trn-08t4gdcfugis8raq000dpv0mg`, `trn-08t4gdcfugotfd7bs73aabvo0` |
+| `kv.incr` | 0.1.2 | Direct | `trn-08t4gdcfuhnsr2ptg00dn9rb0`, `trn-08t4gdcfuhnuensj000af89v0`, `trn-08t4gdcfuhokr2ptg00dn9rbg` |
+| `kv.listPush` | 0.1.2 | Direct | `trn-08t4gdcfuhpdfd7bs73aabvtg` |
+| `kv.listRange` | 0.1.2 | Direct | `trn-08t4gdcfuhq6ensj000af89vg`, `trn-08t4gdcfuhqtfd7bs73aabvu0`, `trn-08t4gdcfuhtdfd7bs73aabvv0` |
+| `kv.delete` | 0.1.2 | Direct | `trn-08t4gdcfuhrlfd7bs73aabvug`, `trn-08t4gdcfuhsmensj000af8a00` |
 
 ## Production usage checks on December 14, 2026
 
