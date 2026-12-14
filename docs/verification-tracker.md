@@ -9,11 +9,11 @@ Do not infer live verification from unit tests or an in-process fake context.
 
 | Surface | Hermetic tests | Installed wheels | Local CLI | Real vendor / Render |
 | --- | --- | --- | --- | --- |
-| GitHub listNewIssues | Passed | Passed | Completed with real issues | Public GitHub read passed locally and on Render |
-| GitHub applyLabels | Passed | Passed | Empty-label no-op completed | Real writes not run |
-| Slack postMessage | Passed | Passed | Registered; console fallback child completed | Hosted console fallback passed; Slack delivery not run |
+| GitHub listNewIssues, getIssue | Passed | Passed | Completed with real issues | Public GitHub read passed locally and on Render |
+| GitHub applyLabels | Passed | Passed | Label applied and read back | Real label write confirmed, then removed |
+| Slack openThread, postMessage, addReaction, awaitReaction | Passed | Passed | Real messages and reaction via connector | Hosted delivery pending |
 | Two-pack composition | Passed | Passed | Completed with separate child runs | Not run |
-| LLM classify/summarize | Passed | Passed | Completed as separate children | OpenAI gpt-4o-mini passed locally and on Render |
+| LLM classify/summarize/extractStrict | Passed | Passed | Classify and summarize ran as children | OpenAI gpt-4o-mini passed on Render |
 | Issue triage | Passed | Passed | Dry run completed with one real issue | GitHub + OpenAI hosted dry run passed |
 
 ## Recording verification
@@ -39,6 +39,39 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Issue triage checks on December 14, 2026
+
+The hosted issue triage entry point ran individual tasks at `9c42be2` with GitHub
+0.1.3 and LLM 0.1.3. GitHub returned four public issues from microsoft/vscode.
+Fetching #353428 returned the matching number and URL. The hosted runner used SDK 1.14.0.
+The local Render CLI 2.43.0 used SDK 1.0.1 for a real label write on a disposable issue. A separate read confirmed
+the label, then we removed it and closed the issue.
+
+OpenAI gpt-4o-mini classified a synthetic regression as a bug and summarized
+the CSV export failure. Strict extraction returned exactly the expected three
+fields and values (issue 42, CSV, HTTP 500). These checks cover separate tasks.
+
+Slack 0.1.3 ran on the local Render CLI. A test transport forwarded the pack’s
+Web API requests through an authenticated Slack connector. We checked both
+message timestamps in channel history, added a reaction to the thread root and
+matched it by emoji and timestamp. We removed both messages and the reaction.
+This covers real Slack effects. It leaves bot authentication, delayed retries
+and hosted delivery untested.
+
+| Task | Runner | Run ID |
+| --- | --- | --- |
+| `github.applyLabels` | Local CLI | `trn-dcfqtkne8m85ime5uc8g` |
+| `github.getIssue` | Render | `trn-08t4gdcfqtm7gf9hg00as8lv0` |
+| `github.getIssue` | Local CLI | `trn-dcfqtl7e8m85ime5uc90` |
+| `github.listNewIssues` | Render | `trn-08t4gdcfqtdla58i000bsgjug` |
+| `llm.classify` | Render | `trn-08t4gdcfqtdmensj000af882g` |
+| `llm.extractStrict` | Render | `trn-08t4gdcfqtm5a58i000bsgk00` |
+| `llm.summarize` | Render | `trn-08t4gdcfqtm5a58i000bsgjvg` |
+| `slack.addReaction` | Local CLI | `trn-dcfr15ne8m8cos34bth0` |
+| `slack.awaitReaction` | Local CLI | `trn-dcfr17ne8m8cos34bthg` |
+| `slack.openThread` | Local CLI | `trn-dcfr12fe8m8cos34btgg` |
+| `slack.postMessage` | Local CLI | `trn-dcfr18ne8m8cos34bti0` |
 
 ## Hosted approval flow on December 10, 2026
 
