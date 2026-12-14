@@ -2228,7 +2228,7 @@
           "status": "implemented",
           "pythonExport": "append_block",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "notion.archivePage": {
           "status": "implemented",
@@ -2277,7 +2277,7 @@
           "status": "implemented",
           "pythonExport": "page_to_markdown",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "notion.queryDatabase": {
           "status": "implemented",
@@ -4276,6 +4276,15 @@
           "sanity.query"
         ],
         "evidence": "0.1.2 on Render · Relay. A direct lookup and a GROQ query with the raw perspective returned the same unpublished draft by ID. The draft was deleted afterward."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "notion.appendBlock",
+          "notion.pageToMarkdown"
+        ],
+        "evidence": "0.1.2 on Render · Connector. Each runner appended one paragraph to a private page. Reading the page as Markdown returned one block with the exact text. The connector did not expose block IDs."
       }
     ]
   }
