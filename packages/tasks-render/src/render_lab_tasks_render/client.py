@@ -39,7 +39,7 @@ def service_dto(raw: Any) -> t.ServiceDTO:
         "name": raw.get("name", ""),
         "type": raw.get("type", ""),
         "runtime": nullish(details.get("env"), raw.get("runtime")),
-        "region": raw.get("region"),
+        "region": nullish(details.get("region"), raw.get("region")),
         "plan": nullish(details.get("plan"), raw.get("plan")),
         "repositoryUrl": nullish(raw.get("repo"), raw.get("repositoryUrl")),
         "branch": raw.get("branch"),
@@ -74,18 +74,29 @@ def subset_matches(actual: Any, desired: Mapping[str, Any]) -> bool:
     )
 
 
-def service_details(input: Mapping[str, Any]) -> dict[str, Any]:
+def service_details(input: Mapping[str, Any], *, creating: bool = False) -> dict[str, Any]:
     details: dict[str, Any] = {}
-    for key in ("plan", "buildCommand", "preDeployCommand"):
+    for key in ("plan", "preDeployCommand"):
         if input.get(key):
             details[key] = input[key]
     if input.get("runtime"):
         details["env"] = input["runtime"]
-    if input.get("startCommand") and input.get("runtime") != "docker" and not input.get("image"):
-        details["startCommand"] = input["startCommand"]
+    if input["type"] != "static_site":
+        if creating and input.get("region"):
+            details["region"] = input["region"]
+        if input.get("runtime") not in ("docker", "image") and not input.get("image"):
+            # Creates require both fields. Leave omitted commands unmanaged on updates.
+            commands = {
+                k: input.get(k, "")
+                for k in ("buildCommand", "startCommand")
+                if creating or k in input
+            }
+            if commands:
+                details["envSpecificDetails"] = commands
     if input["type"] == "web_service" and input.get("healthCheckPath"):
         details["healthCheckPath"] = input["healthCheckPath"]
     if input["type"] == "static_site":
+        details["buildCommand"] = input["buildCommand"]
         details["publishPath"] = input["publishPath"]
     if input.get("image"):
         details["env"] = "image"
@@ -354,7 +365,7 @@ class Client:
 
     async def ensure_service(self, input: t.ProvisionServiceInput) -> t.EnsureServiceResult:
         existing = await self._find("/services", "service", input)
-        desired = service_details(input)
+        desired = service_details(input, creating=existing is None)
         if existing is not None:
             service = service_dto(existing)
             problems = []
@@ -390,7 +401,7 @@ class Client:
                 deploy_id = await self.get_latest_deploy_id(service["id"])
             return {"service": service, "deployId": deploy_id, "created": False}
         body = {
-            **pick(input, "type", "name", "rootDir", "region", "envVars", "environmentId"),
+            **pick(input, "type", "name", "rootDir", "envVars", "environmentId"),
             "ownerId": self._owner(input),
             **self._source(input),
             "serviceDetails": desired,

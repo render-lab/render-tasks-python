@@ -16,8 +16,10 @@ passes the returned ID to `render.awaitDeploy`, which polls only that deploy.
 A terminal deploy failure returns `live: false` so the caller can decide how to recover.
 
 Service reconciliation checks managed serviceDetails fields. Environment-only,
-repository, or branch drift does not trigger reconciliation, matching TS. Docker
-commands use envSpecificDetails; image sources are top-level and exclude repo.
+repository, or branch drift does not trigger reconciliation, matching TS. Native
+build and start commands use `envSpecificDetails`. Omit a command to keep its
+existing value during reconciliation. Static sites use a top-level build command
+within `serviceDetails`. Image sources exclude the repository.
 
 Python uses durable retries only; the source's in-process 429/5xx exception is
 not reproduced. This matches the Python repository's single retry owner rule.

@@ -8,10 +8,18 @@ const vm = require('node:vm');
 const cp = require('node:child_process');
 const [source, compiler, mode, batch = "batch1", vendorModule] = process.argv.slice(2);
 const ts = require(path.resolve(compiler));
-const pinned = JSON.parse(fs.readFileSync(path.join(__dirname, '../parity.json'))).sourceCommit;
-if (cp.execFileSync('git', ['rev-parse', 'HEAD'], {cwd:source, encoding:'utf8'}).trim() !== pinned) throw Error('TS checkout does not match parity.json');
+const parity = JSON.parse(fs.readFileSync(path.join(__dirname, '../parity.json')));
+// A mixed historical batch can be replayed for one newly ported pack using
+// ONLY_PACK=http. Keep unrelated fixtures pinned to their historical source.
+const onlyPack = process.env.ONLY_PACK || (batch === 'batch4-render' ? 'render' : undefined);
+const pinned = onlyPack
+  ? parity.packages.find(pkg => pkg.sourceDistribution === '@render-lab/tasks-' + onlyPack)?.typescriptCommit
+  : parity.sourceCommit;
+if (!pinned || cp.execFileSync('git', ['rev-parse', 'HEAD'], {cwd:source, encoding:'utf8'}).trim() !== pinned) throw Error('TS checkout does not match parity.json');
 const fixtureFile = path.join(__dirname, `fixtures/${batch}.json`);
-const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
+const allFixtures = JSON.parse(fs.readFileSync(fixtureFile));
+const fixtures = allFixtures.filter(f => !onlyPack || (f.sourcePack || f.task.split('.')[0]) === onlyPack);
+if (!fixtures.length) throw Error('No matching fixtures');
 (async()=>{
  for (const fixture of fixtures) {
   const policies={}, calls=[], sdkCalls=[], responses=structuredClone(fixture.responses || []), sdk=structuredClone(fixture.sdk || []), cache=new Map();
@@ -32,7 +40,7 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
    }
    if((fixture.realSdk && headers['content-type']?.startsWith('multipart/form-data')) || init.body instanceof FormData)delete headers['content-type'];
    calls.push({url,method:init.method||'GET',headers,...(body !== undefined ? {body} : {})});
-   if(fixture.realSdk)return new Response(res.base64 ? Buffer.from(res.base64,'base64') : res.text ?? JSON.stringify(res.json),{status:res.status||200,headers:res.headers||{'content-type':'application/json'}});
+   if(fixture.realSdk || fixture.task === "http.download")return new Response(res.base64 ? Buffer.from(res.base64,'base64') : res.text ?? JSON.stringify(res.json),{status:res.status||200,headers:res.headers||{'content-type':'application/json'}});
    return {ok:(res.status||200)<300 && (res.status||200)>=200,status:res.status||200,url:res.url||url,headers:new Headers(res.headers||{}),text:async()=>res.text ?? JSON.stringify(res.json),json:async()=>{if('json' in res)return res.json;return JSON.parse(res.text);}};
   }
   function hydrate(value) {
@@ -124,6 +132,6 @@ const fixtures = JSON.parse(fs.readFileSync(fixtureFile));
   if(mode==='--update')fixture.expected=expected;
   else if(JSON.stringify(fixture.expected)!==JSON.stringify(expected))throw Error(fixture.id+': baseline changed\n'+JSON.stringify(expected));
  }
- if(mode==='--update')fs.writeFileSync(fixtureFile,JSON.stringify(fixtures,null,2)+'\n');
+ if(mode==='--update')fs.writeFileSync(fixtureFile,JSON.stringify(allFixtures,null,2)+'\n');
  console.log(`Verified ${fixtures.length} fixtures against TS ${pinned}`);
 })().catch(error=>{console.error(error);process.exitCode=1;});

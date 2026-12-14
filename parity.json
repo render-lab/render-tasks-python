@@ -1620,7 +1620,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "b0c640f11d865b2e009826fed512977f7bdaeccb"
     },
     {
       "sourceDistribution": "@render-lab/tasks-hubspot",
@@ -2681,7 +2682,7 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
+      "typescriptCommit": "b0c640f11d865b2e009826fed512977f7bdaeccb"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render-kv",
