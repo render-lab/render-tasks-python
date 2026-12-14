@@ -855,7 +855,7 @@
           "status": "implemented",
           "pythonExport": "answer",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "exa.awaitAgent": {
           "status": "implemented",
@@ -903,7 +903,7 @@
           "status": "implemented",
           "pythonExport": "get_contents",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "exa.listWebsetItems": {
           "status": "implemented",
@@ -915,7 +915,7 @@
           "status": "implemented",
           "pythonExport": "search",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "exa.startAgent": {
           "status": "implemented",
@@ -1226,7 +1226,7 @@
           "liveVerified": true,
           "differences": [],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "github.commentOnIssue": {
           "status": "implemented",
@@ -1504,7 +1504,7 @@
           "status": "implemented",
           "pythonExport": "draft_reply",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "gmail.forward": {
           "status": "implemented",
@@ -1516,7 +1516,7 @@
           "status": "implemented",
           "pythonExport": "get_full_thread",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "gmail.getMessage": {
           "status": "implemented",
@@ -1540,7 +1540,7 @@
           "status": "implemented",
           "pythonExport": "label_thread",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "gmail.listLabels": {
           "status": "implemented",
@@ -1558,7 +1558,7 @@
           "status": "implemented",
           "pythonExport": "search",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "gmail.send": {
           "status": "implemented",
@@ -2143,7 +2143,7 @@
           "status": "implemented",
           "pythonExport": "complete",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.costReport": {
           "status": "implemented",
@@ -2252,13 +2252,13 @@
           "status": "implemented",
           "pythonExport": "get_page",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "notion.listBlocks": {
           "status": "implemented",
           "pythonExport": "list_blocks",
           "contractTests": "tested-with-mock-transport",
-          "liveVerification": "live",
+          "liveVerification": "hosted-live",
           "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
         },
         "notion.listComments": {
@@ -2307,13 +2307,13 @@
           "status": "implemented",
           "pythonExport": "upsert_by_property",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "notion.upsertPage": {
           "status": "implemented",
           "pythonExport": "upsert_page",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         }
       },
       "registeredTaskCoverage": "complete",
@@ -2593,21 +2593,21 @@
           "status": "implemented",
           "pythonExport": "create_project",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "live",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.deleteProject": {
           "status": "implemented",
           "pythonExport": "delete_project",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "live",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.deleteResource": {
           "status": "implemented",
           "pythonExport": "delete_resource",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "live",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.ensureService": {
@@ -2621,14 +2621,14 @@
           "status": "implemented",
           "pythonExport": "get_deploy_diagnostics",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "live",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.getService": {
           "status": "implemented",
           "pythonExport": "get_service",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "live",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.provisionKeyValue": {
@@ -2649,7 +2649,7 @@
           "status": "implemented",
           "pythonExport": "provision_service",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "live",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.resumeService": {
@@ -3366,13 +3366,13 @@
           "status": "implemented",
           "pythonExport": "add_reaction",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "slack.awaitReaction": {
           "status": "implemented",
           "pythonExport": "await_reaction",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "slack.awaitReply": {
           "status": "implemented",
@@ -3396,7 +3396,7 @@
           "status": "implemented",
           "pythonExport": "open_thread",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "slack.postMessage": {
           "status": "implemented",
@@ -3406,7 +3406,7 @@
           "liveVerified": true,
           "differences": [],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "live"
+          "liveVerification": "hosted-live"
         },
         "slack.scheduleMessage": {
           "status": "implemented",
@@ -4096,6 +4096,85 @@
           "gmail.draftReply"
         ],
         "evidence": "Gmail 0.1.2 used a local connector transport to add and remove a star on a single-message thread and save an unsent reply in that thread. No email was sent."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "llm.complete"
+        ],
+        "evidence": "0.1.3 on Render · Direct API. OpenAI gpt-4o-mini returned the requested single word."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "github.applyLabels"
+        ],
+        "evidence": "0.1.3 on Render · Authenticated relay. The task added a label to a disposable issue. A separate read confirmed the label before removal."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "render.createProject",
+          "render.provisionService",
+          "render.getService",
+          "render.getDeployDiagnostics"
+        ],
+        "evidence": "0.1.3 on Render · Authenticated relay. Creating a project twice returned the same ID. The service and diagnostics matched the live Node deployment."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "render.deleteResource",
+          "render.deleteProject"
+        ],
+        "evidence": "0.1.3 on Render · Authenticated relay. Deleting the service and then its project succeeded. Both repeat deletes reported the resource was already missing."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "notion.upsertByProperty",
+          "notion.upsertPage",
+          "notion.getPage",
+          "notion.listBlocks"
+        ],
+        "evidence": "0.1.2 on Render · Connector. Both upserts matched one private page. We read back the final value and one paragraph. Block IDs and direct integration access remain untested."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.search",
+          "gmail.getFullThread",
+          "gmail.labelThread",
+          "gmail.draftReply"
+        ],
+        "evidence": "0.1.2 on Render · Connector. The task pack found and read a self-addressed draft, added and removed a star, then saved an unsent reply on the same thread. Direct OAuth remains untested."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "slack.openThread",
+          "slack.postMessage",
+          "slack.addReaction",
+          "slack.awaitReaction"
+        ],
+        "evidence": "0.1.3 on Render · Connector. Two messages reached the test channel. A reaction on the thread root matched the polling task. Bot authentication and delayed reactions remain untested."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "exa.search",
+          "exa.getContents",
+          "exa.answer"
+        ],
+        "evidence": "0.1.2 on Render · Direct API. Exa found the Render Workflows docs, returned 1,400 characters and cited Render in an answer with eight sources."
       }
     ]
   }

@@ -10,15 +10,16 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Surface | Hermetic tests | Installed wheels | Local CLI | Real vendor / Render |
 | --- | --- | --- | --- | --- |
 | GitHub listNewIssues, getIssue | Passed | Passed | Completed with real issues | Public GitHub read passed locally and on Render |
-| GitHub applyLabels | Passed | Passed | Label applied and read back | Real label write confirmed, then removed |
-| Slack openThread, postMessage, addReaction, awaitReaction | Passed | Passed | Real messages and reaction via connector | Hosted delivery pending |
+| GitHub applyLabels | Passed | Passed | Label applied and read back | Passed on Render via relay. Label confirmed and removed |
+| Slack openThread, postMessage, addReaction, awaitReaction | Passed | Passed | Real messages and reaction via connector | Passed on Render via connector |
 | Two-pack composition | Passed | Passed | Completed with separate child runs | Not run |
+| LLM complete | Passed | Passed | — | OpenAI gpt-4o-mini passed on Render |
 | LLM classify/summarize/extractStrict | Passed | Passed | Classify and summarize ran as children | OpenAI gpt-4o-mini passed on Render |
 | Issue triage | Passed | Passed | Dry run completed with one real issue | GitHub + OpenAI hosted dry run passed |
 | HTTP, Postgres and Key Value (13 operations) | Passed | Passed | See run log | Passed on Render |
-| Render control plane (6 operations) | Passed | Passed | Real services | Hosted runner pending |
-| Exa search, getContents, answer | Passed | Passed | Direct API | Hosted runner pending |
-| Notion and Gmail (7 operations) | Passed | Passed | Connector transport | Direct authentication pending |
+| Render control plane (6 operations) | Passed | Passed | Real services | Passed on Render via authenticated relay |
+| Exa search, getContents, answer | Passed | Passed | Direct API | Passed on Render directly |
+| Notion and Gmail (8 operations) | Passed | Passed | Seven operations via connector | Passed on Render via connectors. Direct authentication pending |
 
 ## Recording verification
 
@@ -43,6 +44,44 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Hosted checks on December 14, 2026
+
+23 operations passed on Render Workflows from `66e2829`. This brings
+the first ten packs to 41 of 132 operations with hosted evidence per language.
+The other 91 have no live record. The table covers the reruns and new checks.
+
+The tasks called OpenAI and Exa directly. A temporary authenticated relay
+forwarded the GitHub and Render calls with credentials held locally. Slack,
+Gmail and Notion used authenticated connectors through the relay. The
+Notion connector exposed paragraph text and count. Gmail used a single
+self-addressed draft. No email was sent. We removed test data afterward.
+
+| Operation | Transport | Successful task runs |
+| --- | --- | --- |
+| `llm.complete` | Direct API | `trn-08t4gdcfslf7gf9hg00as8mr0` |
+| `github.applyLabels` | Authenticated relay | `trn-08t4gdcfslf5fd7bs73aaburg` |
+| `render.createProject` | Authenticated relay | `trn-08t4gdcfslf4r2ptg00dn9qag`, `trn-08t4gdcfslhk8raq000dpuvf0` |
+| `render.provisionService` | Authenticated relay | `trn-08t4gdcfslidfd7bs73aabus0` |
+| `render.getService` | Authenticated relay | `trn-08t4gdcfsltc8raq000dpuvfg` |
+| `render.getDeployDiagnostics` | Authenticated relay | `trn-08t4gdcfslu5a58i000bsgkmg` |
+| `render.deleteResource` | Authenticated relay | `trn-08t4gdcfsm1s8raq000dpuvh0`, `trn-08t4gdcfsm3da58i000bsgkn0` |
+| `render.deleteProject` | Authenticated relay | `trn-08t4gdcfsm45a58i000bsgko0`, `trn-08t4gdcfsm5kr2ptg00dn9qcg` |
+| `notion.upsertByProperty` | Connector | `trn-08t4gdcfsm1c8raq000dpuvg0`, `trn-08t4gdcfsmmdfd7bs73aabutg` |
+| `notion.upsertPage` | Connector | `trn-08t4gdcfsmqta58i000bsgkpg` |
+| `notion.getPage` | Connector | `trn-08t4gdcfsne48raq000dpuvm0` |
+| `notion.listBlocks` | Connector | `trn-08t4gdcfsnhmensj000af894g` |
+| `gmail.search` | Connector | `trn-08t4gdcfso1cr2ptg00dn9qdg` |
+| `gmail.getFullThread` | Connector | `trn-08t4gdcfso3lfd7bs73aabv10` |
+| `gmail.labelThread` | Connector | `trn-08t4gdcfso8sr2ptg00dn9qe0`, `trn-08t4gdcfsoc5fd7bs73aabv1g` |
+| `gmail.draftReply` | Connector | `trn-08t4gdcfsoeta58i000bsgks0` |
+| `slack.openThread` | Connector | `trn-08t4gdcfsmok8raq000dpuvjg` |
+| `slack.postMessage` | Connector | `trn-08t4gdcfsncta58i000bsgkr0` |
+| `slack.addReaction` | Connector | `trn-08t4gdcfsmuc8raq000dpuvl0` |
+| `slack.awaitReaction` | Connector | `trn-08t4gdcfsn24r2ptg00dn9qd0` |
+| `exa.search` | Direct API | `trn-08t4gdcfsduk8raq000dpuvag` |
+| `exa.getContents` | Direct API | `trn-08t4gdcfsdvc8raq000dpuvb0` |
+| `exa.answer` | Direct API | `trn-08t4gdcfse048raq000dpuvbg` |
 
 ## Research and inbox checks on December 14, 2026
 
