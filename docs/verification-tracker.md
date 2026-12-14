@@ -24,6 +24,7 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Wave 6 (15 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-6-on-december-14-2026). |
 | Wave 7 (20 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-7-on-december-14-2026). |
 | Wave 8 (17 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-8-on-december-14-2026). |
+| Wave 9 (9 operations) | Passed | Passed | — | Passed on Render. See the [run log](#wave-9-on-december-14-2026). |
 
 ## Recording verification
 
@@ -48,6 +49,33 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Wave 9 on December 14, 2026
+
+We ran 9 operations on Render Workflows from `3cb8169`.
+Each runner called Exa directly. We compared the completed agent output and
+the Webset item with separate API reads. The cancellation checks targeted
+separate runs. We verified each monitor’s schedule and deleted it before it
+could run. We removed all scratch resources, key copies and temporary workflows.
+
+| Operation | Pack version | Connection | Successful task runs |
+| --- | --- | --- | --- |
+| `exa.startAgent` | 0.1.2 | Direct API | `trn-08t4gdcg0k4kr2ptg00dn9sbg`, `trn-08t4gdcg0kd7gf9hg00as8opg` |
+| `exa.awaitAgent` | 0.1.2 | Direct API | `trn-08t4gdcg0k5cr2ptg00dn9sc0` |
+| `exa.cancelAgent` | 0.1.2 | Direct API | `trn-08t4gdcg0kdkr2ptg00dn9sd0` |
+| `exa.createWebset` | 0.1.2 | Direct API | `trn-08t4gdcg0k4ngf9hg00as8op0`, `trn-08t4gdcg0kd6ensj000af8av0` |
+| `exa.awaitWebset` | 0.1.2 | Direct API | `trn-08t4gdcg0k6mensj000af8atg` |
+| `exa.listWebsetItems` | 0.1.2 | Direct API | `trn-08t4gdcg0kfkr2ptg00dn9sdg` |
+| `exa.createWebsetMonitor` | 0.1.2 | Direct API | `trn-08t4gdcg0kjk8raq000dpv2d0` |
+| `exa.cancelWebset` | 0.1.2 | Direct API | `trn-08t4gdcg0keeensj000af8b00` |
+| `exa.deleteWebset` | 0.1.2 | Direct API | `trn-08t4gdcg0kfc8raq000dpv2cg`, `trn-08t4gdcg0kndfd7bs73aac190` |
+
+## Slack release verification on December 14, 2026
+
+Both PyPI artifacts for `render-lab-tasks-slack==0.1.4` matched the
+[release manifest](https://github.com/render-lab/render-tasks-python/actions/runs/49318112624)
+by SHA-256. A fresh installation passed all 19 shared Slack contract tests.
+The hosted checks below used the Wave 8 source revision.
 
 ## Wave 8 on December 14, 2026
 

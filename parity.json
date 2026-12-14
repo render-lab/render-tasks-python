@@ -861,43 +861,43 @@
           "status": "implemented",
           "pythonExport": "await_agent",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "exa.awaitWebset": {
           "status": "implemented",
           "pythonExport": "await_webset",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "exa.cancelAgent": {
           "status": "implemented",
           "pythonExport": "cancel_agent",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "exa.cancelWebset": {
           "status": "implemented",
           "pythonExport": "cancel_webset",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "exa.createWebset": {
           "status": "implemented",
           "pythonExport": "create_webset",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "exa.createWebsetMonitor": {
           "status": "implemented",
           "pythonExport": "create_webset_monitor",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "exa.deleteWebset": {
           "status": "implemented",
           "pythonExport": "delete_webset",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "exa.getContents": {
           "status": "implemented",
@@ -909,7 +909,7 @@
           "status": "implemented",
           "pythonExport": "list_webset_items",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "exa.search": {
           "status": "implemented",
@@ -921,7 +921,7 @@
           "status": "implemented",
           "pythonExport": "start_agent",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         }
       },
       "webhookAdapter": {
@@ -4568,6 +4568,57 @@
           "gmail.trash"
         ],
         "evidence": "0.1.2 source 71b474a on Render · Connector. The test message lost its inbox label after archiving and gained the trash label after removal."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "exa.startAgent",
+          "exa.awaitAgent"
+        ],
+        "evidence": "0.1.2 source 3cb8169 on Render · Direct API. The agent completed a public documentation query. A separate read returned the same output text."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "exa.cancelAgent"
+        ],
+        "evidence": "0.1.2 source 3cb8169 on Render · Direct API. Exa confirmed that a second agent changed from running to cancelled."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "exa.createWebset",
+          "exa.awaitWebset"
+        ],
+        "evidence": "0.1.2 source 3cb8169 on Render · Direct API. The one-result Webset reached idle with the original ID and external ID."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "exa.listWebsetItems"
+        ],
+        "evidence": "0.1.2 source 3cb8169 on Render · Direct API. The page contained one item. Its ID and URL matched a separate read."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "exa.createWebsetMonitor"
+        ],
+        "evidence": "0.1.2 source 3cb8169 on Render · Direct API. Exa confirmed the cron schedule, UTC time zone and next run on July 1, 2027. We deleted the monitor before it ran."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "exa.cancelWebset",
+          "exa.deleteWebset"
+        ],
+        "evidence": "0.1.2 source 3cb8169 on Render · Direct API. A second Webset returned to idle and Exa marked its search canceled. Both Websets returned 404 after deletion."
       }
     ]
   }
