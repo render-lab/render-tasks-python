@@ -1223,10 +1223,10 @@
           "pythonExport": "apply_labels",
           "hermeticTests": true,
           "localCLI": true,
-          "liveVerified": false,
+          "liveVerified": true,
           "differences": [],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "github.commentOnIssue": {
           "status": "implemented",
@@ -1298,7 +1298,7 @@
           "status": "implemented",
           "pythonExport": "get_issue",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.getPR": {
           "status": "implemented",
@@ -1323,7 +1323,7 @@
             "Render SDK 1.0.1 unwraps singleton child lists; example consumers normalize the result. Raw implementation returns the original list DTO. See ADR-0005."
           ],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.listOrganizationRepositories": {
           "status": "implemented",
@@ -2136,7 +2136,7 @@
             "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
           ],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.complete": {
           "status": "implemented",
@@ -2166,7 +2166,7 @@
           "status": "implemented",
           "pythonExport": "extract_strict",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.loadSkill": {
           "status": "implemented",
@@ -2203,7 +2203,7 @@
             "Rejects ledger TTLs below one second before spend; the TS baseline rounds them to zero and deletes the ledger."
           ],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.translate": {
           "status": "implemented",
@@ -3365,13 +3365,13 @@
           "status": "implemented",
           "pythonExport": "add_reaction",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "slack.awaitReaction": {
           "status": "implemented",
           "pythonExport": "await_reaction",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "slack.awaitReply": {
           "status": "implemented",
@@ -3395,17 +3395,17 @@
           "status": "implemented",
           "pythonExport": "open_thread",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "slack.postMessage": {
           "status": "implemented",
           "pythonExport": "post_message",
           "hermeticTests": true,
           "localCLI": true,
-          "liveVerified": false,
+          "liveVerified": true,
           "differences": [],
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "slack.scheduleMessage": {
           "status": "implemented",
@@ -3915,5 +3915,74 @@
       "contractTests": "passed",
       "deviation": "docs/adr/0020-python-trigger-runtime.md"
     }
-  ]
+  ],
+  "verification": {
+    "schemaVersion": 1,
+    "checks": [
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-09-04",
+        "tasks": [
+          "github.listNewIssues"
+        ],
+        "evidence": "Issue triage read one public issue from GitHub on Render in dry-run mode."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-09-04",
+        "tasks": [
+          "llm.classify",
+          "llm.summarize"
+        ],
+        "evidence": "Issue triage classified and summarized a public issue with OpenAI gpt-4o-mini on Render."
+      },
+      {
+        "kind": "hosted-fixture",
+        "recordedAt": "2026-12-10",
+        "tasks": [
+          "slack.openThread",
+          "slack.postMessage"
+        ],
+        "evidence": "The approval flow opened a thread and acknowledged approval on Render using simulated Slack responses."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "github.listNewIssues",
+          "github.getIssue"
+        ],
+        "evidence": "GitHub 0.1.3 listed four public issues and fetched one of them by number. Its URL and issue number matched."
+      },
+      {
+        "kind": "live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "github.applyLabels"
+        ],
+        "evidence": "GitHub 0.1.3 applied a label to a disposable issue from the local Render runner. A separate read confirmed the label before cleanup."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "llm.classify",
+          "llm.summarize",
+          "llm.extractStrict"
+        ],
+        "evidence": "LLM 0.1.3 used OpenAI gpt-4o-mini to classify a synthetic issue as a bug, summarize the CSV failure and extract the exact issue number, file format and HTTP status."
+      },
+      {
+        "kind": "live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "slack.openThread",
+          "slack.postMessage",
+          "slack.addReaction",
+          "slack.awaitReaction"
+        ],
+        "evidence": "Slack 0.1.3 ran locally through an authenticated Slack connector. We confirmed both messages and read back the reaction on the thread root. Bot authentication and hosted delivery remain untested."
+      }
+    ]
+  }
 }
