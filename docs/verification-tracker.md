@@ -17,6 +17,8 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Issue triage | Passed | Passed | Dry run completed with one real issue | GitHub + OpenAI hosted dry run passed |
 | HTTP, Postgres and Key Value (13 operations) | Passed | Passed | See run log | Passed on Render |
 | Render control plane (6 operations) | Passed | Passed | Real services | Hosted runner pending |
+| Exa search, getContents, answer | Passed | Passed | Direct API | Hosted runner pending |
+| Notion and Gmail (7 operations) | Passed | Passed | Connector transport | Direct authentication pending |
 
 ## Recording verification
 
@@ -41,6 +43,58 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Research and inbox checks on December 14, 2026
+
+Ten operations passed from source at `dd882e3`. Exa ran on the local Render CLI.
+Gmail and Notion ran on the local Render CLI. We forwarded the packs' HTTP
+requests through authenticated connectors and checked the results in each
+service. These tests cover the selected operations with connector translation.
+Direct OAuth, Notion integration permissions and hosted connector delivery
+remain untested.
+
+- Exa 0.1.2 ran on the local Render CLI. A bounded search found the Render Workflows docs, content retrieval returned 1,400 characters and the answer included eight citations, including Render.
+- Notion 0.1.2 used a local connector transport on a private database. Two upserts matched one page. Reading it confirmed the update and one copy of the paragraph. Block IDs and token authentication were outside this check.
+- Gmail 0.1.2 used a local connector transport to find a self-addressed draft and read its thread. The body contained the expected test text.
+- Gmail 0.1.2 used a local connector transport to add and remove a star on a single-message thread and save an unsent reply in that thread. No email was sent.
+
+The Notion transport used a title match and a single paragraph. The connector
+returns Markdown, so the block check covers text and count only. We moved
+the scratch database and parent page to Trash. Gmail used a draft as the seed.
+We verified the star change by reading the label state after each write. We
+confirmed that the reply was a draft on the same thread, moved the drafts to
+Trash and found no matching sent mail.
+
+| Task | Runner | Successful run IDs |
+| --- | --- | --- |
+| `exa.answer` | Local CLI | `trn-dcfs1eve8m88rndngnug` |
+| `exa.getContents` | Local CLI | `trn-dcfs1ene8m88rndngnu0` |
+| `exa.search` | Local CLI | `trn-dcfs1e7e8m88rndngntg` |
+| `gmail.draftReply` | Local CLI | `trn-dcfs5ave8m8bas4okn0g` |
+| `gmail.getFullThread` | Local CLI | `trn-dcfs56fe8m8bas4okmv0` |
+| `gmail.labelThread` | Local CLI | `trn-dcfs57ne8m8bas4okmvg`, `trn-dcfs59fe8m8bas4okn00` |
+| `gmail.search` | Local CLI | `trn-dcfs54ve8m8bas4okmug` |
+| `notion.getPage` | Local CLI | `trn-dcfs53fe8m8bas4okmtg` |
+| `notion.listBlocks` | Local CLI | `trn-dcfs53ve8m8bas4okmu0` |
+| `notion.upsertByProperty` | Local CLI | `trn-dcfs4tfe8m8bas4okmsg`, `trn-dcfs50fe8m8bas4okmt0` |
+
+## Published infrastructure packages on December 14, 2026
+
+A clean PyPI install of HTTP 0.1.3 and Render 0.1.3
+registered 22 tasks together. The local Render CLI provisioned a native
+Node service twice. Both calls returned the same service and live deploy.
+The binary download returned exactly four bytes (`00 01 80 ff`). We deleted
+the service and project, confirmed repeat deletion and checked both were gone.
+
+| Task | Successful local run IDs |
+| --- | --- |
+| `render.createProject` | `trn-dcfrvjne8m87nah3ldpg`, `trn-dcfrvjve8m87nah3ldq0`, `trn-dcfrvuve8m87uqnj2nlg`, `trn-dcfrvvfe8m87uqnj2nm0` |
+| `render.provisionService` | `trn-dcfrvk7e8m87nah3ldqg`, `trn-dcfrvvne8m87uqnj2nmg` |
+| `render.getService` | `trn-dcfrvtfe8m87nah3lds0`, `trn-dcfs00fe8m87uqnj2no0` |
+| `render.getDeployDiagnostics` | `trn-dcfrvtne8m87nah3ldsg`, `trn-dcfs00ne8m87uqnj2nog` |
+| `http.download` | `trn-dcfs01ve8m880q6ngnn0` |
+| `render.deleteResource` | `trn-dcfs037e8m8826tvffng`, `trn-dcfs03fe8m8826tvffo0` |
+| `render.deleteProject` | `trn-dcfs03ve8m8826tvffog`, `trn-dcfs047e8m8826tvffp0` |
 
 ## Infrastructure checks on December 14, 2026
 
