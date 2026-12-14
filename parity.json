@@ -1238,19 +1238,19 @@
           "status": "implemented",
           "pythonExport": "commit_file",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.commitFiles": {
           "status": "implemented",
           "pythonExport": "commit_files",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.createBranch": {
           "status": "implemented",
           "pythonExport": "create_branch",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.createIssue": {
           "status": "implemented",
@@ -1292,7 +1292,7 @@
           "status": "implemented",
           "pythonExport": "get_file_contents",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.getIssue": {
           "status": "implemented",
@@ -1310,7 +1310,7 @@
           "status": "implemented",
           "pythonExport": "get_repository",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.listNewIssues": {
           "status": "implemented",
@@ -1335,13 +1335,13 @@
           "status": "implemented",
           "pythonExport": "list_prs",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.listTree": {
           "status": "implemented",
           "pythonExport": "list_tree",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.mergeWhenGreen": {
           "status": "implemented",
@@ -1353,31 +1353,31 @@
           "status": "implemented",
           "pythonExport": "open_pr",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.reviewPR": {
           "status": "implemented",
           "pythonExport": "review_pr",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.searchCode": {
           "status": "implemented",
           "pythonExport": "search_code",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.searchRepositories": {
           "status": "implemented",
           "pythonExport": "search_repositories",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.updateIssue": {
           "status": "implemented",
           "pythonExport": "update_issue",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "github.updateRepository": {
           "status": "implemented",
@@ -1546,7 +1546,7 @@
           "status": "implemented",
           "pythonExport": "list_labels",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "gmail.reply": {
           "status": "implemented",
@@ -2149,19 +2149,19 @@
           "status": "implemented",
           "pythonExport": "cost_report",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.embed": {
           "status": "implemented",
           "pythonExport": "embed",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.extract": {
           "status": "implemented",
           "pythonExport": "extract",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.extractStrict": {
           "status": "implemented",
@@ -2185,7 +2185,7 @@
           "status": "implemented",
           "pythonExport": "open_cost_ledger",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "llm.rerank": {
           "status": "implemented",
@@ -2240,7 +2240,7 @@
           "status": "implemented",
           "pythonExport": "create_comment",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "notion.createDatabase": {
           "status": "implemented",
@@ -2265,13 +2265,13 @@
           "status": "implemented",
           "pythonExport": "list_comments",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "notion.listUsers": {
           "status": "implemented",
           "pythonExport": "list_users",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "notion.pageToMarkdown": {
           "status": "implemented",
@@ -2283,13 +2283,13 @@
           "status": "implemented",
           "pythonExport": "query_database",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "notion.queryDataSource": {
           "status": "implemented",
           "pythonExport": "query_data_source",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "notion.search": {
           "status": "implemented",
@@ -2301,7 +2301,7 @@
           "status": "implemented",
           "pythonExport": "update_properties",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "notion.upsertByProperty": {
           "status": "implemented",
@@ -2757,14 +2757,14 @@
           "status": "implemented",
           "pythonExport": "delete_vectors",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.execute": {
           "status": "implemented",
           "pythonExport": "execute",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.migrate": {
@@ -2785,14 +2785,14 @@
           "status": "implemented",
           "pythonExport": "search_vectors",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.setupVectorStore": {
           "status": "implemented",
           "pythonExport": "setup_vector_store",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.transaction": {
@@ -2813,7 +2813,7 @@
           "status": "implemented",
           "pythonExport": "upsert_vectors",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         }
       },
@@ -3080,7 +3080,7 @@
           "status": "implemented",
           "pythonExport": "create_document",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "sanity.deleteAsset": {
           "status": "implemented",
@@ -3104,7 +3104,7 @@
           "status": "implemented",
           "pythonExport": "get_document",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "sanity.getDocuments": {
           "status": "implemented",
@@ -3128,7 +3128,7 @@
           "status": "implemented",
           "pythonExport": "query",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "sanity.uploadAsset": {
           "status": "implemented",
@@ -4175,6 +4175,107 @@
           "exa.answer"
         ],
         "evidence": "0.1.2 on Render · Direct API. Exa found the Render Workflows docs, returned 1,400 characters and cited Render in an answer with eight sources."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "llm.openCostLedger",
+          "llm.extract",
+          "llm.embed",
+          "llm.costReport"
+        ],
+        "evidence": "0.1.3 on Render · Direct API. OpenAI extracted two expected fields and returned two distinct 1,536-dimensional embeddings. The Key Value ledger counted both calls and returned zero after closure."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "postgres.setupVectorStore",
+          "postgres.upsertVectors",
+          "postgres.execute",
+          "postgres.searchVectors",
+          "postgres.deleteVectors"
+        ],
+        "evidence": "0.1.2 on Render · Direct SQL. Repeated setup reused the table and index. A parameterized update changed one of three rows. Filtered search returned the two expected IDs. Deleting by ID and metadata left no matches."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "github.getRepository",
+          "github.searchRepositories",
+          "github.searchCode"
+        ],
+        "evidence": "0.1.3 on Render · Relay. Repository and code searches returned matches in the expected repository."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "github.createBranch",
+          "github.commitFile",
+          "github.commitFiles",
+          "github.getFileContents",
+          "github.listTree"
+        ],
+        "evidence": "0.1.3 on Render · Relay. Two commits wrote three files to a disposable branch. The file contents and all three paths matched. The relay forwarded tree paths and types."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "github.openPR",
+          "github.listPRs",
+          "github.reviewPR",
+          "github.updateIssue"
+        ],
+        "evidence": "0.1.3 on Render · Relay. The draft pull request appeared in the branch listing. GitHub recorded a comment-only review. A separate read confirmed the issue body and closed state."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "notion.listUsers"
+        ],
+        "evidence": "0.1.2 on Render · Connector. A single directory row returned a user ID and type. Names and email addresses were excluded."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "notion.queryDatabase",
+          "notion.updateProperties",
+          "notion.queryDataSource"
+        ],
+        "evidence": "0.1.2 on Render · Connector. A title filter selected one scratch page. A data source query returned its updated property."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "notion.createComment",
+          "notion.listComments"
+        ],
+        "evidence": "0.1.2 on Render · Connector. The comment on a private page appeared in the discussion with the same ID and text."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.listLabels"
+        ],
+        "evidence": "0.1.2 on Render · Connector. The connector returned the INBOX and SENT system labels. This check covered two labels and did not read any messages."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "sanity.createDocument",
+          "sanity.getDocument",
+          "sanity.query"
+        ],
+        "evidence": "0.1.2 on Render · Relay. A direct lookup and a GROQ query with the raw perspective returned the same unpublished draft by ID. The draft was deleted afterward."
       }
     ]
   }
