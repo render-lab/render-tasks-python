@@ -3360,7 +3360,7 @@
       "sourceDistribution": "@render-lab/tasks-slack",
       "pythonDistribution": "render-lab-tasks-slack",
       "pythonImport": "render_lab_tasks_slack",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "tasks": {
         "slack.addReaction": {
           "status": "implemented",
