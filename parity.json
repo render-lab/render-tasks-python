@@ -855,7 +855,7 @@
           "status": "implemented",
           "pythonExport": "answer",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "exa.awaitAgent": {
           "status": "implemented",
@@ -903,7 +903,7 @@
           "status": "implemented",
           "pythonExport": "get_contents",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "exa.listWebsetItems": {
           "status": "implemented",
@@ -915,7 +915,7 @@
           "status": "implemented",
           "pythonExport": "search",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "exa.startAgent": {
           "status": "implemented",
@@ -1504,7 +1504,7 @@
           "status": "implemented",
           "pythonExport": "draft_reply",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "gmail.forward": {
           "status": "implemented",
@@ -1516,7 +1516,7 @@
           "status": "implemented",
           "pythonExport": "get_full_thread",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "gmail.getMessage": {
           "status": "implemented",
@@ -1540,7 +1540,7 @@
           "status": "implemented",
           "pythonExport": "label_thread",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "gmail.listLabels": {
           "status": "implemented",
@@ -1558,7 +1558,7 @@
           "status": "implemented",
           "pythonExport": "search",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "gmail.send": {
           "status": "implemented",
@@ -2252,13 +2252,13 @@
           "status": "implemented",
           "pythonExport": "get_page",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "notion.listBlocks": {
           "status": "implemented",
           "pythonExport": "list_blocks",
           "contractTests": "tested-with-mock-transport",
-          "liveVerification": "not-run",
+          "liveVerification": "live",
           "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
         },
         "notion.listComments": {
@@ -2307,7 +2307,7 @@
           "status": "implemented",
           "pythonExport": "upsert_by_property",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "live"
         },
         "notion.upsertPage": {
           "status": "implemented",
@@ -4058,6 +4058,44 @@
           "render.deleteProject"
         ],
         "evidence": "Source d3f875d (tested from source). Render rejected deletion of a nonempty project. After service removal, project deletion succeeded. Both repeat deletes reported the resource already missing."
+      },
+      {
+        "kind": "live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "exa.search",
+          "exa.getContents",
+          "exa.answer"
+        ],
+        "evidence": "Exa 0.1.2 ran on the local Render CLI. A bounded search found the Render Workflows docs, content retrieval returned 1,400 characters and the answer included eight citations, including Render."
+      },
+      {
+        "kind": "live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "notion.upsertByProperty",
+          "notion.getPage",
+          "notion.listBlocks"
+        ],
+        "evidence": "Notion 0.1.2 used a local connector transport on a private database. Two upserts matched one page. Reading it confirmed the update and one copy of the paragraph. Block IDs and token authentication were outside this check."
+      },
+      {
+        "kind": "live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.search",
+          "gmail.getFullThread"
+        ],
+        "evidence": "Gmail 0.1.2 used a local connector transport to find a self-addressed draft and read its thread. The body contained the expected test text."
+      },
+      {
+        "kind": "live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "gmail.labelThread",
+          "gmail.draftReply"
+        ],
+        "evidence": "Gmail 0.1.2 used a local connector transport to add and remove a star on a single-message thread and save an unsent reply in that thread. No email was sent."
       }
     ]
   }
