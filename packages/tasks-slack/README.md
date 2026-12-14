@@ -65,8 +65,10 @@ a message. Webhook exceptions omit the credential-bearing URL.
 are available from `.tasks` with raw `*_impl` exports. They require
 `SLACK_BOT_TOKEN` or an injected `SlackDeps.web`. Await operations make one read
 per durable attempt and throw while the requested reaction/reply is absent.
-The upload port preserves the pinned TS `files.upload` endpoint; its current
-vendor availability remains a live-verification backlog item in both repos.
+
+Uploads require `files:write`. The client requests a signed URL with the UTF-8
+byte count, posts the bytes without the bot token, then calls
+`files.completeUploadExternal` for the target channel and optional thread.
 
 ## Webhook adapter
 

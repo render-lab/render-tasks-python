@@ -3436,9 +3436,9 @@
       },
       "sharedContract": {
         "path": "contracts/slack.json",
-        "sha256": "42770eb7b016494b9957f85451ffcd21a0c4c92480f294e8a116c40bf2bf074b"
+        "sha256": "1c67a7f23205692ae7fed977e4cb2338920b34eb7f166f2b716c5cfee60b1f50"
       },
-      "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
+      "typescriptCommit": "89d4460a6bb871afde5d22bb72ee1b0193e9c151"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",

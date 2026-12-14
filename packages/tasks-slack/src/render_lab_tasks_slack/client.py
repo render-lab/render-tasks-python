@@ -70,16 +70,18 @@ class SlackWebAPI:
         token = self.env.get("SLACK_BOT_TOKEN")
         if not token:
             raise ValueError("SLACK_BOT_TOKEN is required for Slack Web API tasks")
-        headers = {
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/x-www-form-urlencoded; charset=utf-8"
-            if form
-            else "application/json; charset=utf-8",
-        }
-        kwargs: dict[str, Any] = {"content": urlencode(body)} if form else {"json": body}
-        response = await self.http.post(
-            "https://slack.com/api/" + method, headers=headers, **kwargs
-        )
+        headers = {"Authorization": f"Bearer {token}"}
+        url = "https://slack.com/api/" + method
+        if method in {"chat.getPermalink", "conversations.history", "conversations.replies"}:
+            response = await self.http.get(url, headers=headers, params=body)
+        else:
+            headers["Content-Type"] = (
+                "application/x-www-form-urlencoded; charset=utf-8"
+                if form
+                else "application/json; charset=utf-8"
+            )
+            kwargs: dict[str, Any] = {"content": urlencode(body)} if form else {"json": body}
+            response = await self.http.post(url, headers=headers, **kwargs)
         if not response.is_success:
             raise RuntimeError(f"Slack API {method}: HTTP {response.status_code} {response.text}")
         data = response.json()
@@ -182,18 +184,34 @@ class SlackWebAPI:
         return {"permalink": raw["permalink"]}
 
     async def upload_file(self, input: t.UploadFileInput) -> t.UploadFileResult:
-        body = {
-            "channels": input["channel"],
-            "filename": input["filename"],
-            "content": input["content"],
-        }
+        content = input["content"].encode("utf-8")
+        ticket = await self._call(
+            "files.getUploadURLExternal",
+            {"filename": input["filename"], "length": len(content)},
+            form=True,
+        )
+        file_id = ticket.get("file_id")
+        url = ticket.get("upload_url")
+        if not file_id or not url or not url.startswith("https://"):
+            raise RuntimeError("Slack API returned incomplete upload details")
+        # The URL is signed. Keep the bot token off the byte transfer.
+        upload = await self.http.post(
+            url, content=content, headers={"Content-Type": "application/octet-stream"}
+        )
+        if not upload.is_success:
+            raise RuntimeError(f"Slack file upload HTTP {upload.status_code}")
+        item = {"id": file_id}
         if input.get("title"):
-            body["title"] = input["title"]
+            item["title"] = input["title"]
+        body: dict[str, Any] = {"channel_id": input["channel"], "files": [item]}
         if input.get("threadTs"):
             body["thread_ts"] = input["threadTs"]
-        raw = await self._call("files.upload", body, form=True)
-        file = raw.get("file") or {}
-        result: t.UploadFileResult = {"fileId": file.get("id", "")}
+        raw = await self._call("files.completeUploadExternal", body)
+        files = raw.get("files")
+        if not files or files[0].get("id") != file_id:
+            raise RuntimeError("Slack did not confirm the uploaded file")
+        file = files[0]
+        result: t.UploadFileResult = {"fileId": file_id}
         if "permalink" in file:
             result["permalink"] = file["permalink"]
         return result

@@ -107,6 +107,8 @@ async def test_shared_contract(case):
         assert normalized_url(str(got.url)) == normalized_url(want["url"])
         for key, value in want["headers"].items():
             assert got.headers.get(key) == value
+        if not want["headers"].get("authorization"):
+            assert "authorization" not in got.headers
         wanted_body = want.get("body")
         if (
             isinstance(wanted_body, list)
