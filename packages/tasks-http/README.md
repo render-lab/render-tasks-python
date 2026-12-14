@@ -45,7 +45,7 @@ responses populate `json`. `timeoutMs` and `intervalHintMs` remain TS compatibil
 hints: the default transport uses 30 seconds and the durable poll policy uses five
 seconds. Paginate follows Link headers for at most maxPages (default 10).
 Download decodes UTF-8 text then base64-encodes it; it is not a binary file API.
-Python rejects download output above 1 MiB. Signature verification is HMAC only;
+Downloads preserve binary response bytes and reject output above 1 MiB. Signature verification is HMAC only;
 the caller owns replay protection. URLs and pagination links must be trusted.
 
 Shared fixtures execute the actual pinned TS implementations and compare Python

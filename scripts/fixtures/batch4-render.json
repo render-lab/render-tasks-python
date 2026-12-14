@@ -15,7 +15,10 @@
           "repo": "https://git.invalid/repo",
           "serviceDetails": {
             "env": "python",
-            "startCommand": "uv run app.py"
+            "envSpecificDetails": {
+              "buildCommand": "uv sync",
+              "startCommand": "uv run app.py"
+            }
           }
         }
       }
@@ -164,7 +167,7 @@
       "error": "Deploy dep still in progress (build_in_progress)"
     },
     "expected": {
-      "error": "Deploy dep still in progress (created)",
+      "error": "Deploy dep still in progress (build_in_progress)",
       "retry": {
         "maxRetries": 120,
         "waitDurationMs": 15000,
@@ -203,7 +206,7 @@
       "error": "Deploy dep failed (build_failed)"
     },
     "expected": {
-      "error": "Deploy dep failed (created)",
+      "error": "Deploy dep failed (build_failed)",
       "retry": {
         "maxRetries": 120,
         "waitDurationMs": 15000,
@@ -546,7 +549,10 @@
             "repo": "https://git.invalid/repo",
             "serviceDetails": {
               "env": "python",
-              "startCommand": "uv run app.py"
+              "envSpecificDetails": {
+                "buildCommand": "uv sync",
+                "startCommand": "uv run app.py"
+              }
             }
           },
           "deployId": "dep"
@@ -830,7 +836,9 @@
       "type": "web_service",
       "runtime": "python",
       "startCommand": "uv run app.py",
-      "repo": "https://git.invalid/repo"
+      "repo": "https://git.invalid/repo",
+      "region": "ohio",
+      "buildCommand": "uv sync"
     },
     "responses": [
       {
@@ -845,7 +853,10 @@
             "repo": "https://git.invalid/repo",
             "serviceDetails": {
               "env": "python",
-              "startCommand": "uv run app.py"
+              "envSpecificDetails": {
+                "buildCommand": "uv sync",
+                "startCommand": "uv run app.py"
+              }
             }
           },
           "deployId": "dep"
@@ -900,7 +911,11 @@
             "repo": "https://git.invalid/repo",
             "serviceDetails": {
               "env": "python",
-              "startCommand": "uv run app.py"
+              "region": "ohio",
+              "envSpecificDetails": {
+                "buildCommand": "uv sync",
+                "startCommand": "uv run app.py"
+              }
             }
           }
         }
@@ -930,7 +945,10 @@
               "repo": "https://git.invalid/repo",
               "serviceDetails": {
                 "env": "python",
-                "startCommand": "uv run app.py"
+                "envSpecificDetails": {
+                  "buildCommand": "uv sync",
+                  "startCommand": "uv run app.py"
+                }
               }
             }
           }
@@ -1014,7 +1032,10 @@
               "repo": "https://git.invalid/repo",
               "serviceDetails": {
                 "env": "python",
-                "startCommand": "uv run app.py"
+                "envSpecificDetails": {
+                  "buildCommand": "uv sync",
+                  "startCommand": "uv run app.py"
+                }
               }
             }
           }
@@ -1073,7 +1094,9 @@
           "body": {
             "serviceDetails": {
               "env": "python",
-              "startCommand": "fixed"
+              "envSpecificDetails": {
+                "startCommand": "fixed"
+              }
             }
           }
         },
@@ -1112,7 +1135,10 @@
               "repo": "https://git.invalid/repo",
               "serviceDetails": {
                 "env": "python",
-                "startCommand": "uv run app.py"
+                "envSpecificDetails": {
+                  "buildCommand": "uv sync",
+                  "startCommand": "uv run app.py"
+                }
               }
             }
           }
@@ -1150,15 +1176,14 @@
           "url": null,
           "dashboardUrl": null
         },
-        "created": false,
         "deployId": "dep",
+        "created": false,
         "status": "live",
         "live": true
       },
       "retry": {
-        "maxRetries": 80,
-        "waitDurationMs": 15000,
-        "backoffScaling": 1
+        "maxRetries": 0,
+        "waitDurationMs": 0
       },
       "requests": [
         {
@@ -1211,7 +1236,10 @@
               "repo": "https://git.invalid/repo",
               "serviceDetails": {
                 "env": "python",
-                "startCommand": "uv run app.py"
+                "envSpecificDetails": {
+                  "buildCommand": "uv sync",
+                  "startCommand": "uv run app.py"
+                }
               }
             }
           }
@@ -1249,15 +1277,14 @@
           "url": null,
           "dashboardUrl": null
         },
-        "created": false,
         "deployId": "dep",
+        "created": false,
         "status": "build_failed",
         "live": false
       },
       "retry": {
-        "maxRetries": 80,
-        "waitDurationMs": 15000,
-        "backoffScaling": 1
+        "maxRetries": 0,
+        "waitDurationMs": 0
       },
       "requests": [
         {

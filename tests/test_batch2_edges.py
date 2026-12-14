@@ -266,3 +266,22 @@ def test_scrape_host_normalization(url, want):
     from render_lab_tasks_scrape.html import host
 
     assert host(url) == want
+
+
+@pytest.mark.parametrize("size", [0, 4, 1_048_576, 1_048_577])
+async def test_http_download_preserves_binary_bytes_and_enforces_limit(size):
+    import base64
+
+    from render_lab_tasks_http.client import Client
+
+    data = bytes([0, 1, 128, 255]) * (size // 4) + bytes(size % 4)
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=data))
+    async with httpx.AsyncClient(transport=transport) as http:
+        download = Client(http).download
+        if size > 1_048_576:
+            with pytest.raises(ValueError):
+                await download({"url": "https://x/binary"})
+        else:
+            result = await download({"url": "https://x/binary"})
+            assert result["bytes"] == size
+            assert base64.b64decode(result["base64"]) == data

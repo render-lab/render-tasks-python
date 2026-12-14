@@ -15,6 +15,8 @@ Do not infer live verification from unit tests or an in-process fake context.
 | Two-pack composition | Passed | Passed | Completed with separate child runs | Not run |
 | LLM classify/summarize/extractStrict | Passed | Passed | Classify and summarize ran as children | OpenAI gpt-4o-mini passed on Render |
 | Issue triage | Passed | Passed | Dry run completed with one real issue | GitHub + OpenAI hosted dry run passed |
+| HTTP, Postgres and Key Value (13 operations) | Passed | Passed | See run log | Passed on Render |
+| Render control plane (6 operations) | Passed | Passed | Real services | Hosted runner pending |
 
 ## Recording verification
 
@@ -39,6 +41,53 @@ Set each task’s `liveVerification` to its strongest result (`hosted-live`,
 `live`, or `not-run` for no real service evidence). Run
 `uv run pytest tests/test_verification.py tests/test_registration.py`.
 After commit, refresh the TypeScript website with `sync:python` at that SHA.
+
+## Infrastructure checks on December 14, 2026
+
+Render Workflows ran 13 operations against disposable resources in the playground.
+We tested Postgres and Key Value 0.1.2 at `668176d`. HTTP ran at `d3f875d` after
+fixing binary corruption. The local Render CLI ran six control plane operations
+with the native service fix at `d3f875d`. These two fixes were tested from source.
+The original download converted four bytes into eight and the original native
+service request received HTTP 400.
+
+- A query containing a space reached the endpoint intact. Two linked pages returned three items in order.
+- The four downloaded bytes matched the source, including two bytes invalid in UTF-8.
+- A 202 response triggered a retry. The next attempt matched the ready flag and HTTP 200.
+- A repeated migration did nothing. An upsert changed one row. A transaction committed both writes and a forced duplicate key rolled back the preceding update.
+- The value read back correctly and disappeared after expiry.
+- One of two contenders acquired the lock. The wrong token failed to release it. Reacquisition succeeded after expiry.
+- Repeating native Node provisioning reused the project, service and live deploy. Diagnostics returned that deploy and ten log lines.
+- Render rejected deletion of a nonempty project. After service removal, project deletion succeeded. Both repeat deletes reported the resource already missing.
+
+We removed the test services, projects, database, Key Value instance and workflow
+connection variables. The table shows one successful run per operation. Delete
+IDs refer to the first successful deletion. The expected failures appear below.
+
+| Task | Runner | Run ID |
+| --- | --- | --- |
+| `http.download` | Render | `trn-08t4gdcfrf8mensj000af88mg` |
+| `http.paginate` | Render | `trn-08t4gdcfrf7tfd7bs73aabuh0` |
+| `http.poll` | Render | `trn-08t4gdcfrf9dfd7bs73aabuhg` |
+| `http.request` | Render | `trn-08t4gdcfrf6ngf9hg00as8mc0` |
+| `kv.expire` | Render | `trn-08t4gdcfrapsr2ptg00dn9pq0` |
+| `kv.get` | Render | `trn-08t4gdcfraqvgf9hg00as8m5g` |
+| `kv.lock` | Render | `trn-08t4gdcfrav4r2ptg00dn9prg` |
+| `kv.set` | Render | `trn-08t4gdcfrao4r2ptg00dn9pp0` |
+| `kv.unlock` | Render | `trn-08t4gdcfravvgf9hg00as8m8g` |
+| `postgres.migrate` | Render | `trn-08t4gdcfrap4r2ptg00dn9ppg` |
+| `postgres.query` | Render | `trn-08t4gdcfrb07gf9hg00as8m90` |
+| `postgres.transaction` | Render | `trn-08t4gdcfras7gf9hg00as8m6g` |
+| `postgres.upsert` | Render | `trn-08t4gdcfraqmensj000af88cg` |
+| `render.createProject` | Local CLI | `trn-dcfrdsfe8m84jnm2q59g` |
+| `render.deleteProject` | Local CLI | `trn-dcfrfrfe8m86nk91gpd0` |
+| `render.deleteResource` | Local CLI | `trn-dcfrfqve8m86nk91gpc0` |
+| `render.getDeployDiagnostics` | Local CLI | `trn-dcfrdtne8m84jnm2q5c0` |
+| `render.getService` | Local CLI | `trn-dcfrdtfe8m84jnm2q5bg` |
+| `render.provisionService` | Local CLI | `trn-dcfrchfe8m83k3ronapg` |
+
+- Expected failure of `postgres.transaction` in `trn-08t4gdcfrasvgf9hg00as8m70` after 4 attempts.
+- Expected failure of `render.deleteProject` in `trn-dcfrfo7e8m86nk91gpbg` after 4 attempts.
 
 ## Issue triage checks on December 14, 2026
 

@@ -1580,13 +1580,13 @@
       "sourceDistribution": "@render-lab/tasks-http",
       "pythonDistribution": "render-lab-tasks-http",
       "pythonImport": "render_lab_tasks_http",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "http.download": {
           "status": "implemented",
           "pythonExport": "download",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "http.graphql": {
           "status": "implemented",
@@ -1598,19 +1598,19 @@
           "status": "implemented",
           "pythonExport": "paginate",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "http.poll": {
           "status": "implemented",
           "pythonExport": "poll",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "http.request": {
           "status": "implemented",
           "pythonExport": "request",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "http.webhookVerify": {
           "status": "implemented",
@@ -1620,7 +1620,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "b0c640f11d865b2e009826fed512977f7bdaeccb"
     },
     {
       "sourceDistribution": "@render-lab/tasks-hubspot",
@@ -2566,7 +2567,7 @@
       "sourceDistribution": "@render-lab/tasks-render",
       "pythonDistribution": "render-lab-tasks-render",
       "pythonImport": "render_lab_tasks_render",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "render.awaitDeploy": {
           "status": "implemented",
@@ -2592,21 +2593,21 @@
           "status": "implemented",
           "pythonExport": "create_project",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.deleteProject": {
           "status": "implemented",
           "pythonExport": "delete_project",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.deleteResource": {
           "status": "implemented",
           "pythonExport": "delete_resource",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.ensureService": {
@@ -2620,14 +2621,14 @@
           "status": "implemented",
           "pythonExport": "get_deploy_diagnostics",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.getService": {
           "status": "implemented",
           "pythonExport": "get_service",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.provisionKeyValue": {
@@ -2648,7 +2649,7 @@
           "status": "implemented",
           "pythonExport": "provision_service",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "live",
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         },
         "render.resumeService": {
@@ -2681,7 +2682,7 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
+      "typescriptCommit": "b0c640f11d865b2e009826fed512977f7bdaeccb"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render-kv",
@@ -2699,13 +2700,13 @@
           "status": "implemented",
           "pythonExport": "expire",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "kv.get": {
           "status": "implemented",
           "pythonExport": "get",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "kv.incr": {
           "status": "implemented",
@@ -2729,19 +2730,19 @@
           "status": "implemented",
           "pythonExport": "lock",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "kv.set": {
           "status": "implemented",
           "pythonExport": "set",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         },
         "kv.unlock": {
           "status": "implemented",
           "pythonExport": "unlock",
           "contractTests": "passed-ts-fixtures",
-          "liveVerification": "not-run"
+          "liveVerification": "hosted-live"
         }
       },
       "registeredTaskCoverage": "complete"
@@ -2770,14 +2771,14 @@
           "status": "implemented",
           "pythonExport": "migrate",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.query": {
           "status": "implemented",
           "pythonExport": "query",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.searchVectors": {
@@ -2798,14 +2799,14 @@
           "status": "implemented",
           "pythonExport": "transaction",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.upsert": {
           "status": "implemented",
           "pythonExport": "upsert",
           "contractTests": "passed-with-documented-deviation",
-          "liveVerification": "not-run",
+          "liveVerification": "hosted-live",
           "deviation": "docs/adr/0012-postgres-native-placeholders.md"
         },
         "postgres.upsertVectors": {
@@ -3982,6 +3983,81 @@
           "slack.awaitReaction"
         ],
         "evidence": "Slack 0.1.3 ran locally through an authenticated Slack connector. We confirmed both messages and read back the reaction on the thread root. Bot authentication and hosted delivery remain untested."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "http.request",
+          "http.paginate"
+        ],
+        "evidence": "Source d3f875d (tested from source). A query containing a space reached the endpoint intact. Two linked pages returned three items in order."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "http.download"
+        ],
+        "evidence": "Source d3f875d (tested from source). The four downloaded bytes matched the source, including two bytes invalid in UTF-8."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "http.poll"
+        ],
+        "evidence": "Source d3f875d (tested from source). A 202 response triggered a retry. The next attempt matched the ready flag and HTTP 200."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "postgres.migrate",
+          "postgres.upsert",
+          "postgres.query",
+          "postgres.transaction"
+        ],
+        "evidence": "Source 668176d. A repeated migration did nothing. An upsert changed one row. A transaction committed both writes and a forced duplicate key rolled back the preceding update."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "kv.set",
+          "kv.get",
+          "kv.expire"
+        ],
+        "evidence": "Source 668176d. The value read back correctly and disappeared after expiry."
+      },
+      {
+        "kind": "hosted-live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "kv.lock",
+          "kv.unlock"
+        ],
+        "evidence": "Source 668176d. One of two contenders acquired the lock. The wrong token failed to release it. Reacquisition succeeded after expiry."
+      },
+      {
+        "kind": "live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "render.createProject",
+          "render.provisionService",
+          "render.getService",
+          "render.getDeployDiagnostics"
+        ],
+        "evidence": "Source d3f875d (tested from source). Repeating native Node provisioning reused the project, service and live deploy. Diagnostics returned that deploy and ten log lines."
+      },
+      {
+        "kind": "live",
+        "recordedAt": "2026-12-14",
+        "tasks": [
+          "render.deleteResource",
+          "render.deleteProject"
+        ],
+        "evidence": "Source d3f875d (tested from source). Render rejected deletion of a nonempty project. After service removal, project deletion succeeded. Both repeat deletes reported the resource already missing."
       }
     ]
   }

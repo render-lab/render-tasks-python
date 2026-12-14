@@ -189,7 +189,7 @@ class Client:
 
     async def download(self, input: t.DownloadInput) -> t.DownloadResult:
         response = await self._fetch(input)
-        data = response.text.encode("utf-8")
+        data = response.content
         assert_byte_limit("http.download content", data, MAX_INLINE_MEDIA_BYTES)
         return {
             "url": input["url"],
