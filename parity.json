@@ -3360,7 +3360,7 @@
       "sourceDistribution": "@render-lab/tasks-slack",
       "pythonDistribution": "render-lab-tasks-slack",
       "pythonImport": "render_lab_tasks_slack",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "tasks": {
         "slack.addReaction": {
           "status": "implemented",
@@ -3436,9 +3436,9 @@
       },
       "sharedContract": {
         "path": "contracts/slack.json",
-        "sha256": "1c67a7f23205692ae7fed977e4cb2338920b34eb7f166f2b716c5cfee60b1f50"
+        "sha256": "c21aa67dfbe7dec430413d2a6d25b0d88de81aa868a845ca686eb5bf531ac132"
       },
-      "typescriptCommit": "89d4460a6bb871afde5d22bb72ee1b0193e9c151"
+      "typescriptCommit": "464c1b246ef7fccb2a35e4dae517f76173f301d3"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",
