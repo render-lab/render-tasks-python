@@ -72,7 +72,12 @@ class SlackWebAPI:
             raise ValueError("SLACK_BOT_TOKEN is required for Slack Web API tasks")
         headers = {"Authorization": f"Bearer {token}"}
         url = "https://slack.com/api/" + method
-        if method in {"chat.getPermalink", "conversations.history", "conversations.replies"}:
+        if method in {
+            "chat.getPermalink",
+            "conversations.history",
+            "conversations.replies",
+            "reactions.get",
+        }:
             response = await self.http.get(url, headers=headers, params=body)
         else:
             headers["Content-Type"] = (
