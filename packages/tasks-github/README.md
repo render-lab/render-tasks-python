@@ -89,3 +89,10 @@ verified event and returns `{"task": "namespace.task", "args": [event]}` or `Non
 The signing credential `GITHUB_WEBHOOK_SECRET` is read inside verification unless
 provided explicitly. Importing this module does not register tasks. Signature
 checks use the raw body; live delivery remains in the testing backlog.
+
+## Merge checks
+
+`github.mergeWhenGreen` waits for at least one check run or commit status. It reads
+all check pages and sends the checked head SHA with the merge. A changed head
+requires a fresh check. Keep branch protection enabled for required reviews and
+checks that have yet to start.

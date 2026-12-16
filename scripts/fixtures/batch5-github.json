@@ -164,7 +164,8 @@
               "status": "completed",
               "conclusion": "success"
             }
-          ]
+          ],
+          "total_count": 1
         }
       },
       {
@@ -203,7 +204,7 @@
           }
         },
         {
-          "url": "https://api.github.com/repos/org/repo/commits/head/check-runs?per_page=100",
+          "url": "https://api.github.com/repos/org/repo/commits/head/check-runs?page=1&per_page=100",
           "method": "GET",
           "headers": {
             "accept": "application/vnd.github.v3+json",
@@ -227,7 +228,8 @@
             "content-type": "application/json; charset=utf-8"
           },
           "body": {
-            "merge_method": "merge"
+            "merge_method": "merge",
+            "sha": "head"
           }
         }
       ],
@@ -266,7 +268,8 @@
               "status": "in_progress",
               "conclusion": null
             }
-          ]
+          ],
+          "total_count": 1
         }
       },
       {
@@ -294,7 +297,7 @@
           }
         },
         {
-          "url": "https://api.github.com/repos/org/repo/commits/head/check-runs?per_page=100",
+          "url": "https://api.github.com/repos/org/repo/commits/head/check-runs?page=1&per_page=100",
           "method": "GET",
           "headers": {
             "accept": "application/vnd.github.v3+json",
