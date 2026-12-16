@@ -87,3 +87,11 @@ Structured output uses forced tools; OpenAI-compatible calls use a non-streaming
 request so Gemini tool calls survive its different finish-reason behavior.
 Google embeddings use Google credentials, fixing the TS adapter's accidental
 OpenAI-key selection (tracked as a deliberate difference in ADR-0019).
+
+## Strict extraction
+
+`llm.extractStrict` sends a tool schema to the provider and checks the returned
+object locally against JSON Schema Draft 7. A missing required field, a wrong
+type, or a disallowed extra property fails the task. Use self-contained schemas.
+The validator does not fetch remote references or enforce optional format annotations.
+Validate business rules separately.
