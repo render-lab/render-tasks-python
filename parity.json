@@ -1216,7 +1216,7 @@
       "sourceDistribution": "@render-lab/tasks-github",
       "pythonDistribution": "render-lab-tasks-github",
       "pythonImport": "render_lab_tasks_github",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "tasks": {
         "github.applyLabels": {
           "status": "implemented",
@@ -1393,7 +1393,7 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "typescriptCommit": "0e7453d7c070111b78ff2cd7a973e22a1383858b"
+      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gitlab",
@@ -1475,7 +1475,7 @@
       "sourceDistribution": "@render-lab/tasks-gmail",
       "pythonDistribution": "render-lab-tasks-gmail",
       "pythonImport": "render_lab_tasks_gmail",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "gmail.archive": {
           "status": "implemented",
@@ -1576,7 +1576,7 @@
       },
       "releaseStatus": "unpublished",
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "0e7453d7c070111b78ff2cd7a973e22a1383858b"
+      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
     },
     {
       "sourceDistribution": "@render-lab/tasks-http",
@@ -2120,7 +2120,7 @@
       "sourceDistribution": "@render-lab/tasks-llm",
       "pythonDistribution": "render-lab-tasks-llm",
       "pythonImport": "render_lab_tasks_llm",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "tasks": {
         "llm.chat": {
           "status": "implemented",
@@ -2219,13 +2219,13 @@
       "deviation": "docs/adr/0019-complete-llm-provider-contract.md",
       "publishedVersion": "0.1.1",
       "releaseStatus": "published",
-      "typescriptCommit": "0e7453d7c070111b78ff2cd7a973e22a1383858b"
+      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
     },
     {
       "sourceDistribution": "@render-lab/tasks-notion",
       "pythonDistribution": "render-lab-tasks-notion",
       "pythonImport": "render_lab_tasks_notion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "notion.appendBlock": {
           "status": "implemented",
@@ -2570,7 +2570,7 @@
       "sourceDistribution": "@render-lab/tasks-render",
       "pythonDistribution": "render-lab-tasks-render",
       "pythonImport": "render_lab_tasks_render",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "tasks": {
         "render.awaitDeploy": {
           "status": "implemented",
@@ -2685,7 +2685,7 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "0e7453d7c070111b78ff2cd7a973e22a1383858b"
+      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render-kv",
@@ -2754,7 +2754,7 @@
       "sourceDistribution": "@render-lab/tasks-render-postgres",
       "pythonDistribution": "render-lab-tasks-render-postgres",
       "pythonImport": "render_lab_tasks_render_postgres",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "tasks": {
         "postgres.deleteVectors": {
           "status": "implemented",
@@ -2821,7 +2821,7 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "0e7453d7c070111b78ff2cd7a973e22a1383858b"
+      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
     },
     {
       "sourceDistribution": "@render-lab/tasks-replicate",
@@ -3364,7 +3364,7 @@
       "sourceDistribution": "@render-lab/tasks-slack",
       "pythonDistribution": "render-lab-tasks-slack",
       "pythonImport": "render_lab_tasks_slack",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "tasks": {
         "slack.addReaction": {
           "status": "implemented",
@@ -3442,7 +3442,7 @@
         "path": "contracts/slack.json",
         "sha256": "ff50b323dbabd62af83de5f4c388af06b9d38024e9f809e53225f8e6909bceed"
       },
-      "typescriptCommit": "0e7453d7c070111b78ff2cd7a973e22a1383858b"
+      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",
