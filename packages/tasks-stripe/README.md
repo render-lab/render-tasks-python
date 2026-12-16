@@ -9,6 +9,8 @@
 
 - `stripe.retryCharge`, `stripe.dunningStep`, `stripe.createPaymentIntent`, `stripe.createCheckoutSession` — These operations can initiate a payment or retry a charge. Use Stripe test mode and test customers. Check the payment status before retrying.
 - `stripe.refund`, `stripe.cancelSubscription` — Refunds move money and cancellation can end customer access. Check the account, amount and target ID in Stripe test mode first.
+- `stripe.createInvoice` — With autoAdvance enabled, Stripe can finalize an invoice and attempt collection. Use a test customer in Stripe test mode and set autoAdvance to false.
+- `stripe.createCustomer` — Use Stripe test mode and synthetic contact details. Check for an existing customer before retrying.
 <!-- verification:end -->
 
 Install `render-lab-tasks-stripe`. Import wrapped tasks and raw `*_impl` functions

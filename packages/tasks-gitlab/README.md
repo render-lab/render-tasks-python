@@ -8,6 +8,7 @@
 **Before running these operations**
 
 - `gitlab.mergeWhenGreen`, `gitlab.triggerPipeline` — A merge or pipeline can deploy code. Check the project and target ref in a test environment.
+- `gitlab.comment`, `gitlab.createIssue`, `gitlab.createMergeRequest` — Check project visibility and mentions before posting. Use a test project to avoid notifying real collaborators.
 <!-- verification:end -->
 
 Python port of all 10 registered tasks in the pinned TypeScript pack at

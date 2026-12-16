@@ -73,14 +73,9 @@ def generated() -> dict[Path, str]:
         lines = [f"> **Experimental · {level} · Python**", f"> {summary}"]
         if "note" in notice:
             lines.append(f"> {notice['note']}")
-        lines.extend(
-            [
-                f"> Pin an exact version. [See results]({SITE}/tasks/{slug}/#verification)",
-                "",
-                "**Before running these operations**",
-                "",
-            ]
-        )
+        lines.append(f"> Pin an exact version. [See results]({SITE}/tasks/{slug}/#verification)")
+        if notice["warnings"]:
+            lines.extend(["", "**Before running these operations**", ""])
         seen: set[str] = set()
         for warning in notice["warnings"]:
             tasks = warning["tasks"]

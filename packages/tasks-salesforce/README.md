@@ -8,6 +8,7 @@
 **Before running these operations**
 
 - `salesforce.deleteRecord`, `salesforce.submitBulkIngest`, `salesforce.updateRecord`, `salesforce.upsertRecord` — Bulk ingestion can change or delete customer records. Use a sandbox, export the affected records and verify matching IDs and row counts.
+- `salesforce.submitBulkQuery`, `salesforce.getBulkResults` — Bulk results may include archived or deleted customer data. Query only the fields you need, use sandbox records and restrict access to exported files.
 <!-- verification:end -->
 
 Python port of all 12 registered tasks in the pinned TypeScript pack at
