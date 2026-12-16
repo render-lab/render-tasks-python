@@ -2,7 +2,7 @@ from render import TaskContext
 
 from ._app import app
 from .client import Deps, dependencies
-from .retry import NOTION_RETRY
+from .retry import NOTION_NO_RETRY
 from .types import AppendBlockInput, AppendBlockResult
 
 
@@ -13,6 +13,6 @@ async def append_block_impl(
         return await resolved.notion.append_block(input)
 
 
-@app.task(name="notion.appendBlock", retry=NOTION_RETRY)
+@app.task(name="notion.appendBlock", retry=NOTION_NO_RETRY)
 async def append_block(ctx: TaskContext, input: AppendBlockInput) -> AppendBlockResult:
     return await append_block_impl(ctx, input)

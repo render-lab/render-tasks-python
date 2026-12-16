@@ -2,7 +2,7 @@ from render import TaskContext
 
 from ._app import app
 from .client import Deps, dependencies
-from .retry import GMAIL_RETRY
+from .retry import GMAIL_NO_RETRY
 from .types import ReplyInput, ThreadReplyResult
 
 
@@ -13,6 +13,6 @@ async def reply_impl(
         return await resolved.gmail.reply(input)
 
 
-@app.task(name="gmail.reply", retry=GMAIL_RETRY)
+@app.task(name="gmail.reply", retry=GMAIL_NO_RETRY)
 async def reply(ctx: TaskContext, input: ReplyInput) -> ThreadReplyResult:
     return await reply_impl(ctx, input)

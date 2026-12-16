@@ -3,7 +3,7 @@ from render import TaskContext
 from ._app import app
 from .client import SlackDeps, slack_dependencies
 from .render import render_blocks
-from .retry import SLACK_RETRY
+from .retry import SLACK_NO_RETRY
 from .types import PostMessageInput, PostMessageResult, WebhookPayload, WebMessageInput
 
 
@@ -35,6 +35,6 @@ async def post_message_impl(
         return result
 
 
-@app.task(name="slack.postMessage", retry=SLACK_RETRY)
+@app.task(name="slack.postMessage", retry=SLACK_NO_RETRY)
 async def post_message(ctx: TaskContext, input: PostMessageInput) -> PostMessageResult:
     return await post_message_impl(ctx, input)

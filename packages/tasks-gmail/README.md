@@ -61,11 +61,17 @@ getFullThread defaults to 20 messages and 20,000 UTF-16 units per body; Python d
 a split surrogate pair rather than returning invalid Unicode and rejects invalid
 limits. `list_labels_impl(ctx, *, deps=...)` and wrapped `list_labels(ctx)` take no
 input, matching the TS operation. awaitReply checks one page of ten messages per
-attempt; it does not independently verify sender identity. Send/draft/forward
-retain retries and may duplicate mail after an ambiguous response. Use test mailboxes.
+attempt; it does not independently verify sender identity. Draft creation
+retains retries and can duplicate drafts after an ambiguous response. Use test mailboxes.
 
 Shared fixtures execute the actual pinned TS implementations and compare Python
 outputs and requests. Sanity's SDK calls are translated into separately asserted
 REST requests. These are hermetic checks, not real account or hosted verification.
 See [the testing backlog](https://github.com/render-lab/render-tasks-python/issues/1)
 and the root verification tracker. Licensed under MIT.
+
+## Uncertain delivery
+
+`gmail.send`, `gmail.reply`, `gmail.forward` run with automatic task retries disabled.
+A timeout can occur after the provider accepts a write. Check the destination
+before retrying manually or replaying a parent workflow.

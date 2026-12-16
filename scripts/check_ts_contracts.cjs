@@ -23,7 +23,7 @@ if (!fixtures.length) throw Error('No matching fixtures');
 (async()=>{
  for (const fixture of fixtures) {
   const policies={}, calls=[], sdkCalls=[], responses=structuredClone(fixture.responses || []), sdk=structuredClone(fixture.sdk || []), cache=new Map();
-  const env = {...fixtures[0].environment, ...(fixture.environment || {})};
+  const env = {...allFixtures[0].environment, ...(fixture.environment || {})};
   async function fetch(url,init={}) {
    const res = responses.shift(); if (!res) throw Error('Unexpected TS request '+url);
    const headers=batch==='batch1'?Object.fromEntries(Object.entries(init.headers||{}).map(([k,v])=>[k.toLowerCase(),v])):Object.fromEntries(new Headers(init.headers||{}).entries());
@@ -54,6 +54,7 @@ if (!fixtures.length) throw Error('No matching fixtures');
   }
   function proxy(parts=[]) {
    return new Proxy(function(){},{get:(_,key)=>key==='then'?undefined:proxy([...parts,key]),apply:(_,self,args)=>{
+    if(fixture.task==='postgres.migrate' && parts.join('.')==='withMigrationLock')return args[0](proxy());
     const item=sdk.shift(); const name=parts.join('.'); if(!item || item.method!==name)throw Error('Unexpected SDK call '+name+' expected '+item?.method);
     sdkCalls.push({method:name,args:fixture.agentTools?JSON.parse(JSON.stringify(args)):args});if(item.error){const error=new Error(item.error.message);Object.assign(error,item.error);throw error;}if(name==='connect' && fixture.task.startsWith('e2b.'))return Promise.resolve(proxy(['sandbox']));if(name==='patch')return proxy(['patch']);if(name.startsWith('list') && fixture.task.startsWith('langsmith.'))return (async function*(){yield* item.result;})();return Promise.resolve(hydrate(item.result));
    }});
@@ -67,6 +68,7 @@ if (!fixtures.length) throw Error('No matching fixtures');
    function requireLocal(name) {
     if(fixture.agent && name==='@render-lab/tasks-llm')return {DEFAULT_MODEL:'anthropic/claude-opus-4-8',extractJson:load(path.join(source,'packages/tasks-llm/src/json.ts')).extractJson,completeImpl:async(ctx,input)=>proxy(['complete'])(input)};
 
+    if(fixture.llm && name==='ajv')return require(path.resolve(source,'packages/tasks-llm/node_modules/ajv'));
     if(fixture.llm && name==='./chat.js')return {DEFAULT_MODEL:'anthropic/claude-opus-4-8',defaultDeps:{chat:proxy(['chat']),structured:proxy(['structured'])},structured:proxy(['structured'])};
     if(fixture.llm && name==='./embedding.js')return {DEFAULT_EMBED_MODEL:'openai/text-embedding-3-small',defaultEmbedDeps:{embed:proxy(['embed'])}};
 

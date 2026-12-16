@@ -2184,9 +2184,9 @@
         "messageId": "send1"
       },
       "retry": {
-        "maxRetries": 3,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {
@@ -2278,9 +2278,9 @@
         "threadId": "thread1"
       },
       "retry": {
-        "maxRetries": 3,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {
@@ -2382,9 +2382,9 @@
         "threadId": "thread2"
       },
       "retry": {
-        "maxRetries": 3,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {

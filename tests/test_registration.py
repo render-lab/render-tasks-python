@@ -24,13 +24,13 @@ def test_combined_registration_and_retry_contract():
     for name, retries in [
         ("github.listNewIssues", 3),
         ("github.applyLabels", 3),
-        ("slack.postMessage", 4),
+        ("slack.postMessage", 0),
     ]:
         task = app._registry.get_task(name)
         assert list(inspect.signature(task.func).parameters) == ["ctx", "input"]
         assert task.options.retry.max_retries == retries
         assert task.options.retry.wait_duration_ms == 1000
-        assert task.options.retry.backoff_scaling == 2
+        assert task.options.retry.backoff_scaling == (2 if retries else 1)
 
 
 def test_duplicate_pack_is_rejected():
@@ -93,3 +93,21 @@ def test_side_effecting_parents_have_no_automatic_retries():
     assert agent._registry.get_task("agent.loop").options.retry.max_retries == 0
     assert control._registry.get_task("render.provisionService").options.retry.max_retries == 0
     assert control._registry.get_task("render.awaitDeploy").options.retry.max_retries > 0
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "gmail.send",
+        "gmail.reply",
+        "gmail.forward",
+        "slack.postMessage",
+        "slack.uploadFile",
+        "notion.appendBlock",
+        "render.triggerDeploy",
+    ],
+)
+def test_uncertain_writes_do_not_retry(name):
+    pack = name.split(".")[0]
+    tasks = importlib.import_module(f"render_lab_tasks_{pack}.tasks")
+    assert tasks.app._registry.get_task(name).options.retry.max_retries == 0
