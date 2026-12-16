@@ -1,5 +1,15 @@
 # render-lab-tasks-llm
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 13/13 operations passed live checks, 13 on Render. Latest 2026-12-14. Results may predate this release.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/llm/#verification)
+
+**Before running these operations**
+
+- `llm.chat`, `llm.classify`, `llm.complete`, `llm.embed`, `llm.extract`, `llm.extractStrict`, `llm.moderate`, `llm.rerank`, `llm.summarize`, `llm.translate` — Provider calls can incur charges and send inputs outside your service. Remove private data and set a spending limit.
+<!-- verification:end -->
+
 Provider-agnostic LLM tasks for Render Workflows. Version 0.1.1 implements all
 13 registered tasks. Version 0.1.0 contained only classification and summarization.
 

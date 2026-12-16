@@ -1,5 +1,15 @@
 # render-lab-tasks-langsmith
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/langsmith/#verification)
+
+**Before running these operations**
+
+- `langsmith.upsertExamples`, `langsmith.logExperimentRuns`, `langsmith.startReview` — Datasets and traces can contain private inputs. Remove customer data and verify the destination workspace.
+<!-- verification:end -->
+
 Unreleased Python port: **12 registered tasks** from
 [render-lab/render-tasks](https://github.com/render-lab/render-tasks/tree/45f9c2d44bd28e01ae9813e0d2ff56ee6c533816/packages/tasks-langsmith).
 Python 3.12+, Render SDK 1.0.1. Requires core 0.1.1 or later.

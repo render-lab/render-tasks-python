@@ -1,5 +1,15 @@
 # render-lab-tasks-pagerduty
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 9 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/pagerduty/#verification)
+
+**Before running these operations**
+
+- `pagerduty.trigger`, `pagerduty.acknowledge`, `pagerduty.assignIncident`, `pagerduty.resolve`, `pagerduty.snooze` — These actions can page responders or silence alerts. Use a test service and verify the incident and escalation policy.
+<!-- verification:end -->
+
 Python port of all 9 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

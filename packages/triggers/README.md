@@ -1,5 +1,11 @@
 # render-lab-triggers
 
+<!-- verification:start -->
+> **Experimental · Supporting package**
+> This library registers no tasks. Pin a version. APIs can change.
+> [How task packs are tested](https://render-tasks-website.onrender.com/status/#verification)
+<!-- verification:end -->
+
 Registration-free HTTP, webhook, and cron dispatch to a separate Render Workflow.
 
 ```python

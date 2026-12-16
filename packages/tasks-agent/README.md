@@ -1,5 +1,15 @@
 # Agent tasks for Python
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 8 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/agent/#verification)
+
+**Before running these operations**
+
+- `agent.loop`, `agent.runTool`, `agent.step` — A tool can write data or spend money. Allow only the tools the workflow needs and limit the number of steps.
+<!-- verification:end -->
+
 Eight registered tasks cover planning, single decisions, loops, reflection,
 routing, history compression, named tools, and injected KV memory.
 Import the tasks and `app` from `render_lab_tasks_agent.tasks`.

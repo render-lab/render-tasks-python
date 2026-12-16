@@ -1,5 +1,16 @@
 # render-lab-tasks-shopify
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/shopify/#verification)
+
+**Before running these operations**
+
+- `shopify.cancelOrder`, `shopify.fulfillOrder`, `shopify.refundOrder` — These actions can issue refunds or start fulfillment. Use a development store, test orders and a test payment method. Check order history before retrying.
+- `shopify.createProduct`, `shopify.updateProduct`, `shopify.updateInventory` — Product and stock changes can affect the storefront. Test in a development store and check the variant and location.
+<!-- verification:end -->
+
 Unreleased Python port: **12 registered tasks** from
 [render-lab/render-tasks](https://github.com/render-lab/render-tasks/tree/45f9c2d44bd28e01ae9813e0d2ff56ee6c533816/packages/tasks-shopify).
 Python 3.12+, Render SDK 1.0.1. Requires core 0.1.1 or later.

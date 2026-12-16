@@ -1,5 +1,16 @@
 # render-lab-tasks-gitlab
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 10 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/gitlab/#verification)
+
+**Before running these operations**
+
+- `gitlab.mergeWhenGreen`, `gitlab.triggerPipeline` — A merge or pipeline can deploy code. Check the project and target ref in a test environment.
+- `gitlab.comment`, `gitlab.createIssue`, `gitlab.createMergeRequest` — Check project visibility and mentions before posting. Use a test project to avoid notifying real collaborators.
+<!-- verification:end -->
+
 Python port of all 10 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

@@ -1,5 +1,15 @@
 # render-lab-tasks-snowflake
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 9 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/snowflake/#verification)
+
+**Before running these operations**
+
+- `snowflake.execute`, `snowflake.executeMany`, `snowflake.insertRows`, `snowflake.query`, `snowflake.submitStatement` — SQL can modify data and consume warehouse credits. Use a restricted role and a test schema with a statement timeout.
+<!-- verification:end -->
+
 Nine SQL API tasks: query, execute, insertRows, executeMany, submitStatement,
 getStatementStatus, awaitStatement, getStatementResults, and cancelStatement.
 Import `render_lab_tasks_snowflake.tasks` for explicit registration. Raw operations

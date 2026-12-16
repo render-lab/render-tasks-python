@@ -1,5 +1,11 @@
 # render-lab-tasks-core
 
+<!-- verification:start -->
+> **Experimental · Supporting package**
+> This library registers no tasks. Pin a version. APIs can change.
+> [How task packs are tested](https://render-tasks-website.onrender.com/status/#verification)
+<!-- verification:end -->
+
 Shared mechanisms for Python 3.12+. Version 0.1.1 extends the original 0.1.0 HTTP/polling subset.
 
 ```sh

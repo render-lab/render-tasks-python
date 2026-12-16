@@ -1,5 +1,15 @@
 # render-lab-tasks-http
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 6/6 operations passed live checks, 6 on Render. Latest 2026-12-14. Results may predate this release.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/http/#verification)
+
+**Before running these operations**
+
+- `http.request`, `http.graphql`, `http.paginate`, `http.poll`, `http.download` — Use trusted destinations and restrict where credentials can be sent. Check whether a write succeeded before retrying it.
+<!-- verification:end -->
+
 Python port of all 6 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

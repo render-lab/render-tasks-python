@@ -1,5 +1,16 @@
 # render-lab-tasks-pinecone
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/pinecone/#verification)
+
+**Before running these operations**
+
+- `pinecone.deleteIndex`, `pinecone.deleteNamespace`, `pinecone.deleteVectors` — Deletion can remove many vectors at once. Check the exact index, namespace and filters against a backup.
+- `pinecone.provisionIndex`, `pinecone.startImport`, `pinecone.upsertVectors` — Index creation and imports can incur costs or replace vectors. Test a small batch in an isolated index.
+<!-- verification:end -->
+
 Twelve tasks for index provisioning, namespaces, vectors, search, and bulk imports.
 Import `render_lab_tasks_pinecone.tasks` for registration; each operation exports
 an injectable async `*_impl(ctx, input, *, deps=...)` alongside the wrapped task.

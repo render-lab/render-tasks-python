@@ -1,5 +1,15 @@
 # render-lab-tasks-figma
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 8 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/figma/#verification)
+
+**Before running these operations**
+
+- `figma.postComment` — Comments can notify collaborators. Use a private test file and check mentions.
+<!-- verification:end -->
+
 Python port of all 8 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

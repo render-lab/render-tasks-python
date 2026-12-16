@@ -1,5 +1,16 @@
 # Notion tasks for Python
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 15/15 operations passed live checks, 15 on Render. Latest 2026-12-14. Results may predate this release.
+> Hosted checks used a connector. Direct Notion authentication remains unverified. Check access to each page.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/notion/#verification)
+
+**Before running these operations**
+
+- `notion.appendBlock`, `notion.archivePage`, `notion.createComment`, `notion.createDatabase`, `notion.updateProperties`, `notion.upsertByProperty`, `notion.upsertPage` — Writes can change shared pages or notify collaborators. Test on a private page and check for an existing write before retrying.
+<!-- verification:end -->
+
 Install `render-lab-tasks-notion` and import the tasks and `app` from
 `render_lab_tasks_notion.tasks`. Raw `*_impl` functions take injectable
 `Deps(notion=...)`. The package root and Markdown helpers are registration-free.
@@ -9,8 +20,7 @@ Install `render-lab-tasks-notion` and import the tasks and `app` from
 ## Environment
 
 `NOTION_TOKEN` is read lazily. The adapter pins Notion API `2025-09-03` and performs
-one HTTP attempt. Durable task retries own backoff. No live workspace writes have
-been used for verification.
+one HTTP attempt. Durable task retries own backoff. Hosted writes used a private test page through a connector.
 
 Database operations resolve the first data source. Query and comment results carry
 continuation cursors; search and users collect up to their requested limit.

@@ -1,5 +1,16 @@
 # render-lab-tasks-gdrive
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 10 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/gdrive/#verification)
+
+**Before running these operations**
+
+- `gdrive.share`, `gdrive.move`, `gdrive.delete` — Moving, sharing or deleting files can change access for others. Check the file ID, destination and permissions with a test folder.
+- `gdrive.download`, `gdrive.export` — Use test files and restrict access to the destination. Downloaded files can contain private data.
+<!-- verification:end -->
+
 Python port of all 10 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

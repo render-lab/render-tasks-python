@@ -1,5 +1,17 @@
 # render-lab-tasks-exa
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 12/12 operations passed live checks, 12 on Render. Latest 2026-12-14. Results may predate this release.
+> Monitor creation and scheduling passed. Scheduled delivery remains unverified.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/exa/#verification)
+
+**Before running these operations**
+
+- `exa.startAgent`, `exa.createWebset`, `exa.createWebsetMonitor` — Research and scheduled searches can incur recurring charges. Limit results, check the schedule and remove test monitors.
+- `exa.deleteWebset` — Check the Webset ID and export any results you need before deletion.
+<!-- verification:end -->
+
 Unreleased Python port: **12 registered tasks** from
 [render-lab/render-tasks](https://github.com/render-lab/render-tasks/tree/45f9c2d44bd28e01ae9813e0d2ff56ee6c533816/packages/tasks-exa).
 Python 3.12+, Render SDK 1.0.1. Requires core 0.1.1 or later.

@@ -1,5 +1,15 @@
 # render-lab-tasks-contentful
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 11 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/contentful/#verification)
+
+**Before running these operations**
+
+- `contentful.publishAsset`, `contentful.publishEntry`, `contentful.unpublishEntry`, `contentful.deleteEntry` — These changes can affect a live site. Verify the space, environment and entry or asset ID in a sandbox first.
+<!-- verification:end -->
+
 Python port of all 11 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

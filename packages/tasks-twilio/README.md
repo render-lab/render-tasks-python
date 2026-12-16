@@ -1,5 +1,15 @@
 # render-lab-tasks-twilio
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 10 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/twilio/#verification)
+
+**Before running these operations**
+
+- `twilio.sendMessage`, `twilio.replyToConversation`, `twilio.startVerification` — Messages and verification requests can reach real phones and incur charges. Restrict tests to numbers you control and check delivery before retrying.
+<!-- verification:end -->
+
 Ten Twilio messaging, Conversations, Verify and webhook tasks. Import `.tasks`
 for wrapped tasks and raw injectable implementations. The package root is inert.
 

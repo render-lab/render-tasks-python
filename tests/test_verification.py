@@ -30,3 +30,9 @@ def test_verification_matches_parity() -> None:
             if kind == "hosted-live" or (kind == "live" and expected[name] == "not-run"):
                 expected[name] = kind
     assert tasks == expected
+
+
+def test_verification_notices_match_python_evidence() -> None:
+    from scripts.verification_readmes import update
+
+    assert not update(write=False), "Run python scripts/verification_readmes.py"

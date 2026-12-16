@@ -1,5 +1,19 @@
 # render-lab-tasks-github
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 26/26 operations passed live checks, 26 on Render. Latest 2026-12-14. Results may predate this release.
+> Checks used both direct authentication and a relay. Verify your token’s permissions for the target repository.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/github/#verification)
+
+**Before running these operations**
+
+- `github.deleteRepository`, `github.deleteBranch` — Check the repository owner, name and branch before deletion. Use a disposable repository and keep a backup.
+- `github.commitFile`, `github.commitFiles`, `github.mergeWhenGreen`, `github.dispatchWorkflow`, `github.updateRepository` — These actions can trigger deployments or change repository access. Check the target ref, permissions and required checks first.
+- `github.ensureOrganizationRepository` — Check the organization and set visibility explicitly before creating or reusing a repository. Use a private test repository.
+- `github.commentOnIssue`, `github.createIssue`, `github.openPR`, `github.reviewPR` — Comments and reviews can notify users and disclose private details. Check the repository visibility and mentions before posting.
+<!-- verification:end -->
+
 GitHub tasks for Render Workflows. Version 0.1.1 implements all 26 registered
 tasks and the registration-free webhook adapter. Version 0.1.0 contained only
 the original issue-list/label subset.
@@ -78,8 +92,7 @@ writes require the appropriate token permissions.
 to 3,500,000 bytes, and optionally checks the expected branch head. It creates
 blobs/tree/commit before updating the branch without forcing it. Branch creation
 and deletion handle already-existing/missing resources. `merge_when_green`
-performs one checks/status read per attempt before merging. No live repository
-writes or merges were used for this port.
+performs one checks/status read per attempt before merging. Hosted checks used disposable repositories for writes and merges.
 
 ## Webhook adapter
 

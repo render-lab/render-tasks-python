@@ -1,5 +1,11 @@
 # render-lab-test-utils
 
+<!-- verification:start -->
+> **Experimental · Supporting package**
+> This library registers no tasks. Pin a version. APIs can change.
+> [How task packs are tested](https://render-tasks-website.onrender.com/status/#verification)
+<!-- verification:end -->
+
 Registration-free test contexts for `render` 1.x (1.0.1 and later). No credentials or network.
 
 ```python

@@ -1,5 +1,16 @@
 # render-lab-tasks-sanity
 
+<!-- verification:start -->
+> **Experimental · Partially verified · Python**
+> 3/10 operations passed live checks, 3 on Render. Latest 2026-12-14. Results may predate this release.
+> Hosted checks used unpublished drafts. Verify your dataset permissions before editing published content.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/sanity/#verification)
+
+**Before running these operations**
+
+- `sanity.createDocument`, `sanity.deleteAsset`, `sanity.deleteByQuery`, `sanity.deleteDocument`, `sanity.mutate`, `sanity.patchDocument` — Mutations can affect published content. Use a test dataset and preview matching document IDs before deleting or updating data.
+<!-- verification:end -->
+
 Python port of all 10 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

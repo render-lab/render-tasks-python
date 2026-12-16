@@ -1,5 +1,15 @@
 # render-lab-tasks-discord
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 8 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/discord/#verification)
+
+**Before running these operations**
+
+- `discord.createThread`, `discord.createWebhookMessage`, `discord.editMessage`, `discord.postMessage` — Messages can ping real users. Use a private test channel and check mentions before posting.
+<!-- verification:end -->
+
 Python port of all 8 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

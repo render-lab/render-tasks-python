@@ -1,5 +1,18 @@
 # render-lab-tasks-gmail
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 16/16 operations passed live checks, 16 on Render. Latest 2026-12-14. Results may predate this release.
+> Hosted checks used a connector. Direct Gmail OAuth remains unverified.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/gmail/#verification)
+
+**Before running these operations**
+
+- `gmail.send`, `gmail.reply`, `gmail.forward` — Messages can reach real recipients. Test with your own address, check recipients and attachments, and inspect Sent before retrying an uncertain send.
+- `gmail.trash` — Check the message ID in a test mailbox before moving mail to Trash.
+- `gmail.getFullThread`, `gmail.getMessage`, `gmail.getThread` — Messages can contain personal data. Use a test mailbox and avoid copying sensitive message content into logs.
+<!-- verification:end -->
+
 Python port of all 16 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 
