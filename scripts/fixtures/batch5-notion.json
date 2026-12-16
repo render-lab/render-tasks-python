@@ -1017,9 +1017,9 @@
         "appended": 1
       },
       "retry": {
-        "maxRetries": 4,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {
@@ -2348,9 +2348,9 @@
         "appended": 101
       },
       "retry": {
-        "maxRetries": 4,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {
@@ -3833,9 +3833,9 @@
         "appended": 1
       },
       "retry": {
-        "maxRetries": 4,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {
@@ -3975,9 +3975,9 @@
         "appended": 1
       },
       "retry": {
-        "maxRetries": 4,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {
@@ -4053,9 +4053,9 @@
         "appended": 1
       },
       "retry": {
-        "maxRetries": 4,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {
@@ -4141,9 +4141,9 @@
         "appended": 1
       },
       "retry": {
-        "maxRetries": 4,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {

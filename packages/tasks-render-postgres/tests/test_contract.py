@@ -1,4 +1,5 @@
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
@@ -15,6 +16,7 @@ CASES = json.loads(
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c["id"])
 async def test_pinned_ts_sql(case, ctx):
     db = AsyncMock()
+    db.migration_lock = nullcontext
     for method in ("query", "batch"):
         getattr(db, method).side_effect = [
             s["result"] for s in case["sdk"] if s["method"] == method
@@ -123,3 +125,22 @@ def test_actual_driver_encodes_json_objects_nested_in_sql_arrays():
     wire = bytes(encoded[0])
     assert b"NULL" in wire and b"nested" in wire
     assert value[0][0] == {"x": 1}  # No mutation of the caller's JSON input.
+
+
+async def test_migration_locks_before_ledger_and_releases_on_error():
+    connection = MagicMock()
+    transaction = AsyncMock()
+    transaction.__aexit__.return_value = False
+    connection.transaction.return_value = transaction
+    db = Database(connection)
+    db.query = AsyncMock(side_effect=[{}, {}, RuntimeError("no ledger")])
+    with pytest.raises(RuntimeError, match="no ledger"):
+        await Client(db).migrate({"migrations": []})
+    sql = [call.args[0] for call in db.query.await_args_list]
+    assert sql[0] == "SET TRANSACTION ISOLATION LEVEL READ COMMITTED"
+    assert (
+        sql[1]
+        == "SELECT pg_advisory_xact_lock(hashtext('render-lab'), hashtext('_render_migrations'))"
+    )
+    assert sql[2].startswith("CREATE TABLE")
+    assert transaction.__aexit__.call_args.args[0] is RuntimeError

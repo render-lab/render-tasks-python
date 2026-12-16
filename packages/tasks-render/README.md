@@ -40,3 +40,9 @@ dispatch `render.ensureService` through `ctx.run`.
 ```sh
 pip install render-lab-tasks-render
 ```
+
+## Uncertain delivery
+
+`render.triggerDeploy` runs with automatic task retries disabled.
+A timeout can occur after the provider accepts a write. Check the destination
+before retrying manually or replaying a parent workflow.

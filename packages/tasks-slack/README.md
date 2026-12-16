@@ -53,8 +53,7 @@ Absent optional result fields are omitted rather than serialized as null.
 | SLACK_BOT_TOKEN | No | Bot token for posting to an explicit channel |
 
 Credentials are read at execution time. HTTPX has a 30-second timeout and no
-automatic retries. Render retries failures up to four times with a 1000 ms base
-delay and 2x backoff. Slack Web API `ok: false` responses raise even with HTTP 200.
+automatic retries. Slack Web API `ok: false` responses raise even with HTTP 200.
 Slack posts are not exactly-once: a retry after an uncertain delivery can duplicate
 a message. Webhook exceptions omit the credential-bearing URL.
 
@@ -78,3 +77,9 @@ verified event and returns `{"task": "namespace.task", "args": [event]}` or `Non
 The signing credential `SLACK_SIGNING_SECRET` is read inside verification unless
 provided explicitly. Importing this module does not register tasks. Signature
 checks use the raw body; live delivery remains in the testing backlog.
+
+## Uncertain delivery
+
+`slack.postMessage`, `slack.uploadFile` run with automatic task retries disabled.
+A timeout can occur after the provider accepts a write. Check the destination
+before retrying manually or replaying a parent workflow.

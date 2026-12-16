@@ -106,6 +106,10 @@ class Client:
         return {"rowCount": (await self.db.query(sql, values))["rowCount"]}
 
     async def migrate(self, input: t.MigrateInput) -> t.MigrateResult:
+        async with self.db.migration_lock():
+            return await self._apply_pending(input)
+
+    async def _apply_pending(self, input: t.MigrateInput) -> t.MigrateResult:
         await self.db.query(
             "CREATE TABLE IF NOT EXISTS _render_migrations "
             "(name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())"

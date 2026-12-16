@@ -260,29 +260,52 @@ class GitHubClient:
         path = combined_path(input["repo"])
         number = input["number"]
         pr = await self.api.call(path + "/pulls/" + enc(number))
-        ref = enc(pr["head"]["sha"])
-        checks = await self.api.call(path + "/commits/" + ref + "/check-runs?per_page=100")
-        status = await self.api.call(path + "/commits/" + ref + "/status")
-        pending = any(run["status"] != "completed" for run in checks["check_runs"])
-        failing = any(
-            run.get("conclusion") in ("failure", "timed_out", "cancelled", "action_required")
-            for run in checks["check_runs"]
-        )
-        state = "pending" if pending else "failing" if failing else "green"
-        if state == "green" and status["total_count"] > 0:
-            state = (
-                "failing"
-                if status["state"] in ("failure", "error")
-                else "pending"
-                if status["state"] == "pending"
-                else "green"
-            )
+        sha = pr["head"]["sha"]
+        if not sha:
+            raise ValueError("Missing pull request head SHA")
+        commit = path + "/commits/" + enc(sha)
+        runs: list[dict[str, Any]] = []
+        seen: set[int] = set()
+        total = None
+        page = 1
+        while True:
+            checks = await self.api.call(f"{commit}/check-runs?per_page=100&page={page}")
+            if total is None:
+                total = checks["total_count"]
+            if not isinstance(total, int) or total < 0:
+                raise RuntimeError(f"PR #{number} checks pending")
+            # A rerun may shift page boundaries while total_count stays unchanged.
+            for run in checks["check_runs"]:
+                key = run.get("id")
+                if type(key) is not int or not 0 < key < 2**53 or key in seen:
+                    raise RuntimeError(f"PR #{number} checks pending")
+                seen.add(key)
+                runs.append(run)
+            if total != checks["total_count"] or len(runs) > total:
+                raise RuntimeError(f"PR #{number} checks pending")
+            if len(runs) == total:
+                break
+            if not checks["check_runs"]:
+                raise RuntimeError(f"PR #{number} checks pending")
+            page += 1
+        status = await self.api.call(commit + "/status")
+        state = "green"
+        if not isinstance(status["total_count"], int) or status["total_count"] < 0:
+            state = "pending"
+        elif not runs and status["total_count"] == 0:
+            state = "pending"
+        elif any(run["status"] != "completed" for run in runs):
+            state = "pending"
+        elif any(run.get("conclusion") not in ("success", "neutral", "skipped") for run in runs):
+            state = "failing"
+        elif status["total_count"] > 0 and status["state"] != "success":
+            state = "pending" if status["state"] == "pending" else "failing"
         if state != "green":
             raise RuntimeError(f"PR #{js_string(number)} checks {state}")
         raw = await self.api.call(
             path + "/pulls/" + enc(number) + "/merge",
             method="PUT",
-            body={"merge_method": nullish(input.get("method"), "merge")},
+            body={"merge_method": nullish(input.get("method"), "merge"), "sha": sha},
         )
         result: t.MergeResult = {
             "number": number,

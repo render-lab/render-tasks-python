@@ -16,6 +16,7 @@ dev = [
   "pytest-socket>=0.7,<1",
   "ruff>=0.16,<0.17",
   "mypy>=2.3,<3",
+  "types-jsonschema>=4.26.0.20261006",
 ]
 
 [tool.pytest.ini_options]

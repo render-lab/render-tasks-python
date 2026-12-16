@@ -34,3 +34,4 @@
 | [0024](0024-render-sdk-1x-range.md) | Support every render 1.x from 1.0.1, tested at both ends | Accepted |
 | [0025](0025-orchestrator-retries.md) | Retry individual operations in task orchestrators | Accepted |
 | [0026](0026-task-verification.md) | Record verification per task and language | Accepted |
+| [0027](0027-uncertain-writes.md) | Avoid automatic retries after uncertain writes | Accepted |

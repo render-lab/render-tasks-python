@@ -85,9 +85,9 @@
         "status": "created"
       },
       "retry": {
-        "maxRetries": 3,
+        "maxRetries": 0,
         "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "backoffScaling": 1
       },
       "requests": [
         {
