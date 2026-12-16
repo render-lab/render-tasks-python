@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-dependencies = ["render-lab-tasks-core>=0.1.1,<0.2", "render-lab-triggers>=0.1.0,<0.2", "render>=1.0.1,<2", "httpx>=0.28,<0.29"]
+dependencies = ["render-lab-tasks-core>=0.1.1,<0.2", "render-lab-triggers>=0.1.0,<0.2", "render>=1.0.1,<2", "httpx>=0.29.0,<0.30"]
 
 [project.urls]
 Repository = "https://github.com/render-lab/render-tasks-python"
