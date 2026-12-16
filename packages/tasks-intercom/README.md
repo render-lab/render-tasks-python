@@ -1,5 +1,15 @@
 # render-lab-tasks-intercom
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 10 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/intercom/#verification)
+
+**Before running these operations**
+
+- `intercom.reply`, `intercom.closeConversation`, `intercom.updateContact`, `intercom.createTicket` — Replies can reach customers and changes can trigger automations. Use a test contact and check the conversation ID.
+<!-- verification:end -->
+
 Python port of all 10 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

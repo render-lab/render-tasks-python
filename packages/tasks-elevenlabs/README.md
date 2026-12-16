@@ -1,5 +1,16 @@
 # render-lab-tasks-elevenlabs
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/elevenlabs/#verification)
+
+**Before running these operations**
+
+- `elevenlabs.cloneVoice`, `elevenlabs.transformVoice`, `elevenlabs.createSpeech` — Use only voices and recordings you have permission to use. Check the selected voice and cost before generating audio.
+- `elevenlabs.deleteDubbing`, `elevenlabs.deleteVoice` — Confirm the voice or dubbing ID and save any required exports before deletion.
+<!-- verification:end -->
+
 Twelve ElevenLabs voice, audio and dubbing tasks, with raw injectable async
 implementations in `render_lab_tasks_elevenlabs.tasks`. The root is inert.
 

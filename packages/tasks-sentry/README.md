@@ -1,5 +1,15 @@
 # render-lab-tasks-sentry
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 9 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/sentry/#verification)
+
+**Before running these operations**
+
+- `sentry.ignoreIssue`, `sentry.resolveIssue` — Ignoring or resolving issues can hide active errors. Check the project and issue before changing triage status.
+<!-- verification:end -->
+
 Python port of all 9 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

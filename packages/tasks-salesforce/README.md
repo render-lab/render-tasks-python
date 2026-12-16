@@ -1,5 +1,15 @@
 # render-lab-tasks-salesforce
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/salesforce/#verification)
+
+**Before running these operations**
+
+- `salesforce.deleteRecord`, `salesforce.submitBulkIngest`, `salesforce.updateRecord`, `salesforce.upsertRecord` — Bulk ingestion can change or delete customer records. Use a sandbox, export the affected records and verify matching IDs and row counts.
+<!-- verification:end -->
+
 Python port of all 12 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

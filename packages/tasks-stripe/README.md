@@ -1,5 +1,16 @@
 # Stripe tasks for Python
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/stripe/#verification)
+
+**Before running these operations**
+
+- `stripe.retryCharge`, `stripe.dunningStep`, `stripe.createPaymentIntent`, `stripe.createCheckoutSession` — These operations can initiate a payment or retry a charge. Use Stripe test mode and test customers. Check the payment status before retrying.
+- `stripe.refund`, `stripe.cancelSubscription` — Refunds move money and cancellation can end customer access. Check the account, amount and target ID in Stripe test mode first.
+<!-- verification:end -->
+
 Install `render-lab-tasks-stripe`. Import wrapped tasks and raw `*_impl` functions
 from `render_lab_tasks_stripe.tasks`, and register its `app` with your workflow.
 Pass `Deps(stripe=...)` to raw implementations for hermetic tests.

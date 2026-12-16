@@ -1,5 +1,15 @@
 # render-lab-tasks-hubspot
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 10 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/hubspot/#verification)
+
+**Before running these operations**
+
+- `hubspot.addToList`, `hubspot.createCompany`, `hubspot.createDeal`, `hubspot.moveDealStage`, `hubspot.updateDeal`, `hubspot.upsertContact` — CRM writes can trigger customer automations. Use test records and verify the account and matching fields.
+<!-- verification:end -->
+
 Python port of all 10 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

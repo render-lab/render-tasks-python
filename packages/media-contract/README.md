@@ -1,5 +1,11 @@
 # render-lab-media-contract
 
+<!-- verification:start -->
+> **Experimental · Supporting package**
+> This library registers no tasks. Pin a version. APIs can change.
+> [How task packs are tested](https://render-tasks-website.onrender.com/status/#verification)
+<!-- verification:end -->
+
 JSON media sources, destinations, results, and validators shared by the media packs.
 Registration-free: importing this package registers no tasks and reads no credentials.
 

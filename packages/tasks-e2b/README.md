@@ -1,5 +1,16 @@
 # render-lab-tasks-e2b
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/e2b/#verification)
+
+**Before running these operations**
+
+- `e2b.createSandbox`, `e2b.runCode`, `e2b.runCommand`, `e2b.writeFiles`, `e2b.resumeSandbox` — Code can consume paid runtime and access sandbox secrets. Use disposable sandboxes without production credentials and limit runtime.
+- `e2b.killSandbox` — Stopping the sandbox can discard work. Check its ID and save any output first.
+<!-- verification:end -->
+
 Twelve E2B sandbox lifecycle, execution, filesystem, logs, and metrics tasks.
 Wrapped tasks and raw injectable implementations live in `render_lab_tasks_e2b.tasks`.
 The root does not register tasks or read credentials.

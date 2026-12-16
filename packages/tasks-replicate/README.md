@@ -1,5 +1,16 @@
 # render-lab-tasks-replicate
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/replicate/#verification)
+
+**Before running these operations**
+
+- `replicate.createPrediction`, `replicate.createTraining`, `replicate.uploadFile` — Inputs leave your service and compute can incur charges. Use synthetic files and limit the run budget.
+- `replicate.deleteFile` — Confirm the file ID and save a copy before deletion.
+<!-- verification:end -->
+
 Python port of the twelve Replicate prediction, training, file, and model tasks.
 Install with `pip install render-lab-tasks-replicate` (it brings `render>=1.0.1,<2`).
 Import wrapped tasks and raw injectable implementations from `render_lab_tasks_replicate.tasks`.

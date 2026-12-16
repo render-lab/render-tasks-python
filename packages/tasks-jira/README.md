@@ -1,5 +1,15 @@
 # render-lab-tasks-jira
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 10 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/jira/#verification)
+
+**Before running these operations**
+
+- `jira.addAttachment`, `jira.comment`, `jira.transition`, `jira.updateIssue` — Issue updates may notify watchers or expose attachments. Use a test project and check visibility.
+<!-- verification:end -->
+
 Python port of all 10 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

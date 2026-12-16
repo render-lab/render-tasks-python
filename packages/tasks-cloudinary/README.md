@@ -1,5 +1,15 @@
 # render-lab-tasks-cloudinary
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/cloudinary/#verification)
+
+**Before running these operations**
+
+- `cloudinary.deleteAsset`, `cloudinary.replaceAsset`, `cloudinary.renameAsset`, `cloudinary.restoreAssets` — Confirm the asset ID and keep a recoverable copy before replacing or deleting media.
+<!-- verification:end -->
+
 Twelve async Cloudinary tasks, exposed with raw injectable implementations in
 `render_lab_tasks_cloudinary.tasks`. The root is registration-free.
 

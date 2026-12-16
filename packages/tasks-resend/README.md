@@ -1,5 +1,15 @@
 # render-lab-tasks-resend
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 10 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/resend/#verification)
+
+**Before running these operations**
+
+- `resend.send`, `resend.sendBatch`, `resend.sendBroadcast` — A broadcast can email an entire audience. Test with one controlled recipient and verify the final audience before sending.
+<!-- verification:end -->
+
 Python port of all 10 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

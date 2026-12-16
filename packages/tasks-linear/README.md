@@ -1,5 +1,15 @@
 # render-lab-tasks-linear
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/linear/#verification)
+
+**Before running these operations**
+
+- `linear.commentOnIssue`, `linear.assignIssue`, `linear.moveIssue`, `linear.setPriority` — Changes may notify teammates or start automations. Confirm the workspace and issue ID first.
+<!-- verification:end -->
+
 Python port of all 12 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

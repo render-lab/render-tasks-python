@@ -1,5 +1,15 @@
 # render-lab-tasks-zendesk
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 11 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/zendesk/#verification)
+
+**Before running these operations**
+
+- `zendesk.createTicket`, `zendesk.replyToTicket`, `zendesk.startBulkUpdate`, `zendesk.updateTicket` — Ticket updates can notify customers or change many records. Use a sandbox and check recipients and the full list of ticket IDs.
+<!-- verification:end -->
+
 Unreleased Python port: **11 registered tasks** from
 [render-lab/render-tasks](https://github.com/render-lab/render-tasks/tree/45f9c2d44bd28e01ae9813e0d2ff56ee6c533816/packages/tasks-zendesk).
 Python 3.12+, Render SDK 1.0.1. Requires core 0.1.1 or later.

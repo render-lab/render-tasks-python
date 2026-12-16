@@ -1,5 +1,17 @@
 # render-lab-tasks-render
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 16/16 operations passed live checks, 16 on Render. Latest 2026-12-14. Results may predate this release.
+> Hosted checks used a relay. Verify workspace access and permissions with your own credentials.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/render/#verification)
+
+**Before running these operations**
+
+- `render.deleteProject`, `render.deleteResource`, `render.suspendService` — Deletion or suspension can interrupt live services and remove data. Confirm workspace and resource IDs and check backups first.
+- `render.createPrivateService`, `render.ensureService`, `render.provisionKeyValue`, `render.provisionPostgres`, `render.provisionService`, `render.resumeService`, `render.scaleService`, `render.triggerDeploy` — Deploying or scaling can affect traffic and incur charges. Use a test workspace, check the plan and clean up temporary resources.
+<!-- verification:end -->
+
 Sixteen Render control-plane tasks for services, deploys, Postgres, Key Value,
 projects, and diagnostics. Import `render_lab_tasks_render.tasks` to register;
 every operation also exports injectable async `*_impl(ctx, input, *, deps=...)`.
@@ -27,9 +39,8 @@ Diagnostics actually clips UTF-8 log message bytes to maxBytes rather than the
 source's ineffective drop-one-line heuristic. These deviations and required live
 checks are recorded in ADR-0013 and the shared testing backlog.
 
-No resources are created by importing the package. Live control-plane writes,
-project placement, quota handling, and durable checkpoint replay remain unverified.
-Any new hosted test services must belong to taskpack-test/testing.
+No resources are created by importing the package. Hosted checks used disposable resources.
+Verify placement, quotas and checkpoint recovery in your own test workspace.
 
 `Deps.ensure_service` can inject the provisioning creation collaborator. If omitted
 on custom dependencies, the injected port handles creation. Default wrapped calls

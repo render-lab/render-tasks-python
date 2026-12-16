@@ -1,5 +1,15 @@
 # render-lab-tasks-browserbase
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/browserbase/#verification)
+
+**Before running these operations**
+
+- `browserbase.createSession`, `browserbase.runActions`, `browserbase.uploadFiles`, `browserbase.getSessionReplay` — Browser actions can submit forms and expose session data. Use a test account and keep credentials out of recordings.
+<!-- verification:end -->
+
 Twelve Browserbase tasks for contexts, sessions, browser actions and artifacts.
 Use `render_lab_tasks_browserbase.tasks` for the wrapped tasks and injectable raw
 implementations. The package root is inert; all boundaries use JSON DTOs.

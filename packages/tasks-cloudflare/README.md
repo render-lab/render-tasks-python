@@ -1,5 +1,15 @@
 # render-lab-tasks-cloudflare
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 7 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/cloudflare/#verification)
+
+**Before running these operations**
+
+- `cloudflare.dnsUpsert`, `cloudflare.deleteDnsRecord`, `cloudflare.deployWorker`, `cloudflare.purgeCache`, `cloudflare.workersKvPut` — DNS and Worker changes can interrupt traffic. Use a test zone and save the current configuration before making changes.
+<!-- verification:end -->
+
 Python port of all 7 registered tasks in the pinned TypeScript pack at
 `45f9c2d44bd28e01ae9813e0d2ff56ee6c533816`. Python 3.12+.
 

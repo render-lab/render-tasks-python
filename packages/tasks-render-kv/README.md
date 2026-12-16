@@ -1,5 +1,15 @@
 # render-lab-tasks-render-kv
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 9/9 operations passed live checks, 9 on Render. Latest 2026-12-14. Results may predate this release.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/render-kv/#verification)
+
+**Before running these operations**
+
+- `kv.delete`, `kv.expire`, `kv.incr`, `kv.listPush`, `kv.set`, `kv.unlock` — Changes can remove data or affect running jobs. Use a test key prefix and check the key and lock owner before retrying.
+<!-- verification:end -->
+
 Nine Render Key Value tasks: `kv.get`, `kv.set`, `kv.incr`, `kv.expire`,
 `kv.delete`, `kv.lock`, `kv.unlock`, `kv.listPush`, and `kv.listRange`.
 Import `render_lab_tasks_render_kv.tasks` for explicit registration.
@@ -20,8 +30,8 @@ write. Lock acquisition uses SET NX EX; unlock uses one atomic compare-and-delet
 Lua command. List append followed by TTL refresh is two Redis commands, matching
 TypeScript; partial failure may leave a list without the requested TTL.
 
-Hermetic tests verify command arguments and failure behavior. Live connection,
-failover, contention, and expiry checks remain in the repository testing backlog.
+Hermetic tests verify command arguments and failure behavior. Test failover and
+contention under your own workload before relying on locks.
 
 ## Installation
 

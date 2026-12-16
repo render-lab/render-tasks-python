@@ -1,5 +1,16 @@
 # render-lab-tasks-slack
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 10/10 operations passed live checks, 10 on Render. Latest 2026-12-14. Results may predate this release.
+> Hosted checks used a connector. Direct bot reactions and uploads remain unverified.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/slack/#verification)
+
+**Before running these operations**
+
+- `slack.postMessage`, `slack.scheduleMessage`, `slack.openThread`, `slack.updateMessage`, `slack.uploadFile` — Messages and files can notify or expose data to channel members. Use a private test channel and check delivery before retrying.
+<!-- verification:end -->
+
 Slack messaging for Render Workflows. Version 0.1.1 implements all ten
 registered tasks and the registration-free webhook adapter. Version 0.1.0
 contained only `slack.postMessage`.

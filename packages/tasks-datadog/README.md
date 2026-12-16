@@ -1,5 +1,15 @@
 # render-lab-tasks-datadog
 
+<!-- verification:start -->
+> **Experimental · Unit tested · Python**
+> No live checks recorded for these 12 operations. Unit tests use simulated dependencies.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/datadog/#verification)
+
+**Before running these operations**
+
+- `datadog.scheduleDowntime`, `datadog.cancelDowntime`, `datadog.createIncident`, `datadog.updateIncident` — Downtime can silence alerts and incidents can notify responders. Use a test monitor and confirm the scope and end time.
+<!-- verification:end -->
+
 Unreleased Python port: **12 registered tasks** from
 [render-lab/render-tasks](https://github.com/render-lab/render-tasks/tree/45f9c2d44bd28e01ae9813e0d2ff56ee6c533816/packages/tasks-datadog).
 Python 3.12+, Render SDK 1.0.1. Requires core 0.1.1 or later.

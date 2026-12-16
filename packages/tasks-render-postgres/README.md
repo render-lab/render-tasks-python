@@ -1,5 +1,15 @@
 # render-lab-tasks-render-postgres
 
+<!-- verification:start -->
+> **Experimental · Hosted verified · Python**
+> 9/9 operations passed live checks, 9 on Render. Latest 2026-12-14. Results may predate this release.
+> Pin an exact version. [See results](https://render-tasks-website.onrender.com/tasks/render-postgres/#verification)
+
+**Before running these operations**
+
+- `postgres.execute`, `postgres.migrate`, `postgres.transaction`, `postgres.deleteVectors`, `postgres.setupVectorStore`, `postgres.upsert`, `postgres.upsertVectors` — SQL and migrations can overwrite data or lock tables. Test against a copy, inspect affected rows and verify backups.
+<!-- verification:end -->
+
 Nine tasks: `postgres.query`, `execute`, `upsert`, `transaction`, `migrate`,
 `setupVectorStore`, `upsertVectors`, `searchVectors`, and `deleteVectors`.
 Import `render_lab_tasks_render_postgres.tasks` for explicit registration.
@@ -32,7 +42,7 @@ Results are JSON values: decimal/UUID values become strings, dates/times ISO
 strings, and binary values become Node-compatible Buffer-shaped JSON. Unknown
 custom driver objects and non-finite floats fail instead of escaping the task.
 These mappings intentionally define Python serialization where raw node-postgres
-objects were ambiguous. Live Postgres/pgvector/TLS checks remain in the backlog.
+objects were ambiguous. Check TLS settings and extension availability in your target database.
 
 ## Installation
 
