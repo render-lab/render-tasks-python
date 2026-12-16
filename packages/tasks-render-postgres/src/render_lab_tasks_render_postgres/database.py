@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import os
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from datetime import date, datetime, time
 from decimal import Decimal
 from typing import Any, Protocol
@@ -19,6 +19,7 @@ from . import types as t
 
 
 class DatabasePort(Protocol):
+    def migration_lock(self) -> AbstractAsyncContextManager[None]: ...
     async def query(self, sql: str, params: list[Any] | None = None) -> t.QueryResult: ...
     async def batch(self, statements: list[t.Statement]) -> t.TransactionResult: ...
 
@@ -63,6 +64,17 @@ class Database:
             await cursor.execute(sql, adapted)
             rows = await cursor.fetchall() if cursor.description else []
             return {"rows": [json_value(row) for row in rows], "rowCount": max(cursor.rowcount, 0)}
+
+    @asynccontextmanager
+    async def migration_lock(self) -> AsyncIterator[None]:
+        # Match the TypeScript lock key before the ledger itself exists.
+        async with self.connection.transaction():
+            await self.query("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+            await self.query(
+                "SELECT pg_advisory_xact_lock(hashtext('render-lab'), "
+                "hashtext('_render_migrations'))"
+            )
+            yield
 
     async def batch(self, statements: list[t.Statement]) -> t.TransactionResult:
         async with self.connection.transaction():
