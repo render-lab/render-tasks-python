@@ -265,6 +265,7 @@ class GitHubClient:
             raise ValueError("Missing pull request head SHA")
         commit = path + "/commits/" + enc(sha)
         runs: list[dict[str, Any]] = []
+        seen: set[int] = set()
         total = None
         page = 1
         while True:
@@ -273,7 +274,13 @@ class GitHubClient:
                 total = checks["total_count"]
             if not isinstance(total, int) or total < 0:
                 raise RuntimeError(f"PR #{number} checks pending")
-            runs.extend(checks["check_runs"])
+            # A rerun may shift page boundaries while total_count stays unchanged.
+            for run in checks["check_runs"]:
+                key = run.get("id")
+                if type(key) is not int or not 0 < key < 2**53 or key in seen:
+                    raise RuntimeError(f"PR #{number} checks pending")
+                seen.add(key)
+                runs.append(run)
             if total != checks["total_count"] or len(runs) > total:
                 raise RuntimeError(f"PR #{number} checks pending")
             if len(runs) == total:

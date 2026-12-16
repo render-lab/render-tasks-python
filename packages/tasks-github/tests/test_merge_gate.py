@@ -6,7 +6,8 @@ from render_lab_tasks_github.client import GitHubClient
 
 
 @pytest.mark.parametrize(
-    "scenario", ["empty", "truncated", "late failure", "green", "status only", "head moved"]
+    "scenario",
+    ["empty", "truncated", "overlap", "late failure", "green", "status only", "head moved"],
 )
 async def test_checked_head_and_complete_results(scenario):
     sha = "a" * 40
@@ -34,11 +35,15 @@ async def test_checked_head_and_complete_results(scenario):
             return httpx.Response(200, json={"total_count": 0, "check_runs": []})
         run = {"status": "completed", "conclusion": "success"}
         if page == "1":
-            runs = [run] * 100
+            runs = [dict(run, id=i) for i in range(1, 101)]
         else:
             if scenario == "late failure":
                 run["conclusion"] = "failure"
-            runs = [] if scenario == "truncated" else [run]
+            runs = (
+                []
+                if scenario == "truncated"
+                else [dict(run, id=100 if scenario == "overlap" else 101)]
+            )
         return httpx.Response(200, json={"total_count": 101, "check_runs": runs})
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:

@@ -23,6 +23,14 @@ async def test_rejects_bad_tool_arguments(ctx, data):
     emit.assert_awaited_once()
 
 
+async def test_rejects_overflow_in_untyped_fields(ctx):
+    emit = AsyncMock(return_value={"data": {"extra": [{"n": float("inf")}]}, "model": "test"})
+    with pytest.raises(ValueError, match="JSON"):
+        await extract_strict_impl(
+            ctx, {"text": "test", "schema": {"type": "object"}}, deps=LlmDeps(structured=emit)
+        )
+
+
 async def test_accepts_valid_tool_arguments(ctx):
     emit = AsyncMock(return_value={"data": {"n": 7}, "model": "test"})
     result = await extract_strict_impl(

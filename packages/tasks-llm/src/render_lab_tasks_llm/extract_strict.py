@@ -1,3 +1,5 @@
+import json
+
 from jsonschema import Draft7Validator
 from referencing import Registry
 from render import TaskContext
@@ -47,6 +49,8 @@ async def extract_strict_impl(
         )
         result: ExtractStrictResult = {"data": response["data"], "model": response["model"]}
         usage = await recorder.finish(response.get("usage"))
+        # Enforce the JSON boundary for injected ports as well as built-in providers.
+        json.dumps(result["data"], allow_nan=False)
         if not isinstance(result["data"], dict) or not validator.is_valid(result["data"]):
             raise ValueError(
                 "llm.extractStrict: tool input does not match the requested object schema"

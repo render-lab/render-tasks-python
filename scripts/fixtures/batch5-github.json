@@ -161,6 +161,7 @@
         "json": {
           "check_runs": [
             {
+              "id": 1,
               "status": "completed",
               "conclusion": "success"
             }
@@ -265,6 +266,7 @@
         "json": {
           "check_runs": [
             {
+              "id": 1,
               "status": "in_progress",
               "conclusion": null
             }
