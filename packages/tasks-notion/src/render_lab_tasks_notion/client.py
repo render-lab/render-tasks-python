@@ -19,7 +19,13 @@ from render_lab_tasks_core.http import (
 )
 
 from . import types as t
-from .markdown import blocks_to_markdown, chunk_blocks, markdown_to_blocks, rich_text_to_plain
+from .markdown import (
+    RENDER_CHILDREN,
+    blocks_to_markdown,
+    chunk_blocks,
+    markdown_to_blocks,
+    rich_text_to_plain,
+)
 
 
 def simplify_property(prop: Any) -> t.PropertyValue:
@@ -35,7 +41,7 @@ def simplify_property(prop: Any) -> t.PropertyValue:
         return [v["name"] for v in value or []]
     if kind == "date":
         return (value or {}).get("start")
-    if kind == "people":
+    if kind in ("people", "relation"):
         return [v["id"] for v in value or []]
     if kind in ("number", "url", "email", "phone_number", "created_time", "last_edited_time"):
         return cast(t.PropertyValue, value)
@@ -133,6 +139,11 @@ class Port(Protocol):
 @dataclass(frozen=True)
 class Deps:
     notion: Port
+
+
+# Fetch only the child types consumed by blocks_to_markdown. In particular,
+# never traverse unrelated child pages or databases.
+_MAX_NESTING_DEPTH = 8
 
 
 class Client:
@@ -310,13 +321,13 @@ class Client:
             appended += await self._append(input["pageId"], chunk)
         return {"pageId": input["pageId"], "appended": appended}
 
-    async def page_to_markdown(self, input: t.PageToMarkdownInput) -> t.PageToMarkdownResult:
-        rows = []
+    async def _markdown_children(self, block_id: str, depth: int) -> list[Any]:
+        rows: list[Any] = []
         cursor = None
         while True:
             raw = await self.api.call(
                 "/blocks/"
-                + enc(input["pageId"])
+                + enc(block_id)
                 + "/children"
                 + ("?" + query({"start_cursor": cursor}) if cursor else "")
             )
@@ -324,6 +335,16 @@ class Client:
             cursor = raw.get("next_cursor") if raw.get("has_more") else None
             if not cursor:
                 break
+        if depth < _MAX_NESTING_DEPTH:
+            for block in rows:
+                kind = block.get("type")
+                if kind in RENDER_CHILDREN and block.get("has_children") and block.get("id"):
+                    children = await self._markdown_children(block["id"], depth + 1)
+                    block.setdefault(kind, {})["children"] = children
+        return rows
+
+    async def page_to_markdown(self, input: t.PageToMarkdownInput) -> t.PageToMarkdownResult:
+        rows = await self._markdown_children(input["pageId"], 0)
         return {"markdown": blocks_to_markdown(rows), "blocks": len(rows)}
 
     async def get_page(self, input: t.GetPageInput) -> t.PageDTO:

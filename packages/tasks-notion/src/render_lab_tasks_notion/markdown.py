@@ -56,6 +56,21 @@ def find_delimiter(src: str, delim: str, start: int, run: bool = False) -> int:
     return -1
 
 
+def find_underscore_closer(src: str, delim: str, start: int) -> int:
+    # Single and double underscores inside identifiers are literal. A later
+    # delimiter can still close emphasis, as in _under_score_.
+    if start > len(delim) and src[start - len(delim) - 1].isalnum():
+        return -1
+    while (end := find_delimiter(src, delim, start)) >= 0:
+        after = end + len(delim)
+        while after < len(src) and src[after] == "_":
+            after += 1
+        if not src[end - 1].isspace() and not src[after : after + 1].isalnum():
+            return after - 2 if delim == "__" else end
+        start = after
+    return -1
+
+
 def parse_link(src: str, at: int) -> tuple[str, str, int] | None:
     depth, i = 1, at + 1
     while i < len(src) and depth:
@@ -108,7 +123,10 @@ def inline_to_rich_text(
         ):
             if not src.startswith(delim, i):
                 continue
-            end = find_delimiter(src, delim, i + len(delim), len(delim) == 2)
+            if delim in ("_", "__"):
+                end = find_underscore_closer(src, delim, i + len(delim))
+            else:
+                end = find_delimiter(src, delim, i + len(delim), len(delim) == 2)
             if end > i + len(delim):
                 flush()
                 out.extend(
@@ -413,12 +431,19 @@ def markdown_to_blocks(markdown: str) -> list[Any]:
     return blocks
 
 
+_LIST_ITEMS = {"bulleted_list_item", "numbered_list_item", "to_do"}
+# These are the only blocks whose children the renderer consumes.
+RENDER_CHILDREN = _LIST_ITEMS | {"table"}
+
+
 def blocks_to_markdown(blocks: list[Any]) -> str:
     lines: list[str] = []
 
     def render(items: list[Any], depth: int) -> None:
         pad, numbered = "  " * depth, 0
+        previous = None
         for block in items:
+            before = len(lines)
             kind = block.get("type", "")
             data = block.get(kind) or {}
             rich = data.get("rich_text") or []
@@ -428,7 +453,7 @@ def blocks_to_markdown(blocks: list[Any]) -> str:
                 numbered = 0
             if kind in ("heading_1", "heading_2", "heading_3"):
                 lines.append("#" * int(kind[-1]) + " " + text)
-            elif kind in ("bulleted_list_item", "numbered_list_item", "to_do"):
+            elif kind in _LIST_ITEMS:
                 if kind == "numbered_list_item":
                     numbered += 1
                 prefix = (
@@ -469,6 +494,12 @@ def blocks_to_markdown(blocks: list[Any]) -> str:
                     )
             elif kind != "table_row" and text:
                 lines.append(pad + text)
+
+            # Only emitted top-level blocks establish a paragraph boundary.
+            if depth == 0 and len(lines) > before:
+                if previous is not None and not (kind in _LIST_ITEMS and previous in _LIST_ITEMS):
+                    lines.insert(before, "")
+                previous = kind
 
     render(blocks, 0)
     return "\n".join(lines)

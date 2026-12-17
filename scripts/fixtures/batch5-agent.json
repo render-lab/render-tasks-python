@@ -531,9 +531,8 @@
         "stoppedReason": "final"
       },
       "retry": {
-        "maxRetries": 2,
-        "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "maxRetries": 0,
+        "waitDurationMs": 0
       },
       "requests": [],
       "sdkCalls": [
@@ -642,9 +641,8 @@
         "stoppedReason": "maxSteps"
       },
       "retry": {
-        "maxRetries": 2,
-        "waitDurationMs": 1000,
-        "backoffScaling": 2
+        "maxRetries": 0,
+        "waitDurationMs": 0
       },
       "requests": [],
       "sdkCalls": []

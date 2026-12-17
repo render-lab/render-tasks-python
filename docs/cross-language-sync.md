@@ -40,6 +40,14 @@ ignores uncommitted files and rejects mismatched fixture bytes or hashes. Commit
 the generated snapshot in a linked follow-up PR. Until refreshed, the report knows
 only the previously recorded Python revision.
 
+## Notion
+
+Run `uv run pytest tests/test_notion_shared_contract.py` against the exact
+`contracts/notion.json` file from the TypeScript repository. These cases check
+the request sequence and results for Markdown reads, appends and relation IDs.
+Record the checked revision and fixture hash as for Slack. The tests use a mock
+transport and make no live requests.
+
 ## Maintaining public verification labels
 
 Update the evidence in `parity.json` and run `uv run python scripts/verification_readmes.py` to refresh the generated sections of the root and package READMEs. CI checks the committed output. Keep the two marker comments intact when editing the surrounding text.

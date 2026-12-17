@@ -27,7 +27,15 @@ continuation cursors; search and users collect up to their requested limit.
 Upserts preserve the TS title/property matching and duplicate cleanup behavior.
 Markdown supports headings, nested lists, to-dos, quotes, code, tables, inline
 styles and links. Append/create requests split at 100 blocks; rich text splits at
-2000 characters. Retrieval renders children only when supplied inline by the API.
+2000 characters. `notion.pageToMarkdown` follows nested lists, to-dos and table
+rows up to eight levels deep. Each child collection can require additional API
+requests. The block count covers the top level. Paragraphs keep their blank
+lines, and underscores inside identifiers such as `NOT_ON_PAGE` stay literal.
+
+In 0.2.0, relation columns return the related page IDs present in the response
+instead of `None`. An empty relation returns `[]`. To read fields from related
+pages, query the related data source and join by ID. See
+[the relation design](https://github.com/render-lab/render-tasks/blob/main/docs/adr/0030-notion-relations-return-page-ids.md).
 
 Rich-text chunks count Unicode code points, preserving whole characters. The TS
 implementation counts UTF-16 units and can split surrogate pairs; Python keeps

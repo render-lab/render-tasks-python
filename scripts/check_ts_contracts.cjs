@@ -11,7 +11,12 @@ const ts = require(path.resolve(compiler));
 const parity = JSON.parse(fs.readFileSync(path.join(__dirname, '../parity.json')));
 // A mixed historical batch can be replayed for one newly ported pack using
 // ONLY_PACK=http. Keep unrelated fixtures pinned to their historical source.
-const onlyPack = process.env.ONLY_PACK || (batch === 'batch4-render' ? 'render' : undefined);
+const reviewedPacks = {
+  'batch4-render': 'render',
+  'batch5-agent': 'agent',
+  'batch5-notion': 'notion',
+};
+const onlyPack = process.env.ONLY_PACK || reviewedPacks[batch];
 const pinned = onlyPack
   ? parity.packages.find(pkg => pkg.sourceDistribution === '@render-lab/tasks-' + onlyPack)?.typescriptCommit
   : parity.sourceCommit;
@@ -64,7 +69,7 @@ if (!fixtures.length) throw Error('No matching fixtures');
    filename=path.resolve(filename);if(cache.has(filename))return cache.get(filename).exports;
    const module={exports:{}};cache.set(filename,module);
    const text=fs.readFileSync(filename,'utf8');
-   const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+   const code=ts.transpileModule(text.replaceAll('import.meta.url',JSON.stringify(filename)),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:false,target:ts.ScriptTarget.ES2022}}).outputText;
    function requireLocal(name) {
     if(fixture.agent && name==='@render-lab/tasks-llm')return {DEFAULT_MODEL:'anthropic/claude-opus-4-8',extractJson:load(path.join(source,'packages/tasks-llm/src/json.ts')).extractJson,completeImpl:async(ctx,input)=>proxy(['complete'])(input)};
 
