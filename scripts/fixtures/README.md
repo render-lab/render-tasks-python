@@ -89,7 +89,9 @@ not reject replay. Those inherited limits remain in the testing backlog.
 ## Review of the current package baselines
 
 The per-package TypeScript revision `4c35ca04c222ee73d855820f82473fead7872c59`
-covers the 47 task packs and four supporting libraries. The historical global
+covers the 47 task packs and four supporting libraries. Notion additionally
+pins `58cbe57a9318cb602137f3ad91553d5cbe4db713` for nested read failures
+and retry checks. The historical global
 pin remains the starting point for the original batches. For `batch4-render`,
 `batch5-agent` and `batch5-notion`, check out the package pin instead.
 Use the Notion SDK module path as the last argument for the Notion batch.

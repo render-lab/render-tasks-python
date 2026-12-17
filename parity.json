@@ -2343,10 +2343,10 @@
       },
       "registeredTaskCoverage": "complete",
       "deviation": "docs/adr/0018-python-unicode-text-boundaries.md",
-      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59",
+      "typescriptCommit": "58cbe57a9318cb602137f3ad91553d5cbe4db713",
       "sharedContract": {
         "path": "contracts/notion.json",
-        "sha256": "9a78815dd26c6c9c904008e23d956dd55342a405bd0de0fb532d504d68915065"
+        "sha256": "3ece9b9cb0c51b63fbe514120183a6aac7acc351c483bd97519829388d1c9040"
       }
     },
     {

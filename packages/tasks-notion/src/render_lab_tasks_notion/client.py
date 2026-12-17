@@ -19,7 +19,13 @@ from render_lab_tasks_core.http import (
 )
 
 from . import types as t
-from .markdown import blocks_to_markdown, chunk_blocks, markdown_to_blocks, rich_text_to_plain
+from .markdown import (
+    RENDER_CHILDREN,
+    blocks_to_markdown,
+    chunk_blocks,
+    markdown_to_blocks,
+    rich_text_to_plain,
+)
 
 
 def simplify_property(prop: Any) -> t.PropertyValue:
@@ -137,7 +143,6 @@ class Deps:
 
 # Fetch only the child types consumed by blocks_to_markdown. In particular,
 # never traverse unrelated child pages or databases.
-_RENDER_CHILDREN = {"bulleted_list_item", "numbered_list_item", "to_do", "table"}
 _MAX_NESTING_DEPTH = 8
 
 
@@ -333,7 +338,7 @@ class Client:
         if depth < _MAX_NESTING_DEPTH:
             for block in rows:
                 kind = block.get("type")
-                if kind in _RENDER_CHILDREN and block.get("has_children") and block.get("id"):
+                if kind in RENDER_CHILDREN and block.get("has_children") and block.get("id"):
                     children = await self._markdown_children(block["id"], depth + 1)
                     block.setdefault(kind, {})["children"] = children
         return rows

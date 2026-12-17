@@ -432,6 +432,8 @@ def markdown_to_blocks(markdown: str) -> list[Any]:
 
 
 _LIST_ITEMS = {"bulleted_list_item", "numbered_list_item", "to_do"}
+# These are the only blocks whose children the renderer consumes.
+RENDER_CHILDREN = _LIST_ITEMS | {"table"}
 
 
 def blocks_to_markdown(blocks: list[Any]) -> str:
