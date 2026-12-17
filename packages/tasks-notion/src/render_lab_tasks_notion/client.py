@@ -35,7 +35,7 @@ def simplify_property(prop: Any) -> t.PropertyValue:
         return [v["name"] for v in value or []]
     if kind == "date":
         return (value or {}).get("start")
-    if kind == "people":
+    if kind in ("people", "relation"):
         return [v["id"] for v in value or []]
     if kind in ("number", "url", "email", "phone_number", "created_time", "last_edited_time"):
         return cast(t.PropertyValue, value)
