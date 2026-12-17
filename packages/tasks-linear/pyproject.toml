@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "render-lab-tasks-linear"
-version = "0.1.2"
+version = "0.1.3"
 description = "linear tasks for Render Workflows"
 readme = "README.md"
 license = "MIT"

@@ -16,7 +16,7 @@
       "sourceDistribution": "@render-lab/tasks-agent",
       "pythonDistribution": "render-lab-tasks-agent",
       "pythonImport": "render_lab_tasks_agent",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "agent.compressHistory": {
           "status": "implemented",
@@ -74,7 +74,7 @@
       "sourceDistribution": "@render-lab/tasks-braintrust",
       "pythonDistribution": "render-lab-tasks-braintrust",
       "pythonImport": "render_lab_tasks_braintrust",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "braintrust.addFeedback": {
           "status": "implemented",
@@ -155,7 +155,7 @@
       "sourceDistribution": "@render-lab/tasks-browserbase",
       "pythonDistribution": "render-lab-tasks-browserbase",
       "pythonImport": "render_lab_tasks_browserbase",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "browserbase.captureScreenshot": {
           "status": "implemented",
@@ -248,7 +248,7 @@
       "sourceDistribution": "@render-lab/tasks-cloudflare",
       "pythonDistribution": "render-lab-tasks-cloudflare",
       "pythonImport": "render_lab_tasks_cloudflare",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "cloudflare.deleteDnsRecord": {
           "status": "implemented",
@@ -301,7 +301,7 @@
       "sourceDistribution": "@render-lab/tasks-cloudinary",
       "pythonDistribution": "render-lab-tasks-cloudinary",
       "pythonImport": "render_lab_tasks_cloudinary",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "cloudinary.addTags": {
           "status": "implemented",
@@ -400,7 +400,7 @@
       "sourceDistribution": "@render-lab/tasks-contentful",
       "pythonDistribution": "render-lab-tasks-contentful",
       "pythonImport": "render_lab_tasks_contentful",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "contentful.createAsset": {
           "status": "implemented",
@@ -511,7 +511,7 @@
       "sourceDistribution": "@render-lab/tasks-datadog",
       "pythonDistribution": "render-lab-tasks-datadog",
       "pythonImport": "render_lab_tasks_datadog",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "datadog.awaitMonitorRecovery": {
           "status": "implemented",
@@ -598,7 +598,7 @@
       "sourceDistribution": "@render-lab/tasks-discord",
       "pythonDistribution": "render-lab-tasks-discord",
       "pythonImport": "render_lab_tasks_discord",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "discord.addReaction": {
           "status": "implemented",
@@ -656,7 +656,7 @@
       "sourceDistribution": "@render-lab/tasks-e2b",
       "pythonDistribution": "render-lab-tasks-e2b",
       "pythonImport": "render_lab_tasks_e2b",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "e2b.createSandbox": {
           "status": "implemented",
@@ -750,7 +750,7 @@
       "sourceDistribution": "@render-lab/tasks-elevenlabs",
       "pythonDistribution": "render-lab-tasks-elevenlabs",
       "pythonImport": "render_lab_tasks_elevenlabs",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "elevenlabs.awaitDubbing": {
           "status": "implemented",
@@ -849,7 +849,7 @@
       "sourceDistribution": "@render-lab/tasks-exa",
       "pythonDistribution": "render-lab-tasks-exa",
       "pythonImport": "render_lab_tasks_exa",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "exa.answer": {
           "status": "implemented",
@@ -936,7 +936,7 @@
       "sourceDistribution": "@render-lab/tasks-figma",
       "pythonDistribution": "render-lab-tasks-figma",
       "pythonImport": "render_lab_tasks_figma",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "figma.exportFrame": {
           "status": "implemented",
@@ -994,7 +994,7 @@
       "sourceDistribution": "@render-lab/tasks-firecrawl",
       "pythonDistribution": "render-lab-tasks-firecrawl",
       "pythonImport": "render_lab_tasks_firecrawl",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "firecrawl.awaitBatchScrape": {
           "status": "implemented",
@@ -1082,7 +1082,7 @@
       "sourceDistribution": "@render-lab/tasks-gcal",
       "pythonDistribution": "render-lab-tasks-gcal",
       "pythonImport": "render_lab_tasks_gcal",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "gcal.createEvent": {
           "status": "implemented",
@@ -1146,7 +1146,7 @@
       "sourceDistribution": "@render-lab/tasks-gdrive",
       "pythonDistribution": "render-lab-tasks-gdrive",
       "pythonImport": "render_lab_tasks_gdrive",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "gdrive.copy": {
           "status": "implemented",
@@ -1216,7 +1216,7 @@
       "sourceDistribution": "@render-lab/tasks-github",
       "pythonDistribution": "render-lab-tasks-github",
       "pythonImport": "render_lab_tasks_github",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "tasks": {
         "github.applyLabels": {
           "status": "implemented",
@@ -1399,7 +1399,7 @@
       "sourceDistribution": "@render-lab/tasks-gitlab",
       "pythonDistribution": "render-lab-tasks-gitlab",
       "pythonImport": "render_lab_tasks_gitlab",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "gitlab.closeIssue": {
           "status": "implemented",
@@ -1475,7 +1475,7 @@
       "sourceDistribution": "@render-lab/tasks-gmail",
       "pythonDistribution": "render-lab-tasks-gmail",
       "pythonImport": "render_lab_tasks_gmail",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "tasks": {
         "gmail.archive": {
           "status": "implemented",
@@ -1582,7 +1582,7 @@
       "sourceDistribution": "@render-lab/tasks-http",
       "pythonDistribution": "render-lab-tasks-http",
       "pythonImport": "render_lab_tasks_http",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "tasks": {
         "http.download": {
           "status": "implemented",
@@ -1629,7 +1629,7 @@
       "sourceDistribution": "@render-lab/tasks-hubspot",
       "pythonDistribution": "render-lab-tasks-hubspot",
       "pythonImport": "render_lab_tasks_hubspot",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "hubspot.addToList": {
           "status": "implemented",
@@ -1699,7 +1699,7 @@
       "sourceDistribution": "@render-lab/tasks-intercom",
       "pythonDistribution": "render-lab-tasks-intercom",
       "pythonImport": "render_lab_tasks_intercom",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "intercom.addNote": {
           "status": "implemented",
@@ -1775,7 +1775,7 @@
       "sourceDistribution": "@render-lab/tasks-jira",
       "pythonDistribution": "render-lab-tasks-jira",
       "pythonImport": "render_lab_tasks_jira",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "jira.addAttachment": {
           "status": "implemented",
@@ -1846,7 +1846,7 @@
       "sourceDistribution": "@render-lab/tasks-langsmith",
       "pythonDistribution": "render-lab-tasks-langsmith",
       "pythonImport": "render_lab_tasks_langsmith",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "langsmith.addFeedback": {
           "status": "implemented",
@@ -1945,7 +1945,7 @@
       "sourceDistribution": "@render-lab/tasks-launchdarkly",
       "pythonDistribution": "render-lab-tasks-launchdarkly",
       "pythonImport": "render_lab_tasks_launchdarkly",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "launchdarkly.addFlagTarget": {
           "status": "implemented",
@@ -2032,7 +2032,7 @@
       "sourceDistribution": "@render-lab/tasks-linear",
       "pythonDistribution": "render-lab-tasks-linear",
       "pythonImport": "render_lab_tasks_linear",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "linear.addLabel": {
           "status": "implemented",
@@ -2120,7 +2120,7 @@
       "sourceDistribution": "@render-lab/tasks-llm",
       "pythonDistribution": "render-lab-tasks-llm",
       "pythonImport": "render_lab_tasks_llm",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "tasks": {
         "llm.chat": {
           "status": "implemented",
@@ -2225,7 +2225,7 @@
       "sourceDistribution": "@render-lab/tasks-notion",
       "pythonDistribution": "render-lab-tasks-notion",
       "pythonImport": "render_lab_tasks_notion",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "tasks": {
         "notion.appendBlock": {
           "status": "implemented",
@@ -2326,7 +2326,7 @@
       "sourceDistribution": "@render-lab/tasks-pagerduty",
       "pythonDistribution": "render-lab-tasks-pagerduty",
       "pythonImport": "render_lab_tasks_pagerduty",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "pagerduty.acknowledge": {
           "status": "implemented",
@@ -2396,7 +2396,7 @@
       "sourceDistribution": "@render-lab/tasks-pinecone",
       "pythonDistribution": "render-lab-tasks-pinecone",
       "pythonImport": "render_lab_tasks_pinecone",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "pinecone.awaitImport": {
           "status": "implemented",
@@ -2489,7 +2489,7 @@
       "sourceDistribution": "@render-lab/tasks-posthog",
       "pythonDistribution": "render-lab-tasks-posthog",
       "pythonImport": "render_lab_tasks_posthog",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "posthog.awaitExport": {
           "status": "implemented",
@@ -2570,7 +2570,7 @@
       "sourceDistribution": "@render-lab/tasks-render",
       "pythonDistribution": "render-lab-tasks-render",
       "pythonImport": "render_lab_tasks_render",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "tasks": {
         "render.awaitDeploy": {
           "status": "implemented",
@@ -2691,7 +2691,7 @@
       "sourceDistribution": "@render-lab/tasks-render-kv",
       "pythonDistribution": "render-lab-tasks-render-kv",
       "pythonImport": "render_lab_tasks_render_kv",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "kv.delete": {
           "status": "implemented",
@@ -2754,7 +2754,7 @@
       "sourceDistribution": "@render-lab/tasks-render-postgres",
       "pythonDistribution": "render-lab-tasks-render-postgres",
       "pythonImport": "render_lab_tasks_render_postgres",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "tasks": {
         "postgres.deleteVectors": {
           "status": "implemented",
@@ -2827,7 +2827,7 @@
       "sourceDistribution": "@render-lab/tasks-replicate",
       "pythonDistribution": "render-lab-tasks-replicate",
       "pythonImport": "render_lab_tasks_replicate",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "tasks": {
         "replicate.awaitPrediction": {
           "status": "implemented",
@@ -2926,7 +2926,7 @@
       "sourceDistribution": "@render-lab/tasks-resend",
       "pythonDistribution": "render-lab-tasks-resend",
       "pythonImport": "render_lab_tasks_resend",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "resend.addContact": {
           "status": "implemented",
@@ -2996,7 +2996,7 @@
       "sourceDistribution": "@render-lab/tasks-salesforce",
       "pythonDistribution": "render-lab-tasks-salesforce",
       "pythonImport": "render_lab_tasks_salesforce",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "salesforce.awaitBulkJob": {
           "status": "implemented",
@@ -3078,7 +3078,7 @@
       "sourceDistribution": "@render-lab/tasks-sanity",
       "pythonDistribution": "render-lab-tasks-sanity",
       "pythonImport": "render_lab_tasks_sanity",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "sanity.createDocument": {
           "status": "implemented",
@@ -3154,7 +3154,7 @@
       "sourceDistribution": "@render-lab/tasks-scrape",
       "pythonDistribution": "render-lab-tasks-scrape",
       "pythonImport": "render_lab_tasks_scrape",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "scrape.crawl": {
           "status": "implemented",
@@ -3207,7 +3207,7 @@
       "sourceDistribution": "@render-lab/tasks-sentry",
       "pythonDistribution": "render-lab-tasks-sentry",
       "pythonImport": "render_lab_tasks_sentry",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "sentry.addComment": {
           "status": "implemented",
@@ -3277,7 +3277,7 @@
       "sourceDistribution": "@render-lab/tasks-shopify",
       "pythonDistribution": "render-lab-tasks-shopify",
       "pythonImport": "render_lab_tasks_shopify",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "shopify.cancelOrder": {
           "status": "implemented",
@@ -3364,7 +3364,7 @@
       "sourceDistribution": "@render-lab/tasks-slack",
       "pythonDistribution": "render-lab-tasks-slack",
       "pythonImport": "render_lab_tasks_slack",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "tasks": {
         "slack.addReaction": {
           "status": "implemented",
@@ -3448,7 +3448,7 @@
       "sourceDistribution": "@render-lab/tasks-snowflake",
       "pythonDistribution": "render-lab-tasks-snowflake",
       "pythonImport": "render_lab_tasks_snowflake",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "snowflake.awaitStatement": {
           "status": "implemented",
@@ -3511,7 +3511,7 @@
       "sourceDistribution": "@render-lab/tasks-strapi",
       "pythonDistribution": "render-lab-tasks-strapi",
       "pythonImport": "render_lab_tasks_strapi",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "strapi.create": {
           "status": "implemented",
@@ -3575,7 +3575,7 @@
       "sourceDistribution": "@render-lab/tasks-stripe",
       "pythonDistribution": "render-lab-tasks-stripe",
       "pythonImport": "render_lab_tasks_stripe",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "stripe.cancelSubscription": {
           "status": "implemented",
@@ -3662,7 +3662,7 @@
       "sourceDistribution": "@render-lab/tasks-twilio",
       "pythonDistribution": "render-lab-tasks-twilio",
       "pythonImport": "render_lab_tasks_twilio",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "twilio.awaitMessageDelivery": {
           "status": "implemented",
@@ -3737,7 +3737,7 @@
       "sourceDistribution": "@render-lab/tasks-workos",
       "pythonDistribution": "render-lab-tasks-workos",
       "pythonImport": "render_lab_tasks_workos",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "workos.awaitEvent": {
           "status": "implemented",
@@ -3824,7 +3824,7 @@
       "sourceDistribution": "@render-lab/tasks-zendesk",
       "pythonDistribution": "render-lab-tasks-zendesk",
       "pythonImport": "render_lab_tasks_zendesk",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "tasks": {
         "zendesk.awaitJob": {
           "status": "implemented",
