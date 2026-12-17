@@ -1,7 +1,8 @@
 # Render Tasks for Python
 
+[Python quickstart](https://render-tasks-website.onrender.com/python/) · [Task catalog](https://render-tasks-website.onrender.com/tasks/) · **[TypeScript repository](https://github.com/render-lab/render-tasks)**
+
 Namespaced durable tasks that Python Render Workflows can install and compose.
-The Python sister repository of [Render Tasks](https://github.com/render-lab/render-tasks).
 
 **Experimental.** The source checkout now implements all **520 registered tasks**
 across **47 task packs and four supporting packages**, plus all **23 vendor webhook
