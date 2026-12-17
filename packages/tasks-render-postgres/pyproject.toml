@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "render-lab-tasks-render-postgres"
-version = "0.2.0"
+version = "0.2.1"
 description = "render-postgres tasks for Render Workflows"
 readme = "README.md"
 license = "MIT"
