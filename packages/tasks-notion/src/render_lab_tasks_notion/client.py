@@ -135,6 +135,12 @@ class Deps:
     notion: Port
 
 
+# Fetch only the child types consumed by blocks_to_markdown. In particular,
+# never traverse unrelated child pages or databases.
+_RENDER_CHILDREN = {"bulleted_list_item", "numbered_list_item", "to_do", "table"}
+_MAX_NESTING_DEPTH = 8
+
+
 class Client:
     def __init__(self, http: httpx.AsyncClient, env: Mapping[str, str] | None = None) -> None:
         self.env = os.environ if env is None else env
@@ -310,13 +316,13 @@ class Client:
             appended += await self._append(input["pageId"], chunk)
         return {"pageId": input["pageId"], "appended": appended}
 
-    async def page_to_markdown(self, input: t.PageToMarkdownInput) -> t.PageToMarkdownResult:
-        rows = []
+    async def _markdown_children(self, block_id: str, depth: int) -> list[Any]:
+        rows: list[Any] = []
         cursor = None
         while True:
             raw = await self.api.call(
                 "/blocks/"
-                + enc(input["pageId"])
+                + enc(block_id)
                 + "/children"
                 + ("?" + query({"start_cursor": cursor}) if cursor else "")
             )
@@ -324,6 +330,16 @@ class Client:
             cursor = raw.get("next_cursor") if raw.get("has_more") else None
             if not cursor:
                 break
+        if depth < _MAX_NESTING_DEPTH:
+            for block in rows:
+                kind = block.get("type")
+                if kind in _RENDER_CHILDREN and block.get("has_children") and block.get("id"):
+                    children = await self._markdown_children(block["id"], depth + 1)
+                    block.setdefault(kind, {})["children"] = children
+        return rows
+
+    async def page_to_markdown(self, input: t.PageToMarkdownInput) -> t.PageToMarkdownResult:
+        rows = await self._markdown_children(input["pageId"], 0)
         return {"markdown": blocks_to_markdown(rows), "blocks": len(rows)}
 
     async def get_page(self, input: t.GetPageInput) -> t.PageDTO:

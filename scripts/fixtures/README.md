@@ -85,3 +85,22 @@ The test module adds verification-time credential changes and a fresh-process
 check that importing every webhook subpath does not load Render. Static-secret
 schemes intentionally cannot detect body changes; some source HMAC schemes do
 not reject replay. Those inherited limits remain in the testing backlog.
+
+## Review of the current package baselines
+
+The per-package TypeScript revision `4c35ca04c222ee73d855820f82473fead7872c59`
+covers the 47 task packs and four supporting libraries. The historical global
+pin remains the starting point for the original batches. For `batch4-render`,
+`batch5-agent` and `batch5-notion`, check out the package pin instead.
+Use the Notion SDK module path as the last argument for the Notion batch.
+The SDK mocks expect CommonJS without an extra default import wrapper. This review compared
+520 registered names and effective retries, replayed 728 stored task cases
+and 195 webhook vectors, and ran both languages' offline suites. The checked
+changes include the zero-retry Agent loop and the paragraph boundary in the
+Notion output. For Notion and Slack, use the shared contracts in `contracts/`
+for current behavior.
+
+Seven legacy cases in `batch5-slack.json` predate Slack GET requests and
+external file uploads. Keep those responses for historical replay only.
+The shared Slack contract exercises all ten operations with the current
+transport. Registry and fixture checks do not prove live vendor behavior.

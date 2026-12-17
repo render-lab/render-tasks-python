@@ -1232,7 +1232,7 @@
     "realSdk": true,
     "expected": {
       "output": {
-        "markdown": "**Hello**\n---",
+        "markdown": "**Hello**\n\n---",
         "blocks": 2
       },
       "retry": {

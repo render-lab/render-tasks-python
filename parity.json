@@ -10,7 +10,8 @@
       "tasks": {},
       "supportingStatus": "implemented",
       "contractTests": "passed-with-documented-deviation",
-      "deviation": "docs/adr/0011-media-and-database-adapters.md"
+      "deviation": "docs/adr/0011-media-and-database-adapters.md",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-agent",
@@ -68,7 +69,7 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-braintrust",
@@ -149,7 +150,8 @@
           "liveVerification": "not-run"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-browserbase",
@@ -242,7 +244,8 @@
           "pythonExport": "upload_files"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-cloudflare",
@@ -295,7 +298,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-cloudinary",
@@ -394,7 +398,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-contentful",
@@ -476,7 +481,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-core",
@@ -505,7 +511,8 @@
       "unportedHelpers": [],
       "publishedVersion": "0.1.1",
       "supportingStatus": "implemented",
-      "contractTests": "passed"
+      "contractTests": "passed",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-datadog",
@@ -592,7 +599,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-discord",
@@ -650,7 +658,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-e2b",
@@ -744,7 +753,7 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-elevenlabs",
@@ -843,7 +852,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-exa",
@@ -930,7 +940,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-figma",
@@ -988,7 +999,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-firecrawl",
@@ -1076,7 +1088,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gcal",
@@ -1140,7 +1153,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gdrive",
@@ -1210,7 +1224,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-github",
@@ -1393,7 +1408,7 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gitlab",
@@ -1469,7 +1484,8 @@
         "pythonExport": "render_lab_tasks_gitlab.webhooks.gitlab_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-gmail",
@@ -1576,7 +1592,7 @@
       },
       "releaseStatus": "unpublished",
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-http",
@@ -1623,7 +1639,7 @@
       },
       "releaseStatus": "unpublished",
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "b0c640f11d865b2e009826fed512977f7bdaeccb"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-hubspot",
@@ -1693,7 +1709,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-intercom",
@@ -1769,7 +1786,8 @@
         "pythonExport": "render_lab_tasks_intercom.webhooks.intercom_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-jira",
@@ -1840,7 +1858,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-langsmith",
@@ -1939,7 +1958,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-launchdarkly",
@@ -2026,7 +2046,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-linear",
@@ -2114,7 +2135,8 @@
         "pythonExport": "render_lab_tasks_linear.webhooks.linear_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-llm",
@@ -2219,13 +2241,13 @@
       "deviation": "docs/adr/0019-complete-llm-provider-contract.md",
       "publishedVersion": "0.1.1",
       "releaseStatus": "published",
-      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-notion",
       "pythonDistribution": "render-lab-tasks-notion",
       "pythonImport": "render_lab_tasks_notion",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "tasks": {
         "notion.appendBlock": {
           "status": "implemented",
@@ -2320,7 +2342,12 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "deviation": "docs/adr/0018-python-unicode-text-boundaries.md"
+      "deviation": "docs/adr/0018-python-unicode-text-boundaries.md",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59",
+      "sharedContract": {
+        "path": "contracts/notion.json",
+        "sha256": "9a78815dd26c6c9c904008e23d956dd55342a405bd0de0fb532d504d68915065"
+      }
     },
     {
       "sourceDistribution": "@render-lab/tasks-pagerduty",
@@ -2390,7 +2417,8 @@
         "pythonExport": "render_lab_tasks_pagerduty.webhooks.pagerduty_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-pinecone",
@@ -2483,7 +2511,8 @@
           "deviation": "docs/adr/0013-control-plane-and-model-rest-adapters.md"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-posthog",
@@ -2564,7 +2593,8 @@
           "liveVerification": "not-run"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render",
@@ -2685,7 +2715,7 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render-kv",
@@ -2748,7 +2778,8 @@
           "liveVerification": "hosted-live"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-render-postgres",
@@ -2821,7 +2852,7 @@
         }
       },
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-replicate",
@@ -2920,7 +2951,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-resend",
@@ -2990,7 +3022,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-salesforce",
@@ -3072,7 +3105,8 @@
         }
       },
       "releaseStatus": "unpublished",
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-sanity",
@@ -3148,7 +3182,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-scrape",
@@ -3201,7 +3236,7 @@
       },
       "releaseStatus": "unpublished",
       "registeredTaskCoverage": "complete",
-      "typescriptCommit": "6533e0ddf1651006d8f79eef8aac8d80b31cb72c"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-sentry",
@@ -3271,7 +3306,8 @@
         "pythonExport": "render_lab_tasks_sentry.webhooks.sentry_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-shopify",
@@ -3358,7 +3394,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-slack",
@@ -3442,7 +3479,7 @@
         "path": "contracts/slack.json",
         "sha256": "ff50b323dbabd62af83de5f4c388af06b9d38024e9f809e53225f8e6909bceed"
       },
-      "typescriptCommit": "ad7fde9074ffe19a2ccca01006a882a2652fe02f"
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-snowflake",
@@ -3505,7 +3542,8 @@
           "liveVerification": "not-run"
         }
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-strapi",
@@ -3569,7 +3607,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-stripe",
@@ -3656,7 +3695,8 @@
         "pythonExport": "render_lab_tasks_stripe.webhooks.stripe_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-twilio",
@@ -3731,7 +3771,8 @@
         "pythonExport": "render_lab_tasks_twilio.webhooks.twilio_adapter",
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
-      }
+      },
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-workos",
@@ -3818,7 +3859,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/tasks-zendesk",
@@ -3899,7 +3941,8 @@
         "contractTests": "passed-ts-fixtures",
         "liveVerification": "not-run"
       },
-      "registeredTaskCoverage": "complete"
+      "registeredTaskCoverage": "complete",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/test-utils",
@@ -3908,7 +3951,8 @@
       "version": "0.1.2",
       "tasks": {},
       "supportingStatus": "implemented",
-      "contractTests": "passed"
+      "contractTests": "passed",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     },
     {
       "sourceDistribution": "@render-lab/triggers",
@@ -3918,7 +3962,8 @@
       "tasks": {},
       "supportingStatus": "implemented",
       "contractTests": "passed",
-      "deviation": "docs/adr/0020-python-trigger-runtime.md"
+      "deviation": "docs/adr/0020-python-trigger-runtime.md",
+      "typescriptCommit": "4c35ca04c222ee73d855820f82473fead7872c59"
     }
   ],
   "verification": {
